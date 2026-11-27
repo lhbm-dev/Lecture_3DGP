@@ -133,7 +133,7 @@ namespace TUK
 		commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 
-		constexpr u32 QUAD_VERTEX_COUNT = 4;
-		commandBuffer.Draw(QUAD_VERTEX_COUNT);
+		constexpr u32 POINT_VERTEX_COUNT = 1;
+		commandBuffer.Draw(POINT_VERTEX_COUNT);
 	}
 }
