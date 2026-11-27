@@ -117,7 +117,7 @@ namespace TUK::Game
 				subtitleText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
 				subtitleText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
 				subtitleText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
-				subtitleText->SetText("1st Homework");
+				subtitleText->SetText("2nd Homework");
 				subtitleText->SetFontSize(20.0f);
 			}
 		}
