@@ -11,7 +11,7 @@
 
 #include "Asset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class MeshAsset final : public Asset
 	{

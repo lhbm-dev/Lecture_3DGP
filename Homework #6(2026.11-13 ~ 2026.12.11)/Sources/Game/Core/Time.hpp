@@ -3,23 +3,18 @@
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"
 
-namespace TUK::Game
+namespace Time
 {
-	using namespace Framework;
+	void Initialize(const TUK::TimeSubsystem* subsystem) noexcept;
+	void Release() noexcept;
 
-	namespace Time
-	{
-		void Initialize(const TimeSubsystem* subsystem) noexcept;
-		void Release() noexcept;
+	[[nodiscard]] const TUK::TimeSubsystem* GetSubsystem() noexcept;
 
-		[[nodiscard]] const TimeSubsystem* GetSubsystem() noexcept;
+	[[nodiscard]] TUK::f32 GetTimeScale() noexcept;
 
-		[[nodiscard]] f32 GetTimeScale() noexcept;
+	[[nodiscard]] TUK::f32 GetDeltaTime() noexcept;
+	[[nodiscard]] TUK::f32 GetUnscaledDeltaTime() noexcept;
 
-		[[nodiscard]] f32 GetDeltaTime() noexcept;
-		[[nodiscard]] f32 GetUnscaledDeltaTime() noexcept;
-
-		[[nodiscard]] f32 GetFixedDeltaTime() noexcept;
-		[[nodiscard]] f32 GetUnscaledFixedDeltaTime() noexcept;
-	}
+	[[nodiscard]] TUK::f32 GetFixedDeltaTime() noexcept;
+	[[nodiscard]] TUK::f32 GetUnscaledFixedDeltaTime() noexcept;
 }

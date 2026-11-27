@@ -8,7 +8,7 @@
 #include "../Math/Vector3D.hpp"
 #include "../Math/Vector4D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct alignas(16) CameraConstants final
 	{

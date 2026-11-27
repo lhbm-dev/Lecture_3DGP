@@ -10,7 +10,7 @@
 #include "GameObject.hpp"
 #include "Terrain.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

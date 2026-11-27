@@ -6,7 +6,7 @@
 
 #include "Event.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct DisplayCreateEvent : Event
 	{

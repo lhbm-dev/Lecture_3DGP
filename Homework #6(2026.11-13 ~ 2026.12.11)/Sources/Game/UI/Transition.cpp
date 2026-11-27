@@ -3,153 +3,152 @@
 
 #include "../Core/Time.hpp"
 
-namespace TUK::Game
+using namespace TUK;
+
+void Transition::OnPlayingUpdate()
 {
-	void Transition::OnPlayingUpdate()
+	BaseTransition::OnPlayingUpdate();
+
+	const f32 rawDeltaTime = Time::GetUnscaledDeltaTime();
+	if (!std::isfinite(rawDeltaTime) || rawDeltaTime < 0.0f)
 	{
-		BaseTransition::OnPlayingUpdate();
-
-		const f32 rawDeltaTime = Time::GetUnscaledDeltaTime();
-		if (!std::isfinite(rawDeltaTime) || rawDeltaTime < 0.0f)
-		{
-			return;
-		}
-
-		const f32 deltaTime = std::min(rawDeltaTime, MAX_DELTA_TIME);
-		switch (GetState())
-		{
-			case TransitionState::OPEN:
-			{
-				if (openDuration <= 0.0f)
-				{
-					OpenComplete();
-					break;
-				}
-
-				SetProgress(GetProgress() + (deltaTime / openDuration));
-				if (GetProgress() >= 1.0f)
-				{
-					OpenComplete();
-				}
-				break;
-			}
-			case TransitionState::CLOSE:
-			{
-				if (closeDuration <= 0.0f)
-				{
-					CloseComplete();
-					break;
-				}
-
-				SetProgress(GetProgress() - (deltaTime / closeDuration));
-				if (GetProgress() <= 0.0f)
-				{
-					CloseComplete();
-				}
-				break;
-			}
-			default:
-			{
-				break;
-			}
-		}
+		return;
 	}
 
-	void Transition::Reset() noexcept
+	const f32 deltaTime = std::min(rawDeltaTime, MAX_DELTA_TIME);
+	switch (GetState())
 	{
-		BaseTransition::Reset();
+		case TransitionState::OPEN:
+		{
+			if (openDuration <= 0.0f)
+			{
+				OpenComplete();
+				break;
+			}
+
+			SetProgress(GetProgress() + (deltaTime / openDuration));
+			if (GetProgress() >= 1.0f)
+			{
+				OpenComplete();
+			}
+			break;
+		}
+		case TransitionState::CLOSE:
+		{
+			if (closeDuration <= 0.0f)
+			{
+				CloseComplete();
+				break;
+			}
+
+			SetProgress(GetProgress() - (deltaTime / closeDuration));
+			if (GetProgress() <= 0.0f)
+			{
+				CloseComplete();
+			}
+			break;
+		}
+		default:
+		{
+			break;
+		}
+	}
+}
+
+void Transition::Reset() noexcept
+{
+	BaseTransition::Reset();
+}
+
+void Transition::Open()
+{
+	if (GetState() != TransitionState::CLOSE)
+	{
+		SetProgress(0.0f);
 	}
 
-	void Transition::Open()
-	{
-		if (GetState() != TransitionState::CLOSE)
-		{
-			SetProgress(0.0f);
-		}
+	BaseTransition::Open();
+	onOpenBegin.Broadcast();
+}
 
-		BaseTransition::Open();
-		onOpenBegin.Broadcast();
+void Transition::OpenComplete()
+{
+	if (GetState() == TransitionState::OPEN_COMPLETE)
+	{
+		return;
 	}
 
-	void Transition::OpenComplete()
-	{
-		if (GetState() == TransitionState::OPEN_COMPLETE)
-		{
-			return;
-		}
+	SetProgress(1.0f);
+	onOpenComplete.Broadcast();
+	BaseTransition::OpenComplete();
+}
 
+void Transition::Close()
+{
+	if (GetState() == TransitionState::IDLE)
+	{
+		return;
+	}
+
+	if (GetState() != TransitionState::OPEN)
+	{
 		SetProgress(1.0f);
-		onOpenComplete.Broadcast();
-		BaseTransition::OpenComplete();
 	}
 
-	void Transition::Close()
+	BaseTransition::Close();
+	onCloseBegin.Broadcast();
+}
+
+void Transition::CloseComplete()
+{
+	if (GetState() == TransitionState::CLOSE_COMPLETE)
 	{
-		if (GetState() == TransitionState::IDLE)
-		{
-			return;
-		}
-
-		if (GetState() != TransitionState::OPEN)
-		{
-			SetProgress(1.0f);
-		}
-
-		BaseTransition::Close();
-		onCloseBegin.Broadcast();
+		return;
 	}
 
-	void Transition::CloseComplete()
-	{
-		if (GetState() == TransitionState::CLOSE_COMPLETE)
-		{
-			return;
-		}
+	BaseTransition::CloseComplete();
+	onCloseComplete.Broadcast();
+}
 
-		BaseTransition::CloseComplete();
-		onCloseComplete.Broadcast();
+void Transition::Play()
+{
+	if (IsPlaying())
+	{
+		return;
 	}
 
-	void Transition::Play()
-	{
-		if (IsPlaying())
-		{
-			return;
-		}
+	BaseTransition::Play();
+	onPlay.Broadcast();
+}
 
-		BaseTransition::Play();
-		onPlay.Broadcast();
+void Transition::Pause()
+{
+	if (!IsPlaying())
+	{
+		return;
 	}
 
-	void Transition::Pause()
-	{
-		if (!IsPlaying())
-		{
-			return;
-		}
+	BaseTransition::Pause();
+	onPause.Broadcast();
+}
 
-		BaseTransition::Pause();
-		onPause.Broadcast();
+void Transition::Stop()
+{
+	if (GetState() == TransitionState::IDLE)
+	{
+		return;
 	}
 
-	void Transition::Stop()
-	{
-		if (GetState() == TransitionState::IDLE)
-		{
-			return;
-		}
+	BaseTransition::Stop();
+	onStop.Broadcast();
+}
 
-		BaseTransition::Stop();
-		onStop.Broadcast();
-	}
-
-	void Transition::SetProgress(f32 value) noexcept
+void Transition::SetProgress(f32 value) noexcept
+{
+	const f32 previous = GetProgress();
+	BaseTransition::SetProgress(value);
+	if (GetProgress() != previous)
 	{
-		const f32 previous = GetProgress();
-		BaseTransition::SetProgress(value);
-		if (GetProgress() != previous)
-		{
-			onProgressChanged.Broadcast(GetProgress());
-		}
+		onProgressChanged.Broadcast(GetProgress());
 	}
 }

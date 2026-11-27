@@ -6,7 +6,7 @@
 #include "GameObject.hpp"
 #include "Scene.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	SceneSubsystem::~SceneSubsystem() noexcept
 	{

@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "TimeSubsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	TimeSubsystem::TimeSubsystem() noexcept
 		: EngineSubsystem(0)

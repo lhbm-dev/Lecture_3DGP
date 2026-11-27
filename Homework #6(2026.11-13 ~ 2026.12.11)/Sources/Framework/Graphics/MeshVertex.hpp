@@ -6,7 +6,7 @@
 #include "../Math/Vector2D.hpp"
 #include "../Math/Vector3D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct MeshVertex final
 	{

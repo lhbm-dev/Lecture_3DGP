@@ -6,90 +6,87 @@
 
 #include "Transition.hpp"
 
-namespace TUK::Game
+class SceneTransition : public Transition
 {
-	class SceneTransition : public Transition
+public:
+	using Transition::Transition;
+
+	void OnAwake() override;
+	void OnPostRender(TUK::GPUCommandBuffer& commandBuffer) override;
+	void OnDestroy() override;
+
+	void Reset() noexcept override;
+	void OpenComplete() override;
+	void CloseComplete() override;
+
+	[[nodiscard]] bool Go(TUK::Scene* scene, TUK::f32 duration = 0.35f);
+	virtual void NextScene();
+
+	[[nodiscard]] bool IsActive() const noexcept;
+	[[nodiscard]] TUK::Scene* GetTargetScene() const noexcept;
+	void SetTargetScene(TUK::Scene* scene) noexcept;
+
+	[[nodiscard]] const TUK::MaterialAsset* GetMaterial() const noexcept;
+	void SetMaterial(const TUK::MaterialAsset* value) noexcept;
+
+	[[nodiscard]] const TUK::ColorRGBA<TUK::f32>& GetFadeColor() const noexcept;
+	void SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept;
+
+	[[nodiscard]] TUK::Delegate<>& OnNextScene() noexcept;
+
+private:
+	TUK::SceneSubsystem* scenes = nullptr;
+	TUK::InputSubsystem* input = nullptr;
+	const TUK::MaterialAsset* material = nullptr;
+	std::filesystem::path materialPath = "Resources/Materials/SceneTransition.tukmat";
+	TUK::ColorRGBA<TUK::f32> fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
+	TUK::Scene* targetScene = nullptr;
+	bool wasInputEnabled = true;
+
+	TUK::Delegate<TUK::Scene*>::ListenerId exitSceneListenerId = 0;
+	TUK::Delegate<> onNextScene;
+};
+
+inline bool SceneTransition::IsActive() const noexcept
+{
+	return GetState() != TransitionState::IDLE && GetState() != TransitionState::CLOSE_COMPLETE;
+}
+
+inline TUK::Scene* SceneTransition::GetTargetScene() const noexcept
+{
+	return targetScene;
+}
+
+inline void SceneTransition::SetTargetScene(TUK::Scene* scene) noexcept
+{
+	targetScene = scene;
+}
+
+inline const TUK::MaterialAsset* SceneTransition::GetMaterial() const noexcept
+{
+	return material;
+}
+
+inline void SceneTransition::SetMaterial(const TUK::MaterialAsset* value) noexcept
+{
+	material = value;
+	if (material)
 	{
-	public:
-		using Transition::Transition;
-
-		void OnAwake() override;
-		void OnPostRender(GPUCommandBuffer& commandBuffer) override;
-		void OnDestroy() override;
-
-		void Reset() noexcept override;
-		void OpenComplete() override;
-		void CloseComplete() override;
-
-		[[nodiscard]] bool Go(Scene* scene, f32 duration = 0.35f);
-		virtual void NextScene();
-
-		[[nodiscard]] bool IsActive() const noexcept;
-		[[nodiscard]] Scene* GetTargetScene() const noexcept;
-		void SetTargetScene(Scene* scene) noexcept;
-
-		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialAsset* value) noexcept;
-
-		[[nodiscard]] const ColorRGBA<f32>& GetFadeColor() const noexcept;
-		void SetFadeColor(const ColorRGBA<f32>& value) noexcept;
-
-		[[nodiscard]] Delegate<>& OnNextScene() noexcept;
-
-	private:
-		SceneSubsystem* scenes = nullptr;
-		InputSubsystem* input = nullptr;
-		const MaterialAsset* material = nullptr;
-		std::filesystem::path materialPath = "Resources/Materials/SceneTransition.tukmat";
-		ColorRGBA<f32> fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
-		Scene* targetScene = nullptr;
-		bool wasInputEnabled = true;
-
-		Delegate<Scene*>::ListenerId exitSceneListenerId = 0;
-		Delegate<> onNextScene;
-	};
-
-	inline bool SceneTransition::IsActive() const noexcept
-	{
-		return GetState() != TransitionState::IDLE && GetState() != TransitionState::CLOSE_COMPLETE;
+		materialPath = material->GetPath();
 	}
+}
 
-	inline Scene* SceneTransition::GetTargetScene() const noexcept
-	{
-		return targetScene;
-	}
+inline const TUK::ColorRGBA<TUK::f32>& SceneTransition::GetFadeColor() const noexcept
+{
+	return fadeColor;
+}
 
-	inline void SceneTransition::SetTargetScene(Scene* scene) noexcept
-	{
-		targetScene = scene;
-	}
+inline void SceneTransition::SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept
+{
+	fadeColor = value;
+}
 
-	inline const MaterialAsset* SceneTransition::GetMaterial() const noexcept
-	{
-		return material;
-	}
-
-	inline void SceneTransition::SetMaterial(const MaterialAsset* value) noexcept
-	{
-		material = value;
-		if (material)
-		{
-			materialPath = material->GetPath();
-		}
-	}
-
-	inline const ColorRGBA<f32>& SceneTransition::GetFadeColor() const noexcept
-	{
-		return fadeColor;
-	}
-
-	inline void SceneTransition::SetFadeColor(const ColorRGBA<f32>& value) noexcept
-	{
-		fadeColor = value;
-	}
-
-	inline Delegate<>& SceneTransition::OnNextScene() noexcept
-	{
-		return onNextScene;
-	}
+inline TUK::Delegate<>& SceneTransition::OnNextScene() noexcept
+{
+	return onNextScene;
 }

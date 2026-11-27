@@ -7,7 +7,7 @@
 
 #include "Component.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	class Matrix4x4;

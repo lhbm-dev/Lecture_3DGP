@@ -9,7 +9,7 @@
 
 #include "Asset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class TerrainAsset final : public Asset
 	{

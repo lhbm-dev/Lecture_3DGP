@@ -4,36 +4,31 @@
 #include "Framework/Platform.hpp"
 #include "Framework/UI.hpp"
 
-namespace TUK::Game
+class Scene_LevelJet : public TUK::Scene
 {
-	using namespace Framework;
+public:
+	using Scene::Scene;
 
-	class Scene_LevelJet : public Scene
-	{
-	public:
-		using Scene::Scene;
+	[[nodiscard]] TUK::usize GetEnemyCount() const noexcept;
 
-		[[nodiscard]] usize GetEnemyCount() const noexcept;
+protected:
+	void OnEnter() override;
+	void OnLateUpdate() override;
+	void OnExit() override;
 
-	protected:
-		void OnEnter() override;
-		void OnLateUpdate() override;
-		void OnExit() override;
+private:
+	TUK::usize enemyCount = 0;
+	TUK::usize totalEnemyCount = 10;
+	TUK::i32 maxPlayerHealth = 10;
 
-	private:
-		usize enemyCount = 0;
-		usize totalEnemyCount = 10;
-		i32 maxPlayerHealth = 10;
+	bool isGameOver = false;
 
-		bool isGameOver = false;
+	TUK::TextView* hpTextView = nullptr;
+	TUK::TextView* leftTextView = nullptr;
+	TUK::InputAction::ActionCallback::ListenerId returnListenerId = -1;
+};
 
-		TextView* hpTextView = nullptr;
-		TextView* leftTextView = nullptr;
-		InputAction::ActionCallback::ListenerId returnListenerId = -1;
-	};
-
-	inline usize Scene_LevelJet::GetEnemyCount() const noexcept
-	{
-		return enemyCount;
-	}
+inline TUK::usize Scene_LevelJet::GetEnemyCount() const noexcept
+{
+	return enemyCount;
 }

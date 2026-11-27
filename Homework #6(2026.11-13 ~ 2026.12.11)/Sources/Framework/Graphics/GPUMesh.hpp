@@ -4,7 +4,7 @@
 
 #include "GPUBuffer.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct GPUMeshCreateInfo final
 	{

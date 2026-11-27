@@ -15,7 +15,7 @@
 #include "GameObject.hpp"
 #include "Transform.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <class TCallback>
 	void Scene::RunPhase(TCallback callback)

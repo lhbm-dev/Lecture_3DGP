@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "EventSubsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	SystemStatus EventSubsystem::OnStartup()
 	{

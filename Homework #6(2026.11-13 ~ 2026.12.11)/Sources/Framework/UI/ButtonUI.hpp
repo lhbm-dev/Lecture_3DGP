@@ -4,7 +4,7 @@
 
 #include "../Objects/Component.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 #ifdef _DEBUG
 	class MaterialAsset;

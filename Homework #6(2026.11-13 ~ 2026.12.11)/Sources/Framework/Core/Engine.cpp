@@ -3,7 +3,7 @@
 
 #include "App.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	i32 Engine::Run(App* target)
 	{

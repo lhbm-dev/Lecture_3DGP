@@ -3,115 +3,110 @@
 #include "Framework/Math.hpp"
 #include "Framework/Objects.hpp"
 
-namespace TUK::Game
+[[nodiscard]] inline const TUK::Terrain* FindValidTerrain(const TUK::Scene* scene) noexcept
 {
-	using namespace Framework;
-
-	[[nodiscard]] inline const Terrain* FindValidTerrain(const Scene* scene) noexcept
+	if (!scene)
 	{
-		if (!scene)
-		{
-			return nullptr;
-		}
-
-		const GameObject* terrainObject = scene->FindGameObjectByTag("Terrain");
-		if (!terrainObject)
-		{
-			return nullptr;
-		}
-
-		const Terrain* terrain = terrainObject->GetComponent<Terrain>();
-		return (terrain && terrain->IsValid()) ? terrain : nullptr;
+		return nullptr;
 	}
 
-	[[nodiscard]] inline Quaternion<f32> ExtractHorizontalYawRotation(const Quaternion<f32>& rotation) noexcept
+	const TUK::GameObject* terrainObject = scene->FindGameObjectByTag("Terrain");
+	if (!terrainObject)
 	{
-		Vector3D<f32> horizontalForward = rotation * Vector3D<f32>::GetForward();
-		horizontalForward.SetY(0.0f);
-		if (horizontalForward.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			return Quaternion<f32>::GetIdentity();
-		}
-
-		horizontalForward.Normalize();
-		return Quaternion<f32>::LookRotation(horizontalForward, Vector3D<f32>::GetUp());
+		return nullptr;
 	}
 
-	[[nodiscard]] inline f32 ComputeTiltBlendFactor(f32 alignSpeed, f32 deltaTime) noexcept
-	{
-		if (alignSpeed <= 0.0f)
-		{
-			return 1.0f;
-		}
+	const TUK::Terrain* terrain = terrainObject->GetComponent<TUK::Terrain>();
+	return (terrain && terrain->IsValid()) ? terrain : nullptr;
+}
 
-		return Mathf::Clamp(alignSpeed * deltaTime, 0.0f, 1.0f);
+[[nodiscard]] inline TUK::Quaternion<TUK::f32> ExtractHorizontalYawRotation(const TUK::Quaternion<TUK::f32>& rotation) noexcept
+{
+	TUK::Vector3D<TUK::f32> horizontalForward = rotation * TUK::Vector3D<TUK::f32>::GetForward();
+	horizontalForward.SetY(0.0f);
+	if (horizontalForward.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
+	{
+		return TUK::Quaternion<TUK::f32>::GetIdentity();
 	}
 
-	[[nodiscard]] inline Quaternion<f32> ComputeSlopeAlignedRotation(
-		const Vector3D<f32>& forwardDirection,
-		const Vector3D<f32>& surfaceNormal) noexcept
+	horizontalForward.Normalize();
+	return TUK::Quaternion<TUK::f32>::LookRotation(horizontalForward, TUK::Vector3D<TUK::f32>::GetUp());
+}
+
+[[nodiscard]] inline TUK::f32 ComputeTiltBlendFactor(TUK::f32 alignSpeed, TUK::f32 deltaTime) noexcept
+{
+	if (alignSpeed <= 0.0f)
 	{
-		Vector3D<f32> up = surfaceNormal;
-		if (up.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			up = Vector3D<f32>::GetUp();
-		}
-		else
-		{
-			up.Normalize();
-		}
-
-		Vector3D<f32> alignedForward = Vector3D<f32>::ProjectOnPlane(forwardDirection, up);
-		if (alignedForward.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			alignedForward = forwardDirection;
-		}
-
-		if (alignedForward.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			alignedForward = Vector3D<f32>::GetForward();
-		}
-		else
-		{
-			alignedForward.Normalize();
-		}
-
-		return Quaternion<f32>::LookRotation(alignedForward, up);
+		return 1.0f;
 	}
 
-	[[nodiscard]] inline Quaternion<f32> AlignTankToTerrain(
-		const Scene* scene,
-		Vector3D<f32>& worldPosition,
-		Vector3D<f32>& smoothedUp,
-		const Vector3D<f32>& forwardDirection,
-		f32 blendFactor) noexcept
+	return TUK::Mathf::Clamp(alignSpeed * deltaTime, 0.0f, 1.0f);
+}
+
+[[nodiscard]] inline TUK::Quaternion<TUK::f32> ComputeSlopeAlignedRotation(
+	const TUK::Vector3D<TUK::f32>& forwardDirection,
+	const TUK::Vector3D<TUK::f32>& surfaceNormal) noexcept
+{
+	TUK::Vector3D<TUK::f32> up = surfaceNormal;
+	if (up.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
 	{
-		Vector3D<f32> targetUp = Vector3D<f32>::GetUp();
-		if (const Terrain* terrain = FindValidTerrain(scene))
-		{
-			worldPosition.SetY(terrain->SampleHeightAtWorldPosition(worldPosition));
-			targetUp = terrain->SampleNormalAtWorldPosition(worldPosition);
-		}
-
-		const f32 clampedBlend = Mathf::Clamp(blendFactor, 0.0f, 1.0f);
-		if (smoothedUp.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			smoothedUp = targetUp;
-		}
-		else
-		{
-			smoothedUp = Vector3D<f32>::Slerp(smoothedUp, targetUp, clampedBlend);
-		}
-
-		if (smoothedUp.GetSqrMagnitude() <= Mathf::Epsilon)
-		{
-			smoothedUp = Vector3D<f32>::GetUp();
-		}
-		else
-		{
-			smoothedUp.Normalize();
-		}
-
-		return ComputeSlopeAlignedRotation(forwardDirection, smoothedUp);
+		up = TUK::Vector3D<TUK::f32>::GetUp();
 	}
+	else
+	{
+		up.Normalize();
+	}
+
+	TUK::Vector3D<TUK::f32> alignedForward = TUK::Vector3D<TUK::f32>::ProjectOnPlane(forwardDirection, up);
+	if (alignedForward.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
+	{
+		alignedForward = forwardDirection;
+	}
+
+	if (alignedForward.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
+	{
+		alignedForward = TUK::Vector3D<TUK::f32>::GetForward();
+	}
+	else
+	{
+		alignedForward.Normalize();
+	}
+
+	return TUK::Quaternion<TUK::f32>::LookRotation(alignedForward, up);
+}
+
+[[nodiscard]] inline TUK::Quaternion<TUK::f32> AlignTankToTerrain(
+	const TUK::Scene* scene,
+	TUK::Vector3D<TUK::f32>& worldPosition,
+	TUK::Vector3D<TUK::f32>& smoothedUp,
+	const TUK::Vector3D<TUK::f32>& forwardDirection,
+	TUK::f32 blendFactor) noexcept
+{
+	TUK::Vector3D<TUK::f32> targetUp = TUK::Vector3D<TUK::f32>::GetUp();
+	if (const TUK::Terrain* terrain = FindValidTerrain(scene))
+	{
+		worldPosition.SetY(terrain->SampleHeightAtWorldPosition(worldPosition));
+		targetUp = terrain->SampleNormalAtWorldPosition(worldPosition);
+	}
+
+	const TUK::f32 clampedBlend = TUK::Mathf::Clamp(blendFactor, 0.0f, 1.0f);
+	if (smoothedUp.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
+	{
+		smoothedUp = targetUp;
+	}
+	else
+	{
+		smoothedUp = TUK::Vector3D<TUK::f32>::Slerp(smoothedUp, targetUp, clampedBlend);
+	}
+
+	if (smoothedUp.GetSqrMagnitude() <= TUK::Mathf::Epsilon)
+	{
+		smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
+	}
+	else
+	{
+		smoothedUp.Normalize();
+	}
+
+	return ComputeSlopeAlignedRotation(forwardDirection, smoothedUp);
 }

@@ -3,7 +3,7 @@
 #include "AssetImporter.hpp"
 #include "AnimationAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class AnimationAssetImporter final : public AssetImporter<AnimationAsset>
 	{

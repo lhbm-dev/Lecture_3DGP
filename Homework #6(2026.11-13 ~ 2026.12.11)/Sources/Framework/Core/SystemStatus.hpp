@@ -2,7 +2,7 @@
 
 #include "Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	enum class SystemStatus : u8
 	{

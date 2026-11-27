@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace TUK::Framework
+namespace TUK
 {
 	class Display;
 

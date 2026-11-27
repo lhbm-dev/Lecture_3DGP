@@ -12,7 +12,7 @@
 #include "GPUTarget.hpp"
 #include "GPUTexture2D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<GPUBuffer, std::string> GPUDevice::CreateBuffer(
 		D3D12_HEAP_TYPE heapType,

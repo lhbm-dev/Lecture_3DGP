@@ -8,7 +8,7 @@
 
 #include "InputStates.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class InputProvider
 	{

@@ -10,7 +10,7 @@
 #include "GPUFence.hpp"
 #include "GPUSwapChain.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct DisplayCreateEvent;
 	struct DisplayCloseEvent;

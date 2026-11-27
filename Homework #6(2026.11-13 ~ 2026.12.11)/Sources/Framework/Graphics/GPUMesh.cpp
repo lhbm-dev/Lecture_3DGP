@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "GPUMesh.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	const GPUBuffer& GPUMesh::GetVertexBuffer() const noexcept
 	{

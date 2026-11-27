@@ -1,122 +1,121 @@
 ﻿#include "Precompiled.hpp"
 #include "BaseTransition.hpp"
 
-namespace TUK::Game
+using namespace TUK;
+
+void BaseTransition::OnAwake()
 {
-	void BaseTransition::OnAwake()
+	Reset();
+}
+
+void BaseTransition::OnUpdate()
+{
+	if (isPlaying)
 	{
-		Reset();
+		OnPlayingUpdate();
+	}
+}
+
+void BaseTransition::OnPlayingUpdate()
+{
+}
+
+void BaseTransition::Reset() noexcept
+{
+	isPlaying = false;
+	state = TransitionState::IDLE;
+	progress = 0.0f;
+}
+
+void BaseTransition::Open()
+{
+	if (GameObject* owner = GetOwner())
+	{
+		owner->SetEnabled(true);
 	}
 
-	void BaseTransition::OnUpdate()
+	state = TransitionState::OPEN;
+	Play();
+}
+
+void BaseTransition::OpenComplete()
+{
+	if (state == TransitionState::OPEN_COMPLETE)
 	{
-		if (isPlaying)
-		{
-			OnPlayingUpdate();
-		}
+		return;
 	}
 
-	void BaseTransition::OnPlayingUpdate()
+	SetProgress(1.0f);
+	if (closeAfterOpen)
 	{
+		Close();
 	}
-
-	void BaseTransition::Reset() noexcept
+	else
 	{
-		isPlaying = false;
-		state = TransitionState::IDLE;
-		progress = 0.0f;
-	}
-
-	void BaseTransition::Open()
-	{
-		if (GameObject* owner = GetOwner())
-		{
-			owner->SetEnabled(true);
-		}
-
-		state = TransitionState::OPEN;
-		Play();
-	}
-
-	void BaseTransition::OpenComplete()
-	{
-		if (state == TransitionState::OPEN_COMPLETE)
-		{
-			return;
-		}
-
-		SetProgress(1.0f);
-		if (closeAfterOpen)
-		{
-			Close();
-		}
-		else
-		{
-			Pause();
-			state = TransitionState::OPEN_COMPLETE;
-		}
-	}
-
-	void BaseTransition::Close()
-	{
-		if (state == TransitionState::IDLE)
-		{
-			return;
-		}
-
-		state = TransitionState::CLOSE;
-		Play();
-	}
-
-	void BaseTransition::CloseComplete()
-	{
-		if (state == TransitionState::CLOSE_COMPLETE)
-		{
-			return;
-		}
-
-		SetProgress(0.0f);
 		Pause();
-		state = TransitionState::CLOSE_COMPLETE;
+		state = TransitionState::OPEN_COMPLETE;
 	}
+}
 
-	void BaseTransition::Play()
+void BaseTransition::Close()
+{
+	if (state == TransitionState::IDLE)
 	{
-		if (isPlaying)
-		{
-			return;
-		}
-
-		isPlaying = true;
-		if (state == TransitionState::IDLE || state == TransitionState::CLOSE_COMPLETE)
-		{
-			Open();
-		}
-		else if (state == TransitionState::OPEN_COMPLETE)
-		{
-			Close();
-		}
+		return;
 	}
 
-	void BaseTransition::Pause()
+	state = TransitionState::CLOSE;
+	Play();
+}
+
+void BaseTransition::CloseComplete()
+{
+	if (state == TransitionState::CLOSE_COMPLETE)
 	{
-		if (!isPlaying)
-		{
-			return;
-		}
-
-		isPlaying = false;
+		return;
 	}
 
-	void BaseTransition::Stop()
+	SetProgress(0.0f);
+	Pause();
+	state = TransitionState::CLOSE_COMPLETE;
+}
+
+void BaseTransition::Play()
+{
+	if (isPlaying)
 	{
-		if (state == TransitionState::IDLE)
-		{
-			return;
-		}
-
-		Pause();
-		state = TransitionState::IDLE;
-		SetProgress(0.0f);
+		return;
 	}
+
+	isPlaying = true;
+	if (state == TransitionState::IDLE || state == TransitionState::CLOSE_COMPLETE)
+	{
+		Open();
+	}
+	else if (state == TransitionState::OPEN_COMPLETE)
+	{
+		Close();
+	}
+}
+
+void BaseTransition::Pause()
+{
+	if (!isPlaying)
+	{
+		return;
+	}
+
+	isPlaying = false;
+}
+
+void BaseTransition::Stop()
+{
+	if (state == TransitionState::IDLE)
+	{
+		return;
+	}
+
+	Pause();
+	state = TransitionState::IDLE;
+	SetProgress(0.0f);
 }

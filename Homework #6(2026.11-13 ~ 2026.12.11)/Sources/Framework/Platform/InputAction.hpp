@@ -7,7 +7,7 @@
 #include "InputProvider.hpp"
 #include "InputStates.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	enum class InputPhase : u8
 	{

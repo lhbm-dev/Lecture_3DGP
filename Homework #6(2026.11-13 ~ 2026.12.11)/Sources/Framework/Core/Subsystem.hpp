@@ -3,7 +3,7 @@
 #include "Common.hpp"
 #include "SystemStatus.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class Subsystem
 	{

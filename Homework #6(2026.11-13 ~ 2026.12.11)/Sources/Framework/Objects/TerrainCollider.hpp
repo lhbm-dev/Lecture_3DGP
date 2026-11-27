@@ -2,7 +2,7 @@
 
 #include "Collider.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class TerrainAsset;
 

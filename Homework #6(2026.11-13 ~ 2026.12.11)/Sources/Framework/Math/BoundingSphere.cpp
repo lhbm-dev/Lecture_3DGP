@@ -7,7 +7,7 @@
 #include "BoundingOrientedBox.hpp"
 #include "Mathf.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	BoundingSphere::BoundingSphere() noexcept
 		: value()

@@ -6,32 +6,27 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Resources.hpp"
 
-namespace TUK::Game
+class MyGame : public TUK::App
 {
-	using namespace Framework;
+public:
+	using App::App;
 
-	class MyGame : public App
-	{
-	public:
-		using App::App;
+	TUK::SystemStatus Startup() override;
+	TUK::SystemStatus Routine() override;
+	void Shutdown() override;
 
-		SystemStatus Startup() override;
-		SystemStatus Routine() override;
-		void Shutdown() override;
+private:
+	void OnInputSubsystemAdded(TUK::InputSubsystem* subsystem);
+	void OnInputSubsystemRemoved(TUK::InputSubsystem* subsystem);
+	void OnSceneSubsystemAdded(TUK::SceneSubsystem* subsystem);
+	void OnSceneSubsystemRemoved(TUK::SceneSubsystem* subsystem);
+	void OnAssetSubsystemAdded(TUK::AssetSubsystem* subsystem);
+	void OnAssetSubsystemRemoved(TUK::AssetSubsystem* subsystem);
 
-	private:
-		void OnInputSubsystemAdded(InputSubsystem* subsystem);
-		void OnInputSubsystemRemoved(InputSubsystem* subsystem);
-		void OnSceneSubsystemAdded(SceneSubsystem* subsystem);
-		void OnSceneSubsystemRemoved(SceneSubsystem* subsystem);
-		void OnAssetSubsystemAdded(AssetSubsystem* subsystem);
-		void OnAssetSubsystemRemoved(AssetSubsystem* subsystem);
-
-		EventSubsystem* eventSubsystem = nullptr;
-		DisplaySubsystem* displaySubsystem = nullptr;
-		RenderSubsystem* renderSubsystem = nullptr;
-		SceneSubsystem* sceneSubsystem = nullptr;
-		InputSubsystem* inputSubsystem = nullptr;
-		AssetSubsystem* assetSubsystem = nullptr;
-	};
-}
+	TUK::EventSubsystem* eventSubsystem = nullptr;
+	TUK::DisplaySubsystem* displaySubsystem = nullptr;
+	TUK::RenderSubsystem* renderSubsystem = nullptr;
+	TUK::SceneSubsystem* sceneSubsystem = nullptr;
+	TUK::InputSubsystem* inputSubsystem = nullptr;
+	TUK::AssetSubsystem* assetSubsystem = nullptr;
+};

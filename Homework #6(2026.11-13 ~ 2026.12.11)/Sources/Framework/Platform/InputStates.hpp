@@ -6,7 +6,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	using namespace GameInput::v3;
 

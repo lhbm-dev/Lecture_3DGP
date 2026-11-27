@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "AssetSubsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void AssetSubsystem::UnloadAsset(const std::filesystem::path& path)
 	{

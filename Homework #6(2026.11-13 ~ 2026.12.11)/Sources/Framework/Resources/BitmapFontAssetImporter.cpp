@@ -3,7 +3,7 @@
 
 #include "../Core/BinaryReader.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<std::unique_ptr<BitmapFontAsset>, std::string> BitmapFontAssetImporter::Import(
 		const std::filesystem::path& path) const

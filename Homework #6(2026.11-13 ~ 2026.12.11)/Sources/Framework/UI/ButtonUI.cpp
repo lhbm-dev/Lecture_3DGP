@@ -20,7 +20,7 @@
 #include "../Resources/MaterialAsset.hpp"
 #endif
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

@@ -6,7 +6,7 @@
 
 #include "../Objects/Component.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class TextureAsset;
 	class MaterialAsset;

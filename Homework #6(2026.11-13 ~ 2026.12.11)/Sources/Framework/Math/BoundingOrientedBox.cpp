@@ -7,7 +7,7 @@
 #include "BoundingSphere.hpp"
 #include "Mathf.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

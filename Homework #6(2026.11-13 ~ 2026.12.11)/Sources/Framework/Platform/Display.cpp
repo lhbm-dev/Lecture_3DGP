@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	Display::Display(HWND hWnd) noexcept
 		: hWnd(hWnd)

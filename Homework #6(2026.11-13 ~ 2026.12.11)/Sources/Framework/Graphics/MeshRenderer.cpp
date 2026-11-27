@@ -16,7 +16,7 @@
 #include "GPUConstants.hpp"
 #include "GPUMesh.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

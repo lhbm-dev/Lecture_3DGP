@@ -5,7 +5,7 @@
 #include "AssetImporter.hpp"
 #include "ModelAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class ModelAssetImporter final : public AssetImporter<ModelAsset>
 	{

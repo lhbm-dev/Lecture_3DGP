@@ -63,7 +63,7 @@ IDI_HOMEWORK06          ICON                    "Icon/Homework #6(2026.11-13 ~ 2
 
 STRINGTABLE
 BEGIN
-    IDS_WNDCLASS            "TUK.Framework"
+    IDS_WNDCLASS            "TUK"
     IDS_WNDCAPTION          "Homework #6(2026.11-13 ~ 2026.12.11)"
 END
 

@@ -7,7 +7,7 @@
 #include "AssetImporter.hpp"
 #include "MaterialAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class AssetSubsystem;
 	class GPUDevice;

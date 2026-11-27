@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "Transform.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void Transform::OnDestroy()
 	{

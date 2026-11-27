@@ -3,7 +3,7 @@
 #include "Common.hpp"
 #include "Subsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class AppSubsystem : public Subsystem
 	{

@@ -7,7 +7,7 @@
 #include "GPUTarget.hpp"
 #include "GPUTexture2D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct GPUSwapChainCreateInfo final
 	{

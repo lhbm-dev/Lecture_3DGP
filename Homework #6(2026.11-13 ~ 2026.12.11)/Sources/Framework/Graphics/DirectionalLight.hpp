@@ -12,7 +12,7 @@
 
 #include "GPUConstants.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class DirectionalLight final : public Component
 	{

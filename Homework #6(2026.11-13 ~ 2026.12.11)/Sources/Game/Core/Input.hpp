@@ -2,36 +2,31 @@
 
 #include "Framework/Platform.hpp"
 
-namespace TUK::Game
+namespace Input
 {
-	using namespace Framework;
+	void Initialize(TUK::InputSubsystem* newSubsystem) noexcept;
+	void Release() noexcept;
+	void EnableCursorBlock(bool enabled) noexcept;
+	void SetCursorBoundary(const D3D12_RECT& boundary) noexcept;
+	void UpdateCursorClip() noexcept;
+	void SetCursorVisible(bool visible) noexcept;
 
-	namespace Input
-	{
-		void Initialize(InputSubsystem* newSubsystem) noexcept;
-		void Release() noexcept;
-		void EnableCursorBlock(bool enabled) noexcept;
-		void SetCursorBoundary(const D3D12_RECT& boundary) noexcept;
-		void UpdateCursorClip() noexcept;
-		void SetCursorVisible(bool visible) noexcept;
+	[[nodiscard]] TUK::InputAction* AddAction(std::string_view name);
+	void RemoveAction(std::string_view name) noexcept;
 
-		[[nodiscard]] InputAction* AddAction(std::string_view name);
-		void RemoveAction(std::string_view name) noexcept;
+	[[nodiscard]] TUK::InputAction* GetAction(std::string_view name) noexcept;
 
-		[[nodiscard]] InputAction* GetAction(std::string_view name) noexcept;
+	[[nodiscard]] bool IsKeyPressed(TUK::KeyCode keyCode) noexcept;
+	[[nodiscard]] bool IsKeyHeld(TUK::KeyCode keyCode) noexcept;
+	[[nodiscard]] bool IsKeyReleased(TUK::KeyCode keyCode) noexcept;
 
-		[[nodiscard]] bool IsKeyPressed(KeyCode keyCode) noexcept;
-		[[nodiscard]] bool IsKeyHeld(KeyCode keyCode) noexcept;
-		[[nodiscard]] bool IsKeyReleased(KeyCode keyCode) noexcept;
+	[[nodiscard]] bool IsMouseButtonPressed(TUK::ButtonCode button) noexcept;
+	[[nodiscard]] bool IsMouseButtonHeld(TUK::ButtonCode button) noexcept;
+	[[nodiscard]] bool IsMouseButtonReleased(TUK::ButtonCode button) noexcept;
 
-		[[nodiscard]] bool IsMouseButtonPressed(ButtonCode button) noexcept;
-		[[nodiscard]] bool IsMouseButtonHeld(ButtonCode button) noexcept;
-		[[nodiscard]] bool IsMouseButtonReleased(ButtonCode button) noexcept;
+	[[nodiscard]] TUK::f32 GetHorizontal(TUK::KeyCode left, TUK::KeyCode right) noexcept;
+	[[nodiscard]] TUK::f32 GetVertical(TUK::KeyCode up, TUK::KeyCode down) noexcept;
 
-		[[nodiscard]] f32 GetHorizontal(KeyCode left, KeyCode right) noexcept;
-		[[nodiscard]] f32 GetVertical(KeyCode up, KeyCode down) noexcept;
-
-		[[nodiscard]] Vector2D<i32> GetMousePosition() noexcept;
-		[[nodiscard]] Vector2D<i32> GetMousePositionDelta() noexcept;
-	}
+	[[nodiscard]] TUK::Vector2D<TUK::i32> GetMousePosition() noexcept;
+	[[nodiscard]] TUK::Vector2D<TUK::i32> GetMousePositionDelta() noexcept;
 }

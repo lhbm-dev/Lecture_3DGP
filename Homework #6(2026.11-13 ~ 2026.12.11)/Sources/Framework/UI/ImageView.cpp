@@ -15,7 +15,7 @@
 #include "../Resources/ShaderAsset.hpp"
 #include "../Resources/TextureAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void ImageView::OnPostRender(GPUCommandBuffer& commandBuffer)
 	{

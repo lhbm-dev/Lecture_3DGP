@@ -7,7 +7,7 @@
 #include "Vector2D.hpp"
 #include "Vector3D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	Vector4D<TScalar>::Vector4D() noexcept

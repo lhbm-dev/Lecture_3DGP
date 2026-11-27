@@ -6,7 +6,7 @@
 #include "System.hpp"
 #include "SystemStatus.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class App : public System<AppSubsystem>
 	{

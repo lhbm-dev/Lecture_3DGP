@@ -6,7 +6,7 @@
 #include "Mathf.hpp"
 #include "Quaternion.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	Matrix4x4<TScalar>::Matrix4x4() noexcept

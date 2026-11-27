@@ -9,7 +9,7 @@
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void SkyboxRenderer::OnRender(GPUCommandBuffer& commandBuffer)
 	{

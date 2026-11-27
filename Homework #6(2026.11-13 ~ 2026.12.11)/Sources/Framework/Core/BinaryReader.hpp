@@ -4,7 +4,7 @@
 
 #include "Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class BinaryReader final
 	{

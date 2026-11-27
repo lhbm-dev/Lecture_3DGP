@@ -15,7 +15,7 @@
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void BillboardRenderer::Play(
 		f32 newDuration,

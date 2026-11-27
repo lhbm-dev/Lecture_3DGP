@@ -3,20 +3,15 @@
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
 
-namespace TUK::Game
+class Scene_LevelClear final : public TUK::Scene
 {
-	using namespace Framework;
+public:
+	using Scene::Scene;
 
-	class Scene_LevelClear final : public Scene
-	{
-	public:
-		using Scene::Scene;
+protected:
+	void OnEnter() override;
+	void OnExit() override;
 
-	protected:
-		void OnEnter() override;
-		void OnExit() override;
-
-	private:
-		InputAction::ActionCallback::ListenerId returnListenerId = -1;
-	};
-}
+private:
+	TUK::InputAction::ActionCallback::ListenerId returnListenerId = -1;
+};

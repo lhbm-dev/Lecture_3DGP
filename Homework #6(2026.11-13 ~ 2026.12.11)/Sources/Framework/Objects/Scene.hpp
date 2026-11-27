@@ -7,7 +7,7 @@
 
 #define TUK_FRAMEWORK_SCENE using Scene::Scene
 
-namespace TUK::Framework
+namespace TUK
 {
 	class Camera;
 	class DirectionalLight;

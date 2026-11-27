@@ -4,7 +4,7 @@
 #include "Subsystem.hpp"
 #include "SystemStatus.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <std::derived_from<Subsystem> TSubsystem>
 	class System

@@ -9,7 +9,7 @@
 
 #include "../Math/Quaternion.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void DirectionalLight::OnEnable()
 	{

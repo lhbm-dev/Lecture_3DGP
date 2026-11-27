@@ -5,7 +5,7 @@
 #include "System.hpp"
 #include "EngineSubsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class App;
 

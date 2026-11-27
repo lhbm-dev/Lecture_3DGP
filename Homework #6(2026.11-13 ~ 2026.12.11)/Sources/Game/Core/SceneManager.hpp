@@ -4,22 +4,17 @@
 
 #include "../UI/SceneTransition.hpp"
 
-namespace TUK::Game
+namespace SceneManager
 {
-	using namespace Framework;
+	void Initialize(TUK::SceneSubsystem* subsystem) noexcept;
+	void Release() noexcept;
 
-	namespace SceneManager
-	{
-		void Initialize(SceneSubsystem* subsystem) noexcept;
-		void Release() noexcept;
+	TUK::Scene* AddScene(std::string_view name, std::unique_ptr<TUK::Scene> scene);
+	[[nodiscard]] TUK::Scene* FindSceneByName(std::string_view name) noexcept;
+	[[nodiscard]] TUK::Scene* GetCurrentScene() noexcept;
 
-		Scene* AddScene(std::string_view name, std::unique_ptr<Scene> scene);
-		[[nodiscard]] Scene* FindSceneByName(std::string_view name) noexcept;
-		[[nodiscard]] Scene* GetCurrentScene() noexcept;
+	bool LoadScene(TUK::Scene* targetScene, TUK::f32 duration = 0.35f);
+	bool LoadScene(std::string_view name, TUK::f32 duration = 0.35f);
 
-		bool LoadScene(Scene* targetScene, f32 duration = 0.35f);
-		bool LoadScene(std::string_view name, f32 duration = 0.35f);
-
-		[[nodiscard]] bool IsTransitioning() noexcept;
-	}
+	[[nodiscard]] bool IsTransitioning() noexcept;
 }

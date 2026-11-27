@@ -6,7 +6,7 @@
 #include "../Graphics/GPUBuffer.hpp"
 #include "../Graphics/GPUDevice.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<std::unique_ptr<TextureAsset>, std::string> TextureAssetImporter::Import(
 		const std::filesystem::path& path) const

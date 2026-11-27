@@ -12,7 +12,7 @@
 #include "InputEvents.hpp"
 #include "InputProvider.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class Display;
 

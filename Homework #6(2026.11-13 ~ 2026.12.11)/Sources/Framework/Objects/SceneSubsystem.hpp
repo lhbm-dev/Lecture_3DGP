@@ -3,7 +3,7 @@
 #include "../Core/AppSubsystem.hpp"
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class GPUCommandBuffer;
 	class Scene;

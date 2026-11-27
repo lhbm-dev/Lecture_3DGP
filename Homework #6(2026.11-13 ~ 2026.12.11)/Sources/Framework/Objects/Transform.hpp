@@ -8,7 +8,7 @@
 
 #include "Component.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class GameObject;
 

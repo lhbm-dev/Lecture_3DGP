@@ -10,7 +10,7 @@
 #include "ShaderAsset.hpp"
 #include "TextureAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<std::unique_ptr<MaterialAsset>, std::string> MaterialAssetImporter::Import(
 		const std::filesystem::path& path) const

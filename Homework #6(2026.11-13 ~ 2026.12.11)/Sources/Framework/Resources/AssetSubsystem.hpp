@@ -6,7 +6,7 @@
 #include "Asset.hpp"
 #include "AssetImporter.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class MaterialAsset;
 	class Scene;

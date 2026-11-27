@@ -7,7 +7,7 @@
 #include "../Graphics/GPUDevice.hpp"
 #include "../Graphics/GPUMesh.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<std::unique_ptr<MeshAsset>, std::string> MeshAssetImporter::Import(
 		const std::filesystem::path& path) const

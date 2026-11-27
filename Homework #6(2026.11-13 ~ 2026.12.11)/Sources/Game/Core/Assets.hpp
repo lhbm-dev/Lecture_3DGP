@@ -2,28 +2,23 @@
 
 #include "Framework/Resources.hpp"
 
-namespace TUK::Game
+namespace Assets
 {
-	using namespace Framework;
+	void Initialize(TUK::AssetSubsystem* subsystem) noexcept;
+	void Release() noexcept;
 
-	namespace Assets
-	{
-		void Initialize(AssetSubsystem* subsystem) noexcept;
-		void Release() noexcept;
+	[[nodiscard]] TUK::AssetSubsystem* GetSubsystem() noexcept;
 
-		[[nodiscard]] AssetSubsystem* GetSubsystem() noexcept;
+	template <std::derived_from<TUK::Asset> TAsset>
+	[[nodiscard]] const TAsset* LoadAsset(const std::filesystem::path& path);
 
-		template <std::derived_from<Asset> TAsset>
-		[[nodiscard]] const TAsset* LoadAsset(const std::filesystem::path& path);
+	void UnloadAsset(const std::filesystem::path& path);
+	void UnloadAllAssets() noexcept;
+}
 
-		void UnloadAsset(const std::filesystem::path& path);
-		void UnloadAllAssets() noexcept;
-	}
-
-	template <std::derived_from<Asset> TAsset>
-	inline const TAsset* Assets::LoadAsset(const std::filesystem::path& path)
-	{
-		AssetSubsystem* subsystem = GetSubsystem();
-		return subsystem ? subsystem->LoadAsset<TAsset>(path) : nullptr;
-	}
+template <std::derived_from<TUK::Asset> TAsset>
+inline const TAsset* Assets::LoadAsset(const std::filesystem::path& path)
+{
+	TUK::AssetSubsystem* subsystem = GetSubsystem();
+	return subsystem ? subsystem->LoadAsset<TAsset>(path) : nullptr;
 }

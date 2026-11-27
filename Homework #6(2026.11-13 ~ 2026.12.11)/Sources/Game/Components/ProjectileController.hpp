@@ -5,112 +5,107 @@
 
 #include "Framework/Objects.hpp"
 
-namespace TUK::Game
+class ProjectileController final : public TUK::Component
 {
-	using namespace Framework;
+public:
+	using Component::Component;
 
-	class ProjectileController final : public Component
+	void OnStart() override;
+	void OnUpdate() override;
+
+	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetLaunchPosition() const noexcept;
+	void SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept;
+
+	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetLaunchDirection() const noexcept;
+	void SetLaunchDirection(const TUK::Vector3D<TUK::f32>& value) noexcept;
+
+	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
+	void SetMoveSpeed(TUK::f32 value) noexcept;
+
+	[[nodiscard]] TUK::f32 GetLifetime() const noexcept;
+	void SetLifetime(TUK::f32 value) noexcept;
+
+	[[nodiscard]] std::string_view GetTargetTag() const noexcept;
+	void SetTargetTag(std::string_view value);
+
+	[[nodiscard]] TUK::f32 GetElapsedTime() const noexcept;
+	void SetElapsedTime(TUK::f32 value) noexcept;
+
+private:
+	static void DestroyHierarchy(TUK::GameObject* gameObject) noexcept;
+
+	TUK::Vector3D<TUK::f32> launchPosition = TUK::Vector3D<TUK::f32>::GetZero();
+	TUK::Vector3D<TUK::f32> launchDirection = TUK::Vector3D<TUK::f32>::GetForward();
+	TUK::f32 moveSpeed = 0.0f;
+	TUK::f32 lifetime = 0.0f;
+	std::string targetTag;
+
+	TUK::f32 elapsedTime = 0.0f;
+};
+
+inline const TUK::Vector3D<TUK::f32>& ProjectileController::GetLaunchPosition() const noexcept
+{
+	return launchPosition;
+}
+
+inline void ProjectileController::SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept
+{
+	launchPosition = value;
+	if (TUK::GameObject* owner = GetOwner())
 	{
-	public:
-		using Component::Component;
-
-		void OnStart() override;
-		void OnUpdate() override;
-
-		[[nodiscard]] const Vector3D<f32>& GetLaunchPosition() const noexcept;
-		void SetLaunchPosition(const Vector3D<f32>& value) noexcept;
-
-		[[nodiscard]] const Vector3D<f32>& GetLaunchDirection() const noexcept;
-		void SetLaunchDirection(const Vector3D<f32>& value) noexcept;
-
-		[[nodiscard]] f32 GetMoveSpeed() const noexcept;
-		void SetMoveSpeed(f32 value) noexcept;
-
-		[[nodiscard]] f32 GetLifetime() const noexcept;
-		void SetLifetime(f32 value) noexcept;
-
-		[[nodiscard]] std::string_view GetTargetTag() const noexcept;
-		void SetTargetTag(std::string_view value);
-
-		[[nodiscard]] f32 GetElapsedTime() const noexcept;
-		void SetElapsedTime(f32 value) noexcept;
-
-	private:
-		static void DestroyHierarchy(GameObject* gameObject) noexcept;
-
-		Vector3D<f32> launchPosition = Vector3D<f32>::GetZero();
-		Vector3D<f32> launchDirection = Vector3D<f32>::GetForward();
-		f32 moveSpeed = 0.0f;
-		f32 lifetime = 0.0f;
-		std::string targetTag;
-
-		f32 elapsedTime = 0.0f;
-	};
-
-	inline const Vector3D<f32>& ProjectileController::GetLaunchPosition() const noexcept
-	{
-		return launchPosition;
-	}
-
-	inline void ProjectileController::SetLaunchPosition(const Vector3D<f32>& value) noexcept
-	{
-		launchPosition = value;
-		if (GameObject* owner = GetOwner())
+		if (TUK::Transform* transform = owner->GetComponent<TUK::Transform>())
 		{
-			if (Transform* transform = owner->GetComponent<Transform>())
-			{
-				transform->SetWorldPosition(value);
-			}
+			transform->SetWorldPosition(value);
 		}
 	}
+}
 
-	inline const Vector3D<f32>& ProjectileController::GetLaunchDirection() const noexcept
-	{
-		return launchDirection;
-	}
+inline const TUK::Vector3D<TUK::f32>& ProjectileController::GetLaunchDirection() const noexcept
+{
+	return launchDirection;
+}
 
-	inline void ProjectileController::SetLaunchDirection(const Vector3D<f32>& value) noexcept
-	{
-		launchDirection = value.IsZero() ? Vector3D<f32>::GetForward() : value.GetNormalized();
-	}
+inline void ProjectileController::SetLaunchDirection(const TUK::Vector3D<TUK::f32>& value) noexcept
+{
+	launchDirection = value.IsZero() ? TUK::Vector3D<TUK::f32>::GetForward() : value.GetNormalized();
+}
 
-	inline f32 ProjectileController::GetMoveSpeed() const noexcept
-	{
-		return moveSpeed;
-	}
+inline TUK::f32 ProjectileController::GetMoveSpeed() const noexcept
+{
+	return moveSpeed;
+}
 
-	inline void ProjectileController::SetMoveSpeed(f32 value) noexcept
-	{
-		moveSpeed = value;
-	}
+inline void ProjectileController::SetMoveSpeed(TUK::f32 value) noexcept
+{
+	moveSpeed = value;
+}
 
-	inline f32 ProjectileController::GetLifetime() const noexcept
-	{
-		return lifetime;
-	}
+inline TUK::f32 ProjectileController::GetLifetime() const noexcept
+{
+	return lifetime;
+}
 
-	inline void ProjectileController::SetLifetime(f32 value) noexcept
-	{
-		lifetime = value;
-	}
+inline void ProjectileController::SetLifetime(TUK::f32 value) noexcept
+{
+	lifetime = value;
+}
 
-	inline std::string_view ProjectileController::GetTargetTag() const noexcept
-	{
-		return targetTag;
-	}
+inline std::string_view ProjectileController::GetTargetTag() const noexcept
+{
+	return targetTag;
+}
 
-	inline void ProjectileController::SetTargetTag(std::string_view value)
-	{
-		targetTag = value;
-	}
+inline void ProjectileController::SetTargetTag(std::string_view value)
+{
+	targetTag = value;
+}
 
-	inline f32 ProjectileController::GetElapsedTime() const noexcept
-	{
-		return elapsedTime;
-	}
+inline TUK::f32 ProjectileController::GetElapsedTime() const noexcept
+{
+	return elapsedTime;
+}
 
-	inline void ProjectileController::SetElapsedTime(f32 value) noexcept
-	{
-		elapsedTime = value;
-	}
+inline void ProjectileController::SetElapsedTime(TUK::f32 value) noexcept
+{
+	elapsedTime = value;
 }

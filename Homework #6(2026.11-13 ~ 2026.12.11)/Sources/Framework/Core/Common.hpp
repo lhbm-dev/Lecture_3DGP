@@ -2,7 +2,7 @@
 
 #include <source_location>
 
-namespace TUK::Framework
+namespace TUK
 {
 	using i8 = std::int8_t;
 	using i16 = std::int16_t;
@@ -223,11 +223,11 @@ namespace TUK::Framework
 }
 
 #ifdef _DEBUG
-	#define LOG_TRACE(...) TUK::Framework::Logger::LogTrace(__VA_ARGS__)
-	#define LOG_INFO(...) TUK::Framework::Logger::LogInfo(__VA_ARGS__)
-	#define LOG_WARNING(...) TUK::Framework::Logger::LogWarning(__VA_ARGS__)
-	#define LOG_ERROR(...) TUK::Framework::Logger::LogError(__VA_ARGS__)
-	#define LOG_CRITICAL(...) TUK::Framework::Logger::LogCritical(__VA_ARGS__)
+	#define LOG_TRACE(...) TUK::Logger::LogTrace(__VA_ARGS__)
+	#define LOG_INFO(...) TUK::Logger::LogInfo(__VA_ARGS__)
+	#define LOG_WARNING(...) TUK::Logger::LogWarning(__VA_ARGS__)
+	#define LOG_ERROR(...) TUK::Logger::LogError(__VA_ARGS__)
+	#define LOG_CRITICAL(...) TUK::Logger::LogCritical(__VA_ARGS__)
 #else
 	#define LOG_TRACE(...) ((void)0)
 	#define LOG_INFO(...) ((void)0)

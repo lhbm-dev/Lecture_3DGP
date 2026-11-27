@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace TUK::Framework
+namespace TUK
 {
 	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> FindResourceRoot(
 		const std::filesystem::path& resourcePath, const std::filesystem::path& category);

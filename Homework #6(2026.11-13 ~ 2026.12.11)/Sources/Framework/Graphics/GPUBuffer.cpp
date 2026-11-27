@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "GPUBuffer.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<void, std::string> GPUBuffer::Write(std::span<const u8> data, u64 offset)
 	{

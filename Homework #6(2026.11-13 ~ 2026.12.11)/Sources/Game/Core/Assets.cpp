@@ -1,44 +1,43 @@
 ﻿#include "Precompiled.hpp"
 #include "Assets.hpp"
 
-namespace TUK::Game
+using namespace TUK;
+
+namespace
 {
-	namespace
+	AssetSubsystem* assetSubsystem = nullptr;
+}
+
+namespace Assets
+{
+	void Initialize(AssetSubsystem* subsystem) noexcept
 	{
-		AssetSubsystem* assetSubsystem = nullptr;
+		assetSubsystem = subsystem;
 	}
 
-	namespace Assets
+	void Release() noexcept
 	{
-		void Initialize(AssetSubsystem* subsystem) noexcept
-		{
-			assetSubsystem = subsystem;
-		}
+		assetSubsystem = nullptr;
+	}
 
-		void Release() noexcept
-		{
-			assetSubsystem = nullptr;
-		}
+	AssetSubsystem* GetSubsystem() noexcept
+	{
+		return assetSubsystem;
+	}
 
-		AssetSubsystem* GetSubsystem() noexcept
+	void UnloadAsset(const std::filesystem::path& path)
+	{
+		if (assetSubsystem)
 		{
-			return assetSubsystem;
+			assetSubsystem->UnloadAsset(path);
 		}
+	}
 
-		void UnloadAsset(const std::filesystem::path& path)
+	void UnloadAllAssets() noexcept
+	{
+		if (assetSubsystem)
 		{
-			if (assetSubsystem)
-			{
-				assetSubsystem->UnloadAsset(path);
-			}
-		}
-
-		void UnloadAllAssets() noexcept
-		{
-			if (assetSubsystem)
-			{
-				assetSubsystem->UnloadAllAssets();
-			}
+			assetSubsystem->UnloadAllAssets();
 		}
 	}
 }

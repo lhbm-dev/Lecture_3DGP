@@ -6,7 +6,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	enum class ContainmentType : u8
 	{

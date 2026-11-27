@@ -5,7 +5,7 @@
 #include "Vector3D.hpp"
 #include "Vector4D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	class ColorRGB;

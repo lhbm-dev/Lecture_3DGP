@@ -16,7 +16,7 @@
 #include "SphereCollider.hpp"
 #include "Transform.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 #ifdef _DEBUG
 	void Collider::OnAwake()

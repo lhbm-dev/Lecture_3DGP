@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

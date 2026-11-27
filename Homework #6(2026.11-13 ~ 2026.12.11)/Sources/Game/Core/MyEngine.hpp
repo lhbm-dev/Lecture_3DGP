@@ -4,22 +4,17 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
 
-namespace TUK::Game
+class MyEngine : public TUK::Engine
 {
-	using namespace Framework;
+public:
+	using Engine::Engine;
 
-	class MyEngine : public Engine
-	{
-	public:
-		using Engine::Engine;
+	TUK::SystemStatus Startup() override;
 
-		SystemStatus Startup() override;
+private:
+	void OnRenderSubsystemAdded(TUK::RenderSubsystem* subsystem);
 
-	private:
-		void OnRenderSubsystemAdded(RenderSubsystem* subsystem);
-
-		DisplaySubsystem* displaySubsystem = nullptr;
-		RenderSubsystem* renderSubsystem = nullptr;
-		EventSubsystem* eventSubsystem = nullptr;
-	};
-}
+	TUK::DisplaySubsystem* displaySubsystem = nullptr;
+	TUK::RenderSubsystem* renderSubsystem = nullptr;
+	TUK::EventSubsystem* eventSubsystem = nullptr;
+};

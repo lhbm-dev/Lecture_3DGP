@@ -3,59 +3,54 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 
-namespace TUK::Game
+class TitleAnimationSequence final : public TUK::Component
 {
-	using namespace Framework;
+public:
+	using Component::Component;
 
-	class TitleAnimationSequence final : public Component
+	void OnLateUpdate() override;
+
+	[[nodiscard]] const TUK::GameObject* GetTarget() const noexcept;
+	void SetTarget(const TUK::GameObject* value) noexcept;
+
+	[[nodiscard]] const TUK::SkyboxRenderer* GetNightSkybox() const noexcept;
+	void SetNightSkybox(TUK::SkyboxRenderer* value) noexcept;
+
+private:
+	static constexpr TUK::f32 ORBIT_RADIUS = 10.0f;
+	static constexpr TUK::f32 ORBIT_DURATION = 90.0f;
+	static constexpr TUK::f32 SKYBOX_CYCLE_DURATION = 30.0f;
+
+	const TUK::GameObject* target = nullptr;
+	TUK::SkyboxRenderer* nightSkybox = nullptr;
+	TUK::f32 orbitTime = 0.0f;
+	TUK::f32 skyboxCycleTime = 0.0f;
+};
+
+inline const TUK::GameObject* TitleAnimationSequence::GetTarget() const noexcept
+{
+	return target;
+}
+
+inline void TitleAnimationSequence::SetTarget(const TUK::GameObject* value) noexcept
+{
+	target = value;
+	orbitTime = 0.0f;
+}
+
+inline const TUK::SkyboxRenderer* TitleAnimationSequence::GetNightSkybox() const noexcept
+{
+	return nightSkybox;
+}
+
+inline void TitleAnimationSequence::SetNightSkybox(TUK::SkyboxRenderer* value) noexcept
+{
+	nightSkybox = value;
+	skyboxCycleTime = 0.0f;
+	if (nightSkybox)
 	{
-	public:
-		using Component::Component;
-
-		void OnLateUpdate() override;
-
-		[[nodiscard]] const GameObject* GetTarget() const noexcept;
-		void SetTarget(const GameObject* value) noexcept;
-
-		[[nodiscard]] const SkyboxRenderer* GetNightSkybox() const noexcept;
-		void SetNightSkybox(SkyboxRenderer* value) noexcept;
-
-	private:
-		static constexpr f32 ORBIT_RADIUS = 10.0f;
-		static constexpr f32 ORBIT_DURATION = 90.0f;
-		static constexpr f32 SKYBOX_CYCLE_DURATION = 30.0f;
-
-		const GameObject* target = nullptr;
-		SkyboxRenderer* nightSkybox = nullptr;
-		f32 orbitTime = 0.0f;
-		f32 skyboxCycleTime = 0.0f;
-	};
-
-	inline const GameObject* TitleAnimationSequence::GetTarget() const noexcept
-	{
-		return target;
-	}
-
-	inline void TitleAnimationSequence::SetTarget(const GameObject* value) noexcept
-	{
-		target = value;
-		orbitTime = 0.0f;
-	}
-
-	inline const SkyboxRenderer* TitleAnimationSequence::GetNightSkybox() const noexcept
-	{
-		return nightSkybox;
-	}
-
-	inline void TitleAnimationSequence::SetNightSkybox(SkyboxRenderer* value) noexcept
-	{
-		nightSkybox = value;
-		skyboxCycleTime = 0.0f;
-		if (nightSkybox)
-		{
-			ColorRGBA<f32> nightColor = nightSkybox->GetColor();
-			nightColor.SetA(0.0f);
-			nightSkybox->SetColor(nightColor);
-		}
+		TUK::ColorRGBA<TUK::f32> nightColor = nightSkybox->GetColor();
+		nightColor.SetA(0.0f);
+		nightSkybox->SetColor(nightColor);
 	}
 }

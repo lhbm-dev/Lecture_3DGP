@@ -3,7 +3,7 @@
 #include "AssetImporter.hpp"
 #include "CubemapAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class AssetSubsystem;
 	class GPUDevice;

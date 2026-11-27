@@ -3,7 +3,7 @@
 
 #include "GPUDevice.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void GPUFence::Wait() const
 	{

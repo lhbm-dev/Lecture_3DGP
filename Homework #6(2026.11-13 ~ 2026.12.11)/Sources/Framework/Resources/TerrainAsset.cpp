@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "TerrainAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	f32 TerrainAsset::GetNormalizedHeightAt(u32 x, u32 z) const noexcept
 	{

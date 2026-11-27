@@ -3,15 +3,10 @@
 #include "Framework/Core.hpp"
 #include "Framework/Objects.hpp"
 
-namespace TUK::Game
+class Scene_Title : public TUK::Scene
 {
-	using namespace Framework;
+public:
+	using Scene::Scene;
 
-	class Scene_Title : public Scene
-	{
-	public:
-		using Scene::Scene;
-
-		void OnEnter() override;
-	};
-}
+	void OnEnter() override;
+};

@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "BoxCollider.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 #ifdef _DEBUG
 	void BoxCollider::OnDrawGizmos(GPUCommandBuffer& commandBuffer)

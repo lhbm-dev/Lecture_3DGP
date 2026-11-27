@@ -8,7 +8,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class BoundingBox;
 	class BoundingOrientedBox;

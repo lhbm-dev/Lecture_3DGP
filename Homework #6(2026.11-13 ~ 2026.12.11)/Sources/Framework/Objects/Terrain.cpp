@@ -8,7 +8,7 @@
 #include "GameObject.hpp"
 #include "Transform.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	f32 Terrain::GetCellSize() const noexcept
 	{

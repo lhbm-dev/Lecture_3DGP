@@ -4,7 +4,7 @@
 
 #include "Vector3D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	class Quaternion

@@ -5,7 +5,7 @@
 
 #include "../Platform/TimeSubsystem.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	SystemStatus App::Startup()
 	{

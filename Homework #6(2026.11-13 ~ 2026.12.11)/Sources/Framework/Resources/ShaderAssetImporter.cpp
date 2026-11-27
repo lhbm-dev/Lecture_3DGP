@@ -6,7 +6,7 @@
 
 #include "ShaderAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

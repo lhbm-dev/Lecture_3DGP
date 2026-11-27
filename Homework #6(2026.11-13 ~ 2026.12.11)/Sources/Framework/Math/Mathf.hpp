@@ -2,7 +2,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace Mathf
 	{

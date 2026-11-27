@@ -4,7 +4,7 @@
 
 #include "Asset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class TextureAsset final : public Asset
 	{

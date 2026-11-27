@@ -8,7 +8,7 @@
 
 #include "../Math/Vector2D.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	struct DisplayOptions final
 	{

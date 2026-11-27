@@ -13,7 +13,7 @@
 #include "../Resources/MaterialAsset.hpp"
 #include "../Resources/TextureAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{

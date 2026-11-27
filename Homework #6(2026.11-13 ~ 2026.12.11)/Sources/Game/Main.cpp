@@ -5,8 +5,7 @@
 #include "Core/MyEngine.hpp"
 #include "Core/MyGame.hpp"
 
-using namespace TUK::Framework;
-using namespace TUK::Game;
+using namespace TUK;
 
 INT APIENTRY _tWinMain(
 	_In_ HINSTANCE hInstance,

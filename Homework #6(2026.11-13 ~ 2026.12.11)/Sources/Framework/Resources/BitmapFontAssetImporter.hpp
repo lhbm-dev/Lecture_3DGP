@@ -3,7 +3,7 @@
 #include "AssetImporter.hpp"
 #include "BitmapFontAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class BitmapFontAssetImporter final : public AssetImporter<BitmapFontAsset>
 	{

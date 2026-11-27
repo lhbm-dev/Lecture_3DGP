@@ -5,7 +5,7 @@
 #include "AssetImporter.hpp"
 #include "TerrainAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class AssetSubsystem;
 	class GPUDevice;

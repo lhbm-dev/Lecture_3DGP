@@ -4,7 +4,7 @@
 #include "ColorRGBA.hpp"
 #include "Mathf.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	template <Scalarable TScalar>
 	ColorRGB<TScalar>::ColorRGB() noexcept

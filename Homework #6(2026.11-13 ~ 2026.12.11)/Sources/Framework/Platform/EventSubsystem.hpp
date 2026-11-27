@@ -5,7 +5,7 @@
 
 #include "Event.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class EventSubsystem : public EngineSubsystem
 	{

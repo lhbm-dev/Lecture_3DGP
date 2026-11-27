@@ -5,7 +5,7 @@
 #include "AssetImporter.hpp"
 #include "ShaderAsset.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class GPUDevice;
 

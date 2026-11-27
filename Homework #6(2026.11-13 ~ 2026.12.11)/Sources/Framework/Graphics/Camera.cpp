@@ -14,7 +14,7 @@
 #include "GPUDevice.hpp"
 #include "GPUTarget.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void Camera::OnEnable()
 	{

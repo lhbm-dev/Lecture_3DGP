@@ -7,7 +7,7 @@
 #include "../Math/ColorRGBA.hpp"
 #include "../Math/Matrix4x4.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	enum class CameraProjectionType : u8
 	{

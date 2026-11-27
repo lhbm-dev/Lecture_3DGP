@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	void GPUSwapChain::Present() const
 	{

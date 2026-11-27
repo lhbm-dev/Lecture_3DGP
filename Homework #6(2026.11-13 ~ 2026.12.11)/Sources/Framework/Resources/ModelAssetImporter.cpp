@@ -8,7 +8,7 @@
 #include "MeshAsset.hpp"
 #include "ResourcePath.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	std::expected<std::unique_ptr<ModelAsset>, std::string> ModelAssetImporter::Import(
 		const std::filesystem::path& path) const

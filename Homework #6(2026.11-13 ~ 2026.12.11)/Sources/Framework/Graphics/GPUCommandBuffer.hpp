@@ -7,7 +7,7 @@
 #include "GPUBuffer.hpp"
 #include "GPUGraphicsPipelineState.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	class GPUDevice;
 	class GPUTarget;

@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "SphereCollider.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 #ifdef _DEBUG
 	void SphereCollider::OnDrawGizmos(GPUCommandBuffer& commandBuffer)

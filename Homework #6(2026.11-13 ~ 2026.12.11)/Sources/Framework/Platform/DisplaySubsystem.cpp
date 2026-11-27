@@ -8,7 +8,7 @@
 #include "EventSubsystem.hpp"
 #include "InputEvents.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{

@@ -7,7 +7,7 @@
 #include "../Graphics/GPUMesh.hpp"
 #include "../Graphics/MeshVertex.hpp"
 
-namespace TUK::Framework
+namespace TUK
 {
 	namespace
 	{
