@@ -17,7 +17,7 @@ namespace TUK
 	public:
 		enum class ID : u32 {};
 
-		Display(HWND hWnd) noexcept;
+		explicit Display(HWND hWnd) noexcept;
 		~Display() noexcept;
 
 		Display(const Display&) = delete;
@@ -53,7 +53,6 @@ namespace TUK
 	private:
 		inline static ID nextId = static_cast<ID>(0);
 
-		SystemContext* context;
 		HWND hWnd;
 		bool shouldClose;
 		ID id;

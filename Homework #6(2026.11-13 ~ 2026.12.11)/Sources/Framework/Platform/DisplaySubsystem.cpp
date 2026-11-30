@@ -12,6 +12,24 @@
 
 namespace TUK
 {
+	namespace
+	{
+		constexpr int CONTEXT_OFFSET = 0;
+
+		struct WindowCreateParams
+		{
+			Display* display;
+			SystemContext* context;
+		};
+
+		[[nodiscard]] bool SetWindowPointer(HWND hWnd, int index, const void* pointer) noexcept
+		{
+			SetLastError(ERROR_SUCCESS);
+			return SetWindowLongPtr(hWnd, index, reinterpret_cast<LONG_PTR>(pointer)) != 0 ||
+				GetLastError() == ERROR_SUCCESS;
+		}
+	}
+
 	LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		ASSERT_FMT(hWnd, "hWnd가 nullptr입니다.");
@@ -21,14 +39,24 @@ namespace TUK
 			const CREATESTRUCTW* creation = reinterpret_cast<const CREATESTRUCTW*>(lParam);
 			ASSERT_FMT(creation, "creation이 nullptr입니다.");
 
-			Display* display = static_cast<Display*>(creation->lpCreateParams);
-			if (!display)
+			const auto* params = static_cast<const WindowCreateParams*>(creation->lpCreateParams);
+			if (!params || !params->display || !params->context)
 			{
 				return FALSE;
 			}
 
-			display->hWnd = hWnd;
-			SetWindowLongPtr(hWnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(display));
+			if (!SetWindowPointer(hWnd, CONTEXT_OFFSET, params->context))
+			{
+				return FALSE;
+			}
+
+			if (!SetWindowPointer(hWnd, GWLP_USERDATA, params->display))
+			{
+				SetWindowLongPtr(hWnd, CONTEXT_OFFSET, 0);
+				return FALSE;
+			}
+
+			params->display->hWnd = hWnd;
 
 			return DefWindowProc(hWnd, message, wParam, lParam);
 		}
@@ -39,7 +67,8 @@ namespace TUK
 			return DefWindowProc(hWnd, message, wParam, lParam);
 		}
 
-		EventSubsystem* eventSubsystem = display->context->GetEngineSubsystem<EventSubsystem>();
+		const auto* context = reinterpret_cast<const SystemContext*>(GetWindowLongPtr(hWnd, CONTEXT_OFFSET));
+		EventSubsystem* eventSubsystem = context ? context->GetEngineSubsystem<EventSubsystem>() : nullptr;
 
 		switch (message)
 		{
@@ -104,6 +133,7 @@ namespace TUK
 			case WM_NCDESTROY:
 			{
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, 0);
+				SetWindowLongPtr(hWnd, CONTEXT_OFFSET, 0);
 				display->hWnd = nullptr;
 				return 0;
 			}
@@ -122,6 +152,7 @@ namespace TUK
 
 		WNDCLASSEX windowClass{};
 		windowClass.cbSize = sizeof(windowClass);
+		windowClass.cbWndExtra = sizeof(LONG_PTR);
 		windowClass.lpfnWndProc = WindowProc;
 		windowClass.hInstance = instance;
 		windowClass.hIcon = LoadIcon(instance, MAKEINTRESOURCE(IDI_HOMEWORK06));
@@ -174,7 +205,8 @@ namespace TUK
 
 	std::expected<Display*, std::string> DisplaySubsystem::CreateDisplay(SystemContext& systemContext, const DisplayOptions& options) noexcept
 	{
-		std::unique_ptr<Display> newWindow = std::make_unique<Display>(nullptr, systemContext);
+		std::unique_ptr<Display> newWindow = std::make_unique<Display>(nullptr);
+		WindowCreateParams params{ newWindow.get(), &systemContext };
 
 		HWND hWnd = CreateWindowEx(
 			options.styleEx,
@@ -188,7 +220,7 @@ namespace TUK
 			nullptr,
 			nullptr,
 			instance,
-			newWindow.get());
+			&params);
 
 		if (!hWnd)
 		{
