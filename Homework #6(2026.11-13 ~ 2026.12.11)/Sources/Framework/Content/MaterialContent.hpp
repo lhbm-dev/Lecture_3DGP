@@ -2,7 +2,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Graphics/GPUGraphicsPipelineState.hpp"
+#include "../Graphics/GPUGraphicsPipeline.hpp"
 
 #include "../Math/ColorRGBA.hpp"
 
@@ -35,7 +35,7 @@ namespace TUK
 			std::filesystem::path path,
 			const ShaderContent* vertexShader,
 			const ShaderContent* pixelShader,
-			GPUGraphicsPipelineState&& pipelineState) noexcept;
+			GPUGraphicsPipeline&& pipeline) noexcept;
 
 		[[nodiscard]] D3D12_CULL_MODE GetCullMode() const noexcept;
 		void SetCullMode(D3D12_CULL_MODE value) noexcept;
@@ -70,7 +70,7 @@ namespace TUK
 		[[nodiscard]] const ShaderContent* GetVertexShader() const noexcept;
 		[[nodiscard]] const ShaderContent* GetPixelShader() const noexcept;
 
-		[[nodiscard]] const GPUGraphicsPipelineState& GetGraphicsPipelineState() const noexcept;
+		[[nodiscard]] const GPUGraphicsPipeline& GetGraphicsPipeline() const noexcept;
 
 		[[nodiscard]] DXGI_FORMAT GetTargetFormat() const noexcept;
 		void SetTargetFormat(DXGI_FORMAT value) noexcept;
@@ -90,7 +90,7 @@ namespace TUK
 		const ShaderContent* vertexShader = nullptr;
 		const ShaderContent* pixelShader = nullptr;
 
-		GPUGraphicsPipelineState pipelineState;
+		GPUGraphicsPipeline pipeline;
 		DXGI_FORMAT targetFormat = DXGI_FORMAT_UNKNOWN;
 		D3D_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 	};
@@ -99,11 +99,11 @@ namespace TUK
 		std::filesystem::path path,
 		const ShaderContent* vertexShader,
 		const ShaderContent* pixelShader,
-		GPUGraphicsPipelineState&& pipelineState) noexcept
+		GPUGraphicsPipeline&& pipeline) noexcept
 		: Content(std::move(path))
 		, vertexShader(vertexShader)
 		, pixelShader(pixelShader)
-		, pipelineState(std::move(pipelineState))
+		, pipeline(std::move(pipeline))
 	{
 		ASSERT_FMT(this->vertexShader, "머티리얼의 정점 셰이더 에셋이 nullptr입니다.");
 		ASSERT_FMT(this->pixelShader, "머티리얼의 픽셀 셰이더 에셋이 nullptr입니다.");
@@ -219,9 +219,9 @@ namespace TUK
 		return pixelShader;
 	}
 
-	inline const GPUGraphicsPipelineState& MaterialContent::GetGraphicsPipelineState() const noexcept
+	inline const GPUGraphicsPipeline& MaterialContent::GetGraphicsPipeline() const noexcept
 	{
-		return pipelineState;
+		return pipeline;
 	}
 
 	inline DXGI_FORMAT MaterialContent::GetTargetFormat() const noexcept

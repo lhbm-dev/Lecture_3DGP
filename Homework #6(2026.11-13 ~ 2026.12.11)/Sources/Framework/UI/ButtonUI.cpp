@@ -183,7 +183,7 @@ namespace TUK
 			return;
 		}
 
-		commandBuffer.SetGPUGraphicsPipelineState(debugMaterial->GetGraphicsPipelineState());
+		commandBuffer.SetGPUGraphicsPipeline(debugMaterial->GetGraphicsPipeline());
 		commandBuffer.SetPrimitiveTopology(debugMaterial->GetPrimitive());
 		constexpr u32 DEBUG_BORDER_VERTEX_COUNT = 5;
 		commandBuffer.Draw(DEBUG_BORDER_VERTEX_COUNT);

@@ -136,7 +136,7 @@ namespace TUK
 			return;
 		}
 
-		commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
+		commandBuffer.SetGPUGraphicsPipeline(material->GetGraphicsPipeline());
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 
 		const D3D12_VIEWPORT& viewport = commandBuffer.GetActiveViewport();

@@ -252,7 +252,7 @@
     <ClInclude Include="Sources\Framework\Graphics\GPUFence.hpp">
       <Filter>Sources\Framework\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Graphics\GPUGraphicsPipelineState.hpp">
+    <ClInclude Include="Sources\Framework\Graphics\GPUGraphicsPipeline.hpp">
       <Filter>Sources\Framework\Graphics</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Framework\Graphics\GPUMesh.hpp">

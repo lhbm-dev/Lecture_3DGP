@@ -6,7 +6,7 @@
 #include "GPUBuffer.hpp"
 #include "GPUCommandBuffer.hpp"
 #include "GPUFence.hpp"
-#include "GPUGraphicsPipelineState.hpp"
+#include "GPUGraphicsPipeline.hpp"
 #include "GPUMesh.hpp"
 #include "GPUSwapChain.hpp"
 #include "GPUTarget.hpp"
@@ -219,7 +219,7 @@ namespace TUK
 		});
 	}
 
-	std::expected<GPUGraphicsPipelineState, std::string> GPUDevice::CreateGraphicsPipelineState(
+	std::expected<GPUGraphicsPipeline, std::string> GPUDevice::CreateGraphicsPipeline(
 		const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const
 	{
 		D3D12_GRAPHICS_PIPELINE_STATE_DESC pipelineDescription = description;
@@ -236,7 +236,7 @@ namespace TUK
 				static_cast<u32>(result)));
 		}
 
-		return GPUGraphicsPipelineState(std::move(d3dPipelineState));
+		return GPUGraphicsPipeline(std::move(d3dPipelineState));
 	}
 
 	std::expected<GPUMesh, std::string> GPUDevice::CreateMesh(

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "../Graphics/GPUGraphicsPipelineState.hpp"
+#include "../Graphics/GPUGraphicsPipeline.hpp"
 
 #include "../Math/ColorRGBA.hpp"
 

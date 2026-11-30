@@ -5,7 +5,7 @@
 
 #include "GPUBuffer.hpp"
 #include "GPUDevice.hpp"
-#include "GPUGraphicsPipelineState.hpp"
+#include "GPUGraphicsPipeline.hpp"
 #include "GPUTarget.hpp"
 #include "GPUTexture2D.hpp"
 
@@ -142,10 +142,10 @@ namespace TUK
 			&source.GetD3DResource(), sourceOffset, sizeInBytes);
 	}
 
-	void GPUCommandBuffer::SetGPUGraphicsPipelineState(const GPUGraphicsPipelineState& pipelineState) noexcept
+	void GPUCommandBuffer::SetGPUGraphicsPipeline(const GPUGraphicsPipeline& pipeline) noexcept
 	{
 		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
-		d3dCommandList->SetPipelineState(&pipelineState.GetD3DPipelineState());
+		d3dCommandList->SetPipelineState(&pipeline.GetD3DPipelineState());
 	}
 
 	void GPUCommandBuffer::SetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY primitive) noexcept

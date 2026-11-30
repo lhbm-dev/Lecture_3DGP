@@ -242,7 +242,7 @@
     <ClInclude Include="Sources\Framework\Graphics\GPUBuffer.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUResource.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUFence.hpp" />
-    <ClInclude Include="Sources\Framework\Graphics\GPUGraphicsPipelineState.hpp" />
+    <ClInclude Include="Sources\Framework\Graphics\GPUGraphicsPipeline.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUMesh.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUShader.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUConstants.hpp" />

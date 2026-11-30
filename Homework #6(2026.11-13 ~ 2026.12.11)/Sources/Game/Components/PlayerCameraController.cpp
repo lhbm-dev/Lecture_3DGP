@@ -121,7 +121,7 @@ void PlayerCameraController::OnPostRender([[maybe_unused]] SystemContext& system
 		return;
 	}
 
-	commandBuffer.SetGPUGraphicsPipelineState(crosshairMaterial->GetGraphicsPipelineState());
+	commandBuffer.SetGPUGraphicsPipeline(crosshairMaterial->GetGraphicsPipeline());
 	commandBuffer.SetPrimitiveTopology(crosshairMaterial->GetPrimitive());
 	constexpr u32 CROSSHAIR_VERTEX_COUNT = 4;
 	commandBuffer.Draw(CROSSHAIR_VERTEX_COUNT);

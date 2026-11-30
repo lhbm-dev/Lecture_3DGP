@@ -77,7 +77,7 @@ namespace TUK
 				return;
 			}
 
-			commandBuffer.SetGPUGraphicsPipelineState(material.GetGraphicsPipelineState());
+			commandBuffer.SetGPUGraphicsPipeline(material.GetGraphicsPipeline());
 			commandBuffer.SetPrimitiveTopology(material.GetPrimitive());
 			commandBuffer.SetVertexBuffer(0, gpuMesh.GetD3DVertexBufferView());
 			commandBuffer.SetIndexBuffer(gpuMesh.GetD3DIndexBufferView());

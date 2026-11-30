@@ -60,7 +60,7 @@ namespace TUK
 			return;
 		}
 
-		commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
+		commandBuffer.SetGPUGraphicsPipeline(material->GetGraphicsPipeline());
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 		constexpr u32 IMAGE_VERTEX_COUNT = 4;
 		commandBuffer.Draw(IMAGE_VERTEX_COUNT);

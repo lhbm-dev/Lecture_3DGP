@@ -44,7 +44,7 @@ namespace TUK
 			return;
 		}
 
-		commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
+		commandBuffer.SetGPUGraphicsPipeline(material->GetGraphicsPipeline());
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 
 		constexpr u32 FULLSCREEN_VERTEX_COUNT = 3;

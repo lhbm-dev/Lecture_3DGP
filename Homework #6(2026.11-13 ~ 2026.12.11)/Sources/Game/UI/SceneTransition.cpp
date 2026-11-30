@@ -63,7 +63,7 @@ void SceneTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffe
 	commandBuffer.SetGraphicsRootConstants(
 		GPUCommandBuffer::ROOT_CONSTANT_SLOT, std::as_bytes(std::span(&color, 1)));
 
-	commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
+	commandBuffer.SetGPUGraphicsPipeline(material->GetGraphicsPipeline());
 	commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 	constexpr u32 FULLSCREEN_VERTEX_COUNT = 3;
 	commandBuffer.Draw(FULLSCREEN_VERTEX_COUNT);

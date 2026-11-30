@@ -5,7 +5,7 @@
 #include "../Core/Common.hpp"
 
 #include "GPUBuffer.hpp"
-#include "GPUGraphicsPipelineState.hpp"
+#include "GPUGraphicsPipeline.hpp"
 
 namespace TUK
 {
@@ -47,7 +47,7 @@ namespace TUK
 		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(u32 rootSlot, std::span<const std::byte> bytes);
 
 		void SetGraphicsRootConstants(u32 rootSlot, std::span<const std::byte> bytes, u32 offset = 0) noexcept;
-		void SetGPUGraphicsPipelineState(const GPUGraphicsPipelineState& pipelineState) noexcept;
+		void SetGPUGraphicsPipeline(const GPUGraphicsPipeline& pipeline) noexcept;
 
 		[[nodiscard]] std::expected<void, std::string> BindTextures(
 			std::span<const GPUTexture2D* const, TEXTURE_SLOT_COUNT> textures,

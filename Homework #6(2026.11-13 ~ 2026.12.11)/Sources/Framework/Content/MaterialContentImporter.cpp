@@ -145,7 +145,7 @@ namespace TUK
 			primitive = D3D_PRIMITIVE_TOPOLOGY_3_CONTROL_POINT_PATCHLIST;
 		}
 
-		auto pipeline = device.CreateGraphicsPipelineState(description);
+		auto pipeline = device.CreateGraphicsPipeline(description);
 		if (!pipeline)
 		{
 			return std::unexpected(std::format("그래픽스 파이프라인 상태 생성에 실패했습니다: {}", pipeline.error()));
