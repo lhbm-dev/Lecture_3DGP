@@ -4,9 +4,9 @@
 #include "ProjectileController.hpp"
 
 #include "Framework/Graphics.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Time.hpp"
 
 using namespace TUK;
@@ -14,8 +14,8 @@ using namespace TUK;
 void EnemyJetController::OnStart()
 {
 	SelectRandomDirection();
-	projectileMesh = Assets::LoadAsset<MeshAsset>("Resources/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = Assets::LoadAsset<MaterialAsset>("Resources/Materials/Bullets_M.tukmat");
+	projectileMesh = Contents::LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 }
 
 void EnemyJetController::OnUpdate()

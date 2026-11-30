@@ -5,7 +5,7 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 #include "../Scenes/Scene_LevelJet.hpp"
 #include "../Scenes/Scene_LevelClear.hpp"
@@ -13,7 +13,7 @@
 #include "../Scenes/Scene_LevelTank.hpp"
 #include "../Scenes/Scene_Title.hpp"
 
-#include "Assets.hpp"
+#include "Contents.hpp"
 #include "Input.hpp"
 #include "SceneManager.hpp"
 #include "Time.hpp"
@@ -47,8 +47,8 @@ SystemStatus MyGame::Startup()
 	OnSubsystemRemoved<InputSubsystem>(this, &MyGame::OnInputSubsystemRemoved);
 	OnSubsystemAdded<SceneSubsystem>(this, &MyGame::OnSceneSubsystemAdded);
 	OnSubsystemRemoved<SceneSubsystem>(this, &MyGame::OnSceneSubsystemRemoved);
-	OnSubsystemAdded<AssetSubsystem>(this, &MyGame::OnAssetSubsystemAdded);
-	OnSubsystemRemoved<AssetSubsystem>(this, &MyGame::OnAssetSubsystemRemoved);
+	OnSubsystemAdded<ContentSubsystem>(this, &MyGame::OnContentSubsystemAdded);
+	OnSubsystemRemoved<ContentSubsystem>(this, &MyGame::OnContentSubsystemRemoved);
 
 	inputSubsystem = AddSubsystem<InputSubsystem>();
 	if (!inputSubsystem)
@@ -64,8 +64,8 @@ SystemStatus MyGame::Startup()
 		return SystemStatus::FAILURE;
 	}
 
-	assetSubsystem = AddSubsystem<AssetSubsystem>();
-	if (!assetSubsystem)
+	contentSubsystem = AddSubsystem<ContentSubsystem>();
+	if (!contentSubsystem)
 	{
 		LOG_ERROR("에셋 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
@@ -154,29 +154,29 @@ void MyGame::OnSceneSubsystemRemoved([[maybe_unused]] SceneSubsystem* subsystem)
 	SceneManager::Release();
 }
 
-void MyGame::OnAssetSubsystemAdded(AssetSubsystem* subsystem)
+void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
 {
 	ASSERT_FMT(sceneSubsystem, "월드 서브시스템이 nullptr입니다.");
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	sceneSubsystem->OnEnterScene() += std::bind_front(&AssetSubsystem::OnSceneEntered, subsystem);
-	sceneSubsystem->OnExitScene() += std::bind_front(&AssetSubsystem::OnSceneExited, subsystem);
+	sceneSubsystem->OnEnterScene() += std::bind_front(&ContentSubsystem::OnSceneEntered, subsystem);
+	sceneSubsystem->OnExitScene() += std::bind_front(&ContentSubsystem::OnSceneExited, subsystem);
 
 	const GPUDevice& device = renderSubsystem->GetDevice();
-	subsystem->AddImporter<ModelAssetImporter>();
-	subsystem->AddImporter<MeshAssetImporter>(device);
-	subsystem->AddImporter<TextureAssetImporter>(device);
-	subsystem->AddImporter<CubemapAssetImporter>(device);
-	subsystem->AddImporter<MaterialAssetImporter>(device);
-	subsystem->AddImporter<ShaderAssetImporter>();
-	subsystem->AddImporter<BitmapFontAssetImporter>();
-	subsystem->AddImporter<AnimationAssetImporter>();
-	subsystem->AddImporter<TerrainAssetImporter>(device);
+	subsystem->AddImporter<ModelContentImporter>();
+	subsystem->AddImporter<MeshContentImporter>(device);
+	subsystem->AddImporter<TextureContentImporter>(device);
+	subsystem->AddImporter<CubemapContentImporter>(device);
+	subsystem->AddImporter<MaterialContentImporter>(device);
+	subsystem->AddImporter<ShaderContentImporter>();
+	subsystem->AddImporter<BitmapFontContentImporter>();
+	subsystem->AddImporter<AnimationContentImporter>();
+	subsystem->AddImporter<TerrainContentImporter>(device);
 
-	Assets::Initialize(subsystem);
+	Contents::Initialize(subsystem);
 }
 
-void MyGame::OnAssetSubsystemRemoved([[maybe_unused]] AssetSubsystem* subsystem)
+void MyGame::OnContentSubsystemRemoved([[maybe_unused]] ContentSubsystem* subsystem)
 {
-	Assets::Release();
+	Contents::Release();
 }

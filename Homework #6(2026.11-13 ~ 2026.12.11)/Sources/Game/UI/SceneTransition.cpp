@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "SceneTransition.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 
 using namespace TUK;
 
@@ -22,7 +22,7 @@ void SceneTransition::OnAwake()
 
 	if (!material && !materialPath.empty())
 	{
-		material = Assets::LoadAsset<MaterialAsset>(materialPath);
+		material = Contents::LoadContent<MaterialContent>(materialPath);
 	}
 }
 
@@ -36,7 +36,7 @@ void SceneTransition::OnPostRender(GPUCommandBuffer& commandBuffer)
 
 	if (!material && !materialPath.empty())
 	{
-		material = Assets::LoadAsset<MaterialAsset>(materialPath);
+		material = Contents::LoadContent<MaterialContent>(materialPath);
 	}
 
 	if (!material)

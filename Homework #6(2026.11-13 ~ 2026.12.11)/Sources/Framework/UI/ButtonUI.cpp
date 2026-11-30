@@ -17,7 +17,7 @@
 #include "../Platform/InputSubsystem.hpp"
 
 #ifdef _DEBUG
-#include "../Resources/MaterialAsset.hpp"
+#include "../Content/MaterialContent.hpp"
 #endif
 
 namespace TUK

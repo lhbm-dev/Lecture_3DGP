@@ -3,7 +3,7 @@
 #include "Framework/Core.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class PlayerTankController : public TUK::Component
 {
@@ -73,8 +73,8 @@ private:
 	TUK::f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 	TUK::Vector3D<TUK::f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
-	const TUK::MaterialAsset* projectileMaterial = nullptr;
+	const TUK::MeshContent* projectileMesh = nullptr;
+	const TUK::MaterialContent* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 PlayerTankController::GetMoveSpeed() const noexcept

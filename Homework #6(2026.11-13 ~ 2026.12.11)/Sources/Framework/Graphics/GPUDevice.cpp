@@ -28,20 +28,20 @@ namespace TUK
 		const CD3DX12_HEAP_PROPERTIES heapProperties(heapType);
 		const auto description = CD3DX12_RESOURCE_DESC::Buffer(sizeInBytes, flags);
 
-		Microsoft::WRL::ComPtr<ID3D12Resource> resource;
+		Microsoft::WRL::ComPtr<ID3D12Resource> content;
 		if (FAILED(GetD3DDevice().CreateCommittedResource(
 			&heapProperties,
 			D3D12_HEAP_FLAG_NONE,
 			&description,
 			initialState,
 			nullptr,
-			IID_PPV_ARGS(resource.GetAddressOf()))))
+			IID_PPV_ARGS(content.GetAddressOf()))))
 		{
 			return std::unexpected("GPU 버퍼 리소스 생성에 실패했습니다.");
 		}
 
 		return GPUBuffer(GPUBufferCreateInfo{
-			.d3dResource = std::move(resource),
+			.d3dResource = std::move(content),
 			.heapType = heapType
 		});
 	}

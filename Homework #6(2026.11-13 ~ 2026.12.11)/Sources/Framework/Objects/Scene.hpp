@@ -13,7 +13,7 @@ namespace TUK
 	class DirectionalLight;
 	class GameObject;
 	class GPUCommandBuffer;
-	class ModelAsset;
+	class ModelContent;
 	class Transform;
 
 	class Scene
@@ -45,12 +45,12 @@ namespace TUK
 		GameObject* Instantiate(Transform* parent);
 		GameObject* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
-		GameObject* Instantiate(const ModelAsset* model);
-		GameObject* Instantiate(const ModelAsset* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation);
-		GameObject* Instantiate(const ModelAsset* model, const Vector3D<f32>& position);
-		GameObject* Instantiate(const ModelAsset* model, const Quaternion<f32>& rotation);
-		GameObject* Instantiate(const ModelAsset* model, Transform* parent);
-		GameObject* Instantiate(const ModelAsset* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
+		GameObject* Instantiate(const ModelContent* model);
+		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation);
+		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position);
+		GameObject* Instantiate(const ModelContent* model, const Quaternion<f32>& rotation);
+		GameObject* Instantiate(const ModelContent* model, Transform* parent);
+		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
 		void Destroy(GameObject* gameObject) noexcept;
 

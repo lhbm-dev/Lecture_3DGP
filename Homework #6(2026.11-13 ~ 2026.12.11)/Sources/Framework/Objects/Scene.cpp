@@ -10,7 +10,7 @@
 #include "../Graphics/GPUTarget.hpp"
 #include "../Graphics/MeshRenderer.hpp"
 
-#include "../Resources/ModelAsset.hpp"
+#include "../Content/ModelContent.hpp"
 
 #include "GameObject.hpp"
 #include "Transform.hpp"
@@ -312,17 +312,17 @@ namespace TUK
 		return gameObject;
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* model)
+	GameObject* Scene::Instantiate(const ModelContent* model)
 	{
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation)
+	GameObject* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation)
 	{
 		return Instantiate(model, position, rotation, nullptr);
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* model, const Vector3D<f32>& position)
+	GameObject* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
 	{
 		GameObject* gameObject = Instantiate(model);
 		if (gameObject)
@@ -332,7 +332,7 @@ namespace TUK
 		return gameObject;
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* model, const Quaternion<f32>& rotation)
+	GameObject* Scene::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
 	{
 		GameObject* gameObject = Instantiate(model);
 		if (gameObject)
@@ -342,11 +342,11 @@ namespace TUK
 		return gameObject;
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* modelAsset, Transform* parent)
+	GameObject* Scene::Instantiate(const ModelContent* modelContent, Transform* parent)
 	{
-		ASSERT_FMT(modelAsset, "인스턴스화할 모델이 nullptr입니다.");
+		ASSERT_FMT(modelContent, "인스턴스화할 모델이 nullptr입니다.");
 
-		const ModelAsset& model = *modelAsset;
+		const ModelContent& model = *modelContent;
 
 		const std::span<const Submodel> submodels = model.GetSubmodels();
 		if (submodels.empty())
@@ -401,7 +401,7 @@ namespace TUK
 	}
 
 	GameObject* Scene::Instantiate(
-		const ModelAsset* model,
+		const ModelContent* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation,
 		Transform* parent)

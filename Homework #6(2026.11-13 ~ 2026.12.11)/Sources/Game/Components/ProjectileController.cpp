@@ -7,9 +7,9 @@
 #include "PlayerTankController.hpp"
 
 #include "Framework/Graphics.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Time.hpp"
 
 using namespace TUK;
@@ -34,8 +34,8 @@ namespace
 		transform->SetLocalPosition(position);
 
 		BillboardRenderer* billboard = explosion->AddComponent<BillboardRenderer>();
-		billboard->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Billboard.tukmat"));
-		billboard->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Textures/Fire_Explosion.dds"));
+		billboard->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Billboard.tukmat"));
+		billboard->SetTexture(Contents::LoadContent<TextureContent>("Content/Textures/Fire_Explosion.dds"));
 		billboard->SetSize(Vector2D<f32>(size, size));
 		billboard->Play(EXPLOSION_DURATION, EXPLOSION_COLUMNS, EXPLOSION_ROWS, false, true);
 	}

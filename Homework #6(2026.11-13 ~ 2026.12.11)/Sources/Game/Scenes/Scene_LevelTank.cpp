@@ -4,10 +4,10 @@
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 #include "../Core/Time.hpp"
@@ -39,10 +39,10 @@ void Scene_LevelTank::OnEnter()
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
 		terrain = terrainGameObject->AddComponent<Terrain>();
-		terrain->SetTerrain(Assets::LoadAsset<TerrainAsset>("Resources/Terrains/Terrain_LevelTank.tukterrain"));
+		terrain->SetTerrain(Contents::LoadContent<TerrainContent>("Content/Terrains/Terrain_LevelTank.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainGameObject->AddComponent<MeshRenderer>();
-		terrainRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/ForrestGround.tukmat"));
+		terrainRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/ForrestGround.tukmat"));
 
 		terrainGameObject->AddComponent<TerrainCollider>();
 	}
@@ -86,8 +86,8 @@ void Scene_LevelTank::OnEnter()
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-		skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
-		skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
+		skyboxRenderer->SetCubemap(Contents::LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+		skyboxRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
 	}
 
 	{
@@ -106,7 +106,7 @@ void Scene_LevelTank::OnEnter()
 	}
 
 	{
-		GameObject* playerObject = Instantiate(Assets::LoadAsset<ModelAsset>("Resources/Models/E_50.tukmodel"));
+		GameObject* playerObject = Instantiate(Contents::LoadContent<ModelContent>("Content/Models/E_50.tukmodel"));
 		playerObject->SetName("Tank");
 		playerObject->SetTag("Player");
 
@@ -134,7 +134,7 @@ void Scene_LevelTank::OnEnter()
 		const f32 columnWidth = spawnWidth / static_cast<f32>(COLUMN_COUNT);
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
-		const ModelAsset* enemyModel = Assets::LoadAsset<ModelAsset>("Resources/Models/Panzer_VI_E.tukmodel");
+		const ModelContent* enemyModel = Contents::LoadContent<ModelContent>("Content/Models/Panzer_VI_E.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
@@ -193,9 +193,9 @@ void Scene_LevelTank::OnEnter()
 
 			TextView* textView = hudGameObject->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
-			textView->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-			textView->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-			textView->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+			textView->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			textView->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			textView->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 			textView->SetFontSize(28.0f);
 			textView->SetColor(ColorRGBA<f32>::GetWhite());
 			textView->SetText(std::move(text));

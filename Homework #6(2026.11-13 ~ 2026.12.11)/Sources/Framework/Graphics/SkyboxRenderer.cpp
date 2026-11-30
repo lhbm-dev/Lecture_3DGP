@@ -3,8 +3,8 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Resources/CubemapAsset.hpp"
-#include "../Resources/MaterialAsset.hpp"
+#include "../Content/CubemapContent.hpp"
+#include "../Content/MaterialContent.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

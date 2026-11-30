@@ -11,9 +11,9 @@
 #include "../Graphics/GPUDevice.hpp"
 #include "../Graphics/GPUTarget.hpp"
 
-#include "../Resources/MaterialAsset.hpp"
-#include "../Resources/ShaderAsset.hpp"
-#include "../Resources/TextureAsset.hpp"
+#include "../Content/MaterialContent.hpp"
+#include "../Content/ShaderContent.hpp"
+#include "../Content/TextureContent.hpp"
 
 namespace TUK
 {

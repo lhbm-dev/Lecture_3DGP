@@ -15,7 +15,7 @@
 namespace TUK
 {
 #ifdef _DEBUG
-	class MaterialAsset;
+	class MaterialContent;
 #endif
 
 	class Collider : public Component
@@ -27,8 +27,8 @@ namespace TUK
 #ifdef _DEBUG
 		void OnAwake() override;
 
-		[[nodiscard]] const MaterialAsset* GetDebugMaterial() const noexcept;
-		void SetDebugMaterial(const MaterialAsset* value) noexcept;
+		[[nodiscard]] const MaterialContent* GetDebugMaterial() const noexcept;
+		void SetDebugMaterial(const MaterialContent* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetDebugColor() const noexcept;
 		void SetDebugColor(const ColorRGBA<f32>& value) noexcept;
@@ -66,18 +66,18 @@ namespace TUK
 
 #ifdef _DEBUG
 	private:
-		const MaterialAsset* debugMaterial = nullptr;
+		const MaterialContent* debugMaterial = nullptr;
 		ColorRGBA<f32> debugColor{ 0.0f, 1.0f, 0.0f, 1.0f };
 #endif
 	};
 
 #ifdef _DEBUG
-	inline const MaterialAsset* Collider::GetDebugMaterial() const noexcept
+	inline const MaterialContent* Collider::GetDebugMaterial() const noexcept
 	{
 		return debugMaterial;
 	}
 
-	inline void Collider::SetDebugMaterial(const MaterialAsset* value) noexcept
+	inline void Collider::SetDebugMaterial(const MaterialContent* value) noexcept
 	{
 		debugMaterial = value;
 	}

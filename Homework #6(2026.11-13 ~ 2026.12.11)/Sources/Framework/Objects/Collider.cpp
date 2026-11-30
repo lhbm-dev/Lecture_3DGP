@@ -7,8 +7,8 @@
 #include "../Graphics/GPUCommandBuffer.hpp"
 #include "../Graphics/GPUConstants.hpp"
 
-#include "../Resources/AssetSubsystem.hpp"
-#include "../Resources/MaterialAsset.hpp"
+#include "../Content/ContentSubsystem.hpp"
+#include "../Content/MaterialContent.hpp"
 #endif
 
 #include "BoxCollider.hpp"
@@ -21,14 +21,14 @@ namespace TUK
 #ifdef _DEBUG
 	void Collider::OnAwake()
 	{
-		LoadDebugMaterial("Resources/Materials/DebugCollider.tukmat");
+		LoadDebugMaterial("Content/Materials/DebugCollider.tukmat");
 	}
 
 	void Collider::LoadDebugMaterial(const std::filesystem::path& path)
 	{
-		if (AssetSubsystem* assets = App::GetInstance().GetSubsystem<AssetSubsystem>())
+		if (ContentSubsystem* content = App::GetInstance().GetSubsystem<ContentSubsystem>())
 		{
-			debugMaterial = assets->LoadAsset<MaterialAsset>(path);
+			debugMaterial = content->LoadContent<MaterialContent>(path);
 		}
 	}
 

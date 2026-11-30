@@ -3,9 +3,9 @@
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Math.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/Time.hpp"
 
@@ -13,8 +13,8 @@ using namespace TUK;
 
 void PlayerCameraController::OnStart()
 {
-	crosshairTexture = Assets::LoadAsset<TextureAsset>("Resources/Textures/Crosshairs/Outline/crosshair-010.dds");
-	crosshairMaterial = Assets::LoadAsset<MaterialAsset>("Resources/Materials/ImageUI.tukmat");
+	crosshairTexture = Contents::LoadContent<TextureContent>("Content/Textures/Crosshairs/Outline/crosshair-010.dds");
+	crosshairMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/ImageUI.tukmat");
 }
 
 void PlayerCameraController::OnLateUpdate()

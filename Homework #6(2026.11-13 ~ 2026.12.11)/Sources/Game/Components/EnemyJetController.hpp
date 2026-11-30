@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class EnemyJetController final : public TUK::Component
 {
@@ -100,8 +100,8 @@ private:
 	TUK::Quaternion<TUK::f32> targetRotation{};
 	TUK::GameObject* target = nullptr;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
-	const TUK::MaterialAsset* projectileMaterial = nullptr;
+	const TUK::MeshContent* projectileMesh = nullptr;
+	const TUK::MaterialContent* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 EnemyJetController::GetMoveSpeed() const noexcept

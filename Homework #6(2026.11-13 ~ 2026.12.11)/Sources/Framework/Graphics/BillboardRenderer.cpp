@@ -9,8 +9,8 @@
 
 #include "../Platform/TimeSubsystem.hpp"
 
-#include "../Resources/MaterialAsset.hpp"
-#include "../Resources/TextureAsset.hpp"
+#include "../Content/MaterialContent.hpp"
+#include "../Content/TextureContent.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

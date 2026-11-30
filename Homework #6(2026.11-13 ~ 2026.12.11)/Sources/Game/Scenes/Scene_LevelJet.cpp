@@ -5,10 +5,10 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 
@@ -39,10 +39,10 @@ void Scene_LevelJet::OnEnter()
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
 		terrain = terrainGameObject->AddComponent<Terrain>();
-		terrain->SetTerrain(Assets::LoadAsset<TerrainAsset>("Resources/Terrains/Terrain_LevelJet.tukterrain"));
+		terrain->SetTerrain(Contents::LoadContent<TerrainContent>("Content/Terrains/Terrain_LevelJet.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainGameObject->AddComponent<MeshRenderer>();
-		terrainRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/RockyTerrain.tukmat"));
+		terrainRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/RockyTerrain.tukmat"));
 
 		terrainGameObject->AddComponent<TerrainCollider>();
 	}
@@ -85,8 +85,8 @@ void Scene_LevelJet::OnEnter()
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-		skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
-		skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
+		skyboxRenderer->SetCubemap(Contents::LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+		skyboxRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
 	}
 
 	{
@@ -105,7 +105,7 @@ void Scene_LevelJet::OnEnter()
 	}
 
 	{
-		GameObject* playerObject = Instantiate(Assets::LoadAsset<ModelAsset>("Resources/Models/StarSparrow1.tukmodel"));
+		GameObject* playerObject = Instantiate(Contents::LoadContent<ModelContent>("Content/Models/StarSparrow1.tukmodel"));
 		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
 
 		playerObject->SetName("Jet");
@@ -134,7 +134,7 @@ void Scene_LevelJet::OnEnter()
 		const f32 columnWidth = spawnWidth / static_cast<f32>(COLUMN_COUNT);
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
-		const ModelAsset* enemyModel = Assets::LoadAsset<ModelAsset>("Resources/Models/StarSparrow40.tukmodel");
+		const ModelContent* enemyModel = Contents::LoadContent<ModelContent>("Content/Models/StarSparrow40.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
@@ -192,9 +192,9 @@ void Scene_LevelJet::OnEnter()
 
 			TextView* textView = hudGameObject->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
-			textView->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-			textView->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-			textView->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+			textView->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			textView->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			textView->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 			textView->SetFontSize(28.0f);
 			textView->SetColor(ColorRGBA<f32>::GetWhite());
 			textView->SetText(std::move(text));

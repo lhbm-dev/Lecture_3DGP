@@ -4,7 +4,7 @@
 
 namespace TUK
 {
-	class TerrainAsset;
+	class TerrainContent;
 
 	class TerrainCollider final : public Collider
 	{
@@ -17,8 +17,8 @@ namespace TUK
 		void OnDrawGizmos(GPUCommandBuffer& commandBuffer) override;
 #endif
 
-		[[nodiscard]] const TerrainAsset* GetTerrain() const noexcept;
-		void SetTerrain(const TerrainAsset* value) noexcept;
+		[[nodiscard]] const TerrainContent* GetTerrain() const noexcept;
+		void SetTerrain(const TerrainContent* value) noexcept;
 
 		[[nodiscard]] bool IsValid() const noexcept override;
 
@@ -34,6 +34,6 @@ namespace TUK
 			f32 maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
 
 	private:
-		const TerrainAsset* asset = nullptr;
+		const TerrainContent* content = nullptr;
 	};
 }

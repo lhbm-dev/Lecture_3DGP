@@ -4,10 +4,10 @@
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 
@@ -48,9 +48,9 @@ void Scene_LevelClear::OnEnter()
 
 		TextView* titleText = titleGameObject->AddComponent<TextView>();
 		titleText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		titleText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		titleText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		titleText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		titleText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		titleText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		titleText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		titleText->SetText("GAME CLEAR");
 		titleText->SetFontSize(60.0f);
 		titleText->SetColor(ColorRGBA<f32>::GetWhite());
@@ -67,9 +67,9 @@ void Scene_LevelClear::OnEnter()
 
 		TextView* returnText = returnGameObject->AddComponent<TextView>();
 		returnText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		returnText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		returnText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		returnText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		returnText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		returnText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		returnText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		returnText->SetText("RETURN TO TITLE");
 		returnText->SetFontSize(36.0f);
 		returnText->SetColor(ColorRGBA<f32>::GetWhite());

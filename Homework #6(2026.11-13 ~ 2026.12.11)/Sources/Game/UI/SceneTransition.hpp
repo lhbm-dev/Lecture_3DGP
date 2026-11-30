@@ -2,7 +2,7 @@
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 #include "Transition.hpp"
 
@@ -26,8 +26,8 @@ public:
 	[[nodiscard]] TUK::Scene* GetTargetScene() const noexcept;
 	void SetTargetScene(TUK::Scene* scene) noexcept;
 
-	[[nodiscard]] const TUK::MaterialAsset* GetMaterial() const noexcept;
-	void SetMaterial(const TUK::MaterialAsset* value) noexcept;
+	[[nodiscard]] const TUK::MaterialContent* GetMaterial() const noexcept;
+	void SetMaterial(const TUK::MaterialContent* value) noexcept;
 
 	[[nodiscard]] const TUK::ColorRGBA<TUK::f32>& GetFadeColor() const noexcept;
 	void SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept;
@@ -37,8 +37,8 @@ public:
 private:
 	TUK::SceneSubsystem* scenes = nullptr;
 	TUK::InputSubsystem* input = nullptr;
-	const TUK::MaterialAsset* material = nullptr;
-	std::filesystem::path materialPath = "Resources/Materials/SceneTransition.tukmat";
+	const TUK::MaterialContent* material = nullptr;
+	std::filesystem::path materialPath = "Content/Materials/SceneTransition.tukmat";
 	TUK::ColorRGBA<TUK::f32> fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
 	TUK::Scene* targetScene = nullptr;
 	bool wasInputEnabled = true;
@@ -62,12 +62,12 @@ inline void SceneTransition::SetTargetScene(TUK::Scene* scene) noexcept
 	targetScene = scene;
 }
 
-inline const TUK::MaterialAsset* SceneTransition::GetMaterial() const noexcept
+inline const TUK::MaterialContent* SceneTransition::GetMaterial() const noexcept
 {
 	return material;
 }
 
-inline void SceneTransition::SetMaterial(const TUK::MaterialAsset* value) noexcept
+inline void SceneTransition::SetMaterial(const TUK::MaterialContent* value) noexcept
 {
 	material = value;
 	if (material)

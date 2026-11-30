@@ -2,7 +2,7 @@
 
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class PlayerJetController final : public TUK::Component
 {
@@ -63,8 +63,8 @@ private:
 
 	TUK::InputAction::ActionCallback::ListenerId moveListenerId = -1;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
-	const TUK::MaterialAsset* projectileMaterial = nullptr;
+	const TUK::MeshContent* projectileMesh = nullptr;
+	const TUK::MaterialContent* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 PlayerJetController::GetMoveSpeed() const noexcept

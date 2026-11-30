@@ -2,7 +2,7 @@
 
 #include "Framework/Core.hpp"
 #include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class EnemyTankController : public TUK::Component
 {
@@ -102,8 +102,8 @@ private:
 	TUK::Vector3D<TUK::f32> smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
 	TUK::GameObject* target = nullptr;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
-	const TUK::MaterialAsset* projectileMaterial = nullptr;
+	const TUK::MeshContent* projectileMesh = nullptr;
+	const TUK::MaterialContent* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 EnemyTankController::GetMoveSpeed() const noexcept

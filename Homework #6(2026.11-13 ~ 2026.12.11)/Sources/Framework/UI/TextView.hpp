@@ -8,9 +8,9 @@
 
 namespace TUK
 {
-	class BitmapFontAsset;
-	class MaterialAsset;
-	class TextureAsset;
+	class BitmapFontContent;
+	class MaterialContent;
+	class TextureContent;
 	struct FontCharacterData;
 
 	enum class TextHorizontalAlignment : u8
@@ -27,14 +27,14 @@ namespace TUK
 
 		void OnPostRender(GPUCommandBuffer& commandBuffer) override;
 
-		[[nodiscard]] const TextureAsset* GetTexture() const noexcept;
-		void SetTexture(const TextureAsset* value) noexcept;
+		[[nodiscard]] const TextureContent* GetTexture() const noexcept;
+		void SetTexture(const TextureContent* value) noexcept;
 
-		[[nodiscard]] const BitmapFontAsset* GetFont() const noexcept;
-		void SetFont(const BitmapFontAsset* value) noexcept;
+		[[nodiscard]] const BitmapFontContent* GetFont() const noexcept;
+		void SetFont(const BitmapFontContent* value) noexcept;
 
-		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialAsset* value) noexcept;
+		[[nodiscard]] const MaterialContent* GetMaterial() const noexcept;
+		void SetMaterial(const MaterialContent* value) noexcept;
 
 		[[nodiscard]] const std::string& GetText() const noexcept;
 		void SetText(std::string value) noexcept;
@@ -51,9 +51,9 @@ namespace TUK
 	private:
 		[[nodiscard]] const FontCharacterData* GetCharacter(u32 unicode) const noexcept;
 
-		const TextureAsset* texture = nullptr;
-		const BitmapFontAsset* font = nullptr;
-		const MaterialAsset* material = nullptr;
+		const TextureContent* texture = nullptr;
+		const BitmapFontContent* font = nullptr;
+		const MaterialContent* material = nullptr;
 
 		std::string text = "New Text!";
 		f32 fontSize = 32.0f;
@@ -62,27 +62,27 @@ namespace TUK
 		std::unordered_map<u32, const FontCharacterData*> characterMap;
 	};
 
-	inline const TextureAsset* TextView::GetTexture() const noexcept
+	inline const TextureContent* TextView::GetTexture() const noexcept
 	{
 		return texture;
 	}
 
-	inline void TextView::SetTexture(const TextureAsset* value) noexcept
+	inline void TextView::SetTexture(const TextureContent* value) noexcept
 	{
 		texture = value;
 	}
 
-	inline const BitmapFontAsset* TextView::GetFont() const noexcept
+	inline const BitmapFontContent* TextView::GetFont() const noexcept
 	{
 		return font;
 	}
 
-	inline const MaterialAsset* TextView::GetMaterial() const noexcept
+	inline const MaterialContent* TextView::GetMaterial() const noexcept
 	{
 		return material;
 	}
 
-	inline void TextView::SetMaterial(const MaterialAsset* value) noexcept
+	inline void TextView::SetMaterial(const MaterialContent* value) noexcept
 	{
 		material = value;
 	}

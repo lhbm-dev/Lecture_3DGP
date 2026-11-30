@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class PlayerCameraController final : public TUK::Component
 {
@@ -49,8 +49,8 @@ private:
 	bool isFirstPerson = false;
 	bool isFirstFrame = true;
 
-	const TUK::TextureAsset* crosshairTexture = nullptr;
-	const TUK::MaterialAsset* crosshairMaterial = nullptr;
+	const TUK::TextureContent* crosshairTexture = nullptr;
+	const TUK::MaterialContent* crosshairMaterial = nullptr;
 };
 
 inline const TUK::Transform* PlayerCameraController::GetTarget() const noexcept

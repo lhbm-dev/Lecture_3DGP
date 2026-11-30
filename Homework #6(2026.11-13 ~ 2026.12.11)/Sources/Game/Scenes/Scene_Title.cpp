@@ -4,12 +4,12 @@
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
 #include "../Components/TitleAnimationSequence.hpp"
 
-#include "../Core/Assets.hpp"
+#include "../Core/Contents.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 
@@ -55,8 +55,8 @@ void Scene_Title::OnEnter()
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-			skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
-			skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
+			skyboxRenderer->SetCubemap(Contents::LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+			skyboxRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
 		}
 
 		{
@@ -65,8 +65,8 @@ void Scene_Title::OnEnter()
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* nightSkybox = skybox->AddComponent<SkyboxRenderer>();
-			nightSkybox->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
-			nightSkybox->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
+			nightSkybox->SetCubemap(Contents::LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+			nightSkybox->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
 			sequence->SetNightSkybox(nightSkybox);
 		}
 	}
@@ -97,9 +97,9 @@ void Scene_Title::OnEnter()
 			logoTransform->SetLocalScale({ 588.0f, 60.0f, 1.0f });
 
 			TextView* titleText = logoGameObject->AddComponent<TextView>();
-			titleText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-			titleText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-			titleText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+			titleText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			titleText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			titleText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 			titleText->SetText("3D GAME PROGRAMMING");
 			titleText->SetFontSize(48.0f);
 		}
@@ -114,9 +114,9 @@ void Scene_Title::OnEnter()
 			subtitleTransform->SetLocalScale({ 150.0f, 25.0f, 1.0f });
 
 			TextView* subtitleText = subtitleGameObject->AddComponent<TextView>();
-			subtitleText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-			subtitleText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-			subtitleText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+			subtitleText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			subtitleText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			subtitleText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 			subtitleText->SetText("2nd Homework");
 			subtitleText->SetFontSize(20.0f);
 		}
@@ -132,16 +132,16 @@ void Scene_Title::OnEnter()
 		tankTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
 		TextView* tankText = tankGameObject->AddComponent<TextView>();
-		tankText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		tankText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		tankText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		tankText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		tankText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		tankText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		tankText->SetText("PLAY WITH TANK");
 		tankText->SetFontSize(32.0f);
 		tankText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
 		ButtonUI* tankButton = tankGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		tankButton->SetDebugMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/DebugUI.tukmat"));
+		tankButton->SetDebugMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
 #endif
 		tankButton->OnEnter() += [tankText]()
 		{
@@ -167,16 +167,16 @@ void Scene_Title::OnEnter()
 		jetTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
 		TextView* jetText = jetGameObject->AddComponent<TextView>();
-		jetText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		jetText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		jetText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		jetText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		jetText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		jetText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		jetText->SetText("PLAY WITH JET");
 		jetText->SetFontSize(32.0f);
 		jetText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
 		ButtonUI* jetButton = jetGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		jetButton->SetDebugMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/DebugUI.tukmat"));
+		jetButton->SetDebugMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
 #endif
 		jetButton->OnEnter() += [jetText]()
 		{
@@ -202,15 +202,15 @@ void Scene_Title::OnEnter()
 		exitTransform->SetLocalScale({ 73.6f, 44.8f, 1.0f });
 
 		TextView* exitText = exitGameObject->AddComponent<TextView>();
-		exitText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		exitText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		exitText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		exitText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		exitText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		exitText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		exitText->SetText("EXIT");
 		exitText->SetFontSize(32.0f);
 
 		ButtonUI* exitButton = exitGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		exitButton->SetDebugMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/DebugUI.tukmat"));
+		exitButton->SetDebugMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
 #endif
 		exitButton->OnEnter() += [exitText]()
 		{
@@ -236,9 +236,9 @@ void Scene_Title::OnEnter()
 		studentInfoTransform->SetLocalScale({ 400.0f, 30.0f, 1.0f });
 
 		TextView* studentInfoText = studentInfoGameObject->AddComponent<TextView>();
-		studentInfoText->SetTexture(Assets::LoadAsset<TextureAsset>("Resources/Fonts/BMDOHYEON_ttf_0.dds"));
-		studentInfoText->SetFont(Assets::LoadAsset<BitmapFontAsset>("Resources/Fonts/BMDOHYEON_ttf.tukfont"));
-		studentInfoText->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/TextUI.tukmat"));
+		studentInfoText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		studentInfoText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		studentInfoText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		studentInfoText->SetText("2023180030 LEE HYEOUN BEOM");
 		studentInfoText->SetFontSize(20.0f);
 	}

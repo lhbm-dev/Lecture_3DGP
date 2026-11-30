@@ -4,7 +4,7 @@
 #include "Framework/Platform.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Graphics.hpp"
-#include "Framework/Resources.hpp"
+#include "Framework/Content.hpp"
 
 class MyGame : public TUK::App
 {
@@ -20,13 +20,13 @@ private:
 	void OnInputSubsystemRemoved(TUK::InputSubsystem* subsystem);
 	void OnSceneSubsystemAdded(TUK::SceneSubsystem* subsystem);
 	void OnSceneSubsystemRemoved(TUK::SceneSubsystem* subsystem);
-	void OnAssetSubsystemAdded(TUK::AssetSubsystem* subsystem);
-	void OnAssetSubsystemRemoved(TUK::AssetSubsystem* subsystem);
+	void OnContentSubsystemAdded(TUK::ContentSubsystem* subsystem);
+	void OnContentSubsystemRemoved(TUK::ContentSubsystem* subsystem);
 
 	TUK::EventSubsystem* eventSubsystem = nullptr;
 	TUK::DisplaySubsystem* displaySubsystem = nullptr;
 	TUK::RenderSubsystem* renderSubsystem = nullptr;
 	TUK::SceneSubsystem* sceneSubsystem = nullptr;
 	TUK::InputSubsystem* inputSubsystem = nullptr;
-	TUK::AssetSubsystem* assetSubsystem = nullptr;
+	TUK::ContentSubsystem* contentSubsystem = nullptr;
 };
