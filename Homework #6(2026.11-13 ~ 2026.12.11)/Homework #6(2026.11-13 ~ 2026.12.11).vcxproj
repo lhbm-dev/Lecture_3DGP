@@ -208,6 +208,7 @@
     <ClInclude Include="Sources\Framework\Content\BitmapFontContentImporter.hpp" />
     <ClInclude Include="Sources\Framework\Content\AnimationContent.hpp" />
     <ClInclude Include="Sources\Framework\Content\AnimationContentImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Graphics\GPUComputePipeline.hpp" />
     <ClInclude Include="Sources\Framework\Objects.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Component.hpp" />
     <ClInclude Include="Sources\Framework\Objects\GameObject.hpp" />
@@ -324,6 +325,7 @@
     <ClCompile Include="Sources\Framework\Content\BitmapFontContentImporter.cpp" />
     <ClCompile Include="Sources\Framework\Content\AnimationContentImporter.cpp" />
     <ClCompile Include="Sources\Framework\Core\App.cpp" />
+    <ClCompile Include="Sources\Framework\Graphics\GPUComputePipeline.cpp" />
     <ClCompile Include="Sources\Framework\Objects\GameObject.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Transform.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Scene.cpp" />

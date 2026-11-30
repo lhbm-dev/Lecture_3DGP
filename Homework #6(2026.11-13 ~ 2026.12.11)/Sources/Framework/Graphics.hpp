@@ -5,6 +5,7 @@
 #include "Graphics/DirectionalLight.hpp"
 #include "Graphics/GPUBuffer.hpp"
 #include "Graphics/GPUCommandBuffer.hpp"
+#include "Graphics/GPUComputePipeline.hpp"
 #include "Graphics/GPUConstants.hpp"
 #include "Graphics/GPUDevice.hpp"
 #include "Graphics/GPUFence.hpp"

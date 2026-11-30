@@ -1,5 +1,9 @@
 ﻿#pragma once
 
+#include <wrl/client.h>
+
+#include "../Core/Common.hpp"
+
 namespace TUK
 {
 	class GPUComputePipeline
