@@ -42,6 +42,6 @@ void MyEngine::OnRenderSubsystemAdded(RenderSubsystem* subsystem)
 {
 	ASSERT_FMT(eventSubsystem, "이벤트 서브시스템이 nullptr입니다.");
 
-	eventSubsystem->Subscribe<DisplayCreateEvent>(subsystem, &RenderSubsystem::OnDisplayCreate);
-	eventSubsystem->Subscribe<DisplayCloseEvent>(subsystem, &RenderSubsystem::OnDisplayClose);
+	eventSubsystem->AddListener<DisplayCreateEvent>(subsystem, &RenderSubsystem::OnDisplayCreate);
+	eventSubsystem->AddListener<DisplayCloseEvent>(subsystem, &RenderSubsystem::OnDisplayClose);
 }

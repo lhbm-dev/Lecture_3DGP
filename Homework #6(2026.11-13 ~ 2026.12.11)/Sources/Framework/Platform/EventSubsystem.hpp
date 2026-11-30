@@ -31,13 +31,13 @@ namespace TUK
 		void DispatchEvent(TArgs&&... args);
 
 		template <std::derived_from<Event> TEvent>
-		Delegate<const Event&>::ListenerId Subscribe(Action<const TEvent&> callback);
+		Delegate<const Event&>::ListenerId AddListener(Action<const TEvent&> callback);
 
 		template <std::derived_from<Event> TEvent, class TObject>
-		Delegate<const Event&>::ListenerId Subscribe(TObject* object, void (TObject::*method)(const TEvent&));
+		Delegate<const Event&>::ListenerId AddListener(TObject* object, void (TObject::*method)(const TEvent&));
 
 		template <std::derived_from<Event> TEvent>
-		void Unsubscribe(Delegate<const Event&>::ListenerId id) noexcept;
+		void RemoveListener(Delegate<const Event&>::ListenerId id) noexcept;
 
 	private:
 		std::vector<Action<>> writeBuffer;
@@ -94,7 +94,7 @@ namespace TUK
 	}
 
 	template <std::derived_from<Event> TEvent>
-	Delegate<const Event&>::ListenerId EventSubsystem::Subscribe(Action<const TEvent&> callback)
+	Delegate<const Event&>::ListenerId EventSubsystem::AddListener(Action<const TEvent&> callback)
 	{
 		return listeners[std::type_index(typeid(TEvent))].AddListener(
 			[callback = std::move(callback)](const Event& event)
@@ -107,13 +107,13 @@ namespace TUK
 	}
 
 	template <std::derived_from<Event> TEvent, class TObject>
-	Delegate<const Event&>::ListenerId EventSubsystem::Subscribe(TObject* object, void (TObject::*method)(const TEvent&))
+	Delegate<const Event&>::ListenerId EventSubsystem::AddListener(TObject* object, void (TObject::*method)(const TEvent&))
 	{
-		return Subscribe<TEvent>(std::bind_front(method, object));
+		return AddListener<TEvent>(std::bind_front(method, object));
 	}
 
 	template <std::derived_from<Event> TEvent>
-	void EventSubsystem::Unsubscribe(Delegate<const Event&>::ListenerId id) noexcept
+	void EventSubsystem::RemoveListener(Delegate<const Event&>::ListenerId id) noexcept
 	{
 		const auto result = listeners.find(std::type_index(typeid(TEvent)));
 		if (result != listeners.end())

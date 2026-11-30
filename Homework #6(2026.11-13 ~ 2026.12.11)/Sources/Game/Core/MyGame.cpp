@@ -104,10 +104,10 @@ void MyGame::OnInputSubsystemAdded(InputSubsystem* subsystem)
 {
 	ASSERT_FMT(eventSubsystem, "이벤트 서브시스템이 nullptr입니다.");
 
-	inputActivationListenerId = eventSubsystem->Subscribe<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
-	inputDisplayCreateListenerId = eventSubsystem->Subscribe<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
-	inputDisplayCloseListenerId = eventSubsystem->Subscribe<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
-	inputDisplayFocusListenerId = eventSubsystem->Subscribe<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
+	inputActivationListenerId = eventSubsystem->AddListener<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
+	inputDisplayCreateListenerId = eventSubsystem->AddListener<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
+	inputDisplayCloseListenerId = eventSubsystem->AddListener<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
+	inputDisplayFocusListenerId = eventSubsystem->AddListener<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
 
 	if (InputAction* moveAction = subsystem->AddAction("Move"))
 	{
@@ -126,10 +126,10 @@ void MyGame::OnInputSubsystemRemoved([[maybe_unused]] InputSubsystem* subsystem)
 {
 	if (eventSubsystem)
 	{
-		eventSubsystem->Unsubscribe<InputActivationEvent>(inputActivationListenerId);
-		eventSubsystem->Unsubscribe<DisplayCreateEvent>(inputDisplayCreateListenerId);
-		eventSubsystem->Unsubscribe<DisplayCloseEvent>(inputDisplayCloseListenerId);
-		eventSubsystem->Unsubscribe<DisplayFocusEvent>(inputDisplayFocusListenerId);
+		eventSubsystem->RemoveListener<InputActivationEvent>(inputActivationListenerId);
+		eventSubsystem->RemoveListener<DisplayCreateEvent>(inputDisplayCreateListenerId);
+		eventSubsystem->RemoveListener<DisplayCloseEvent>(inputDisplayCloseListenerId);
+		eventSubsystem->RemoveListener<DisplayFocusEvent>(inputDisplayFocusListenerId);
 	}
 }
 
