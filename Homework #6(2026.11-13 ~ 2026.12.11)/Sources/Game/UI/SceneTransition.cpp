@@ -4,10 +4,9 @@
 #include "Framework/Content.hpp"
 #include "SceneTransition.hpp"
 
-
 using namespace TUK;
 
-void SceneTransition::OnAwake([[maybe_unused]] SystemContext& systemContext)
+void SceneTransition::OnAwake(SystemContext& systemContext)
 {
 	Transition::OnAwake(systemContext);
 
@@ -28,7 +27,7 @@ void SceneTransition::OnAwake([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void SceneTransition::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+void SceneTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 {
 	const f32 opacity = GetProgress();
 	if (opacity <= 0.0f)

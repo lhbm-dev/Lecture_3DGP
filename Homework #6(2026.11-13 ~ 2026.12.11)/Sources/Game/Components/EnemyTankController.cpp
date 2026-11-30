@@ -10,10 +10,9 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-
 using namespace TUK;
 
-void EnemyTankController::OnStart([[maybe_unused]] SystemContext& systemContext)
+void EnemyTankController::OnStart(SystemContext& systemContext)
 {
 	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
 	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
@@ -35,7 +34,7 @@ void EnemyTankController::OnStart([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void EnemyTankController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+void EnemyTankController::OnUpdate(SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	ASSERT_FMT(owner, "EnemyTankController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
@@ -94,7 +93,7 @@ void EnemyTankController::OnUpdate([[maybe_unused]] SystemContext& systemContext
 	transform->SetWorldPosition(nextPosition);
 }
 
-void EnemyTankController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)

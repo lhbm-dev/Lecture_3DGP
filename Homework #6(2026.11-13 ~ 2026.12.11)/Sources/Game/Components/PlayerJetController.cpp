@@ -9,10 +9,9 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-
 using namespace TUK;
 
-void PlayerJetController::OnStart([[maybe_unused]] SystemContext& systemContext)
+void PlayerJetController::OnStart(SystemContext& systemContext)
 {
 	if (InputAction* moveAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Move"))
 	{
@@ -23,7 +22,7 @@ void PlayerJetController::OnStart([[maybe_unused]] SystemContext& systemContext)
 	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 }
 
-void PlayerJetController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+void PlayerJetController::OnUpdate(SystemContext& systemContext)
 {
 	const Vector2D<i32> mouseDelta = systemContext.GetAppSubsystem<InputSubsystem>()->GetMousePositionDelta();
 	if (mouseDelta.GetX() == 0 && mouseDelta.GetY() == 0)
@@ -47,7 +46,7 @@ void PlayerJetController::OnUpdate([[maybe_unused]] SystemContext& systemContext
 	transform->SetWorldRotation(rotation);
 }
 
-void PlayerJetController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void PlayerJetController::OnLateUpdate(SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)
@@ -61,7 +60,7 @@ void PlayerJetController::OnLateUpdate([[maybe_unused]] SystemContext& systemCon
 	}
 }
 
-void PlayerJetController::OnDestroy([[maybe_unused]] SystemContext& systemContext)
+void PlayerJetController::OnDestroy(SystemContext& systemContext)
 {
 	if (moveListenerId != -1)
 	{

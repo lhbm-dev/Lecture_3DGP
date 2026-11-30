@@ -4,7 +4,6 @@
 #include "Framework/Platform.hpp"
 #include "Transition.hpp"
 
-
 using namespace TUK;
 
 void Transition::OnPlayingUpdate(SystemContext& systemContext)

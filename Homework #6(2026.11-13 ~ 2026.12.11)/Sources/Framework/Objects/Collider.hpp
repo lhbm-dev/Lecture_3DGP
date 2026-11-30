@@ -7,7 +7,7 @@
 #include "../Math/BoundingSphere.hpp"
 
 #ifdef _DEBUG
-#include "../Math/ColorRGBA.hpp"
+	#include "../Math/ColorRGBA.hpp"
 #endif
 
 #include "Component.hpp"
@@ -54,7 +54,6 @@ namespace TUK
 		void LoadDebugMaterial(const std::filesystem::path& path);
 		[[nodiscard]] bool PrepareDebugRender(GPUCommandBuffer& commandBuffer, const Matrix4x4<f32>& world) const;
 		void DrawDebugLines(GPUCommandBuffer& commandBuffer, std::span<const Vector3D<f32>> vertices) const;
-
 #endif
 		[[nodiscard]] Matrix4x4<f32> GetWorldMatrix() const noexcept;
 		[[nodiscard]] bool HasValidTransform() const noexcept;

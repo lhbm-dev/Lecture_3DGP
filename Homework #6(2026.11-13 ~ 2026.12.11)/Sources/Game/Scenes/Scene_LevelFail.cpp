@@ -9,10 +9,9 @@
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-
 using namespace TUK;
 
-void Scene_LevelFail::OnEnter([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 {
 	{
 		GameObject* cameraGameObject = Instantiate();
@@ -97,7 +96,7 @@ void Scene_LevelFail::OnEnter([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void Scene_LevelFail::OnExit([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelFail::OnExit(SystemContext& systemContext)
 {
 	if (returnListenerId != -1)
 	{

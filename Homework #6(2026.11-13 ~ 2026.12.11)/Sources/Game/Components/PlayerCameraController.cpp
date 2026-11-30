@@ -8,16 +8,15 @@
 #include "Framework/Math.hpp"
 #include "Framework/Content.hpp"
 
-
 using namespace TUK;
 
-void PlayerCameraController::OnStart([[maybe_unused]] SystemContext& systemContext)
+void PlayerCameraController::OnStart(SystemContext& systemContext)
 {
 	crosshairTexture = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Textures/Crosshairs/Outline/crosshair-010.dds");
 	crosshairMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/ImageUI.tukmat");
 }
 
-void PlayerCameraController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void PlayerCameraController::OnLateUpdate(SystemContext& systemContext)
 {
 	if (!target || target->IsDestroyed() || target->GetOwner()->IsDestroyed())
 	{

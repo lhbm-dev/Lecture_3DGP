@@ -4,10 +4,9 @@
 #include "Framework/Platform.hpp"
 #include "TitleAnimationSequence.hpp"
 
-
 using namespace TUK;
 
-void TitleAnimationSequence::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void TitleAnimationSequence::OnLateUpdate(SystemContext& systemContext)
 {
 	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetUnscaledDeltaTime();
 	constexpr f32 TWO_PI = 2.0f * std::numbers::pi_v<f32>;

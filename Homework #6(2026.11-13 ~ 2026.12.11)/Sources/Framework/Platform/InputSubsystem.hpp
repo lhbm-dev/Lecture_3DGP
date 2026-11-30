@@ -44,7 +44,6 @@ namespace TUK
 		[[nodiscard]] const Display* GetActiveDisplay() const noexcept;
 		[[nodiscard]] const InputProvider* GetProvider() const noexcept;
 
-
 		[[nodiscard]] bool IsKeyPressed(KeyCode keyCode) const noexcept;
 		[[nodiscard]] bool IsKeyHeld(KeyCode keyCode) const noexcept;
 		[[nodiscard]] bool IsMouseButtonPressed(ButtonCode button) const noexcept;

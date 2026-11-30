@@ -310,7 +310,7 @@
     <ClInclude Include="Sources\Framework\Content\ShaderContent.hpp" />
     <ClInclude Include="Sources\Framework\Content\ShaderContentImporter.hpp" />
     <ClInclude Include="Sources\Game\Scenes\Scene_Title.hpp" />
-    <ClInclude Include="Sources\Content.hpp" />
+    <ClInclude Include="Sources\Resources.hpp" />
     <ClInclude Include="Sources\Precompiled.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Terrain.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Collider.hpp" />

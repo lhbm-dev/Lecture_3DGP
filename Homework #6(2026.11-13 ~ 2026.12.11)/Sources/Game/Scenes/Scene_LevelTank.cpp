@@ -10,14 +10,13 @@
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-
 #include "../Components/EnemyTankController.hpp"
 #include "../Components/PlayerCameraController.hpp"
 #include "../Components/PlayerTankController.hpp"
 
 using namespace TUK;
 
-void Scene_LevelTank::OnEnter([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 {
 	enemyCount = 0;
 	totalEnemyCount = 10;
@@ -214,7 +213,7 @@ void Scene_LevelTank::OnEnter([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void Scene_LevelTank::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelTank::OnLateUpdate(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->UpdateCursorClip(systemContext);
 
@@ -274,7 +273,7 @@ void Scene_LevelTank::OnLateUpdate([[maybe_unused]] SystemContext& systemContext
 	}
 }
 
-void Scene_LevelTank::OnExit([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelTank::OnExit(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, false);
 

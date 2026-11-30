@@ -48,7 +48,6 @@
 #include <string>
 #include <string_view>
 #include <syncstream>
-#include <tchar.h>
 #include <tuple>
 #include <type_traits>
 #include <typeindex>
@@ -68,6 +67,7 @@
 
 #include <windows.h>
 #include <windowsx.h>
+#include <tchar.h>
 
 #include <shellapi.h>
 
@@ -124,4 +124,4 @@
 #include <xaudio2redist/xaudio2Redist.h>
 #include <xaudio2redist/xaudio2fxRedist.h>
 
-#include "Content.hpp"
+#include "Resources.hpp"

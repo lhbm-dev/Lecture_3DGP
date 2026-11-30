@@ -11,15 +11,15 @@
 
 #include "../Graphics/Camera.hpp"
 #ifdef _DEBUG
-#include "../Graphics/GPUCommandBuffer.hpp"
-#include "../Graphics/GPUConstants.hpp"
+	#include "../Graphics/GPUCommandBuffer.hpp"
+	#include "../Graphics/GPUConstants.hpp"
 #endif
 
 #include "../Platform/Display.hpp"
 #include "../Platform/InputSubsystem.hpp"
 
 #ifdef _DEBUG
-#include "../Content/MaterialContent.hpp"
+	#include "../Content/MaterialContent.hpp"
 #endif
 
 namespace TUK
@@ -75,7 +75,7 @@ namespace TUK
 		}
 	}
 
-	void ButtonUI::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+	void ButtonUI::OnUpdate(SystemContext& systemContext)
 	{
 		const GameObject* owner = GetOwner();
 		const Scene* scene = owner->GetScene();

@@ -141,15 +141,19 @@ namespace TUK
 		struct Format final
 		{
 			template <std::convertible_to<std::basic_string_view<TChar>> T>
-			consteval Format(const T& text, std::source_location loc = std::source_location::current()) noexcept
-				: text(text)
-				, location(loc)
-			{
-			}
+			consteval Format(const T& text, std::source_location loc = std::source_location::current()) noexcept;
 
 			std::basic_format_string<TChar, TArgs...> text;
 			std::source_location location;
 		};
+
+		template <class TChar, class... TArgs>
+		template <std::convertible_to<std::basic_string_view<TChar>> T>
+		consteval Format<TChar, TArgs...>::Format(const T& text, std::source_location loc) noexcept
+			: text(text)
+			, location(loc)
+		{
+		}
 
 		template <class... TArgs>
 		using FormatAscii = Format<char, std::type_identity_t<TArgs>...>;

@@ -42,12 +42,10 @@ namespace TUK
 
 		[[nodiscard]] i32 Run(App* target);
 
-
 	private:
 		SystemStatus PreTick(SystemContext& systemContext);
 		SystemStatus Tick(SystemContext& systemContext);
 		SystemStatus PostTick(SystemContext& systemContext);
-
 
 		App* app;
 	};
@@ -99,5 +97,4 @@ namespace TUK
 	{
 		return System::OnSubsystemRemoved<TSubsystem>(object, method);
 	}
-
 }

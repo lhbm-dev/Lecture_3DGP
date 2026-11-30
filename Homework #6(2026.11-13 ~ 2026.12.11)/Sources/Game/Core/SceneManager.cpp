@@ -77,7 +77,6 @@ Scene* SceneManager::FindSceneByName(std::string_view name) noexcept
 	return result != scenesByName.end() ? result->second : nullptr;
 }
 
-
 bool SceneManager::LoadScene(Scene* targetScene, f32 duration)
 {
 	if (!sceneSubsystem)

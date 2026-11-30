@@ -10,14 +10,13 @@
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-
 #include "../Components/EnemyJetController.hpp"
 #include "../Components/PlayerCameraController.hpp"
 #include "../Components/PlayerJetController.hpp"
 
 using namespace TUK;
 
-void Scene_LevelJet::OnEnter([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 {
 	enemyCount = 0;
 	totalEnemyCount = 10;
@@ -213,7 +212,7 @@ void Scene_LevelJet::OnEnter([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void Scene_LevelJet::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelJet::OnLateUpdate(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->UpdateCursorClip(systemContext);
 
@@ -303,7 +302,7 @@ void Scene_LevelJet::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 	}
 }
 
-void Scene_LevelJet::OnExit([[maybe_unused]] SystemContext& systemContext)
+void Scene_LevelJet::OnExit(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, false);
 

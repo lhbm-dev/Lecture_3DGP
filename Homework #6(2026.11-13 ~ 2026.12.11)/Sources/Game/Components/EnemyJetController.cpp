@@ -9,17 +9,16 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-
 using namespace TUK;
 
-void EnemyJetController::OnStart([[maybe_unused]] SystemContext& systemContext)
+void EnemyJetController::OnStart(SystemContext& systemContext)
 {
 	SelectRandomDirection();
 	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
 	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 }
 
-void EnemyJetController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+void EnemyJetController::OnUpdate(SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	ASSERT_FMT(owner, "EnemyJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
@@ -94,7 +93,7 @@ void EnemyJetController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	transform->SetWorldPosition(nextPosition);
 }
 
-void EnemyJetController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
+void EnemyJetController::OnLateUpdate(SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)

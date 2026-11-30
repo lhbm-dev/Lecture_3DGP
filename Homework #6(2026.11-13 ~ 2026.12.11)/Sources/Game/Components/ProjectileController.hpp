@@ -26,7 +26,7 @@ public:
 	void SetLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] std::string_view GetTargetTag() const noexcept;
-	void SetTargetTag(std::string_view value);
+	void SetTargetTag(std::string_view value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetElapsedTime() const noexcept;
 	void SetElapsedTime(TUK::f32 value) noexcept;
@@ -95,7 +95,7 @@ inline std::string_view ProjectileController::GetTargetTag() const noexcept
 	return targetTag;
 }
 
-inline void ProjectileController::SetTargetTag(std::string_view value)
+inline void ProjectileController::SetTargetTag(std::string_view value) noexcept
 {
 	targetTag = value;
 }

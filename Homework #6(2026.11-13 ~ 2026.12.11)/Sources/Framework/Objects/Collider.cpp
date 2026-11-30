@@ -4,13 +4,13 @@
 #include "Collider.hpp"
 
 #ifdef _DEBUG
-#include "../Core/App.hpp"
+	#include "../Core/App.hpp"
 
-#include "../Graphics/GPUCommandBuffer.hpp"
-#include "../Graphics/GPUConstants.hpp"
+	#include "../Graphics/GPUCommandBuffer.hpp"
+	#include "../Graphics/GPUConstants.hpp"
 
-#include "../Content/ContentSubsystem.hpp"
-#include "../Content/MaterialContent.hpp"
+	#include "../Content/ContentSubsystem.hpp"
+	#include "../Content/MaterialContent.hpp"
 #endif
 
 #include "BoxCollider.hpp"

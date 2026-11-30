@@ -2,7 +2,7 @@
 #include "TerrainCollider.hpp"
 
 #ifdef _DEBUG
-#include "../Graphics/GPUCommandBuffer.hpp"
+	#include "../Graphics/GPUCommandBuffer.hpp"
 #endif
 
 #include "../Content/TerrainContent.hpp"

@@ -8,7 +8,7 @@ void BaseTransition::OnAwake([[maybe_unused]] SystemContext& systemContext)
 	Reset();
 }
 
-void BaseTransition::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+void BaseTransition::OnUpdate(SystemContext& systemContext)
 {
 	if (isPlaying)
 	{

@@ -39,13 +39,11 @@ namespace TUK
 		template <std::derived_from<AppSubsystem> TSubsystem, class TObject>
 		Delegate<AppSubsystem*>::ListenerId OnSubsystemRemoved(TObject* object, void (TObject::*method)(TSubsystem*));
 
-
 	private:
 		SystemStatus EarlyUpdate(SystemContext& systemContext);
 		SystemStatus FixedUpdate(SystemContext& systemContext);
 		SystemStatus Update(SystemContext& systemContext);
 		SystemStatus LateUpdate(SystemContext& systemContext);
-
 	};
 
 	template <std::derived_from<AppSubsystem> TSubsystem>
@@ -95,5 +93,4 @@ namespace TUK
 	{
 		return System::OnSubsystemRemoved<TSubsystem>(object, method);
 	}
-
 }

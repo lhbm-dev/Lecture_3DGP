@@ -41,7 +41,7 @@ namespace TUK
 		isPlaying = false;
 	}
 
-	void BillboardRenderer::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+	void BillboardRenderer::OnUpdate(SystemContext& systemContext)
 	{
 		if (!isPlaying || duration <= 0.0f)
 		{

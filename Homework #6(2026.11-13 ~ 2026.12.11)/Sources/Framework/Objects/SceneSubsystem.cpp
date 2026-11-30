@@ -85,7 +85,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus SceneSubsystem::OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext)
+	SystemStatus SceneSubsystem::OnEarlyUpdate(SystemContext& systemContext)
 	{
 		std::vector<std::unique_ptr<GameObject>> persistentObjects;
 		if (nextScene)

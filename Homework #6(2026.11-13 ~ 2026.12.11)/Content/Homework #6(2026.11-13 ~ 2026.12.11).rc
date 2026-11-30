@@ -2,7 +2,7 @@
 //
 #pragma code_page(65001)
 
-#include "../Sources/Content.hpp"
+#include "../Sources/Resources.hpp"
 
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
@@ -28,7 +28,7 @@ LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
 
 1 TEXTINCLUDE 
 BEGIN
-    "../Sources/Content.hpp\0"
+    "../Sources/Resources.hpp\0"
 END
 
 2 TEXTINCLUDE 

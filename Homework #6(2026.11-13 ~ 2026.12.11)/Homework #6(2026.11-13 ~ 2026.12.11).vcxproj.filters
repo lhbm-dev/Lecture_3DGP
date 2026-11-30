@@ -537,7 +537,7 @@
     <ClInclude Include="Sources\Precompiled.hpp">
       <Filter>Sources</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Content.hpp">
+    <ClInclude Include="Sources\Resources.hpp">
       <Filter>Sources</Filter>
     </ClInclude>
   </ItemGroup>

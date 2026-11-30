@@ -5,7 +5,6 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
 
-
 using namespace TUK;
 
 SystemStatus MyEngine::Startup(SystemContext& systemContext)

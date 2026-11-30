@@ -11,10 +11,9 @@
 
 #include "../Components/TitleAnimationSequence.hpp"
 
-
 using namespace TUK;
 
-void Scene_Title::OnEnter([[maybe_unused]] SystemContext& systemContext)
+void Scene_Title::OnEnter(SystemContext& systemContext)
 {
 	TitleAnimationSequence* sequence = nullptr;
 

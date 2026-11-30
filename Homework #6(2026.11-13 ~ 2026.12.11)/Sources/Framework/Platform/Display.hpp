@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
+	#define WIN32_LEAN_AND_MEAN
 #endif
 
 #include "../Core/Common.hpp"
@@ -10,8 +10,6 @@
 
 namespace TUK
 {
-	class SystemContext;
-
 	class Display
 	{
 		friend LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -19,14 +17,14 @@ namespace TUK
 	public:
 		enum class ID : u32 {};
 
-		Display(HWND hWnd, SystemContext& systemContext) noexcept;
+		Display(HWND hWnd) noexcept;
 		~Display() noexcept;
 
 		Display(const Display&) = delete;
 		Display& operator=(const Display&) = delete;
 
-		Display(Display&&) = default;
-		Display& operator=(Display&&) = default;
+		Display(Display&&) noexcept = default;
+		Display& operator=(Display&&) noexcept = default;
 
 		[[nodiscard]] HWND GetHWND() const noexcept;
 		[[nodiscard]] ID GetID() const noexcept;

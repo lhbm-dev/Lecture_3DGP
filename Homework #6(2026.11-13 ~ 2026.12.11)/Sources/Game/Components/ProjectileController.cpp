@@ -12,7 +12,6 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-
 using namespace TUK;
 
 namespace
@@ -47,7 +46,7 @@ void ProjectileController::OnStart([[maybe_unused]] SystemContext& systemContext
 	elapsedTime = 0.0f;
 }
 
-void ProjectileController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
+void ProjectileController::OnUpdate(SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	const f32 previousTime = elapsedTime;

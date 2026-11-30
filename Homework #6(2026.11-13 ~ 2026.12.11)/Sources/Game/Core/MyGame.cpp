@@ -42,9 +42,6 @@ SystemStatus MyGame::Startup(SystemContext& systemContext)
 
 	OnSubsystemAdded<InputSubsystem>(this, &MyGame::OnInputSubsystemAdded);
 	OnSubsystemRemoved<InputSubsystem>(this, &MyGame::OnInputSubsystemRemoved);
-	OnSubsystemAdded<SceneSubsystem>(this, &MyGame::OnSceneSubsystemAdded);
-	OnSubsystemRemoved<SceneSubsystem>(this, &MyGame::OnSceneSubsystemRemoved);
-	OnSubsystemAdded<ContentSubsystem>(this, &MyGame::OnContentSubsystemAdded);
 
 	inputSubsystem = AddSubsystem<InputSubsystem>();
 	if (!inputSubsystem)
@@ -53,12 +50,17 @@ SystemStatus MyGame::Startup(SystemContext& systemContext)
 		return SystemStatus::FAILURE;
 	}
 
+	OnSubsystemAdded<SceneSubsystem>(this, &MyGame::OnSceneSubsystemAdded);
+	OnSubsystemRemoved<SceneSubsystem>(this, &MyGame::OnSceneSubsystemRemoved);
+
 	sceneSubsystem = AddSubsystem<SceneSubsystem>();
 	if (!sceneSubsystem)
 	{
 		LOG_ERROR("월드 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
 	}
+
+	OnSubsystemAdded<ContentSubsystem>(this, &MyGame::OnContentSubsystemAdded);
 
 	contentSubsystem = AddSubsystem<ContentSubsystem>();
 	if (!contentSubsystem)
@@ -119,7 +121,6 @@ void MyGame::OnInputSubsystemAdded(InputSubsystem* subsystem)
 	{
 		cancelAction->AddButtonBinding(KeyCode::ESCAPE);
 	}
-
 }
 
 void MyGame::OnInputSubsystemRemoved([[maybe_unused]] InputSubsystem* subsystem)
@@ -181,5 +182,4 @@ void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
 	subsystem->AddImporter<BitmapFontContentImporter>();
 	subsystem->AddImporter<AnimationContentImporter>();
 	subsystem->AddImporter<TerrainContentImporter>(device);
-
 }
