@@ -9,6 +9,7 @@ namespace TUK
 	class Display;
 	class GPUBuffer;
 	class GPUCommandBuffer;
+	class GPUComputePipeline;
 	class GPUFence;
 	class GPUGraphicsPipeline;
 	class GPUMesh;
@@ -44,8 +45,11 @@ namespace TUK
 		[[nodiscard]] std::expected<GPUSwapChain, std::string> CreateSwapChain(
 			const Display* display,
 			const DXGI_SWAP_CHAIN_DESC1& description) const;
+
 		[[nodiscard]] std::expected<GPUGraphicsPipeline, std::string> CreateGraphicsPipeline(
 			const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const;
+		[[nodiscard]] std::expected<GPUComputePipeline, std::string> CreateComputePipeline(
+			const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const;
 
 		[[nodiscard]] std::expected<GPUMesh, std::string> CreateMesh(
 			GPUBuffer vertexBuffer,

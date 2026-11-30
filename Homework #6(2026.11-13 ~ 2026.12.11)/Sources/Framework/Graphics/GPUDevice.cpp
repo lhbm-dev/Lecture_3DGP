@@ -5,6 +5,7 @@
 
 #include "GPUBuffer.hpp"
 #include "GPUCommandBuffer.hpp"
+#include "GPUComputePipeline.hpp"
 #include "GPUFence.hpp"
 #include "GPUGraphicsPipeline.hpp"
 #include "GPUMesh.hpp"
@@ -234,6 +235,30 @@ namespace TUK
 		}
 
 		return GPUGraphicsPipeline(std::move(d3dPipelineState));
+	}
+
+	std::expected<GPUComputePipeline, std::string> GPUDevice::CreateComputePipeline(
+		const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const
+	{
+		D3D12_COMPUTE_PIPELINE_STATE_DESC pipelineDescription = description;
+		if (!pipelineDescription.pRootSignature)
+		{
+			pipelineDescription.pRootSignature = &GetD3DRootSignature();
+		}
+
+		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState;
+		const HRESULT result = GetD3DDevice().CreateComputePipelineState(
+			&pipelineDescription,
+			IID_PPV_ARGS(d3dPipelineState.GetAddressOf()));
+		if (FAILED(result))
+		{
+			return std::unexpected(
+				std::format(
+					"컴퓨트 파이프라인 상태 생성에 실패했습니다. HRESULT: 0x{:08X}",
+					static_cast<u32>(result)));
+		}
+
+		return GPUComputePipeline(std::move(d3dPipelineState));
 	}
 
 	std::expected<GPUMesh, std::string> GPUDevice::CreateMesh(
