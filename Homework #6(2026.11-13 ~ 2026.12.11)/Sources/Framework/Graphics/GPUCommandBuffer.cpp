@@ -87,15 +87,7 @@ namespace TUK
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
-		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
-
-		if (stateBefore == stateAfter)
-		{
-			return;
-		}
-
-		const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(&texture.GetD3DResource(), stateBefore, stateAfter);
-		d3dCommandList->ResourceBarrier(1, &barrier);
+		TransitionResource(texture, stateBefore, stateAfter);
 	}
 
 	void GPUCommandBuffer::Transition(
@@ -104,6 +96,14 @@ namespace TUK
 		D3D12_RESOURCE_STATES stateAfter)
 	{
 		ASSERT_FMT(buffer.GetD3DHeapType() == D3D12_HEAP_TYPE_DEFAULT, "buffer는 DEFAULT 힙에 있어야 합니다.");
+		TransitionResource(buffer, stateBefore, stateAfter);
+	}
+
+	void GPUCommandBuffer::TransitionResource(
+		const GPUResource& resource,
+		D3D12_RESOURCE_STATES stateBefore,
+		D3D12_RESOURCE_STATES stateAfter)
+	{
 		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
 
 		if (stateBefore == stateAfter)
@@ -111,7 +111,7 @@ namespace TUK
 			return;
 		}
 
-		const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(&buffer.GetD3DResource(), stateBefore, stateAfter);
+		const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(&resource.GetD3DResource(), stateBefore, stateAfter);
 		d3dCommandList->ResourceBarrier(1, &barrier);
 	}
 

@@ -14,7 +14,7 @@ namespace TUK
 		Microsoft::WRL::ComPtr<IDXGISwapChain4> dxgiSwapChain;
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap;
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
-		Microsoft::WRL::ComPtr<ID3D12Resource> depthStencil;
+		GPUTexture2D depthStencil;
 		std::vector<GPUTexture2D> backBuffers;
 		u32 rtvDescriptorSize = 0;
 	};
@@ -42,7 +42,7 @@ namespace TUK
 		UINT rtvDescriptorSize;
 
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
-		Microsoft::WRL::ComPtr<ID3D12Resource> depthStencil;
+		GPUTexture2D depthStencil;
 
 		std::vector<GPUTexture2D> backBuffers;
 	};
@@ -58,7 +58,6 @@ namespace TUK
 		ASSERT_FMT(this->dxgiSwapChain.Get(), "dxgiSwapChain이 nullptr입니다.");
 		ASSERT_FMT(this->rtvHeap.Get(), "rtvHeap이 nullptr입니다.");
 		ASSERT_FMT(this->dsvHeap.Get(), "dsvHeap이 nullptr입니다.");
-		ASSERT_FMT(this->depthStencil.Get(), "depthStencil이 nullptr입니다.");
 	}
 
 	inline IDXGISwapChain4& GPUSwapChain::GetDXGISwapChain() const noexcept

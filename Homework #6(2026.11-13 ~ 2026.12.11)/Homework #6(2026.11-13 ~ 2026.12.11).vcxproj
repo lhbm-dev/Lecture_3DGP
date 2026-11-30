@@ -238,6 +238,7 @@
     <ClInclude Include="Sources\Framework\Graphics\GPUTexture2D.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\RenderSubsystem.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUBuffer.hpp" />
+    <ClInclude Include="Sources\Framework\Graphics\GPUResource.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUFence.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUGraphicsPipelineState.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUMesh.hpp" />

@@ -213,7 +213,7 @@ namespace TUK
 			.dxgiSwapChain = std::move(swapChain4),
 			.rtvHeap = std::move(rtvHeap),
 			.dsvHeap = std::move(dsvHeap),
-			.depthStencil = std::move(depthStencil),
+			.depthStencil = GPUTexture2D(std::move(depthStencil)),
 			.backBuffers = std::move(backBuffers),
 			.rtvDescriptorSize = descriptorSize
 		});
