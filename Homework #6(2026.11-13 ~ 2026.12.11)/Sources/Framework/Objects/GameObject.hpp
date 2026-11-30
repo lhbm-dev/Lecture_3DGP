@@ -25,11 +25,11 @@ namespace TUK
 		void FixedUpdate();
 		void Update();
 		void LateUpdate();
-		void PreRender(GPUCommandBuffer& commandBuffer);
-		void Render(GPUCommandBuffer& commandBuffer);
-		void PostRender(GPUCommandBuffer& commandBuffer);
+		void PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 #ifdef _DEBUG
-		void DrawGizmos(GPUCommandBuffer& commandBuffer);
+		void DrawGizmos(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 #endif
 
 		[[nodiscard]] const std::string& GetName() const noexcept;
@@ -72,12 +72,15 @@ namespace TUK
 
 	private:
 		friend class Scene;
+		friend class Component;
 
-		using ComponentCallback = void (Component::*)();
-		using RenderCallback = void (Component::*)(GPUCommandBuffer&);
+		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
+
+		using ComponentCallback = void (Component::*)(SystemContext&);
+		using RenderCallback = void (Component::*)(SystemContext&, GPUCommandBuffer&);
 
 		void UpdateComponents(ComponentCallback callback);
-		void RenderComponents(RenderCallback callback, GPUCommandBuffer& commandBuffer);
+		void RenderComponents(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 		void DestroyComponents();
 		void DestroyAllComponents();
 
@@ -190,10 +193,10 @@ namespace TUK
 		componentsByType[std::type_index(typeid(TComponent))] = componentPtr;
 
 		Component& addedComponent = *componentPtr;
-		addedComponent.OnAwake();
+		addedComponent.OnAwake(GetSystemContext());
 		if (addedComponent.IsEnabled() && !addedComponent.IsDestroyed())
 		{
-			addedComponent.OnEnable();
+			addedComponent.OnEnable(GetSystemContext());
 		}
 
 		return componentPtr;

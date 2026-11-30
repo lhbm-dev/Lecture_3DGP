@@ -15,6 +15,7 @@ namespace TUK
 	class GPUCommandBuffer;
 	class ModelContent;
 	class Transform;
+	class SystemContext;
 
 	class Scene
 	{
@@ -28,14 +29,14 @@ namespace TUK
 		Scene(Scene&&) = delete;
 		Scene& operator=(Scene&&) = delete;
 
-		void Enter();
+		void Enter(SystemContext& systemContext);
 		void EarlyUpdate();
 		void FixedUpdate();
 		void Update();
 		void LateUpdate();
-		void PreRender(GPUCommandBuffer& commandBuffer);
-		void Render(GPUCommandBuffer& commandBuffer);
-		void PostRender(GPUCommandBuffer& commandBuffer);
+		void PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 		void Exit();
 
 		GameObject* Instantiate();
@@ -88,17 +89,21 @@ namespace TUK
 		[[nodiscard]] std::span<const DirectionalLight* const> GetDirectionalLights() const noexcept;
 
 	protected:
-		virtual void OnEnter();
-		virtual void OnExit();
+		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
 
-		virtual void OnFixedUpdate();
-		virtual void OnUpdate();
-		virtual void OnLateUpdate();
+		virtual void OnEnter(SystemContext&);
+		virtual void OnExit(SystemContext&);
+
+		virtual void OnFixedUpdate(SystemContext&);
+		virtual void OnUpdate(SystemContext&);
+		virtual void OnLateUpdate(SystemContext&);
 
 	private:
-		using SceneCallback = void (Scene::*)();
+		friend class GameObject;
+
+		using SceneCallback = void (Scene::*)(SystemContext&);
 		using GameObjectCallback = void (GameObject::*)();
-		using RenderCallback = void (GameObject::*)(GPUCommandBuffer&);
+		using RenderCallback = void (GameObject::*)(SystemContext&, GPUCommandBuffer&);
 
 		template <class TCallback>
 		void RunPhase(TCallback callback);
@@ -107,10 +112,11 @@ namespace TUK
 		void ForEachGameObject(TCallback callback);
 
 		void UpdateObjects(SceneCallback sceneCallback, GameObjectCallback gameObjectCallback);
-		void RenderObjects(RenderCallback callback, GPUCommandBuffer& commandBuffer);
+		void RenderObjects(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 		void DestroyObjects();
 		void ClearObjects();
 
+		SystemContext* context = nullptr;
 		bool isEntered = false;
 		bool isRunningPhase = false;
 
@@ -160,23 +166,23 @@ namespace TUK
 		return activeDirectionalLights;
 	}
 
-	inline void Scene::OnEnter()
+	inline void Scene::OnEnter(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnExit()
+	inline void Scene::OnExit(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnFixedUpdate()
+	inline void Scene::OnFixedUpdate(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnUpdate()
+	inline void Scene::OnUpdate(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnLateUpdate()
+	inline void Scene::OnLateUpdate(SystemContext&)
 	{
 	}
 }

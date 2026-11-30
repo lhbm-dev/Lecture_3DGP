@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/MyGame.hpp"
 #include "Scene_LevelJet.hpp"
 
 #include "Framework/Core.hpp"
@@ -8,9 +10,6 @@
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/SceneManager.hpp"
 
 #include "../Components/EnemyJetController.hpp"
 #include "../Components/PlayerCameraController.hpp"
@@ -18,7 +17,7 @@
 
 using namespace TUK;
 
-void Scene_LevelJet::OnEnter()
+void Scene_LevelJet::OnEnter([[maybe_unused]] SystemContext& systemContext)
 {
 	enemyCount = 0;
 	totalEnemyCount = 10;
@@ -39,10 +38,10 @@ void Scene_LevelJet::OnEnter()
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
 		terrain = terrainGameObject->AddComponent<Terrain>();
-		terrain->SetTerrain(Contents::LoadContent<TerrainContent>("Content/Terrains/Terrain_LevelJet.tukterrain"));
+		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>("Content/Terrains/Terrain_LevelJet.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainGameObject->AddComponent<MeshRenderer>();
-		terrainRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/RockyTerrain.tukmat"));
+		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/RockyTerrain.tukmat"));
 
 		terrainGameObject->AddComponent<TerrainCollider>();
 	}
@@ -61,15 +60,15 @@ void Scene_LevelJet::OnEnter()
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
 		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 30.0f, -10.0f));
 
-		const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
+		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 		ASSERT_FMT(displays, "디스플레이 서브시스템을 가져오지 못했습니다.");
 
 		const Display* display = displays->GetDisplay(0);
 		ASSERT_FMT(display, "비행기 레벨을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
-		Input::SetCursorBoundary(D3D12_RECT{ 0, 0, clientSize.GetX(), clientSize.GetY() });
-		Input::EnableCursorBlock(true);
+		systemContext.GetAppSubsystem<InputSubsystem>()->SetCursorBoundary(systemContext, D3D12_RECT{ 0, 0, clientSize.GetX(), clientSize.GetY() });
+		systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, true);
 
 		Camera* camera = cameraGameObject->AddComponent<Camera>();
 		camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
@@ -85,8 +84,8 @@ void Scene_LevelJet::OnEnter()
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-		skyboxRenderer->SetCubemap(Contents::LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
-		skyboxRenderer->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
+		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
 	}
 
 	{
@@ -105,7 +104,7 @@ void Scene_LevelJet::OnEnter()
 	}
 
 	{
-		GameObject* playerObject = Instantiate(Contents::LoadContent<ModelContent>("Content/Models/StarSparrow1.tukmodel"));
+		GameObject* playerObject = Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>("Content/Models/StarSparrow1.tukmodel"));
 		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
 
 		playerObject->SetName("Jet");
@@ -134,7 +133,7 @@ void Scene_LevelJet::OnEnter()
 		const f32 columnWidth = spawnWidth / static_cast<f32>(COLUMN_COUNT);
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
-		const ModelContent* enemyModel = Contents::LoadContent<ModelContent>("Content/Models/StarSparrow40.tukmodel");
+		const ModelContent* enemyModel = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>("Content/Models/StarSparrow40.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
@@ -174,13 +173,13 @@ void Scene_LevelJet::OnEnter()
 		constexpr f32 HUD_MARGIN_X = 14.0f;
 		constexpr f32 HUD_MARGIN_Y = 14.0f;
 
-		const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
+		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 		const Display* display = displays ? displays->GetDisplay(0) : nullptr;
 		const Vector2D<i32> clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
 		const f32 hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
 		const f32 firstRowY = -static_cast<f32>(clientSize.GetY()) * 0.5f + HUD_ROW_HEIGHT * 0.5f + HUD_MARGIN_Y;
 
-		const auto createHudTextView = [this, hudX](std::string_view name, f32 y, std::string text) -> TextView*
+		const auto createHudTextView = [this, hudX, &systemContext](std::string_view name, f32 y, std::string text) -> TextView*
 		{
 			GameObject* hudGameObject = Instantiate();
 			hudGameObject->SetName(name);
@@ -192,9 +191,9 @@ void Scene_LevelJet::OnEnter()
 
 			TextView* textView = hudGameObject->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
-			textView->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-			textView->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-			textView->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+			textView->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			textView->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			textView->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 			textView->SetFontSize(28.0f);
 			textView->SetColor(ColorRGBA<f32>::GetWhite());
 			textView->SetText(std::move(text));
@@ -205,18 +204,18 @@ void Scene_LevelJet::OnEnter()
 		leftTextView = createHudTextView("Left Text", firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP, std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
 	}
 
-	if (InputAction* cancelAction = Input::GetAction("Cancel"))
+	if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 	{
-		returnListenerId = cancelAction->OnStarted().AddListener([](const InputActionContext&)
+		returnListenerId = cancelAction->OnStarted().AddListener([this](const InputActionContext&)
 		{
-			SceneManager::LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
 		});
 	}
 }
 
-void Scene_LevelJet::OnLateUpdate()
+void Scene_LevelJet::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
-	Input::UpdateCursorClip();
+	systemContext.GetAppSubsystem<InputSubsystem>()->UpdateCursorClip(systemContext);
 
 	enemyCount = 0;
 	for (const GameObject* gameObject : GetObjects())
@@ -258,7 +257,7 @@ void Scene_LevelJet::OnLateUpdate()
 		if (!isGameOver)
 		{
 			LOG_INFO("LevelJet 게임 오버: 플레이어 오브젝트를 찾을 수 없습니다.");
-			isGameOver = SceneManager::LoadScene("Game Over", 0.0f);
+			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Over", 0.0f);
 		}
 		return;
 	}
@@ -270,7 +269,7 @@ void Scene_LevelJet::OnLateUpdate()
 
 	if (enemyCount == 0)
 	{
-		isGameOver = SceneManager::LoadScene("Game Clear");
+		isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Clear");
 		return;
 	}
 
@@ -298,19 +297,19 @@ void Scene_LevelJet::OnLateUpdate()
 		{
 			LOG_INFO("LevelJet 게임 오버: 지형 충돌 발생 (오브젝트 이름={}, 태그={})", gameObject->GetName(), gameObject->GetTag());
 			gameObject->Destroy();
-			isGameOver = SceneManager::LoadScene("Game Over", 0.0f);
+			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Over", 0.0f);
 			return;
 		}
 	}
 }
 
-void Scene_LevelJet::OnExit()
+void Scene_LevelJet::OnExit([[maybe_unused]] SystemContext& systemContext)
 {
-	Input::EnableCursorBlock(false);
+	systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, false);
 
 	if (returnListenerId != -1)
 	{
-		if (InputAction* cancelAction = Input::GetAction("Cancel"))
+		if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 		{
 			cancelAction->OnStarted().RemoveListener(returnListenerId);
 		}

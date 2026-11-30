@@ -19,8 +19,8 @@ namespace TUK
 	public:
 		using Component::Component;
 
-		void OnEnable() override;
-		void OnDisable() override;
+		void OnEnable(SystemContext&) override;
+		void OnDisable(SystemContext&) override;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
 		void SetColor(const ColorRGBA<f32>& value) noexcept;

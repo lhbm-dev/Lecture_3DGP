@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "SystemContext.hpp"
 #include "App.hpp"
 
 #include "Engine.hpp"
@@ -7,40 +9,39 @@
 
 namespace TUK
 {
-	SystemStatus App::Startup()
+	SystemStatus App::Startup(SystemContext& systemContext)
 	{
-		instance = this;
-		return System::Startup();
+		return System::Startup(systemContext);
 	}
 
-	SystemStatus App::Routine()
+	SystemStatus App::Routine(SystemContext& systemContext)
 	{
-		if (SystemStatus status = EarlyUpdate(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = EarlyUpdate(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (TimeSubsystem* timeSubsystem = Engine::GetInstance().GetSubsystem<TimeSubsystem>())
+		if (TimeSubsystem* timeSubsystem = systemContext.GetEngineSubsystem<TimeSubsystem>())
 		{
 			while (timeSubsystem->ShouldFixedStep())
 			{
-				if (SystemStatus status = FixedUpdate(); status != SystemStatus::CONTINUE)
+				if (SystemStatus status = FixedUpdate(systemContext); status != SystemStatus::CONTINUE)
 				{
 					return status;
 				}
 			}
 		}
-		else if (SystemStatus status = FixedUpdate(); status != SystemStatus::CONTINUE)
+		else if (SystemStatus status = FixedUpdate(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (SystemStatus status = Update(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = Update(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (SystemStatus status = LateUpdate(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = LateUpdate(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
@@ -48,17 +49,16 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	void App::Shutdown()
+	void App::Shutdown(SystemContext& systemContext)
 	{
-		System::Shutdown();
-		instance = nullptr;
+		System::Shutdown(systemContext);
 	}
 
-	SystemStatus App::EarlyUpdate()
+	SystemStatus App::EarlyUpdate(SystemContext& systemContext)
 	{
 		for (AppSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnEarlyUpdate(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnEarlyUpdate(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}
@@ -67,11 +67,11 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus App::FixedUpdate()
+	SystemStatus App::FixedUpdate(SystemContext& systemContext)
 	{
 		for (AppSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnFixedUpdate(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnFixedUpdate(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}
@@ -80,11 +80,11 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus App::Update()
+	SystemStatus App::Update(SystemContext& systemContext)
 	{
 		for (AppSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnUpdate(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnUpdate(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}
@@ -93,11 +93,11 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus App::LateUpdate()
+	SystemStatus App::LateUpdate(SystemContext& systemContext)
 	{
 		for (AppSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnLateUpdate(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnLateUpdate(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}

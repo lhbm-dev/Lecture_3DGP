@@ -11,7 +11,7 @@
 
 namespace TUK
 {
-	void SkyboxRenderer::OnRender(GPUCommandBuffer& commandBuffer)
+	void SkyboxRenderer::OnRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!cubemap || !material)
 		{

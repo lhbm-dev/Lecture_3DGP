@@ -16,7 +16,7 @@ namespace TUK
 	public:
 		using Component::Component;
 
-		void OnPostRender(GPUCommandBuffer& commandBuffer) override;
+		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const TextureContent* GetImage() const noexcept;
 		void SetImage(const TextureContent* value) noexcept;

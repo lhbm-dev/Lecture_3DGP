@@ -5,17 +5,11 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
 
-#include "Time.hpp"
 
 using namespace TUK;
 
-SystemStatus MyEngine::Startup()
+SystemStatus MyEngine::Startup(SystemContext& systemContext)
 {
-	OnSubsystemAdded<TimeSubsystem>(&Time::Initialize);
-	OnSubsystemRemoved<TimeSubsystem>([](TimeSubsystem*)
-	{
-		Time::Release();
-	});
 	OnSubsystemAdded<RenderSubsystem>(this, &MyEngine::OnRenderSubsystemAdded);
 
 	AddSubsystem<TimeSubsystem>();
@@ -41,7 +35,7 @@ SystemStatus MyEngine::Startup()
 		return SystemStatus::FAILURE;
 	}
 
-	return Engine::Startup();
+	return Engine::Startup(systemContext);
 }
 
 void MyEngine::OnRenderSubsystemAdded(RenderSubsystem* subsystem)

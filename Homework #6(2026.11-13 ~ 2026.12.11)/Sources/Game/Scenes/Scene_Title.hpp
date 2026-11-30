@@ -8,5 +8,5 @@ class Scene_Title : public TUK::Scene
 public:
 	using Scene::Scene;
 
-	void OnEnter() override;
+	void OnEnter(TUK::SystemContext&) override;
 };

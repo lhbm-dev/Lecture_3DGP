@@ -8,9 +8,9 @@ class PlayerCameraController final : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnStart() override;
-	void OnLateUpdate() override;
-	void OnPostRender(TUK::GPUCommandBuffer& commandBuffer) override;
+	void OnStart(TUK::SystemContext&) override;
+	void OnLateUpdate(TUK::SystemContext&) override;
+	void OnPostRender(TUK::SystemContext&, TUK::GPUCommandBuffer& commandBuffer) override;
 
 	[[nodiscard]] const TUK::Transform* GetTarget() const noexcept;
 	void SetTarget(const TUK::Transform* value) noexcept;

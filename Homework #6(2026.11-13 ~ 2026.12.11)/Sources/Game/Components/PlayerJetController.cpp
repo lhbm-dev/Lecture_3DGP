@@ -1,4 +1,7 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "PlayerJetController.hpp"
 
 #include "ProjectileController.hpp"
@@ -6,26 +9,23 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void PlayerJetController::OnStart()
+void PlayerJetController::OnStart([[maybe_unused]] SystemContext& systemContext)
 {
-	if (InputAction* moveAction = Input::GetAction("Move"))
+	if (InputAction* moveAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Move"))
 	{
 		moveListenerId = moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
 	}
 
-	projectileMesh = Contents::LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 }
 
-void PlayerJetController::OnUpdate()
+void PlayerJetController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 {
-	const Vector2D<i32> mouseDelta = Input::GetMousePositionDelta();
+	const Vector2D<i32> mouseDelta = systemContext.GetAppSubsystem<InputSubsystem>()->GetMousePositionDelta();
 	if (mouseDelta.GetX() == 0 && mouseDelta.GetY() == 0)
 	{
 		return;
@@ -47,7 +47,7 @@ void PlayerJetController::OnUpdate()
 	transform->SetWorldRotation(rotation);
 }
 
-void PlayerJetController::OnLateUpdate()
+void PlayerJetController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)
@@ -55,17 +55,17 @@ void PlayerJetController::OnLateUpdate()
 		return;
 	}
 
-	if (Input::IsMouseButtonPressed(ButtonCode::LEFT))
+	if (systemContext.GetAppSubsystem<InputSubsystem>()->IsMouseButtonPressed(ButtonCode::LEFT))
 	{
 		Fire(transform->GetWorldRotation() * Vector3D<f32>::GetForward());
 	}
 }
 
-void PlayerJetController::OnDestroy()
+void PlayerJetController::OnDestroy([[maybe_unused]] SystemContext& systemContext)
 {
 	if (moveListenerId != -1)
 	{
-		if (InputAction* moveAction = Input::GetAction("Move"))
+		if (InputAction* moveAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Move"))
 		{
 			moveAction->OnPerformed().RemoveListener(moveListenerId);
 		}
@@ -75,6 +75,7 @@ void PlayerJetController::OnDestroy()
 
 void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 {
+	SystemContext& systemContext = GetSystemContext();
 	GameObject* owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
@@ -86,7 +87,7 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 	}
 
 	const Vector2D<f32>& axis = context.value;
-	const f32 deltaTime = Time::GetDeltaTime();
+	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 
 	Vector3D<f32> direction(axis.GetX(), 0.0f, axis.GetY());
 	if (direction.GetSqrMagnitude() > 1.0f)
@@ -94,7 +95,7 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 		direction.Normalize();
 	}
 
-	const f32 speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+	const f32 speedMultiplier = systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 	const Quaternion<f32> rotation = transform->GetWorldRotation();
 	const Vector3D<f32> movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
 	transform->SetWorldPosition(transform->GetWorldPosition() + movement);

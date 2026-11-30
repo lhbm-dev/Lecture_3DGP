@@ -14,7 +14,7 @@ namespace TUK
 	public:
 		using Component::Component;
 
-		void OnRender(GPUCommandBuffer& commandBuffer) override;
+		void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const MeshContent* GetMesh() const noexcept;
 		void SetMesh(const MeshContent* value) noexcept;

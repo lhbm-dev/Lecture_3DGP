@@ -11,9 +11,9 @@ class SceneTransition : public Transition
 public:
 	using Transition::Transition;
 
-	void OnAwake() override;
-	void OnPostRender(TUK::GPUCommandBuffer& commandBuffer) override;
-	void OnDestroy() override;
+	void OnAwake(TUK::SystemContext&) override;
+	void OnPostRender(TUK::SystemContext&, TUK::GPUCommandBuffer& commandBuffer) override;
+	void OnDestroy(TUK::SystemContext&) override;
 
 	void Reset() noexcept override;
 	void OpenComplete() override;

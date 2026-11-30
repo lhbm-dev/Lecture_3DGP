@@ -21,12 +21,12 @@ namespace TUK
 	public:
 		InputSubsystem() noexcept;
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnEarlyUpdate() override;
-		SystemStatus OnFixedUpdate() override;
-		SystemStatus OnUpdate() override;
-		SystemStatus OnLateUpdate() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		[[nodiscard]] bool IsInputEnabled() const noexcept;
 		void SetInputEnabled(bool value) noexcept;
@@ -44,7 +44,23 @@ namespace TUK
 		[[nodiscard]] const Display* GetActiveDisplay() const noexcept;
 		[[nodiscard]] const InputProvider* GetProvider() const noexcept;
 
+
+		[[nodiscard]] bool IsKeyPressed(KeyCode keyCode) const noexcept;
+		[[nodiscard]] bool IsKeyHeld(KeyCode keyCode) const noexcept;
+		[[nodiscard]] bool IsMouseButtonPressed(ButtonCode button) const noexcept;
+		[[nodiscard]] Vector2D<i32> GetMousePositionDelta() const noexcept;
+
+		void EnableCursorBlock(SystemContext& systemContext, bool enabled) noexcept;
+		void SetCursorBoundary(SystemContext& systemContext, const D3D12_RECT& boundary) noexcept;
+		void UpdateCursorClip(SystemContext& systemContext) noexcept;
+
 	private:
+		void SetCursorVisible(bool visible) noexcept;
+
+		bool cursorClipped = false;
+		bool cursorBlockEnabled = false;
+		D3D12_RECT cursorBoundary{};
+		i32 cursorHideCalls = 0;
 		void PollKeyboard(InputProvider& targetProvider) noexcept;
 		void PollMouse(InputProvider& targetProvider) noexcept;
 		void ResetInputState() noexcept;

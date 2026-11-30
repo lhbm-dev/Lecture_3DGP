@@ -11,15 +11,15 @@ namespace TUK
 	class App : public System<AppSubsystem>
 	{
 	public:
-		SystemStatus Startup() override;
-		SystemStatus Routine() override;
-		void Shutdown() override;
+		SystemStatus Startup(SystemContext& systemContext) override;
+		SystemStatus Routine(SystemContext& systemContext) override;
+		void Shutdown(SystemContext& systemContext) override;
 
 		template <std::derived_from<AppSubsystem> TSubsystem>
 		TSubsystem* AddSubsystem();
 
 		template <std::derived_from<AppSubsystem> TSubsystem>
-		void RemoveSubsystem();
+		void RemoveSubsystem(SystemContext& systemContext);
 
 		template <std::derived_from<AppSubsystem> TSubsystem>
 		[[nodiscard]] TSubsystem* GetSubsystem() noexcept;
@@ -39,15 +39,13 @@ namespace TUK
 		template <std::derived_from<AppSubsystem> TSubsystem, class TObject>
 		Delegate<AppSubsystem*>::ListenerId OnSubsystemRemoved(TObject* object, void (TObject::*method)(TSubsystem*));
 
-		[[nodiscard]] static App& GetInstance() noexcept;
 
 	private:
-		SystemStatus EarlyUpdate();
-		SystemStatus FixedUpdate();
-		SystemStatus Update();
-		SystemStatus LateUpdate();
+		SystemStatus EarlyUpdate(SystemContext& systemContext);
+		SystemStatus FixedUpdate(SystemContext& systemContext);
+		SystemStatus Update(SystemContext& systemContext);
+		SystemStatus LateUpdate(SystemContext& systemContext);
 
-		inline static App* instance = nullptr;
 	};
 
 	template <std::derived_from<AppSubsystem> TSubsystem>
@@ -57,9 +55,9 @@ namespace TUK
 	}
 
 	template <std::derived_from<AppSubsystem> TSubsystem>
-	void App::RemoveSubsystem()
+	void App::RemoveSubsystem(SystemContext& systemContext)
 	{
-		System::RemoveSubsystem<TSubsystem>();
+		System::RemoveSubsystem<TSubsystem>(systemContext);
 	}
 
 	template <std::derived_from<AppSubsystem> TSubsystem>
@@ -98,10 +96,4 @@ namespace TUK
 		return System::OnSubsystemRemoved<TSubsystem>(object, method);
 	}
 
-	inline App& App::GetInstance() noexcept
-	{
-		ASSERT_FMT(instance, "App 인스턴스가 초기화되지 않았습니다.");
-
-		return *instance;
-	}
 }

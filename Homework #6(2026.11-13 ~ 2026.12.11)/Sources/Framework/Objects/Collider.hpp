@@ -25,7 +25,7 @@ namespace TUK
 		~Collider() noexcept override = default;
 
 #ifdef _DEBUG
-		void OnAwake() override;
+		void OnAwake(SystemContext&) override;
 
 		[[nodiscard]] const MaterialContent* GetDebugMaterial() const noexcept;
 		void SetDebugMaterial(const MaterialContent* value) noexcept;

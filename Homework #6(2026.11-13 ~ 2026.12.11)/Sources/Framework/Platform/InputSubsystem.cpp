@@ -2,14 +2,16 @@
 #include "InputSubsystem.hpp"
 
 #include "../Core/Common.hpp"
+#include "../Core/SystemContext.hpp"
 
 #include "Display.hpp"
+#include "DisplaySubsystem.hpp"
 
 namespace TUK
 {
 	using namespace GameInput::v3;
 
-	SystemStatus InputSubsystem::OnStartup()
+	SystemStatus InputSubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (FAILED(GameInputCreate(&gameInput)))
 		{
@@ -20,7 +22,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus InputSubsystem::OnEarlyUpdate()
+	SystemStatus InputSubsystem::OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (!isInputEnabled || !activeDisplay)
 		{
@@ -50,23 +52,24 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus InputSubsystem::OnFixedUpdate()
+	SystemStatus InputSubsystem::OnFixedUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus InputSubsystem::OnUpdate()
+	SystemStatus InputSubsystem::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus InputSubsystem::OnLateUpdate()
+	SystemStatus InputSubsystem::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	void InputSubsystem::OnShutdown()
+	void InputSubsystem::OnShutdown(SystemContext& systemContext)
 	{
+		EnableCursorBlock(systemContext, false);
 		ResetInputState();
 		actions.clear();
 		gameInput.Reset();
@@ -257,5 +260,96 @@ namespace TUK
 		}
 		provider.Reset();
 		hasMouseHistory = false;
+	}
+
+	void InputSubsystem::EnableCursorBlock(SystemContext& systemContext, bool enabled) noexcept
+	{
+		cursorBlockEnabled = enabled;
+		UpdateCursorClip(systemContext);
+	}
+
+	void InputSubsystem::SetCursorBoundary(SystemContext& systemContext, const D3D12_RECT& boundary) noexcept
+	{
+		cursorBoundary = boundary;
+		if (cursorBlockEnabled)
+		{
+			UpdateCursorClip(systemContext);
+		}
+	}
+
+	void InputSubsystem::UpdateCursorClip(SystemContext& systemContext) noexcept
+	{
+		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
+		const Display* display = displays && displays->GetDisplayCount() > 0 ? displays->GetDisplay(0) : nullptr;
+		const HWND window = display ? display->GetHWND() : nullptr;
+
+		POINT topLeft{ cursorBoundary.left, cursorBoundary.top };
+		POINT bottomRight{ cursorBoundary.right, cursorBoundary.bottom };
+
+		if (cursorBlockEnabled && window && GetForegroundWindow() == window && !IsIconic(window)
+			&& cursorBoundary.right > cursorBoundary.left && cursorBoundary.bottom > cursorBoundary.top
+			&& ClientToScreen(window, &topLeft) && ClientToScreen(window, &bottomRight))
+		{
+			const RECT rect{ topLeft.x, topLeft.y, bottomRight.x, bottomRight.y };
+			if (ClipCursor(&rect))
+			{
+				cursorClipped = true;
+				SetCursorVisible(false);
+				return;
+			}
+		}
+
+		if (cursorClipped)
+		{
+			ClipCursor(nullptr);
+			cursorClipped = false;
+		}
+
+		SetCursorVisible(true);
+	}
+
+	void InputSubsystem::SetCursorVisible(bool visible) noexcept
+	{
+		if (visible)
+		{
+			while (cursorHideCalls > 0)
+			{
+				ShowCursor(TRUE);
+				--cursorHideCalls;
+			}
+		}
+		else if (cursorHideCalls == 0)
+		{
+			i32 count = 0;
+			do
+			{
+				count = ShowCursor(FALSE);
+				++cursorHideCalls;
+			} while (count >= 0);
+		}
+	}
+
+	bool InputSubsystem::IsKeyPressed(KeyCode keyCode) const noexcept
+	{
+		const InputProvider* inputProvider = GetProvider();
+		return inputProvider && inputProvider->IsKeyPressed(keyCode);
+	}
+
+	bool InputSubsystem::IsKeyHeld(KeyCode keyCode) const noexcept
+	{
+		const InputProvider* inputProvider = GetProvider();
+		return inputProvider && inputProvider->IsKeyHeld(keyCode);
+	}
+
+	bool InputSubsystem::IsMouseButtonPressed(ButtonCode button) const noexcept
+	{
+		const InputProvider* inputProvider = GetProvider();
+		return inputProvider && inputProvider->IsMouseButtonPressed(button);
+	}
+
+	Vector2D<i32> InputSubsystem::GetMousePositionDelta() const noexcept
+	{
+		const InputProvider* inputProvider = GetProvider();
+		return inputProvider ? inputProvider->GetMousePositionDelta() : Vector2D<i32>{};
 	}
 }

@@ -49,18 +49,25 @@ namespace TUK
 		}
 	}
 
-	void Scene::Enter()
+	void Scene::Enter(SystemContext& systemContext)
 	{
 		if (isEntered)
 		{
 			return;
 		}
 
+		context = &systemContext;
 		RunPhase([this]()
 		{
 			isEntered = true;
-			OnEnter();
+			OnEnter(GetSystemContext());
 		});
+	}
+
+	SystemContext& Scene::GetSystemContext() const noexcept
+	{
+		ASSERT_FMT(context, "Scene has no system context.");
+		return *context;
 	}
 
 	void Scene::EarlyUpdate()
@@ -89,25 +96,25 @@ namespace TUK
 		UpdateObjects(&Scene::OnLateUpdate, &GameObject::LateUpdate);
 	}
 
-	void Scene::PreRender(GPUCommandBuffer& commandBuffer)
+	void Scene::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (isEntered)
 		{
-			RunPhase([this, &commandBuffer]()
+			RunPhase([this, &systemContext, &commandBuffer]()
 			{
-				RenderObjects(&GameObject::PreRender, commandBuffer);
+				RenderObjects(&GameObject::PreRender, systemContext, commandBuffer);
 			});
 		}
 	}
 
-	void Scene::Render(GPUCommandBuffer& commandBuffer)
+	void Scene::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!isEntered)
 		{
 			return;
 		}
 
-		RunPhase([this, &commandBuffer]()
+		RunPhase([this, &systemContext, &commandBuffer]()
 		{
 			for (const Camera* activeCamera : activeCameras)
 			{
@@ -194,21 +201,21 @@ namespace TUK
 				commandBuffer.ClearRenderTarget(color, clearRect);
 				commandBuffer.ClearDepthStencil(GPUTarget::DEPTH_CLEAR_VALUE, clearRect);
 
-				RenderObjects(&GameObject::Render, commandBuffer);
+				RenderObjects(&GameObject::Render, systemContext, commandBuffer);
 #ifdef _DEBUG
-				RenderObjects(&GameObject::DrawGizmos, commandBuffer);
+				RenderObjects(&GameObject::DrawGizmos, systemContext, commandBuffer);
 #endif
 			}
 		});
 	}
 
-	void Scene::PostRender(GPUCommandBuffer& commandBuffer)
+	void Scene::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (isEntered)
 		{
-			RunPhase([this, &commandBuffer]()
+			RunPhase([this, &systemContext, &commandBuffer]()
 			{
-				RenderObjects(&GameObject::PostRender, commandBuffer);
+				RenderObjects(&GameObject::PostRender, systemContext, commandBuffer);
 			});
 		}
 	}
@@ -220,7 +227,7 @@ namespace TUK
 			if (isEntered)
 			{
 				isEntered = false;
-				OnExit();
+				OnExit(GetSystemContext());
 			}
 		};
 
@@ -251,7 +258,7 @@ namespace TUK
 			{
 				return;
 			}
-			(this->*sceneCallback)();
+			(this->*sceneCallback)(GetSystemContext());
 			ForEachGameObject([gameObjectCallback](GameObject& gameObject)
 			{
 				(gameObject.*gameObjectCallback)();
@@ -259,13 +266,13 @@ namespace TUK
 		});
 	}
 
-	void Scene::RenderObjects(RenderCallback callback, GPUCommandBuffer& commandBuffer)
+	void Scene::RenderObjects(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
-		ForEachGameObject([callback, &commandBuffer](GameObject& gameObject)
+		ForEachGameObject([callback, &systemContext, &commandBuffer](GameObject& gameObject)
 		{
-			(gameObject.*callback)(commandBuffer);
+			(gameObject.*callback)(systemContext, commandBuffer);
 		});
 	}
 

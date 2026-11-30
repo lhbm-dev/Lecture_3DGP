@@ -20,13 +20,13 @@ namespace TUK
 	public:
 		RenderSubsystem() noexcept;
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnPreTick() override;
-		SystemStatus OnTick() override;
-		SystemStatus OnPostTick() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
-		[[nodiscard]] Delegate<GPUCommandBuffer&>& OnRender() noexcept;
+		[[nodiscard]] Delegate<SystemContext&, GPUCommandBuffer&>& OnRender() noexcept;
 
 		void OnDisplayCreate(const DisplayCreateEvent& event);
 		void OnDisplayClose(const DisplayCloseEvent& event);
@@ -42,7 +42,7 @@ namespace TUK
 		std::unordered_map<Display::ID, GPUSwapChain> swapChains;
 		std::optional<GPUFence> fence;
 
-		Delegate<GPUCommandBuffer&> onRender;
+		Delegate<SystemContext&, GPUCommandBuffer&> onRender;
 	};
 
 	inline RenderSubsystem::RenderSubsystem() noexcept
@@ -50,7 +50,7 @@ namespace TUK
 	{
 	}
 
-	inline Delegate<GPUCommandBuffer&>& RenderSubsystem::OnRender() noexcept
+	inline Delegate<SystemContext&, GPUCommandBuffer&>& RenderSubsystem::OnRender() noexcept
 	{
 		return onRender;
 	}

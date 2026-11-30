@@ -17,9 +17,9 @@ class BaseTransition : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnAwake() override;
-	void OnUpdate() override;
-	virtual void OnPlayingUpdate();
+	void OnAwake(TUK::SystemContext&) override;
+	void OnUpdate(TUK::SystemContext&) override;
+	virtual void OnPlayingUpdate(TUK::SystemContext& systemContext);
 
 	virtual void Reset() noexcept;
 

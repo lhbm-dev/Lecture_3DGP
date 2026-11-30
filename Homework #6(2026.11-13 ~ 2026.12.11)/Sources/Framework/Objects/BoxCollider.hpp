@@ -11,7 +11,7 @@ namespace TUK
 		using Collider::Intersects;
 
 #ifdef _DEBUG
-		void OnDrawGizmos(GPUCommandBuffer& commandBuffer) override;
+		void OnDrawGizmos(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 #endif
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;

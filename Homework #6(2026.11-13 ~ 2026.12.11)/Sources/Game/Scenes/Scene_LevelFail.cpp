@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/MyGame.hpp"
 #include "Scene_LevelFail.hpp"
 
 #include "Framework/Core.hpp"
@@ -7,13 +9,10 @@
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/SceneManager.hpp"
 
 using namespace TUK;
 
-void Scene_LevelFail::OnEnter()
+void Scene_LevelFail::OnEnter([[maybe_unused]] SystemContext& systemContext)
 {
 	{
 		GameObject* cameraGameObject = Instantiate();
@@ -24,7 +23,7 @@ void Scene_LevelFail::OnEnter()
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
 		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, 0.0f, -10.0f));
 
-		const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
+		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 		ASSERT_FMT(displays, "디스플레이 서브시스템을 가져오지 못했습니다.");
 
 		const Display* display = displays->GetDisplay(0);
@@ -48,9 +47,9 @@ void Scene_LevelFail::OnEnter()
 
 		TextView* titleText = titleGameObject->AddComponent<TextView>();
 		titleText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		titleText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		titleText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		titleText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		titleText->SetText("GAME OVER");
 		titleText->SetFontSize(60.0f);
 		titleText->SetColor(ColorRGBA<f32>::GetWhite());
@@ -67,9 +66,9 @@ void Scene_LevelFail::OnEnter()
 
 		TextView* returnText = returnGameObject->AddComponent<TextView>();
 		returnText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		returnText->SetTexture(Contents::LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		returnText->SetFont(Contents::LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		returnText->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		returnText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		returnText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		returnText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
 		returnText->SetText("RETURN TO TITLE");
 		returnText->SetFontSize(36.0f);
 		returnText->SetColor(ColorRGBA<f32>::GetWhite());
@@ -83,26 +82,26 @@ void Scene_LevelFail::OnEnter()
 		{
 			returnText->SetColor(ColorRGBA<f32>::GetWhite());
 		};
-		returnButton->OnClick() += []()
+		returnButton->OnClick() += [this]()
 		{
-			SceneManager::LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
 		};
 	}
 
-	if (InputAction* cancelAction = Input::GetAction("Cancel"))
+	if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 	{
-		returnListenerId = cancelAction->OnStarted().AddListener([](const InputActionContext&)
+		returnListenerId = cancelAction->OnStarted().AddListener([this](const InputActionContext&)
 		{
-			SceneManager::LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
 		});
 	}
 }
 
-void Scene_LevelFail::OnExit()
+void Scene_LevelFail::OnExit([[maybe_unused]] SystemContext& systemContext)
 {
 	if (returnListenerId != -1)
 	{
-		if (InputAction* cancelAction = Input::GetAction("Cancel"))
+		if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 		{
 			cancelAction->OnStarted().RemoveListener(returnListenerId);
 		}

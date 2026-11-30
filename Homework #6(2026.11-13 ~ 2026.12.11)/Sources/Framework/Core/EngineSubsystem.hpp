@@ -10,8 +10,8 @@ namespace TUK
 	public:
 		using Subsystem::Subsystem;
 
-		virtual SystemStatus OnPreTick() = 0;
-		virtual SystemStatus OnTick() = 0;
-		virtual SystemStatus OnPostTick() = 0;
+		virtual SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) = 0;
 	};
 }

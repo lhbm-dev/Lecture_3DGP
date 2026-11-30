@@ -33,11 +33,11 @@ namespace TUK
 
 		[[nodiscard]] u32 GetFrameCount() const noexcept;
 
-		SystemStatus OnStartup() noexcept override;
-		SystemStatus OnPreTick() noexcept override;
-		SystemStatus OnTick() noexcept override;
-		SystemStatus OnPostTick() noexcept override;
-		void OnShutdown() noexcept override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) noexcept override;
+		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
+		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
+		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) noexcept override;
 
 	private:
 		[[nodiscard]] bool ShouldFixedStep() noexcept;

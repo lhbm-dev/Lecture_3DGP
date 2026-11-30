@@ -1,4 +1,7 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "EnemyTankController.hpp"
 
 #include "ProjectileController.hpp"
@@ -7,15 +10,13 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void EnemyTankController::OnStart()
+void EnemyTankController::OnStart([[maybe_unused]] SystemContext& systemContext)
 {
-	projectileMesh = Contents::LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 
 	if (GameObject* owner = GetOwner())
 	{
@@ -34,7 +35,7 @@ void EnemyTankController::OnStart()
 	}
 }
 
-void EnemyTankController::OnUpdate()
+void EnemyTankController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	ASSERT_FMT(owner, "EnemyTankController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
@@ -48,7 +49,7 @@ void EnemyTankController::OnUpdate()
 
 	UpdateTarget();
 
-	const f32 deltaTime = Time::GetDeltaTime();
+	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 	const Vector3D<f32> position = transform->GetWorldPosition();
 	Vector3D<f32> direction = wanderDirection;
 	f32 movementDistance = moveSpeed * deltaTime;
@@ -93,7 +94,7 @@ void EnemyTankController::OnUpdate()
 	transform->SetWorldPosition(nextPosition);
 }
 
-void EnemyTankController::OnLateUpdate()
+void EnemyTankController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)
@@ -101,7 +102,7 @@ void EnemyTankController::OnLateUpdate()
 		return;
 	}
 
-	fireTimeRemaining = std::max(0.0f, fireTimeRemaining - Time::GetDeltaTime());
+	fireTimeRemaining = std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
 	const GameObject* attackTarget = GetTarget();
 	const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;

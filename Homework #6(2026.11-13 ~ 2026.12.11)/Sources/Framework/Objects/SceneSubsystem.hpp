@@ -25,16 +25,16 @@ namespace TUK
 		[[nodiscard]] Scene* GetCurrentScene() noexcept;
 		[[nodiscard]] const Scene* GetCurrentScene() const noexcept;
 
-		void PreRender(GPUCommandBuffer& commandBuffer);
-		void Render(GPUCommandBuffer& commandBuffer);
-		void PostRender(GPUCommandBuffer& commandBuffer);
+		void PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnEarlyUpdate() override;
-		SystemStatus OnFixedUpdate() override;
-		SystemStatus OnUpdate() override;
-		SystemStatus OnLateUpdate() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		void ExitCurrentScene();

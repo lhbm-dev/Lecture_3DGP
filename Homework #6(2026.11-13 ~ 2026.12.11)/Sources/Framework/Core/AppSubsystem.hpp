@@ -10,9 +10,9 @@ namespace TUK
 	public:
 		using Subsystem::Subsystem;
 
-		virtual SystemStatus OnEarlyUpdate() = 0;
-		virtual SystemStatus OnFixedUpdate() = 0;
-		virtual SystemStatus OnUpdate() = 0;
-		virtual SystemStatus OnLateUpdate() = 0;
+		virtual SystemStatus OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) = 0;
 	};
 }

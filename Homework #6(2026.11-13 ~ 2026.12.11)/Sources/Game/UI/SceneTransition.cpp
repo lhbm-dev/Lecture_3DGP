@@ -1,16 +1,18 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Content.hpp"
 #include "SceneTransition.hpp"
 
-#include "../Core/Contents.hpp"
 
 using namespace TUK;
 
-void SceneTransition::OnAwake()
+void SceneTransition::OnAwake([[maybe_unused]] SystemContext& systemContext)
 {
-	Transition::OnAwake();
+	Transition::OnAwake(systemContext);
 
-	scenes = App::GetInstance().GetSubsystem<SceneSubsystem>();
-	input = App::GetInstance().GetSubsystem<InputSubsystem>();
+	scenes = systemContext.GetAppSubsystem<SceneSubsystem>();
+	input = systemContext.GetAppSubsystem<InputSubsystem>();
 
 	if (scenes && exitSceneListenerId == 0)
 	{
@@ -22,11 +24,11 @@ void SceneTransition::OnAwake()
 
 	if (!material && !materialPath.empty())
 	{
-		material = Contents::LoadContent<MaterialContent>(materialPath);
+		material = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(materialPath);
 	}
 }
 
-void SceneTransition::OnPostRender(GPUCommandBuffer& commandBuffer)
+void SceneTransition::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 {
 	const f32 opacity = GetProgress();
 	if (opacity <= 0.0f)
@@ -36,7 +38,7 @@ void SceneTransition::OnPostRender(GPUCommandBuffer& commandBuffer)
 
 	if (!material && !materialPath.empty())
 	{
-		material = Contents::LoadContent<MaterialContent>(materialPath);
+		material = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(materialPath);
 	}
 
 	if (!material)
@@ -68,7 +70,7 @@ void SceneTransition::OnPostRender(GPUCommandBuffer& commandBuffer)
 	commandBuffer.Draw(FULLSCREEN_VERTEX_COUNT);
 }
 
-void SceneTransition::OnDestroy()
+void SceneTransition::OnDestroy([[maybe_unused]] SystemContext& systemContext)
 {
 	if (IsActive() && input)
 	{

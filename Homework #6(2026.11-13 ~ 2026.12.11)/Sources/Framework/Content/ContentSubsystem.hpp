@@ -28,12 +28,12 @@ namespace TUK
 		void OnSceneEntered(const Scene* scene);
 		void OnSceneExited(const Scene* scene);
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnEarlyUpdate() override;
-		SystemStatus OnFixedUpdate() override;
-		SystemStatus OnUpdate() override;
-		SystemStatus OnLateUpdate() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		template <std::derived_from<Content> TContent>

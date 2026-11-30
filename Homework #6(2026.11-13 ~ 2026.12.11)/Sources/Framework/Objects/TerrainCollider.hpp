@@ -13,8 +13,8 @@ namespace TUK
 		using Collider::Intersects;
 
 #ifdef _DEBUG
-		void OnAwake() override;
-		void OnDrawGizmos(GPUCommandBuffer& commandBuffer) override;
+		void OnAwake(SystemContext&) override;
+		void OnDrawGizmos(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 #endif
 
 		[[nodiscard]] const TerrainContent* GetTerrain() const noexcept;

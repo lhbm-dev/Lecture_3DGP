@@ -90,7 +90,7 @@ namespace TUK
 		return found->second;
 	}
 
-	void TextView::OnPostRender(GPUCommandBuffer& commandBuffer)
+	void TextView::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!texture || !font || !material || text.empty())
 		{

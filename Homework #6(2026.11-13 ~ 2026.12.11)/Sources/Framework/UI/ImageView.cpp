@@ -17,7 +17,7 @@
 
 namespace TUK
 {
-	void ImageView::OnPostRender(GPUCommandBuffer& commandBuffer)
+	void ImageView::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!texture || !material)
 		{

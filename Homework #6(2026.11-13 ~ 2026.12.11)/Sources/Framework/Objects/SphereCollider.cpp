@@ -4,7 +4,7 @@
 namespace TUK
 {
 #ifdef _DEBUG
-	void SphereCollider::OnDrawGizmos(GPUCommandBuffer& commandBuffer)
+	void SphereCollider::OnDrawGizmos([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!IsQueryEnabled())
 		{

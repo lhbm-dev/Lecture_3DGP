@@ -10,9 +10,9 @@ class PlayerTankController : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnStart() override;
-	void OnUpdate() override;
-	void OnLateUpdate() override;
+	void OnStart(TUK::SystemContext&) override;
+	void OnUpdate(TUK::SystemContext&) override;
+	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
 	void SetMoveSpeed(TUK::f32 value) noexcept;

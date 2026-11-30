@@ -1,4 +1,7 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "PlayerTankController.hpp"
 
 #include "ProjectileController.hpp"
@@ -7,16 +10,13 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void PlayerTankController::OnStart()
+void PlayerTankController::OnStart([[maybe_unused]] SystemContext& systemContext)
 {
-	projectileMesh = Contents::LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
 
 	if (GameObject* owner = GetOwner())
 	{
@@ -36,7 +36,7 @@ void PlayerTankController::OnStart()
 	}
 }
 
-void PlayerTankController::OnUpdate()
+void PlayerTankController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerTankController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
@@ -48,16 +48,16 @@ void PlayerTankController::OnUpdate()
 		return;
 	}
 
-	const InputAction* moveAction = Input::GetAction("Move");
+	const InputAction* moveAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Move");
 	const Vector2D<f32> axis = moveAction ? moveAction->GetValue() : Vector2D<f32>{};
-	const Vector2D<i32> mouseDelta = Input::GetMousePositionDelta();
-	const f32 deltaTime = Time::GetDeltaTime();
+	const Vector2D<i32> mouseDelta = systemContext.GetAppSubsystem<InputSubsystem>()->GetMousePositionDelta();
+	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 
 	yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetDown() * (axis.GetX() * rotationSpeed * deltaTime));
 	yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetUp() * (static_cast<f32>(mouseDelta.GetX()) * mouseSensitivity));
 	yawRotation.Normalize();
 
-	const f32 speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+	const f32 speedMultiplier = systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 	Vector3D<f32> movement = transform->GetWorldPosition();
 	movement += (transform->GetWorldRotation() * Vector3D<f32>::GetForward()) * (axis.GetY() * moveSpeed * speedMultiplier * deltaTime);
 
@@ -73,7 +73,7 @@ void PlayerTankController::OnUpdate()
 	transform->SetWorldRotation(alignedRotation);
 }
 
-void PlayerTankController::OnLateUpdate()
+void PlayerTankController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!transform)
@@ -81,7 +81,7 @@ void PlayerTankController::OnLateUpdate()
 		return;
 	}
 
-	if (Input::IsMouseButtonPressed(ButtonCode::LEFT))
+	if (systemContext.GetAppSubsystem<InputSubsystem>()->IsMouseButtonPressed(ButtonCode::LEFT))
 	{
 		Fire(transform->GetWorldRotation() * Vector3D<f32>::GetForward());
 	}

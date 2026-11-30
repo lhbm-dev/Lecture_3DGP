@@ -4,6 +4,8 @@
 
 namespace TUK
 {
+	class SystemContext;
+
 	class GameObject;
 	class GPUCommandBuffer;
 
@@ -19,24 +21,24 @@ namespace TUK
 		Component(Component&&) noexcept = default;
 		Component& operator=(Component&&) noexcept = default;
 
-		virtual void OnAwake();
-		virtual void OnStart();
+		virtual void OnAwake(SystemContext&);
+		virtual void OnStart(SystemContext&);
 
-		virtual void OnEnable();
-		virtual void OnDisable();
+		virtual void OnEnable(SystemContext&);
+		virtual void OnDisable(SystemContext&);
 
-		virtual void OnFixedUpdate();
-		virtual void OnUpdate();
-		virtual void OnLateUpdate();
+		virtual void OnFixedUpdate(SystemContext&);
+		virtual void OnUpdate(SystemContext&);
+		virtual void OnLateUpdate(SystemContext&);
 
-		virtual void OnPreRender(GPUCommandBuffer& commandBuffer);
-		virtual void OnRender(GPUCommandBuffer& commandBuffer);
-		virtual void OnPostRender(GPUCommandBuffer& commandBuffer);
+		virtual void OnPreRender(SystemContext&, GPUCommandBuffer& commandBuffer);
+		virtual void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer);
+		virtual void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer);
 #ifdef _DEBUG
-		virtual void OnDrawGizmos(GPUCommandBuffer& commandBuffer);
+		virtual void OnDrawGizmos(SystemContext&, GPUCommandBuffer& commandBuffer);
 #endif
 
-		virtual void OnDestroy();
+		virtual void OnDestroy(SystemContext&);
 
 		[[nodiscard]] const GameObject* GetOwner() const noexcept;
 		[[nodiscard]] GameObject* GetOwner() noexcept;
@@ -49,6 +51,9 @@ namespace TUK
 
 		[[nodiscard]] bool IsDestroyed() const noexcept;
 		void Destroy() noexcept;
+
+	protected:
+		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
 
 	private:
 		GameObject* owner = nullptr;
@@ -64,53 +69,53 @@ namespace TUK
 		ASSERT_FMT(owner, "컴포넌트 소유자가 nullptr입니다.");
 	}
 
-	inline void Component::OnAwake()
+	inline void Component::OnAwake(SystemContext&)
 	{
 	}
 
-	inline void Component::OnStart()
+	inline void Component::OnStart(SystemContext&)
 	{
 	}
 
-	inline void Component::OnEnable()
+	inline void Component::OnEnable(SystemContext&)
 	{
 	}
 
-	inline void Component::OnDisable()
+	inline void Component::OnDisable(SystemContext&)
 	{
 	}
 
-	inline void Component::OnFixedUpdate()
+	inline void Component::OnFixedUpdate(SystemContext&)
 	{
 	}
 
-	inline void Component::OnUpdate()
+	inline void Component::OnUpdate(SystemContext&)
 	{
 	}
 
-	inline void Component::OnLateUpdate()
+	inline void Component::OnLateUpdate(SystemContext&)
 	{
 	}
 
-	inline void Component::OnPreRender(GPUCommandBuffer&)
+	inline void Component::OnPreRender(SystemContext&, GPUCommandBuffer&)
 	{
 	}
 
-	inline void Component::OnRender(GPUCommandBuffer&)
+	inline void Component::OnRender(SystemContext&, GPUCommandBuffer&)
 	{
 	}
 
-	inline void Component::OnPostRender(GPUCommandBuffer&)
+	inline void Component::OnPostRender(SystemContext&, GPUCommandBuffer&)
 	{
 	}
 
 #ifdef _DEBUG
-	inline void Component::OnDrawGizmos(GPUCommandBuffer&)
+	inline void Component::OnDrawGizmos(SystemContext&, GPUCommandBuffer&)
 	{
 	}
 #endif
 
-	inline void Component::OnDestroy()
+	inline void Component::OnDestroy(SystemContext&)
 	{
 	}
 
@@ -149,11 +154,11 @@ namespace TUK
 		isEnabled = value;
 		if (isEnabled)
 		{
-			OnEnable();
+			OnEnable(GetSystemContext());
 		}
 		else
 		{
-			OnDisable();
+			OnDisable(GetSystemContext());
 		}
 	}
 

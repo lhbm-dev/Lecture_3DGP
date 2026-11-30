@@ -3,34 +3,26 @@
 
 using namespace TUK;
 
-namespace
+SceneTransition* SceneManager::GetTransition(Scene* scene)
 {
-	SceneSubsystem* sceneSubsystem = nullptr;
-	std::unordered_map<std::string, Scene*> scenesByName;
-
-	SceneTransition* sceneTransition = nullptr;
-	Delegate<Scene*>::ListenerId enterSceneListenerId = 0;
-
-	[[nodiscard]] SceneTransition* GetTransition(Scene* scene)
+	if (!scene)
 	{
-		if (sceneTransition && !sceneTransition->IsDestroyed())
-		{
-			return sceneTransition;
-		}
-
-		sceneTransition = nullptr;
-		if (!scene)
-		{
-			return nullptr;
-		}
-
-		GameObject* transitionObject = scene->Instantiate();
-		transitionObject->SetName("Scene Transition");
-		transitionObject->SetDontDestroyOnLoad(true);
-
-		sceneTransition = transitionObject->AddComponent<SceneTransition>();
-		return sceneTransition;
+		return nullptr;
 	}
+
+	if (GameObject* transitionObject = scene->FindGameObjectByName("Scene Transition"))
+	{
+		if (SceneTransition* transition = transitionObject->GetComponent<SceneTransition>())
+		{
+			return transition;
+		}
+	}
+
+	GameObject* transitionObject = scene->Instantiate();
+	transitionObject->SetName("Scene Transition");
+	transitionObject->SetDontDestroyOnLoad(true);
+
+	return transitionObject->AddComponent<SceneTransition>();
 }
 
 void SceneManager::Initialize(SceneSubsystem* subsystem) noexcept
@@ -44,7 +36,7 @@ void SceneManager::Initialize(SceneSubsystem* subsystem) noexcept
 	}
 	else
 	{
-		enterSceneListenerId = sceneSubsystem->OnEnterScene().AddListener([](Scene* enteredScene)
+		enterSceneListenerId = sceneSubsystem->OnEnterScene().AddListener([this](Scene* enteredScene)
 		{
 			[[maybe_unused]] SceneTransition* created = GetTransition(enteredScene);
 		});
@@ -59,7 +51,6 @@ void SceneManager::Release() noexcept
 		enterSceneListenerId = 0;
 	}
 
-	sceneTransition = nullptr;
 	scenesByName.clear();
 	sceneSubsystem = nullptr;
 }
@@ -86,10 +77,6 @@ Scene* SceneManager::FindSceneByName(std::string_view name) noexcept
 	return result != scenesByName.end() ? result->second : nullptr;
 }
 
-Scene* SceneManager::GetCurrentScene() noexcept
-{
-	return sceneSubsystem ? sceneSubsystem->GetCurrentScene() : nullptr;
-}
 
 bool SceneManager::LoadScene(Scene* targetScene, f32 duration)
 {
@@ -117,9 +104,4 @@ bool SceneManager::LoadScene(std::string_view name, f32 duration)
 	}
 
 	return LoadScene(targetScene, duration);
-}
-
-bool SceneManager::IsTransitioning() noexcept
-{
-	return sceneTransition && sceneTransition->IsActive();
 }

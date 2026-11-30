@@ -1,13 +1,15 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "TitleAnimationSequence.hpp"
 
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void TitleAnimationSequence::OnLateUpdate()
+void TitleAnimationSequence::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
-	const f32 deltaTime = Time::GetUnscaledDeltaTime();
+	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetUnscaledDeltaTime();
 	constexpr f32 TWO_PI = 2.0f * std::numbers::pi_v<f32>;
 
 	if (nightSkybox && !nightSkybox->IsDestroyed())

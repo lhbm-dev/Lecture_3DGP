@@ -19,16 +19,16 @@ namespace TUK
 		System(System&&) = delete;
 		System& operator=(System&&) = delete;
 
-		virtual SystemStatus Startup();
-		virtual SystemStatus Routine();
-		virtual void Shutdown();
+		virtual SystemStatus Startup(SystemContext& systemContext);
+		virtual SystemStatus Routine(SystemContext& systemContext);
+		virtual void Shutdown(SystemContext& systemContext);
 
 	protected:
 		template <std::derived_from<TSubsystem> TResult>
 		TResult* AddSubsystem();
 
 		template <std::derived_from<TSubsystem> TResult>
-		void RemoveSubsystem();
+		void RemoveSubsystem(SystemContext& systemContext);
 
 		template <std::derived_from<TSubsystem> TResult>
 		[[nodiscard]] TResult* GetSubsystem() noexcept;
@@ -59,13 +59,13 @@ namespace TUK
 	};
 
 	template <std::derived_from<Subsystem> TSubsystem>
-	SystemStatus System<TSubsystem>::Startup()
+	SystemStatus System<TSubsystem>::Startup(SystemContext& systemContext)
 	{
 		std::ranges::sort(subsystems, std::ranges::less{}, &Subsystem::GetPriority);
 
 		for (const std::unique_ptr<TSubsystem>& subsystem : subsystems)
 		{
-			if (subsystem->OnStartup() == SystemStatus::FAILURE)
+			if (subsystem->OnStartup(systemContext) == SystemStatus::FAILURE)
 			{
 				return SystemStatus::FAILURE;
 			}
@@ -75,13 +75,13 @@ namespace TUK
 	}
 
 	template <std::derived_from<Subsystem> TSubsystem>
-	SystemStatus System<TSubsystem>::Routine()
+	SystemStatus System<TSubsystem>::Routine(SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
 	template <std::derived_from<Subsystem> TSubsystem>
-	void System<TSubsystem>::Shutdown()
+	void System<TSubsystem>::Shutdown(SystemContext& systemContext)
 	{
 		for (const std::unique_ptr<TSubsystem>& subsystem : subsystems | std::views::reverse)
 		{
@@ -91,7 +91,7 @@ namespace TUK
 			{
 				result->second.Broadcast(pointer);
 			}
-			pointer->OnShutdown();
+			pointer->OnShutdown(systemContext);
 		}
 
 		for (auto& [type, delegate] : onSubsystemAdded)
@@ -133,7 +133,7 @@ namespace TUK
 
 	template <std::derived_from<Subsystem> TSubsystem>
 	template <std::derived_from<TSubsystem> TResult>
-	void System<TSubsystem>::RemoveSubsystem()
+	void System<TSubsystem>::RemoveSubsystem(SystemContext& systemContext)
 	{
 		const std::type_index type(typeid(TResult));
 		const auto result = subsystemsByType.find(type);
@@ -147,7 +147,7 @@ namespace TUK
 		{
 			found->second.Broadcast(pointer);
 		}
-		pointer->OnShutdown();
+		pointer->OnShutdown(systemContext);
 
 		subsystemsByType.erase(result);
 		std::erase_if(subsystems, [pointer](const std::unique_ptr<TSubsystem>& subsystem)

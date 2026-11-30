@@ -13,30 +13,27 @@
 #include "../Scenes/Scene_LevelTank.hpp"
 #include "../Scenes/Scene_Title.hpp"
 
-#include "Contents.hpp"
-#include "Input.hpp"
 #include "SceneManager.hpp"
-#include "Time.hpp"
 
 using namespace TUK;
 
-SystemStatus MyGame::Startup()
+SystemStatus MyGame::Startup(SystemContext& systemContext)
 {
-	eventSubsystem = Engine::GetInstance().GetSubsystem<EventSubsystem>();
+	eventSubsystem = systemContext.GetEngineSubsystem<EventSubsystem>();
 	if (!eventSubsystem)
 	{
 		LOG_ERROR("이벤트 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
 	}
 
-	displaySubsystem = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
+	displaySubsystem = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 	if (!displaySubsystem)
 	{
 		LOG_ERROR("디스플레이 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
 	}
 
-	renderSubsystem = Engine::GetInstance().GetSubsystem<RenderSubsystem>();
+	renderSubsystem = systemContext.GetEngineSubsystem<RenderSubsystem>();
 	if (!renderSubsystem)
 	{
 		LOG_ERROR("렌더 서브시스템을 가져오지 못했습니다.");
@@ -48,7 +45,6 @@ SystemStatus MyGame::Startup()
 	OnSubsystemAdded<SceneSubsystem>(this, &MyGame::OnSceneSubsystemAdded);
 	OnSubsystemRemoved<SceneSubsystem>(this, &MyGame::OnSceneSubsystemRemoved);
 	OnSubsystemAdded<ContentSubsystem>(this, &MyGame::OnContentSubsystemAdded);
-	OnSubsystemRemoved<ContentSubsystem>(this, &MyGame::OnContentSubsystemRemoved);
 
 	inputSubsystem = AddSubsystem<InputSubsystem>();
 	if (!inputSubsystem)
@@ -82,7 +78,7 @@ SystemStatus MyGame::Startup()
 	options.styleEx = WS_EX_APPWINDOW;
 	options.show = SW_SHOW;
 
-	auto result = displaySubsystem->CreateDisplay(options);
+	auto result = displaySubsystem->CreateDisplay(systemContext, options);
 	if (!result)
 	{
 		LOG_ERROR("디스플레이 생성에 실패했습니다: {}", result.error());
@@ -91,27 +87,27 @@ SystemStatus MyGame::Startup()
 
 	result.value()->SetClientSize(options.size);
 
-	return App::Startup();
+	return App::Startup(systemContext);
 }
 
-SystemStatus MyGame::Routine()
+SystemStatus MyGame::Routine(SystemContext& systemContext)
 {
-	return App::Routine();
+	return App::Routine(systemContext);
 }
 
-void MyGame::Shutdown()
+void MyGame::Shutdown(SystemContext& systemContext)
 {
-	App::Shutdown();
+	App::Shutdown(systemContext);
 }
 
 void MyGame::OnInputSubsystemAdded(InputSubsystem* subsystem)
 {
 	ASSERT_FMT(eventSubsystem, "이벤트 서브시스템이 nullptr입니다.");
 
-	eventSubsystem->Subscribe<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
-	eventSubsystem->Subscribe<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
-	eventSubsystem->Subscribe<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
-	eventSubsystem->Subscribe<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
+	inputActivationListenerId = eventSubsystem->Subscribe<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
+	inputDisplayCreateListenerId = eventSubsystem->Subscribe<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
+	inputDisplayCloseListenerId = eventSubsystem->Subscribe<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
+	inputDisplayFocusListenerId = eventSubsystem->Subscribe<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
 
 	if (InputAction* moveAction = subsystem->AddAction("Move"))
 	{
@@ -124,34 +120,47 @@ void MyGame::OnInputSubsystemAdded(InputSubsystem* subsystem)
 		cancelAction->AddButtonBinding(KeyCode::ESCAPE);
 	}
 
-	Input::Initialize(subsystem);
 }
 
 void MyGame::OnInputSubsystemRemoved([[maybe_unused]] InputSubsystem* subsystem)
 {
-	Input::Release();
+	if (eventSubsystem)
+	{
+		eventSubsystem->Unsubscribe<InputActivationEvent>(inputActivationListenerId);
+		eventSubsystem->Unsubscribe<DisplayCreateEvent>(inputDisplayCreateListenerId);
+		eventSubsystem->Unsubscribe<DisplayCloseEvent>(inputDisplayCloseListenerId);
+		eventSubsystem->Unsubscribe<DisplayFocusEvent>(inputDisplayFocusListenerId);
+	}
 }
 
 void MyGame::OnSceneSubsystemAdded(SceneSubsystem* subsystem)
 {
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	renderSubsystem->OnRender() += std::bind_front(&SceneSubsystem::PreRender, subsystem);
-	renderSubsystem->OnRender() += std::bind_front(&SceneSubsystem::Render, subsystem);
-	renderSubsystem->OnRender() += std::bind_front(&SceneSubsystem::PostRender, subsystem);
+	renderSceneListenerId = renderSubsystem->OnRender().AddListener([subsystem](SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	{
+		subsystem->PreRender(systemContext, commandBuffer);
+		subsystem->Render(systemContext, commandBuffer);
+		subsystem->PostRender(systemContext, commandBuffer);
+	});
 
-	SceneManager::Initialize(subsystem);
+	sceneManager.Initialize(subsystem);
 
-	SceneManager::AddScene("Title", std::make_unique<Scene_Title>());
-	SceneManager::AddScene("Stage Jet", std::make_unique<Scene_LevelJet>());
-	SceneManager::AddScene("Stage Tank", std::make_unique<Scene_LevelTank>());
-	SceneManager::AddScene("Game Over", std::make_unique<Scene_LevelFail>());
-	SceneManager::AddScene("Game Clear", std::make_unique<Scene_LevelClear>());
+	sceneManager.AddScene("Title", std::make_unique<Scene_Title>());
+	sceneManager.AddScene("Stage Jet", std::make_unique<Scene_LevelJet>());
+	sceneManager.AddScene("Stage Tank", std::make_unique<Scene_LevelTank>());
+	sceneManager.AddScene("Game Over", std::make_unique<Scene_LevelFail>());
+	sceneManager.AddScene("Game Clear", std::make_unique<Scene_LevelClear>());
 }
 
 void MyGame::OnSceneSubsystemRemoved([[maybe_unused]] SceneSubsystem* subsystem)
 {
-	SceneManager::Release();
+	if (renderSubsystem && renderSceneListenerId != 0)
+	{
+		renderSubsystem->OnRender().RemoveListener(renderSceneListenerId);
+		renderSceneListenerId = 0;
+	}
+	sceneManager.Release();
 }
 
 void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
@@ -173,10 +182,4 @@ void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
 	subsystem->AddImporter<AnimationContentImporter>();
 	subsystem->AddImporter<TerrainContentImporter>(device);
 
-	Contents::Initialize(subsystem);
-}
-
-void MyGame::OnContentSubsystemRemoved([[maybe_unused]] ContentSubsystem* subsystem)
-{
-	Contents::Release();
 }

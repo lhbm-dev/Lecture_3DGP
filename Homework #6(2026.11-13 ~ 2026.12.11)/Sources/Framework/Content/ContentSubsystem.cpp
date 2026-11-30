@@ -41,32 +41,32 @@ namespace TUK
 		UnloadAllContent();
 	}
 
-	SystemStatus ContentSubsystem::OnStartup()
+	SystemStatus ContentSubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus ContentSubsystem::OnEarlyUpdate()
+	SystemStatus ContentSubsystem::OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus ContentSubsystem::OnFixedUpdate()
+	SystemStatus ContentSubsystem::OnFixedUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus ContentSubsystem::OnUpdate()
+	SystemStatus ContentSubsystem::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus ContentSubsystem::OnLateUpdate()
+	SystemStatus ContentSubsystem::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	void ContentSubsystem::OnShutdown()
+	void ContentSubsystem::OnShutdown([[maybe_unused]] SystemContext& systemContext)
 	{
 		UnloadAllContent();
 		contentImportersByType.clear();

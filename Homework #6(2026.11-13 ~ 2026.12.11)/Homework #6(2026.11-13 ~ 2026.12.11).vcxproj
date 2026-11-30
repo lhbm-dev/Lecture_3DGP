@@ -223,6 +223,7 @@
     <ClInclude Include="Sources\Framework\Core\Engine.hpp" />
     <ClInclude Include="Sources\Framework\Core\EngineSubsystem.hpp" />
     <ClInclude Include="Sources\Framework\Core\Subsystem.hpp" />
+    <ClInclude Include="Sources\Framework\Core\SystemContext.hpp" />
     <ClInclude Include="Sources\Framework\Core\System.hpp" />
     <ClInclude Include="Sources\Framework\Core\SystemStatus.hpp" />
     <ClInclude Include="Sources\Framework\Graphics.hpp" />
@@ -286,12 +287,9 @@
     <ClInclude Include="Sources\Game\Components\ProjectileController.hpp" />
     <ClInclude Include="Sources\Game\Components\TerrainAlignment.hpp" />
     <ClInclude Include="Sources\Game\Components\TitleAnimationSequence.hpp" />
-    <ClInclude Include="Sources\Game\Core\Contents.hpp" />
-    <ClInclude Include="Sources\Game\Core\Input.hpp" />
     <ClInclude Include="Sources\Game\Core\MyEngine.hpp" />
     <ClInclude Include="Sources\Game\Core\MyGame.hpp" />
     <ClInclude Include="Sources\Game\Core\SceneManager.hpp" />
-    <ClInclude Include="Sources\Game\Core\Time.hpp" />
     <ClInclude Include="Sources\Game\Scenes\Scene_LevelClear.hpp" />
     <ClInclude Include="Sources\Game\Scenes\Scene_LevelFail.hpp" />
     <ClInclude Include="Sources\Game\Scenes\Scene_LevelJet.hpp" />
@@ -380,12 +378,9 @@
     <ClCompile Include="Sources\Game\Components\PlayerTankController.cpp" />
     <ClCompile Include="Sources\Game\Components\ProjectileController.cpp" />
     <ClCompile Include="Sources\Game\Components\TitleAnimationSequence.cpp" />
-    <ClCompile Include="Sources\Game\Core\Contents.cpp" />
-    <ClCompile Include="Sources\Game\Core\Input.cpp" />
     <ClCompile Include="Sources\Game\Core\MyEngine.cpp" />
     <ClCompile Include="Sources\Game\Core\MyGame.cpp" />
     <ClCompile Include="Sources\Game\Core\SceneManager.cpp" />
-    <ClCompile Include="Sources\Game\Core\Time.cpp" />
     <ClCompile Include="Sources\Game\Main.cpp" />
     <ClCompile Include="Sources\Game\Scenes\Scene_LevelClear.cpp" />
     <ClCompile Include="Sources\Game\Scenes\Scene_LevelFail.cpp" />

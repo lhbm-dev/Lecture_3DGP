@@ -210,6 +210,9 @@
     <ClInclude Include="Sources\Framework\Core\Subsystem.hpp">
       <Filter>Sources\Framework\Core</Filter>
     </ClInclude>
+    <ClInclude Include="Sources\Framework\Core\SystemContext.hpp">
+      <Filter>Sources\Framework\Core</Filter>
+    </ClInclude>
     <ClInclude Include="Sources\Framework\Core\System.hpp">
       <Filter>Sources\Framework\Core</Filter>
     </ClInclude>
@@ -492,12 +495,6 @@
     <ClInclude Include="Sources\Game\Components\TitleAnimationSequence.hpp">
       <Filter>Sources\Game\Components</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Core\Contents.hpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Sources\Game\Core\Input.hpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClInclude>
     <ClInclude Include="Sources\Game\Core\MyEngine.hpp">
       <Filter>Sources\Game\Core</Filter>
     </ClInclude>
@@ -505,9 +502,6 @@
       <Filter>Sources\Game\Core</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Game\Core\SceneManager.hpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Sources\Game\Core\Time.hpp">
       <Filter>Sources\Game\Core</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Game\Scenes\Scene_LevelClear.hpp">
@@ -737,12 +731,6 @@
     <ClCompile Include="Sources\Game\Components\TitleAnimationSequence.cpp">
       <Filter>Sources\Game\Components</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Core\Contents.cpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Sources\Game\Core\Input.cpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClCompile>
     <ClCompile Include="Sources\Game\Core\MyEngine.cpp">
       <Filter>Sources\Game\Core</Filter>
     </ClCompile>
@@ -750,9 +738,6 @@
       <Filter>Sources\Game\Core</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\Core\SceneManager.cpp">
-      <Filter>Sources\Game\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Sources\Game\Core\Time.cpp">
       <Filter>Sources\Game\Core</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\Main.cpp">

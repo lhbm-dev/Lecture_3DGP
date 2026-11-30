@@ -12,6 +12,18 @@ namespace TUK
 		DestroyAllComponents();
 	}
 
+	SystemContext& GameObject::GetSystemContext() const noexcept
+	{
+		ASSERT_FMT(scene, "GameObject has no scene.");
+		return scene->GetSystemContext();
+	}
+
+	SystemContext& Component::GetSystemContext() const noexcept
+	{
+		ASSERT_FMT(owner, "Component has no owner.");
+		return owner->GetSystemContext();
+	}
+
 	void GameObject::FixedUpdate()
 	{
 		UpdateComponents(&Component::OnFixedUpdate);
@@ -27,25 +39,25 @@ namespace TUK
 		UpdateComponents(&Component::OnLateUpdate);
 	}
 
-	void GameObject::PreRender(GPUCommandBuffer& commandBuffer)
+	void GameObject::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
-		RenderComponents(&Component::OnPreRender, commandBuffer);
+		RenderComponents(&Component::OnPreRender, systemContext, commandBuffer);
 	}
 
-	void GameObject::Render(GPUCommandBuffer& commandBuffer)
+	void GameObject::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
-		RenderComponents(&Component::OnRender, commandBuffer);
+		RenderComponents(&Component::OnRender, systemContext, commandBuffer);
 	}
 
-	void GameObject::PostRender(GPUCommandBuffer& commandBuffer)
+	void GameObject::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
-		RenderComponents(&Component::OnPostRender, commandBuffer);
+		RenderComponents(&Component::OnPostRender, systemContext, commandBuffer);
 	}
 
 #ifdef _DEBUG
-	void GameObject::DrawGizmos(GPUCommandBuffer& commandBuffer)
+	void GameObject::DrawGizmos(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
-		RenderComponents(&Component::OnDrawGizmos, commandBuffer);
+		RenderComponents(&Component::OnDrawGizmos, systemContext, commandBuffer);
 	}
 #endif
 
@@ -72,7 +84,7 @@ namespace TUK
 			if (!component->IsStarted())
 			{
 				component->SetStarted(true);
-				component->OnStart();
+				component->OnStart(GetSystemContext());
 				if (!scene->IsEntered() || !isEnabled || isDestroyed ||
 					!component->IsEnabled() || component->IsDestroyed())
 				{
@@ -80,11 +92,11 @@ namespace TUK
 				}
 			}
 
-			(component->*callback)();
+			(component->*callback)(GetSystemContext());
 		}
 	}
 
-	void GameObject::RenderComponents(RenderCallback callback, GPUCommandBuffer& commandBuffer)
+	void GameObject::RenderComponents(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
@@ -94,7 +106,7 @@ namespace TUK
 			Component* component = components[index].get();
 			if (component->IsStarted() && component->IsEnabled() && !component->IsDestroyed())
 			{
-				(component->*callback)(commandBuffer);
+				(component->*callback)(systemContext, commandBuffer);
 			}
 		}
 	}
@@ -146,9 +158,9 @@ namespace TUK
 		{
 			if (component->IsEnabled())
 			{
-				component->OnDisable();
+				component->OnDisable(GetSystemContext());
 			}
-			component->OnDestroy();
+			component->OnDestroy(GetSystemContext());
 		}
 	}
 
@@ -169,9 +181,9 @@ namespace TUK
 			component->Destroy();
 			if (wasEnabled)
 			{
-				component->OnDisable();
+				component->OnDisable(GetSystemContext());
 			}
-			component->OnDestroy();
+			component->OnDestroy(GetSystemContext());
 		}
 	}
 }

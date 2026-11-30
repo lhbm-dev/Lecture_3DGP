@@ -5,6 +5,8 @@
 
 namespace TUK
 {
+	class SystemContext;
+
 	class Subsystem
 	{
 	public:
@@ -17,8 +19,8 @@ namespace TUK
 		Subsystem(Subsystem&&) = delete;
 		Subsystem& operator=(Subsystem&&) = delete;
 
-		virtual SystemStatus OnStartup() = 0;
-		virtual void OnShutdown() = 0;
+		virtual SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual void OnShutdown([[maybe_unused]] SystemContext& systemContext) = 0;
 
 		[[nodiscard]] u8 GetPriority() const noexcept;
 

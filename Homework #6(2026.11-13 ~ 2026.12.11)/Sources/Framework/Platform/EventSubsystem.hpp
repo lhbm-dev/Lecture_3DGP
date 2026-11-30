@@ -12,11 +12,11 @@ namespace TUK
 	public:
 		explicit EventSubsystem() noexcept;
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnPreTick() override;
-		SystemStatus OnTick() override;
-		SystemStatus OnPostTick() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		template <std::derived_from<Event> TEvent>
 		void PushEvent(const TEvent& event);

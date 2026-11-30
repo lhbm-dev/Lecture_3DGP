@@ -1,23 +1,23 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "PlayerCameraController.hpp"
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Math.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void PlayerCameraController::OnStart()
+void PlayerCameraController::OnStart([[maybe_unused]] SystemContext& systemContext)
 {
-	crosshairTexture = Contents::LoadContent<TextureContent>("Content/Textures/Crosshairs/Outline/crosshair-010.dds");
-	crosshairMaterial = Contents::LoadContent<MaterialContent>("Content/Materials/ImageUI.tukmat");
+	crosshairTexture = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Textures/Crosshairs/Outline/crosshair-010.dds");
+	crosshairMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/ImageUI.tukmat");
 }
 
-void PlayerCameraController::OnLateUpdate()
+void PlayerCameraController::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	if (!target || target->IsDestroyed() || target->GetOwner()->IsDestroyed())
 	{
@@ -30,7 +30,7 @@ void PlayerCameraController::OnLateUpdate()
 		return;
 	}
 
-	if (Input::IsKeyPressed(KeyCode::ENTER))
+	if (systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyPressed(KeyCode::ENTER))
 	{
 		isFirstPerson = !isFirstPerson;
 	}
@@ -56,7 +56,7 @@ void PlayerCameraController::OnLateUpdate()
 		return;
 	}
 
-	const f32 deltaTime = Time::GetDeltaTime();
+	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 	const f32 t = Mathf::Clamp(smoothSpeed * deltaTime, 0.0f, 1.0f);
 
 	const Vector3D<f32> currentPosition = cameraTransform->GetWorldPosition();
@@ -74,7 +74,7 @@ void PlayerCameraController::OnLateUpdate()
 	cameraTransform->SetWorldRotation(newRotation);
 }
 
-void PlayerCameraController::OnPostRender(GPUCommandBuffer& commandBuffer)
+void PlayerCameraController::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 {
 	if (!isFirstPerson || !target || !crosshairTexture || !crosshairMaterial)
 	{

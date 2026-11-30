@@ -12,15 +12,15 @@ namespace TUK
 	class Engine : public System<EngineSubsystem>
 	{
 	public:
-		SystemStatus Startup() override;
-		SystemStatus Routine() override;
-		void Shutdown() override;
+		SystemStatus Startup(SystemContext& systemContext) override;
+		SystemStatus Routine(SystemContext& systemContext) override;
+		void Shutdown(SystemContext& systemContext) override;
 
 		template <std::derived_from<EngineSubsystem> TSubsystem>
 		TSubsystem* AddSubsystem();
 
 		template <std::derived_from<EngineSubsystem> TSubsystem>
-		void RemoveSubsystem();
+		void RemoveSubsystem(SystemContext& systemContext);
 
 		template <std::derived_from<EngineSubsystem> TSubsystem>
 		[[nodiscard]] TSubsystem* GetSubsystem() noexcept;
@@ -42,14 +42,12 @@ namespace TUK
 
 		[[nodiscard]] i32 Run(App* target);
 
-		[[nodiscard]] static Engine& GetInstance() noexcept;
 
 	private:
-		SystemStatus PreTick();
-		SystemStatus Tick();
-		SystemStatus PostTick();
+		SystemStatus PreTick(SystemContext& systemContext);
+		SystemStatus Tick(SystemContext& systemContext);
+		SystemStatus PostTick(SystemContext& systemContext);
 
-		inline static Engine* instance = nullptr;
 
 		App* app;
 	};
@@ -61,9 +59,9 @@ namespace TUK
 	}
 
 	template <std::derived_from<EngineSubsystem> TSubsystem>
-	void Engine::RemoveSubsystem()
+	void Engine::RemoveSubsystem(SystemContext& systemContext)
 	{
-		System::RemoveSubsystem<TSubsystem>();
+		System::RemoveSubsystem<TSubsystem>(systemContext);
 	}
 
 	template <std::derived_from<EngineSubsystem> TSubsystem>
@@ -102,10 +100,4 @@ namespace TUK
 		return System::OnSubsystemRemoved<TSubsystem>(object, method);
 	}
 
-	inline Engine& Engine::GetInstance() noexcept
-	{
-		ASSERT_FMT(instance, "Engine 인스턴스가 초기화되지 않았습니다.");
-
-		return *instance;
-	}
 }

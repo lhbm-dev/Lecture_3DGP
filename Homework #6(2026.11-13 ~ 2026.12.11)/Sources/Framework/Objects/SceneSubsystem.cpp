@@ -50,31 +50,31 @@ namespace TUK
 		nextScene = nullptr;
 	}
 
-	void SceneSubsystem::PreRender(GPUCommandBuffer& commandBuffer)
+	void SceneSubsystem::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (currentScene)
 		{
-			currentScene->PreRender(commandBuffer);
+			currentScene->PreRender(systemContext, commandBuffer);
 		}
 	}
 
-	void SceneSubsystem::Render(GPUCommandBuffer& commandBuffer)
+	void SceneSubsystem::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (currentScene)
 		{
-			currentScene->Render(commandBuffer);
+			currentScene->Render(systemContext, commandBuffer);
 		}
 	}
 
-	void SceneSubsystem::PostRender(GPUCommandBuffer& commandBuffer)
+	void SceneSubsystem::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (currentScene)
 		{
-			currentScene->PostRender(commandBuffer);
+			currentScene->PostRender(systemContext, commandBuffer);
 		}
 	}
 
-	SystemStatus SceneSubsystem::OnStartup()
+	SystemStatus SceneSubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (scenes.empty())
 		{
@@ -85,7 +85,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus SceneSubsystem::OnEarlyUpdate()
+	SystemStatus SceneSubsystem::OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		std::vector<std::unique_ptr<GameObject>> persistentObjects;
 		if (nextScene)
@@ -109,7 +109,7 @@ namespace TUK
 		if (!currentScene->IsEntered())
 		{
 			Scene* enteringScene = currentScene;
-			enteringScene->Enter();
+			enteringScene->Enter(systemContext);
 			if (currentScene == enteringScene && !persistentObjects.empty())
 			{
 				enteringScene->AdoptObjects(std::move(persistentObjects));
@@ -134,7 +134,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus SceneSubsystem::OnFixedUpdate()
+	SystemStatus SceneSubsystem::OnFixedUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (currentScene)
 		{
@@ -145,7 +145,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus SceneSubsystem::OnUpdate()
+	SystemStatus SceneSubsystem::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (currentScene)
 		{
@@ -156,7 +156,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus SceneSubsystem::OnLateUpdate()
+	SystemStatus SceneSubsystem::OnLateUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (currentScene)
 		{
@@ -167,7 +167,7 @@ namespace TUK
 		return currentScene || nextScene ? SystemStatus::CONTINUE : SystemStatus::SUCCESS;
 	}
 
-	void SceneSubsystem::OnShutdown()
+	void SceneSubsystem::OnShutdown([[maybe_unused]] SystemContext& systemContext)
 	{
 		ExitScene();
 		onEnterScene.Clear();

@@ -15,13 +15,13 @@ namespace TUK
 	public:
 		DisplaySubsystem() noexcept;
 
-		SystemStatus OnStartup() override;
-		SystemStatus OnPreTick() override;
-		SystemStatus OnTick() override;
-		SystemStatus OnPostTick() override;
-		void OnShutdown() override;
+		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
+		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
-		[[nodiscard]] std::expected<Display*, std::string> CreateDisplay(const DisplayOptions& options) noexcept;
+		[[nodiscard]] std::expected<Display*, std::string> CreateDisplay(SystemContext& systemContext, const DisplayOptions& options) noexcept;
 		void DestroyDisplay(Display* display) noexcept;
 
 		[[nodiscard]] auto GetDisplays() noexcept;

@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/SystemContext.hpp"
 #include "Collider.hpp"
 
 #ifdef _DEBUG
@@ -19,14 +21,14 @@
 namespace TUK
 {
 #ifdef _DEBUG
-	void Collider::OnAwake()
+	void Collider::OnAwake([[maybe_unused]] SystemContext& systemContext)
 	{
 		LoadDebugMaterial("Content/Materials/DebugCollider.tukmat");
 	}
 
 	void Collider::LoadDebugMaterial(const std::filesystem::path& path)
 	{
-		if (ContentSubsystem* content = App::GetInstance().GetSubsystem<ContentSubsystem>())
+		if (ContentSubsystem* content = systemContext.GetAppSubsystem<ContentSubsystem>())
 		{
 			debugMaterial = content->LoadContent<MaterialContent>(path);
 		}

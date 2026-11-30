@@ -12,9 +12,9 @@ public:
 	[[nodiscard]] TUK::usize GetEnemyCount() const noexcept;
 
 protected:
-	void OnEnter() override;
-	void OnLateUpdate() override;
-	void OnExit() override;
+	void OnEnter(TUK::SystemContext&) override;
+	void OnLateUpdate(TUK::SystemContext&) override;
+	void OnExit(TUK::SystemContext&) override;
 
 private:
 	TUK::usize enemyCount = 0;

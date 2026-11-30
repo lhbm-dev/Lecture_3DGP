@@ -7,7 +7,7 @@ class Transition : public BaseTransition
 public:
 	using BaseTransition::BaseTransition;
 
-	void OnPlayingUpdate() override;
+	void OnPlayingUpdate(TUK::SystemContext& systemContext) override;
 	void Reset() noexcept override;
 
 	void Open() override;

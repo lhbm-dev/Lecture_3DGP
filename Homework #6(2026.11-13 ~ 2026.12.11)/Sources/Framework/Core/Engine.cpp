@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "SystemContext.hpp"
 #include "Engine.hpp"
 
 #include "App.hpp"
@@ -10,27 +12,31 @@ namespace TUK
 		ASSERT_FMT(target, "실행할 App이 nullptr입니다.");
 
 		app = target;
+		SystemContext systemContext(*this, *app);
 
-		if (const SystemStatus status = Startup(); status != SystemStatus::CONTINUE)
+		if (const SystemStatus status = Startup(systemContext); status != SystemStatus::CONTINUE)
 		{
-			Shutdown();
+			Shutdown(systemContext);
+			app = nullptr;
 			return std::to_underlying(status);
 		}
 
-		if (const SystemStatus status = app->Startup(); status != SystemStatus::CONTINUE)
+		if (const SystemStatus status = app->Startup(systemContext); status != SystemStatus::CONTINUE)
 		{
-			app->Shutdown();
-			Shutdown();
+			app->Shutdown(systemContext);
+			Shutdown(systemContext);
+			app = nullptr;
 			return std::to_underlying(status);
 		}
 
 		while (true)
 		{
-			if (SystemStatus status = Routine(); status != SystemStatus::CONTINUE)
+			if (SystemStatus status = Routine(systemContext); status != SystemStatus::CONTINUE)
 			{
-				app->Shutdown();
-				Shutdown();
+				app->Shutdown(systemContext);
+				Shutdown(systemContext);
 
+				app = nullptr;
 				return std::to_underlying(status);
 			}
 		}
@@ -38,30 +44,29 @@ namespace TUK
 		std::unreachable();
 	}
 
-	SystemStatus Engine::Startup()
+	SystemStatus Engine::Startup(SystemContext& systemContext)
 	{
-		instance = this;
-		return System::Startup();
+		return System::Startup(systemContext);
 	}
 
-	SystemStatus Engine::Routine()
+	SystemStatus Engine::Routine(SystemContext& systemContext)
 	{
-		if (SystemStatus status = PreTick(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = PreTick(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (SystemStatus status = Tick(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = Tick(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (SystemStatus status = app->Routine(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = app->Routine(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
 
-		if (SystemStatus status = PostTick(); status != SystemStatus::CONTINUE)
+		if (SystemStatus status = PostTick(systemContext); status != SystemStatus::CONTINUE)
 		{
 			return status;
 		}
@@ -69,17 +74,16 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	void Engine::Shutdown()
+	void Engine::Shutdown(SystemContext& systemContext)
 	{
-		System::Shutdown();
-		instance = nullptr;
+		System::Shutdown(systemContext);
 	}
 
-	SystemStatus Engine::PreTick()
+	SystemStatus Engine::PreTick(SystemContext& systemContext)
 	{
 		for (EngineSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnPreTick(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnPreTick(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}
@@ -88,11 +92,11 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus Engine::Tick()
+	SystemStatus Engine::Tick(SystemContext& systemContext)
 	{
 		for (EngineSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnTick(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnTick(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}
@@ -101,11 +105,11 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus Engine::PostTick()
+	SystemStatus Engine::PostTick(SystemContext& systemContext)
 	{
 		for (EngineSubsystem* subsystem : GetSubsystems())
 		{
-			if (const SystemStatus status = subsystem->OnPostTick(); status != SystemStatus::CONTINUE)
+			if (const SystemStatus status = subsystem->OnPostTick(systemContext); status != SystemStatus::CONTINUE)
 			{
 				return status;
 			}

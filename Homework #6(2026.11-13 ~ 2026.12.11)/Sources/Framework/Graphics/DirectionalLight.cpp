@@ -11,7 +11,7 @@
 
 namespace TUK
 {
-	void DirectionalLight::OnEnable()
+	void DirectionalLight::OnEnable([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (GameObject* owner = GetOwner())
 		{
@@ -22,7 +22,7 @@ namespace TUK
 		}
 	}
 
-	void DirectionalLight::OnDisable()
+	void DirectionalLight::OnDisable([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (GameObject* owner = GetOwner())
 		{

@@ -1,15 +1,17 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "Transition.hpp"
 
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
-void Transition::OnPlayingUpdate()
+void Transition::OnPlayingUpdate(SystemContext& systemContext)
 {
-	BaseTransition::OnPlayingUpdate();
+	BaseTransition::OnPlayingUpdate(systemContext);
 
-	const f32 rawDeltaTime = Time::GetUnscaledDeltaTime();
+	const f32 rawDeltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetUnscaledDeltaTime();
 	if (!std::isfinite(rawDeltaTime) || rawDeltaTime < 0.0f)
 	{
 		return;

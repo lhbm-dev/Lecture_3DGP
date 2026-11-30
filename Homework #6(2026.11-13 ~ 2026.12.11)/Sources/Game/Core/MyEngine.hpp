@@ -9,7 +9,7 @@ class MyEngine : public TUK::Engine
 public:
 	using Engine::Engine;
 
-	TUK::SystemStatus Startup() override;
+	TUK::SystemStatus Startup(TUK::SystemContext& systemContext) override;
 
 private:
 	void OnRenderSubsystemAdded(TUK::RenderSubsystem* subsystem);

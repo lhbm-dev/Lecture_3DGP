@@ -3,7 +3,7 @@
 
 namespace TUK
 {
-	void Transform::OnDestroy()
+	void Transform::OnDestroy([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (parent)
 		{

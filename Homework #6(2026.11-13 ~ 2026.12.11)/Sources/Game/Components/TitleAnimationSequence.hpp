@@ -8,7 +8,7 @@ class TitleAnimationSequence final : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnLateUpdate() override;
+	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] const TUK::GameObject* GetTarget() const noexcept;
 	void SetTarget(const TUK::GameObject* value) noexcept;

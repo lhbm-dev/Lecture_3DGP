@@ -48,7 +48,7 @@ namespace TUK
 		[[nodiscard]] std::span<Transform* const> GetChildren() noexcept;
 		[[nodiscard]] std::span<const Transform* const> GetChildren() const noexcept;
 
-		void OnDestroy() override;
+		void OnDestroy(SystemContext&) override;
 
 	private:
 		void UpdateMatrices() noexcept;

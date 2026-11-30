@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/SystemContext.hpp"
 #include "DisplaySubsystem.hpp"
 
 #include "../Core/Common.hpp"
@@ -37,7 +39,7 @@ namespace TUK
 			return DefWindowProc(hWnd, message, wParam, lParam);
 		}
 
-		EventSubsystem* eventSubsystem = Engine::GetInstance().GetSubsystem<EventSubsystem>();
+		EventSubsystem* eventSubsystem = display->context->GetEngineSubsystem<EventSubsystem>();
 
 		switch (message)
 		{
@@ -114,7 +116,7 @@ namespace TUK
 		std::unreachable();
 	}
 
-	SystemStatus DisplaySubsystem::OnStartup()
+	SystemStatus DisplaySubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext)
 	{
 		LoadString(instance, IDS_WNDCLASS, wndClassName, sizeof(wndClassName) / sizeof(TCHAR));
 
@@ -136,17 +138,17 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus DisplaySubsystem::OnPreTick()
+	SystemStatus DisplaySubsystem::OnPreTick([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus DisplaySubsystem::OnTick()
+	SystemStatus DisplaySubsystem::OnTick([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus DisplaySubsystem::OnPostTick()
+	SystemStatus DisplaySubsystem::OnPostTick([[maybe_unused]] SystemContext& systemContext)
 	{
 		const usize removed = std::erase_if(displays, [](const std::unique_ptr<Display>& display)
 			{
@@ -159,7 +161,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	void DisplaySubsystem::OnShutdown()
+	void DisplaySubsystem::OnShutdown([[maybe_unused]] SystemContext& systemContext)
 	{
 		displays.clear();
 		if (wndClass)
@@ -170,9 +172,9 @@ namespace TUK
 		instance = nullptr;
 	}
 
-	std::expected<Display*, std::string> DisplaySubsystem::CreateDisplay(const DisplayOptions& options) noexcept
+	std::expected<Display*, std::string> DisplaySubsystem::CreateDisplay(SystemContext& systemContext, const DisplayOptions& options) noexcept
 	{
-		std::unique_ptr<Display> newWindow = std::make_unique<Display>(nullptr);
+		std::unique_ptr<Display> newWindow = std::make_unique<Display>(nullptr, systemContext);
 
 		HWND hWnd = CreateWindowEx(
 			options.styleEx,

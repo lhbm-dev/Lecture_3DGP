@@ -15,10 +15,10 @@ namespace TUK
 	public:
 		using Component::Component;
 
-		void OnUpdate() override;
-		void OnDisable() override;
+		void OnUpdate(SystemContext&) override;
+		void OnDisable(SystemContext&) override;
 #ifdef _DEBUG
-		void OnPostRender(GPUCommandBuffer& commandBuffer) override;
+		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const MaterialContent* GetDebugMaterial() const noexcept;
 		void SetDebugMaterial(const MaterialContent* value) noexcept;

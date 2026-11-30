@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/SystemContext.hpp"
 #include "ButtonUI.hpp"
 
 #include "../Core/App.hpp"
@@ -73,7 +75,7 @@ namespace TUK
 		}
 	}
 
-	void ButtonUI::OnUpdate()
+	void ButtonUI::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		const GameObject* owner = GetOwner();
 		const Scene* scene = owner->GetScene();
@@ -82,7 +84,7 @@ namespace TUK
 			return IsEnabled() && !IsDestroyed() && owner->IsEnabled() && !owner->IsDestroyed() && scene->IsEntered();
 		};
 
-		const InputSubsystem* input = App::GetInstance().GetSubsystem<InputSubsystem>();
+		const InputSubsystem* input = systemContext.GetAppSubsystem<InputSubsystem>();
 		const InputProvider* provider = input ? input->GetProvider() : nullptr;
 		const Display* display = input ? input->GetActiveDisplay() : nullptr;
 		const Transform* transform = owner->GetComponent<Transform>();
@@ -130,7 +132,7 @@ namespace TUK
 		}
 	}
 
-	void ButtonUI::OnDisable()
+	void ButtonUI::OnDisable([[maybe_unused]] SystemContext& systemContext)
 	{
 		isPressed = false;
 		if (std::exchange(isHovered, false) && !IsDestroyed())
@@ -140,7 +142,7 @@ namespace TUK
 	}
 
 #ifdef _DEBUG
-	void ButtonUI::OnPostRender(GPUCommandBuffer& commandBuffer)
+	void ButtonUI::OnPostRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!debugMaterial)
 		{

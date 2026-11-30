@@ -15,8 +15,8 @@ namespace TUK
 	public:
 		using Component::Component;
 
-		void OnUpdate() override;
-		void OnRender(GPUCommandBuffer& commandBuffer) override;
+		void OnUpdate(SystemContext&) override;
+		void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		void Play(
 			f32 duration,

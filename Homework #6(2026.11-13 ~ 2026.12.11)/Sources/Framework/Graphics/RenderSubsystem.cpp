@@ -10,7 +10,7 @@
 
 namespace TUK
 {
-	SystemStatus RenderSubsystem::OnStartup()
+	SystemStatus RenderSubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext)
 	{
 		auto newDevice = CreateDevice();
 		if (!newDevice)
@@ -39,17 +39,17 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus RenderSubsystem::OnPreTick()
+	SystemStatus RenderSubsystem::OnPreTick([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus RenderSubsystem::OnTick()
+	SystemStatus RenderSubsystem::OnTick([[maybe_unused]] SystemContext& systemContext)
 	{
 		return SystemStatus::CONTINUE;
 	}
 
-	SystemStatus RenderSubsystem::OnPostTick()
+	SystemStatus RenderSubsystem::OnPostTick(SystemContext& systemContext)
 	{
 		if (auto result = commandBuffer->Reset(); !result)
 		{
@@ -65,7 +65,7 @@ namespace TUK
 			commandBuffer->Transition(backBuffer, D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
 			commandBuffer->SetGPUTarget(target);
 
-			onRender.Broadcast(*commandBuffer);
+			onRender.Broadcast(systemContext, *commandBuffer);
 
 			commandBuffer->Transition(backBuffer, D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
 		}
@@ -87,7 +87,7 @@ namespace TUK
 		return SystemStatus::CONTINUE;
 	}
 
-	void RenderSubsystem::OnShutdown()
+	void RenderSubsystem::OnShutdown([[maybe_unused]] SystemContext& systemContext)
 	{
 		onRender.Clear();
 		swapChains.clear();

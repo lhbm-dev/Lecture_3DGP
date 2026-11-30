@@ -1,4 +1,7 @@
 ﻿#include "Precompiled.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Platform.hpp"
 #include "ProjectileController.hpp"
 
 #include "EnemyJetController.hpp"
@@ -9,8 +12,6 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Core/Contents.hpp"
-#include "../Core/Time.hpp"
 
 using namespace TUK;
 
@@ -20,7 +21,7 @@ namespace
 	constexpr u32 EXPLOSION_ROWS = 8;
 	constexpr f32 EXPLOSION_DURATION = 0.8f;
 
-	void SpawnExplosionBillboard(Scene* scene, const Vector3D<f32>& position, f32 size) noexcept
+	void SpawnExplosionBillboard(SystemContext& systemContext, Scene* scene, const Vector3D<f32>& position, f32 size) noexcept
 	{
 		if (!scene)
 		{
@@ -34,23 +35,23 @@ namespace
 		transform->SetLocalPosition(position);
 
 		BillboardRenderer* billboard = explosion->AddComponent<BillboardRenderer>();
-		billboard->SetMaterial(Contents::LoadContent<MaterialContent>("Content/Materials/Billboard.tukmat"));
-		billboard->SetTexture(Contents::LoadContent<TextureContent>("Content/Textures/Fire_Explosion.dds"));
+		billboard->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Billboard.tukmat"));
+		billboard->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Textures/Fire_Explosion.dds"));
 		billboard->SetSize(Vector2D<f32>(size, size));
 		billboard->Play(EXPLOSION_DURATION, EXPLOSION_COLUMNS, EXPLOSION_ROWS, false, true);
 	}
 }
 
-void ProjectileController::OnStart()
+void ProjectileController::OnStart([[maybe_unused]] SystemContext& systemContext)
 {
 	elapsedTime = 0.0f;
 }
 
-void ProjectileController::OnUpdate()
+void ProjectileController::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 {
 	GameObject* owner = GetOwner();
 	const f32 previousTime = elapsedTime;
-	elapsedTime = std::min(lifetime, elapsedTime + Time::GetDeltaTime());
+	elapsedTime = std::min(lifetime, elapsedTime + systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
 	const Vector3D<f32> previousPosition = launchPosition + launchDirection * (moveSpeed * previousTime);
 	const Vector3D<f32> position = launchPosition + launchDirection * (moveSpeed * elapsedTime);
@@ -87,7 +88,7 @@ void ProjectileController::OnUpdate()
 	{
 		const Vector3D<f32> hitPosition = previousPosition + launchDirection * nearestDistance;
 		const bool isTargetHit = hitObject->CompareTag(targetTag);
-		SpawnExplosionBillboard(owner->GetScene(), hitPosition, isTargetHit ? 8.0f : 5.0f);
+		SpawnExplosionBillboard(systemContext, owner->GetScene(), hitPosition, isTargetHit ? 8.0f : 5.0f);
 
 		if (isTargetHit)
 		{

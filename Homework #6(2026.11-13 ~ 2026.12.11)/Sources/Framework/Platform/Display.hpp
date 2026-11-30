@@ -10,6 +10,8 @@
 
 namespace TUK
 {
+	class SystemContext;
+
 	class Display
 	{
 		friend LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -17,7 +19,7 @@ namespace TUK
 	public:
 		enum class ID : u32 {};
 
-		explicit Display(HWND hWnd) noexcept;
+		Display(HWND hWnd, SystemContext& systemContext) noexcept;
 		~Display() noexcept;
 
 		Display(const Display&) = delete;
@@ -53,6 +55,7 @@ namespace TUK
 	private:
 		inline static ID nextId = static_cast<ID>(0);
 
+		SystemContext* context;
 		HWND hWnd;
 		bool shouldClose;
 		ID id;

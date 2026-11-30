@@ -9,8 +9,8 @@ public:
 	using Scene::Scene;
 
 protected:
-	void OnEnter() override;
-	void OnExit() override;
+	void OnEnter(TUK::SystemContext&) override;
+	void OnExit(TUK::SystemContext&) override;
 
 private:
 	TUK::InputAction::ActionCallback::ListenerId returnListenerId = -1;

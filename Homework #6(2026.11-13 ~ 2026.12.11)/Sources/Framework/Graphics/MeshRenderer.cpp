@@ -85,7 +85,7 @@ namespace TUK
 		}
 	}
 
-	void MeshRenderer::OnRender(GPUCommandBuffer& commandBuffer)
+	void MeshRenderer::OnRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!material)
 		{

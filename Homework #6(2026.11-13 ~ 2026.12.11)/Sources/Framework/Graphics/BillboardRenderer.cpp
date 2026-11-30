@@ -1,4 +1,6 @@
 ﻿#include "Precompiled.hpp"
+
+#include "../Core/SystemContext.hpp"
 #include "BillboardRenderer.hpp"
 
 #include "../Core/Common.hpp"
@@ -39,14 +41,14 @@ namespace TUK
 		isPlaying = false;
 	}
 
-	void BillboardRenderer::OnUpdate()
+	void BillboardRenderer::OnUpdate([[maybe_unused]] SystemContext& systemContext)
 	{
 		if (!isPlaying || duration <= 0.0f)
 		{
 			return;
 		}
 
-		const TimeSubsystem* timeSubsystem = Engine::GetInstance().GetSubsystem<TimeSubsystem>();
+		const TimeSubsystem* timeSubsystem = systemContext.GetEngineSubsystem<TimeSubsystem>();
 		const f32 deltaTime = timeSubsystem ? timeSubsystem->GetDeltaTime() : (1.0f / 60.0f);
 
 		elapsedTime += deltaTime;
@@ -84,7 +86,7 @@ namespace TUK
 		}
 	}
 
-	void BillboardRenderer::OnRender(GPUCommandBuffer& commandBuffer)
+	void BillboardRenderer::OnRender([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!material || !texture)
 		{

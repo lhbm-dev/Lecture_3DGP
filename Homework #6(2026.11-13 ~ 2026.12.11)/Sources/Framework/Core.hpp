@@ -4,6 +4,7 @@
 #include "Core/AppSubsystem.hpp"
 #include "Core/Common.hpp"
 #include "Core/Engine.hpp"
+#include "Core/SystemContext.hpp"
 #include "Core/EngineSubsystem.hpp"
 #include "Core/Subsystem.hpp"
 #include "Core/System.hpp"

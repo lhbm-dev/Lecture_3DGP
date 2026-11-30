@@ -10,8 +10,8 @@ class ProjectileController final : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnStart() override;
-	void OnUpdate() override;
+	void OnStart(TUK::SystemContext&) override;
+	void OnUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetLaunchPosition() const noexcept;
 	void SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept;
