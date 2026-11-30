@@ -18,13 +18,11 @@ MaxEmptyLinesToKeep: 1
 
 # 긴 함수의 매개변수별 개행 규칙
 ColumnLimit: 120
-BinPackParameters: OnePerLine
+BinPackParameters: false
 BinPackArguments: false
 AllowAllParametersOfDeclarationOnNextLine: false
 AllowAllArgumentsOnNextLine: false
-AlignAfterOpenBracket: DontAlign
-BreakAfterOpenBracketFunction: true
-BreakBeforeCloseBracketFunction: false
+AlignAfterOpenBracket: BlockIndent
 PenaltyReturnTypeOnItsOwnLine: 1000
 PenaltyBreakBeforeFirstCallParameter: 1
 PenaltyBreakOpenParenthesis: 0
@@ -77,4 +75,3 @@ SpaceAfterCStyleCast: false
 SpaceAfterTemplateKeyword: true
 SpaceBeforeParens: ControlStatements
 ReflowComments: false
-...
