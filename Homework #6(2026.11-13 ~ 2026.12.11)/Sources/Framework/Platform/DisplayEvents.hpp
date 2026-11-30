@@ -4,34 +4,40 @@
 
 #include "../Math/Vector2D.hpp"
 
-#include "Event.hpp"
+#include "Display.hpp"
 
 namespace TUK
 {
-	struct DisplayCreateEvent : Event
+	struct DisplayCreateEvent
 	{
+		const Display* display = nullptr;
 	};
 
-	struct DisplayCloseEvent : Event
+	struct DisplayCloseEvent
 	{
+		const Display* display = nullptr;
 	};
 
-	struct DisplayDestroyEvent : Event
+	struct DisplayDestroyEvent
 	{
+		Display::ID displayId{};
 	};
 
-	struct DisplayFocusEvent : Event
+	struct DisplayFocusEvent
 	{
+		const Display* display = nullptr;
 		bool isFocused = false;
 	};
 
-	struct DisplayMoveEvent : Event
+	struct DisplayMoveEvent
 	{
+		const Display* display = nullptr;
 		Vector2D<i32> position{ 0, 0};
 	};
 
-	struct DisplayResizeEvent : Event
+	struct DisplayResizeEvent
 	{
+		const Display* display = nullptr;
 		Vector2D<i32> size{ 0 , 0 };
 	};
 }

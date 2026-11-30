@@ -76,7 +76,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(InputActivationEvent{ { display }, static_cast<bool>(wParam) });
+					eventSubsystem->PushEvent(InputActivationEvent{ display, static_cast<bool>(wParam) });
 				}
 				return DefWindowProc(hWnd, message, wParam, lParam);
 			}
@@ -84,7 +84,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayCreateEvent{ { display } });
+					eventSubsystem->PushEvent(DisplayCreateEvent{ display });
 				}
 				return 0;
 			}
@@ -92,7 +92,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayResizeEvent{ { display }, Vector2D<std::int32_t>{ LOWORD(lParam), HIWORD(lParam) } });
+					eventSubsystem->PushEvent(DisplayResizeEvent{ display, Vector2D<std::int32_t>{ LOWORD(lParam), HIWORD(lParam) } });
 				}
 				return 0;
 			}
@@ -100,7 +100,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayMoveEvent{ { display }, Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
+					eventSubsystem->PushEvent(DisplayMoveEvent{ display, Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
 				}
 				return 0;
 			}
@@ -109,7 +109,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayFocusEvent{ { display }, message == WM_SETFOCUS });
+					eventSubsystem->PushEvent(DisplayFocusEvent{ display, message == WM_SETFOCUS });
 				}
 				return 0;
 			}
@@ -118,7 +118,7 @@ namespace TUK
 				display->SetShouldClose(true);
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayCloseEvent{ { display } });
+					eventSubsystem->PushEvent(DisplayCloseEvent{ display });
 				}
 				return DefWindowProc(hWnd, message, wParam, lParam);
 			}
@@ -126,7 +126,7 @@ namespace TUK
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayDestroyEvent{ { display } });
+					eventSubsystem->PushEvent(DisplayDestroyEvent{ display->GetID() });
 				}
 				return 0;
 			}

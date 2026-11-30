@@ -1,11 +1,12 @@
 ﻿#pragma once
 
-#include "Event.hpp"
-
 namespace TUK
 {
-	struct InputActivationEvent : Event
+	class Display;
+
+	struct InputActivationEvent
 	{
+		const Display* display = nullptr;
 		bool isActive = false;
 	};
 }

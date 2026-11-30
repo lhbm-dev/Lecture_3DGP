@@ -1,5 +1,10 @@
 ﻿#pragma once
 
+#include <functional>
+#include <tuple>
+#include <utility>
+#include <vector>
+
 #include "../Core/Common.hpp"
 #include "../Core/EngineSubsystem.hpp"
 
@@ -10,6 +15,8 @@ namespace TUK
 	class EventSubsystem : public EngineSubsystem
 	{
 	public:
+		using ListenerId = Delegate<>::ListenerId;
+
 		explicit EventSubsystem() noexcept;
 
 		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
@@ -18,31 +25,36 @@ namespace TUK
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
 		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
-		template <std::derived_from<Event> TEvent>
+		template <EventType TEvent>
 		void PushEvent(const TEvent& event);
 
-		template <std::derived_from<Event> TEvent, class... TArgs>
+		template <EventType TEvent, class... TArgs>
+			requires std::constructible_from<TEvent, TArgs...>
 		void PushEvent(TArgs&&... args);
 
-		template <std::derived_from<Event> TEvent>
+		template <EventType TEvent>
 		void DispatchEvent(const TEvent& event);
 
-		template <std::derived_from<Event> TEvent, class... TArgs>
+		template <EventType TEvent, class... TArgs>
+			requires std::constructible_from<TEvent, TArgs...>
 		void DispatchEvent(TArgs&&... args);
 
-		template <std::derived_from<Event> TEvent>
-		Delegate<const Event&>::ListenerId AddListener(Action<const TEvent&> callback);
+		template <EventType TEvent>
+		ListenerId AddListener(Action<const TEvent&> callback);
 
-		template <std::derived_from<Event> TEvent, class TObject>
-		Delegate<const Event&>::ListenerId AddListener(TObject* object, void (TObject::*method)(const TEvent&));
+		template <EventType TEvent, class TObject>
+		ListenerId AddListener(TObject* object, void (TObject::*method)(const TEvent&));
 
-		template <std::derived_from<Event> TEvent>
-		void RemoveListener(Delegate<const Event&>::ListenerId id) noexcept;
+		template <EventType TEvent>
+		void RemoveListener(ListenerId id) noexcept;
 
 	private:
-		std::vector<Action<>> writeBuffer;
-		std::vector<Action<>> readBuffer;
-		std::unordered_map<std::type_index, Delegate<const Event&>> listeners;
+		template <class... TEvents>
+		static auto MakeListenerTuple(const std::variant<TEvents...>*) -> std::tuple<Delegate<const TEvents&>...>;
+
+		decltype(MakeListenerTuple(static_cast<const Event*>(nullptr))) listeners;
+		std::vector<Event> writeBuffer;
+		std::vector<Event> readBuffer;
 	};
 
 	inline EventSubsystem::EventSubsystem() noexcept
@@ -50,75 +62,48 @@ namespace TUK
 	{
 	}
 
-	template <std::derived_from<Event> TEvent>
+	template <EventType TEvent>
 	void EventSubsystem::PushEvent(const TEvent& event)
 	{
-		writeBuffer.push_back([this, event]()
-		{
-			DispatchEvent(event);
-		});
+		writeBuffer.emplace_back(std::in_place_type<TEvent>, event);
 	}
 
-	template <std::derived_from<Event> TEvent, class... TArgs>
+	template <EventType TEvent, class... TArgs>
+		requires std::constructible_from<TEvent, TArgs...>
 	void EventSubsystem::PushEvent(TArgs&&... args)
 	{
-		writeBuffer.push_back([this, storedEvent = TEvent(std::forward<TArgs>(args)...)]()
-		{
-			DispatchEvent(storedEvent);
-		});
+		writeBuffer.emplace_back(std::in_place_type<TEvent>, std::forward<TArgs>(args)...);
 	}
 
-	template <std::derived_from<Event> TEvent>
+	template <EventType TEvent>
 	void EventSubsystem::DispatchEvent(const TEvent& event)
 	{
-		const auto result = listeners.find(std::type_index(typeid(TEvent)));
-		if (result == listeners.end())
-		{
-			return;
-		}
-
-		result->second.Broadcast(event);
+		std::get<Delegate<const TEvent&>>(listeners).Broadcast(event);
 	}
 
-	template <std::derived_from<Event> TEvent, class... TArgs>
+	template <EventType TEvent, class... TArgs>
+		requires std::constructible_from<TEvent, TArgs...>
 	void EventSubsystem::DispatchEvent(TArgs&&... args)
 	{
-		const auto result = listeners.find(std::type_index(typeid(TEvent)));
-		if (result == listeners.end())
-		{
-			return;
-		}
-
 		const TEvent event(std::forward<TArgs>(args)...);
-		result->second.Broadcast(event);
+		DispatchEvent(event);
 	}
 
-	template <std::derived_from<Event> TEvent>
-	Delegate<const Event&>::ListenerId EventSubsystem::AddListener(Action<const TEvent&> callback)
+	template <EventType TEvent>
+	EventSubsystem::ListenerId EventSubsystem::AddListener(Action<const TEvent&> callback)
 	{
-		return listeners[std::type_index(typeid(TEvent))].AddListener(
-			[callback = std::move(callback)](const Event& event)
-			{
-				if (callback)
-				{
-					callback(static_cast<const TEvent&>(event));
-				}
-			});
+		return std::get<Delegate<const TEvent&>>(listeners).AddListener(std::move(callback));
 	}
 
-	template <std::derived_from<Event> TEvent, class TObject>
-	Delegate<const Event&>::ListenerId EventSubsystem::AddListener(TObject* object, void (TObject::*method)(const TEvent&))
+	template <EventType TEvent, class TObject>
+	EventSubsystem::ListenerId EventSubsystem::AddListener(TObject* object, void (TObject::*method)(const TEvent&))
 	{
 		return AddListener<TEvent>(std::bind_front(method, object));
 	}
 
-	template <std::derived_from<Event> TEvent>
-	void EventSubsystem::RemoveListener(Delegate<const Event&>::ListenerId id) noexcept
+	template <EventType TEvent>
+	void EventSubsystem::RemoveListener(ListenerId id) noexcept
 	{
-		const auto result = listeners.find(std::type_index(typeid(TEvent)));
-		if (result != listeners.end())
-		{
-			result->second.RemoveListener(id);
-		}
+		std::get<Delegate<const TEvent&>>(listeners).RemoveListener(id);
 	}
 }

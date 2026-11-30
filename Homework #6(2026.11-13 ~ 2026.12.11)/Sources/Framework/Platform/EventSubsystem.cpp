@@ -29,12 +29,12 @@ namespace TUK
 	{
 		readBuffer.swap(writeBuffer);
 
-		for (const Action<>& action : readBuffer)
+		for (const Event& event : readBuffer)
 		{
-			if (action)
+			std::visit([this](const auto& value)
 			{
-				action();
-			}
+				DispatchEvent(value);
+			}, event);
 		}
 
 		readBuffer.clear();
@@ -50,10 +50,9 @@ namespace TUK
 	{
 		writeBuffer.clear();
 		readBuffer.clear();
-		for (auto& [type, delegate] : listeners)
+		std::apply([](auto&... eventListeners)
 		{
-			delegate.Clear();
-		}
-		listeners.clear();
+			(eventListeners.Clear(), ...);
+		}, listeners);
 	}
 }

@@ -1,11 +1,25 @@
 ﻿#pragma once
 
+#include <concepts>
+#include <variant>
+
+#include "DisplayEvents.hpp"
+#include "InputEvents.hpp"
+
 namespace TUK
 {
-	class Display;
+	using Event = std::variant<
+		DisplayCreateEvent,
+		DisplayCloseEvent,
+		DisplayDestroyEvent,
+		DisplayFocusEvent,
+		DisplayMoveEvent,
+		DisplayResizeEvent,
+		InputActivationEvent>;
 
-	struct Event
+	template <class TEvent>
+	concept EventType = []<class... TEvents>(const std::variant<TEvents...>*)
 	{
-		const Display* display = nullptr;
-	};
+		return (std::same_as<TEvent, TEvents> || ...);
+	}(static_cast<const Event*>(nullptr));
 }

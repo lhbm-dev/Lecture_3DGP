@@ -21,10 +21,10 @@ public:
 
 private:
 	SceneManager sceneManager;
-	TUK::Delegate<const TUK::Event&>::ListenerId inputActivationListenerId = 0;
-	TUK::Delegate<const TUK::Event&>::ListenerId inputDisplayCreateListenerId = 0;
-	TUK::Delegate<const TUK::Event&>::ListenerId inputDisplayCloseListenerId = 0;
-	TUK::Delegate<const TUK::Event&>::ListenerId inputDisplayFocusListenerId = 0;
+	TUK::EventSubsystem::ListenerId inputActivationListenerId = 0;
+	TUK::EventSubsystem::ListenerId inputDisplayCreateListenerId = 0;
+	TUK::EventSubsystem::ListenerId inputDisplayCloseListenerId = 0;
+	TUK::EventSubsystem::ListenerId inputDisplayFocusListenerId = 0;
 	TUK::Delegate<TUK::SystemContext&, TUK::GPUCommandBuffer&>::ListenerId renderSceneListenerId = 0;
 
 	void OnInputSubsystemAdded(TUK::InputSubsystem* subsystem);
