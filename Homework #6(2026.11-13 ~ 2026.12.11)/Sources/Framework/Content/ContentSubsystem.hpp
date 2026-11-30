@@ -105,20 +105,20 @@ namespace TUK
 		}
 
 		const auto* importer = static_cast<const ContentImporter<TContent>*>(contentImporter->second);
-		auto content = importer->Import(normalizedPath);
-		if (!content)
+		auto importResult = importer->Import(normalizedPath);
+		if (!importResult)
 		{
-			LOG_ERROR("에셋 로드에 실패했습니다: {}: {}", normalizedPath.generic_string(), content.error());
+			LOG_ERROR("에셋 로드에 실패했습니다: {}: {}", normalizedPath.generic_string(), importResult.error());
 			return nullptr;
 		}
 
-		const TContent* result = content->get();
+		const TContent* result = importResult->get();
 		if (!result)
 		{
 			return nullptr;
 		}
 
-		content.emplace_back(std::move(*content));
+		content.emplace_back(std::move(*importResult));
 		contentByPath.emplace(normalizedPath, result);
 		LOG_TRACE("에셋을 로드했습니다: {}", normalizedPath.generic_string());
 		return result;
