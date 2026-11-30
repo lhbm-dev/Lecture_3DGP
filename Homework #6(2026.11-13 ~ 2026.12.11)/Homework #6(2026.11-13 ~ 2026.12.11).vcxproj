@@ -217,6 +217,7 @@
     <ClInclude Include="Sources\Framework\Content\ContentPath.hpp" />
     <ClInclude Include="Sources\Framework\Content.hpp" />
     <ClInclude Include="Sources\Framework\Core.hpp" />
+    <ClInclude Include="Sources\Framework\Utilities\OptionParams.hpp" />
     <ClInclude Include="Sources\Framework\Core\App.hpp" />
     <ClInclude Include="Sources\Framework\Core\AppSubsystem.hpp" />
     <ClInclude Include="Sources\Framework\Core\Common.hpp" />
