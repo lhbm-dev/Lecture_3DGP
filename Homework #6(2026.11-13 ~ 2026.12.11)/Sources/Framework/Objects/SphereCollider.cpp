@@ -23,7 +23,8 @@ namespace TUK
 				for (u32 end = 0; end < 2; ++end)
 				{
 					const f32 angle = 2.0f * std::numbers::pi_v<f32> *
-						static_cast<f32>((segment + end) % SEGMENT_COUNT) / static_cast<f32>(SEGMENT_COUNT);
+									  static_cast<f32>((segment + end) % SEGMENT_COUNT) /
+									  static_cast<f32>(SEGMENT_COUNT);
 					const f32 x = radius * std::cos(angle);
 					const f32 y = radius * std::sin(angle);
 					Vector3D<f32> offset{};
@@ -74,12 +75,9 @@ namespace TUK
 	{
 		ASSERT_FMT(IsValid(), "콜라이더 형상 또는 Transform이 유효하지 않습니다.");
 		const auto world = GetWorldMatrix();
-		const std::array<Vector3D<f32>, 3> axes
-		{
-			world.MultiplyVector(Vector3D<f32>{ 1.0f, 0.0f, 0.0f }),
+		const std::array<Vector3D<f32>, 3> axes{ world.MultiplyVector(Vector3D<f32>{ 1.0f, 0.0f, 0.0f }),
 			world.MultiplyVector(Vector3D<f32>{ 0.0f, 1.0f, 0.0f }),
-			world.MultiplyVector(Vector3D<f32>{ 0.0f, 0.0f, 1.0f })
-		};
+			world.MultiplyVector(Vector3D<f32>{ 0.0f, 0.0f, 1.0f }) };
 
 		f32 scaleSquared = 0.0f;
 		for (const auto& axis : axes)

@@ -35,8 +35,8 @@ namespace TUK
 		{
 			std::vector<TSample> rawSamples(sampleCount, 0);
 			if (!static_cast<bool>(file.read(
-				reinterpret_cast<char*>(rawSamples.data()),
-				static_cast<std::streamsize>(sampleCount * sizeof(TSample)))))
+					reinterpret_cast<char*>(rawSamples.data()),
+					static_cast<std::streamsize>(sampleCount * sizeof(TSample)))))
 			{
 				return std::unexpected("높이맵 데이터를 읽지 못했습니다: " + path.generic_string());
 			}
@@ -90,17 +90,11 @@ namespace TUK
 						cellSize,
 						heightScale);
 
-					outVertices[index] = MeshVertex
-					{
-						.position = Vector3D<f32>{ posX, posY, posZ },
+					outVertices[index] = MeshVertex{ .position = Vector3D<f32>{ posX, posY, posZ },
 						.normal = normal,
 						.color = ColorRGBA<f32>::GetWhite(),
-						.textureCoordinate = Vector2D<f32>
-						{
-							static_cast<f32>(x) * invMaxX * uvTiling.GetX(),
-							static_cast<f32>(z) * invMaxZ * uvTiling.GetY()
-						}
-					};
+						.textureCoordinate = Vector2D<f32>{ static_cast<f32>(x) * invMaxX * uvTiling.GetX(),
+							static_cast<f32>(z) * invMaxZ * uvTiling.GetY() } };
 				}
 			}
 
@@ -151,16 +145,20 @@ namespace TUK
 		TerrainImportSettings settings{};
 		f32 uvTilingX = 0.0f;
 		f32 uvTilingY = 0.0f;
-		if (!reader.Read(settings.width, settings.height, settings.bitDepth,
-			settings.cellSize, settings.heightScale, uvTilingX, uvTilingY))
+		if (!reader.Read(
+				settings.width,
+				settings.height,
+				settings.bitDepth,
+				settings.cellSize,
+				settings.heightScale,
+				uvTilingX,
+				uvTilingY))
 		{
 			return std::unexpected("지형 헤더를 읽지 못했습니다: " + path.generic_string());
 		}
 
-		if (settings.width < 2 || settings.height < 2
-			|| (settings.bitDepth != 8 && settings.bitDepth != 16)
-			|| settings.cellSize <= 0.0f || settings.heightScale < 0.0f
-			|| uvTilingX <= 0.0f || uvTilingY <= 0.0f)
+		if (settings.width < 2 || settings.height < 2 || (settings.bitDepth != 8 && settings.bitDepth != 16) ||
+			settings.cellSize <= 0.0f || settings.heightScale < 0.0f || uvTilingX <= 0.0f || uvTilingY <= 0.0f)
 		{
 			return std::unexpected("지형 헤더의 설정값이 유효하지 않습니다: " + path.generic_string());
 		}
@@ -171,16 +169,16 @@ namespace TUK
 		const bool is16Bit = settings.bitDepth == 16;
 		const u64 sampleCount64 = static_cast<u64>(width) * height;
 		const u64 sampleSize = is16Bit ? sizeof(u16) : sizeof(u8);
-		if (sampleCount64 > BinaryReader::MAX_ELEMENTS
-			|| static_cast<u64>(fileSize) != HEADER_SIZE + sampleCount64 * sampleSize)
+		if (sampleCount64 > BinaryReader::MAX_ELEMENTS ||
+			static_cast<u64>(fileSize) != HEADER_SIZE + sampleCount64 * sampleSize)
 		{
-			return std::unexpected("지형 높이 데이터 크기가 해상도 및 샘플 형식과 일치하지 않습니다: " + path.generic_string());
+			return std::unexpected(
+				"지형 높이 데이터 크기가 해상도 및 샘플 형식과 일치하지 않습니다: " + path.generic_string());
 		}
 
 		const usize sampleCount = static_cast<usize>(sampleCount64);
-		auto normalizedHeights = is16Bit
-			? ReadAndNormalizeSamples<u16>(file, sampleCount, path)
-			: ReadAndNormalizeSamples<u8>(file, sampleCount, path);
+		auto normalizedHeights = is16Bit ? ReadAndNormalizeSamples<u16>(file, sampleCount, path)
+										 : ReadAndNormalizeSamples<u8>(file, sampleCount, path);
 		if (!normalizedHeights)
 		{
 			return std::unexpected(normalizedHeights.error());

@@ -44,7 +44,9 @@ namespace TUK
 		template <class T>
 		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(const T& constants);
 
-		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(u32 rootSlot, std::span<const std::byte> bytes);
+		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(
+			u32 rootSlot,
+			std::span<const std::byte> bytes);
 
 		void SetGraphicsRootConstants(u32 rootSlot, std::span<const std::byte> bytes, u32 offset = 0) noexcept;
 		void SetGPUGraphicsPipeline(const GPUGraphicsPipeline& pipeline) noexcept;
@@ -58,10 +60,7 @@ namespace TUK
 			D3D12_RESOURCE_STATES stateBefore,
 			D3D12_RESOURCE_STATES stateAfter);
 
-		void Transition(
-			const GPUBuffer& buffer,
-			D3D12_RESOURCE_STATES stateBefore,
-			D3D12_RESOURCE_STATES stateAfter);
+		void Transition(const GPUBuffer& buffer, D3D12_RESOURCE_STATES stateBefore, D3D12_RESOURCE_STATES stateAfter);
 
 		void CopyGPUBuffer(
 			const GPUBuffer& destination,
@@ -81,7 +80,12 @@ namespace TUK
 		void Draw(u32 vertexCount, u32 firstVertex = 0);
 		void DrawIndexed(u32 indexCount, u32 firstIndex = 0, i32 baseVertex = 0);
 		void DrawInstanced(u32 vertexCountPerInstance, u32 instanceCount, u32 firstVertex = 0, u32 firstInstance = 0);
-		void DrawIndexedInstanced(u32 indexCountPerInstance, u32 instanceCount, u32 firstIndex = 0, i32 baseVertex = 0, u32 firstInstance = 0);
+		void DrawIndexedInstanced(
+			u32 indexCountPerInstance,
+			u32 instanceCount,
+			u32 firstIndex = 0,
+			i32 baseVertex = 0,
+			u32 firstInstance = 0);
 
 		void ClearRenderTarget(const f32 (&color)[4], const D3D12_RECT& rect) noexcept;
 		void ClearDepthStencil(f32 depth, const D3D12_RECT& rect) noexcept;
@@ -160,16 +164,14 @@ namespace TUK
 	}
 
 	template <class T>
-	inline std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(
-		u32 rootSlot, const T& constants)
+	inline std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(u32 rootSlot, const T& constants)
 	{
 		static_assert(std::is_trivially_copyable_v<T>, "상수 버퍼 타입은 trivially copyable이어야 합니다.");
 		return SetGraphicsConstants(rootSlot, std::as_bytes(std::span(&constants, 1)));
 	}
 
 	template <class T>
-	inline std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(
-		const T& constants)
+	inline std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(const T& constants)
 	{
 		return SetGraphicsConstants(T::ROOT_SLOT, constants);
 	}

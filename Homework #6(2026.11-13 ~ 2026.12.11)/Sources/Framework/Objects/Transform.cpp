@@ -82,8 +82,8 @@ namespace TUK
 				std::abort();
 			}
 		}
-		if (std::abs(matrix[3]) > TOLERANCE || std::abs(matrix[7]) > TOLERANCE ||
-			std::abs(matrix[11]) > TOLERANCE || std::abs(matrix[15] - 1.0f) > TOLERANCE)
+		if (std::abs(matrix[3]) > TOLERANCE || std::abs(matrix[7]) > TOLERANCE || std::abs(matrix[11]) > TOLERANCE ||
+			std::abs(matrix[15] - 1.0f) > TOLERANCE)
 		{
 			std::abort();
 		}
@@ -155,7 +155,9 @@ namespace TUK
 			return localScale;
 		}
 		const Vector3D<f32> parentScale = parent->GetWorldScale();
-		return Vector3D<f32>(localScale.GetX() * parentScale.GetX(), localScale.GetY() * parentScale.GetY(),
+		return Vector3D<f32>(
+			localScale.GetX() * parentScale.GetX(),
+			localScale.GetY() * parentScale.GetY(),
 			localScale.GetZ() * parentScale.GetZ());
 	}
 
@@ -164,12 +166,16 @@ namespace TUK
 		if (parent)
 		{
 			const Vector3D<f32> parentScale = parent->GetWorldScale();
-			if (!parentScale.IsFinite() || parentScale.GetX() == 0.0f || parentScale.GetY() == 0.0f || parentScale.GetZ() == 0.0f)
+			if (!parentScale.IsFinite() || parentScale.GetX() == 0.0f || parentScale.GetY() == 0.0f ||
+				parentScale.GetZ() == 0.0f)
 			{
 				std::abort();
 			}
-			SetLocalScale(Vector3D<f32>(scale.GetX() / parentScale.GetX(), scale.GetY() / parentScale.GetY(),
-				scale.GetZ() / parentScale.GetZ()));
+			SetLocalScale(
+				Vector3D<f32>(
+					scale.GetX() / parentScale.GetX(),
+					scale.GetY() / parentScale.GetY(),
+					scale.GetZ() / parentScale.GetZ()));
 		}
 		else
 		{

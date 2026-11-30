@@ -20,7 +20,11 @@ namespace
 	constexpr u32 EXPLOSION_ROWS = 8;
 	constexpr f32 EXPLOSION_DURATION = 0.8f;
 
-	void SpawnExplosionBillboard(SystemContext& systemContext, Scene* scene, const Vector3D<f32>& position, f32 size) noexcept
+	void SpawnExplosionBillboard(
+		SystemContext& systemContext,
+		Scene* scene,
+		const Vector3D<f32>& position,
+		f32 size) noexcept
 	{
 		if (!scene)
 		{
@@ -34,8 +38,10 @@ namespace
 		transform->SetLocalPosition(position);
 
 		BillboardRenderer* billboard = explosion->AddComponent<BillboardRenderer>();
-		billboard->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Billboard.tukmat"));
-		billboard->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Textures/Fire_Explosion.dds"));
+		billboard->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/Billboard.tukmat"));
+		billboard->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Textures/Fire_Explosion.dds"));
 		billboard->SetSize(Vector2D<f32>(size, size));
 		billboard->Play(EXPLOSION_DURATION, EXPLOSION_COLUMNS, EXPLOSION_ROWS, false, true);
 	}
@@ -113,7 +119,12 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 				LOG_INFO("플레이어 전투기 피격! 현재 체력={}", playerJet->GetHealth());
 			}
 
-			LOG_INFO("발사체 명중: 발사체 이름={}, 태그={}; 대상 이름={}, 태그={}", owner->GetName(), owner->GetTag(), hitObject->GetName(), hitObject->GetTag());
+			LOG_INFO(
+				"발사체 명중: 발사체 이름={}, 태그={}; 대상 이름={}, 태그={}",
+				owner->GetName(),
+				owner->GetTag(),
+				hitObject->GetName(),
+				hitObject->GetTag());
 			if (shouldDestroy)
 			{
 				DestroyHierarchy(hitObject);

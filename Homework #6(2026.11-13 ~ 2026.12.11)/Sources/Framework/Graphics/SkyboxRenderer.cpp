@@ -18,10 +18,7 @@ namespace TUK
 			return;
 		}
 
-		const SkyboxConstants constants
-		{
-			.color = color
-		};
+		const SkyboxConstants constants{ .color = color };
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{
 			LOG_ERROR("스카이박스 색상 상수를 바인딩하지 못했습니다: {}", result.error());

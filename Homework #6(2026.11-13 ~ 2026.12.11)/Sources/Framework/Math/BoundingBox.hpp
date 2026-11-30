@@ -56,15 +56,22 @@ namespace TUK
 		void GetCorners(DirectX::XMFLOAT3* corners) const noexcept;
 
 		[[nodiscard]] BoundingBox GetTransformed(const Matrix4x4<f32>& matrix) const noexcept;
-		[[nodiscard]] BoundingBox GetTransformed(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept;
+		[[nodiscard]] BoundingBox GetTransformed(
+			f32 scale,
+			const Quaternion<f32>& rotation,
+			const Vector3D<f32>& translation) const noexcept;
 
 		void Transform(const Matrix4x4<f32>& matrix) noexcept;
 		void Transform(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) noexcept;
 		void Transform(BoundingBox& out, const Matrix4x4<f32>& matrix) const noexcept;
-		void Transform(BoundingBox& out, f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept;
+		void Transform(BoundingBox& out, f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation)
+			const noexcept;
 
 		[[nodiscard]] ContainmentType Contains(const Vector3D<f32>& point) const noexcept;
-		[[nodiscard]] ContainmentType Contains(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept;
+		[[nodiscard]] ContainmentType Contains(
+			const Vector3D<f32>& v0,
+			const Vector3D<f32>& v1,
+			const Vector3D<f32>& v2) const noexcept;
 		[[nodiscard]] ContainmentType Contains(const BoundingSphere& sphere) const noexcept;
 		[[nodiscard]] ContainmentType Contains(const BoundingBox& box) const noexcept;
 		[[nodiscard]] ContainmentType Contains(const BoundingOrientedBox& box) const noexcept;
@@ -74,9 +81,15 @@ namespace TUK
 		[[nodiscard]] bool Intersects(const BoundingBox& box) const noexcept;
 		[[nodiscard]] bool Intersects(const BoundingOrientedBox& box) const noexcept;
 		[[nodiscard]] bool Intersects(const DirectX::BoundingFrustum& frustum) const noexcept;
-		[[nodiscard]] bool Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept;
+		[[nodiscard]] bool Intersects(
+			const Vector3D<f32>& v0,
+			const Vector3D<f32>& v1,
+			const Vector3D<f32>& v2) const noexcept;
 		[[nodiscard]] PlaneIntersectionType Intersects(const Vector4D<f32>& plane) const noexcept;
-		[[nodiscard]] bool Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance) const noexcept;
+		[[nodiscard]] bool Intersects(
+			const Vector3D<f32>& origin,
+			const Vector3D<f32>& direction,
+			f32& distance) const noexcept;
 
 		[[nodiscard]] ContainmentType ContainedBy(
 			const Vector4D<f32>& plane0,
@@ -86,14 +99,22 @@ namespace TUK
 			const Vector4D<f32>& plane4,
 			const Vector4D<f32>& plane5) const noexcept;
 
-		[[nodiscard]] static bool IsApproximately(const BoundingBox& lhs, const BoundingBox& rhs, f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept;
+		[[nodiscard]] static bool IsApproximately(
+			const BoundingBox& lhs,
+			const BoundingBox& rhs,
+			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept;
 
 		[[nodiscard]] static BoundingBox CreateMerged(const BoundingBox& b1, const BoundingBox& b2) noexcept;
 		[[nodiscard]] static BoundingBox CreateFromSphere(const BoundingSphere& sphere) noexcept;
 		[[nodiscard]] static BoundingBox CreateFromMinMax(const Vector3D<f32>& min, const Vector3D<f32>& max) noexcept;
-		[[nodiscard]] static BoundingBox CreateFromPoints(const Vector3D<f32>& point1, const Vector3D<f32>& point2) noexcept;
+		[[nodiscard]] static BoundingBox CreateFromPoints(
+			const Vector3D<f32>& point1,
+			const Vector3D<f32>& point2) noexcept;
 		[[nodiscard]] static BoundingBox CreateFromPoints(std::span<const Vector3D<f32>> points) noexcept;
-		[[nodiscard]] static BoundingBox CreateFromPoints(usize count, const DirectX::XMFLOAT3* points, usize stride = sizeof(DirectX::XMFLOAT3)) noexcept;
+		[[nodiscard]] static BoundingBox CreateFromPoints(
+			usize count,
+			const DirectX::XMFLOAT3* points,
+			usize stride = sizeof(DirectX::XMFLOAT3)) noexcept;
 
 	private:
 		DirectX::BoundingBox value;

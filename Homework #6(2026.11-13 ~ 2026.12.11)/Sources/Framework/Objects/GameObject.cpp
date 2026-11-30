@@ -85,8 +85,8 @@ namespace TUK
 			{
 				component->SetStarted(true);
 				component->OnStart(GetSystemContext());
-				if (!scene->IsEntered() || !isEnabled || isDestroyed ||
-					!component->IsEnabled() || component->IsDestroyed())
+				if (!scene->IsEntered() || !isEnabled || isDestroyed || !component->IsEnabled() ||
+					component->IsDestroyed())
 				{
 					continue;
 				}
@@ -96,7 +96,10 @@ namespace TUK
 		}
 	}
 
-	void GameObject::RenderComponents(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void GameObject::RenderComponents(
+		RenderCallback callback,
+		SystemContext& systemContext,
+		GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
@@ -113,11 +116,12 @@ namespace TUK
 
 	void GameObject::DestroyComponents()
 	{
-		const auto destroyedCount = std::ranges::count_if(components,
+		const auto destroyedCount = std::ranges::count_if(
+			components,
 			[](const auto& component)
-			{
-				return component->IsDestroyed();
-			});
+		{
+			return component->IsDestroyed();
+		});
 		if (destroyedCount == 0)
 		{
 			return;
@@ -125,11 +129,12 @@ namespace TUK
 
 		std::vector<std::unique_ptr<Component>> destroyed;
 		destroyed.reserve(static_cast<usize>(destroyedCount));
-		std::erase_if(componentsByType,
+		std::erase_if(
+			componentsByType,
 			[](const auto& entry)
-			{
-				return entry.second->IsDestroyed();
-			});
+		{
+			return entry.second->IsDestroyed();
+		});
 
 		usize remainingCount = 0;
 		for (usize index = 0; index < components.size(); ++index)

@@ -36,12 +36,7 @@ void TitleAnimationSequence::OnLateUpdate(SystemContext& systemContext)
 
 	orbitTime = std::fmod(orbitTime + deltaTime, ORBIT_DURATION);
 	const f32 angle = TWO_PI * orbitTime / ORBIT_DURATION;
-	const Vector3D<f32> offset
-	{
-		std::sin(angle) * ORBIT_RADIUS,
-		0.0f,
-		-std::cos(angle) * ORBIT_RADIUS
-	};
+	const Vector3D<f32> offset{ std::sin(angle) * ORBIT_RADIUS, 0.0f, -std::cos(angle) * ORBIT_RADIUS };
 
 	cameraTransform->SetWorldPosition(targetTransform->GetWorldPosition() + offset);
 	cameraTransform->SetWorldRotation(Quaternion<f32>::LookRotation(-offset, Vector3D<f32>::GetUp()));

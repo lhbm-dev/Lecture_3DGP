@@ -106,10 +106,14 @@ void MyGame::OnInputSubsystemAdded(InputSubsystem* subsystem)
 {
 	ASSERT_FMT(eventSubsystem, "이벤트 서브시스템이 nullptr입니다.");
 
-	inputActivationListenerId = eventSubsystem->AddListener<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
-	inputDisplayCreateListenerId = eventSubsystem->AddListener<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
-	inputDisplayCloseListenerId = eventSubsystem->AddListener<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
-	inputDisplayFocusListenerId = eventSubsystem->AddListener<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
+	inputActivationListenerId =
+		eventSubsystem->AddListener<InputActivationEvent>(subsystem, &InputSubsystem::OnInputActivation);
+	inputDisplayCreateListenerId =
+		eventSubsystem->AddListener<DisplayCreateEvent>(subsystem, &InputSubsystem::OnDisplayCreate);
+	inputDisplayCloseListenerId =
+		eventSubsystem->AddListener<DisplayCloseEvent>(subsystem, &InputSubsystem::OnDisplayClose);
+	inputDisplayFocusListenerId =
+		eventSubsystem->AddListener<DisplayFocusEvent>(subsystem, &InputSubsystem::OnDisplayFocus);
 
 	if (InputAction* moveAction = subsystem->AddAction("Move"))
 	{
@@ -138,7 +142,8 @@ void MyGame::OnSceneSubsystemAdded(SceneSubsystem* subsystem)
 {
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	renderSceneListenerId = renderSubsystem->OnRender().AddListener([subsystem](SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	renderSceneListenerId = renderSubsystem->OnRender().AddListener(
+		[subsystem](SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		subsystem->PreRender(systemContext, commandBuffer);
 		subsystem->Render(systemContext, commandBuffer);

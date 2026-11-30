@@ -28,9 +28,7 @@ namespace TUK
 	class ModelContent final : public Content
 	{
 	public:
-		explicit ModelContent(
-			std::filesystem::path path,
-			std::vector<Submodel>&& submodels) noexcept;
+		explicit ModelContent(std::filesystem::path path, std::vector<Submodel>&& submodels) noexcept;
 
 		[[nodiscard]] std::span<const Submodel> GetSubmodels() const noexcept;
 
@@ -38,9 +36,7 @@ namespace TUK
 		std::vector<Submodel> submodels;
 	};
 
-	inline ModelContent::ModelContent(
-		std::filesystem::path path,
-		std::vector<Submodel>&& submodels) noexcept
+	inline ModelContent::ModelContent(std::filesystem::path path, std::vector<Submodel>&& submodels) noexcept
 		: Content(std::move(path))
 		, submodels(std::move(submodels))
 	{

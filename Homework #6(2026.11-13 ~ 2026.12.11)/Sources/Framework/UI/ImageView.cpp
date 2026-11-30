@@ -31,10 +31,7 @@ namespace TUK
 			return;
 		}
 
-		const ObjectConstants objectConstants
-		{
-			.world = transform->GetWorldMatrix()
-		};
+		const ObjectConstants objectConstants{ .world = transform->GetWorldMatrix() };
 
 		if (auto result = commandBuffer.SetGraphicsConstants(objectConstants); !result)
 		{
@@ -42,11 +39,7 @@ namespace TUK
 			return;
 		}
 
-		const ImageUIConstants constants
-		{
-			.viewportSize = Vector2D<f32>{ 1280.0f, 960.0f },
-			.color = color
-		};
+		const ImageUIConstants constants{ .viewportSize = Vector2D<f32>{ 1280.0f, 960.0f }, .color = color };
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{
 			LOG_ERROR("UI 뷰포트 상수를 바인딩하지 못했습니다: {}", result.error());

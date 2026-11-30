@@ -247,17 +247,19 @@ namespace TUK
 
 	inline auto GameObject::GetComponents() noexcept
 	{
-		return components | std::views::transform([](const std::unique_ptr<Component>& componentPtr) -> Component*
-			{
-				return componentPtr.get();
-			});
+		return components | std::views::transform(
+								[](const std::unique_ptr<Component>& componentPtr) -> Component*
+		{
+			return componentPtr.get();
+		});
 	}
 
 	inline auto GameObject::GetComponents() const noexcept
 	{
-		return components | std::views::transform([](const std::unique_ptr<Component>& componentPtr) -> const Component*
-			{
-				return componentPtr.get();
-			});
+		return components | std::views::transform(
+								[](const std::unique_ptr<Component>& componentPtr) -> const Component*
+		{
+			return componentPtr.get();
+		});
 	}
 }

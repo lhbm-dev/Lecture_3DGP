@@ -3,12 +3,15 @@
 namespace TUK
 {
 	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> FindContentRoot(
-		const std::filesystem::path& contentPath, const std::filesystem::path& category);
+		const std::filesystem::path& contentPath,
+		const std::filesystem::path& category);
 	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> ResolveContentPath(
-		const std::filesystem::path& root, const std::string& relativePath);
+		const std::filesystem::path& root,
+		const std::string& relativePath);
 
 	inline std::expected<std::filesystem::path, std::string> FindContentRoot(
-		const std::filesystem::path& contentPath, const std::filesystem::path& category)
+		const std::filesystem::path& contentPath,
+		const std::filesystem::path& category)
 	{
 		for (auto directory = contentPath.parent_path(); !directory.empty(); directory = directory.parent_path())
 		{
@@ -25,7 +28,8 @@ namespace TUK
 	}
 
 	inline std::expected<std::filesystem::path, std::string> ResolveContentPath(
-		const std::filesystem::path& root, const std::string& relativePath)
+		const std::filesystem::path& root,
+		const std::string& relativePath)
 	{
 		if (relativePath.empty() || relativePath.find('\0') != std::string::npos)
 		{

@@ -29,25 +29,22 @@ namespace TUK
 		const auto description = CD3DX12_RESOURCE_DESC::Buffer(sizeInBytes, flags);
 
 		Microsoft::WRL::ComPtr<ID3D12Resource> content;
-		if (FAILED(GetD3DDevice().CreateCommittedResource(
-			&heapProperties,
-			D3D12_HEAP_FLAG_NONE,
-			&description,
-			initialState,
-			nullptr,
-			IID_PPV_ARGS(content.GetAddressOf()))))
+		if (FAILED(
+				GetD3DDevice().CreateCommittedResource(
+					&heapProperties,
+					D3D12_HEAP_FLAG_NONE,
+					&description,
+					initialState,
+					nullptr,
+					IID_PPV_ARGS(content.GetAddressOf()))))
 		{
 			return std::unexpected("GPU 버퍼 리소스 생성에 실패했습니다.");
 		}
 
-		return GPUBuffer(GPUBufferCreateInfo{
-			.d3dResource = std::move(content),
-			.heapType = heapType
-		});
+		return GPUBuffer(GPUBufferCreateInfo{ .d3dResource = std::move(content), .heapType = heapType });
 	}
 
-	std::expected<GPUBuffer, std::string> GPUDevice::CreateUploadBuffer(
-		std::span<const std::byte> data) const
+	std::expected<GPUBuffer, std::string> GPUDevice::CreateUploadBuffer(std::span<const std::byte> data) const
 	{
 		auto buffer = CreateBuffer(D3D12_HEAP_TYPE_UPLOAD, data.size(), D3D12_RESOURCE_STATE_GENERIC_READ);
 		if (!buffer)
@@ -55,7 +52,8 @@ namespace TUK
 			return std::unexpected(buffer.error());
 		}
 
-		if (auto result = buffer->Write(std::span<const u8>(reinterpret_cast<const u8*>(data.data()), data.size())); !result)
+		if (auto result = buffer->Write(std::span<const u8>(reinterpret_cast<const u8*>(data.data()), data.size()));
+			!result)
 		{
 			return std::unexpected(result.error());
 		}
@@ -69,19 +67,19 @@ namespace TUK
 
 		Microsoft::WRL::ComPtr<ID3D12CommandAllocator> d3dCommandAllocator;
 		if (FAILED(device.CreateCommandAllocator(
-			D3D12_COMMAND_LIST_TYPE_DIRECT,
-			IID_PPV_ARGS(d3dCommandAllocator.GetAddressOf()))))
+				D3D12_COMMAND_LIST_TYPE_DIRECT,
+				IID_PPV_ARGS(d3dCommandAllocator.GetAddressOf()))))
 		{
 			return std::unexpected("D3D12 명령 할당자 생성에 실패했습니다.");
 		}
 
 		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList10> d3dCommandList;
 		if (FAILED(device.CreateCommandList(
-			0,
-			D3D12_COMMAND_LIST_TYPE_DIRECT,
-			d3dCommandAllocator.Get(),
-			nullptr,
-			IID_PPV_ARGS(d3dCommandList.GetAddressOf()))))
+				0,
+				D3D12_COMMAND_LIST_TYPE_DIRECT,
+				d3dCommandAllocator.Get(),
+				nullptr,
+				IID_PPV_ARGS(d3dCommandList.GetAddressOf()))))
 		{
 			return std::unexpected("D3D12 명령 리스트 생성에 실패했습니다.");
 		}
@@ -91,11 +89,10 @@ namespace TUK
 			return std::unexpected("초기 D3D12 명령 리스트 닫기에 실패했습니다.");
 		}
 
-		return GPUCommandBuffer(GPUCommandBufferCreateInfo{
-			.device = this,
-			.d3dCommandList = std::move(d3dCommandList),
-			.d3dCommandAllocator = std::move(d3dCommandAllocator)
-		});
+		return GPUCommandBuffer(
+			GPUCommandBufferCreateInfo{ .device = this,
+				.d3dCommandList = std::move(d3dCommandList),
+				.d3dCommandAllocator = std::move(d3dCommandAllocator) });
 	}
 
 	std::expected<GPUFence, std::string> GPUDevice::CreateFence() const
@@ -121,12 +118,12 @@ namespace TUK
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain1> swapChain1;
 		if (FAILED(factory.CreateSwapChainForHwnd(
-			&commandQueue,
-			display->GetHWND(),
-			&description,
-			nullptr,
-			nullptr,
-			swapChain1.GetAddressOf())))
+				&commandQueue,
+				display->GetHWND(),
+				&description,
+				nullptr,
+				nullptr,
+				swapChain1.GetAddressOf())))
 		{
 			return std::unexpected("DXGI 스왑체인 생성에 실패했습니다.");
 		}
@@ -197,26 +194,25 @@ namespace TUK
 
 		Microsoft::WRL::ComPtr<ID3D12Resource> depthStencil;
 		if (FAILED(device.CreateCommittedResource(
-			&depthHeapProperties,
-			D3D12_HEAP_FLAG_NONE,
-			&depthDescription,
-			D3D12_RESOURCE_STATE_DEPTH_WRITE,
-			&depthClearValue,
-			IID_PPV_ARGS(depthStencil.GetAddressOf()))))
+				&depthHeapProperties,
+				D3D12_HEAP_FLAG_NONE,
+				&depthDescription,
+				D3D12_RESOURCE_STATE_DEPTH_WRITE,
+				&depthClearValue,
+				IID_PPV_ARGS(depthStencil.GetAddressOf()))))
 		{
 			return std::unexpected("깊이 버퍼 생성에 실패했습니다.");
 		}
 
 		device.CreateDepthStencilView(depthStencil.Get(), nullptr, dsvHeap->GetCPUDescriptorHandleForHeapStart());
 
-		return GPUSwapChain(GPUSwapChainCreateInfo{
-			.dxgiSwapChain = std::move(swapChain4),
-			.rtvHeap = std::move(rtvHeap),
-			.dsvHeap = std::move(dsvHeap),
-			.depthStencil = GPUTexture2D(std::move(depthStencil)),
-			.backBuffers = std::move(backBuffers),
-			.rtvDescriptorSize = descriptorSize
-		});
+		return GPUSwapChain(
+			GPUSwapChainCreateInfo{ .dxgiSwapChain = std::move(swapChain4),
+				.rtvHeap = std::move(rtvHeap),
+				.dsvHeap = std::move(dsvHeap),
+				.depthStencil = GPUTexture2D(std::move(depthStencil)),
+				.backBuffers = std::move(backBuffers),
+				.rtvDescriptorSize = descriptorSize });
 	}
 
 	std::expected<GPUGraphicsPipeline, std::string> GPUDevice::CreateGraphicsPipeline(
@@ -231,9 +227,10 @@ namespace TUK
 			IID_PPV_ARGS(d3dPipelineState.GetAddressOf()));
 		if (FAILED(result))
 		{
-			return std::unexpected(std::format(
-				"그래픽스 파이프라인 상태 생성에 실패했습니다. HRESULT: 0x{:08X}",
-				static_cast<u32>(result)));
+			return std::unexpected(
+				std::format(
+					"그래픽스 파이프라인 상태 생성에 실패했습니다. HRESULT: 0x{:08X}",
+					static_cast<u32>(result)));
 		}
 
 		return GPUGraphicsPipeline(std::move(d3dPipelineState));
@@ -259,8 +256,7 @@ namespace TUK
 		}
 
 		const u32 INDEX_SIZE = indexFormat == DXGI_FORMAT_R16_UINT ? 2 : 4;
-		if (indexBuffer.GetSizeInBytes() == 0 ||
-			indexBuffer.GetSizeInBytes() > std::numeric_limits<u32>::max() ||
+		if (indexBuffer.GetSizeInBytes() == 0 || indexBuffer.GetSizeInBytes() > std::numeric_limits<u32>::max() ||
 			indexBuffer.GetSizeInBytes() % INDEX_SIZE != 0)
 		{
 			return std::unexpected("인덱스 버퍼 크기가 유효하지 않습니다.");
@@ -276,13 +272,12 @@ namespace TUK
 		indexBufferView.SizeInBytes = static_cast<UINT>(indexBuffer.GetSizeInBytes());
 		indexBufferView.Format = indexFormat;
 
-		return GPUMesh(GPUMeshCreateInfo{
-			.vertexBuffer = std::move(vertexBuffer),
-			.vertexBufferView = vertexBufferView,
-			.indexBuffer = std::move(indexBuffer),
-			.indexBufferView = indexBufferView,
-			.primitive = primitive
-		});
+		return GPUMesh(
+			GPUMeshCreateInfo{ .vertexBuffer = std::move(vertexBuffer),
+				.vertexBufferView = vertexBufferView,
+				.indexBuffer = std::move(indexBuffer),
+				.indexBufferView = indexBufferView,
+				.primitive = primitive });
 	}
 
 	std::expected<GPUMesh, std::string> GPUDevice::CreateMesh(
@@ -299,11 +294,6 @@ namespace TUK
 			return std::unexpected("메시의 GPU 버퍼 생성에 실패했습니다.");
 		}
 
-		return CreateMesh(
-			std::move(*vertexBuffer),
-			vertexStride,
-			std::move(*indexBuffer),
-			indexFormat,
-			primitive);
+		return CreateMesh(std::move(*vertexBuffer), vertexStride, std::move(*indexBuffer), indexFormat, primitive);
 	}
 }

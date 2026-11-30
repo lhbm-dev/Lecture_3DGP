@@ -25,11 +25,10 @@ namespace TUK
 			rtvDescriptorSize);
 
 		const GPUTexture2D& texture = backBuffers[index];
-		return GPUTarget(GPUTargetCreateInfo{
-			.texture = &texture,
-			.rtvHandle = rtvHandle,
-			.dsvHandle = dsvHeap->GetCPUDescriptorHandleForHeapStart(),
-			.format = texture.GetD3DResource().GetDesc().Format
-		});
+		return GPUTarget(
+			GPUTargetCreateInfo{ .texture = &texture,
+				.rtvHandle = rtvHandle,
+				.dsvHandle = dsvHeap->GetCPUDescriptorHandleForHeapStart(),
+				.format = texture.GetD3DResource().GetDesc().Format });
 	}
 }

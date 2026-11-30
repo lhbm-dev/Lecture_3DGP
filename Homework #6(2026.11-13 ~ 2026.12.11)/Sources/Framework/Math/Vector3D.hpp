@@ -102,42 +102,70 @@ namespace TUK
 		[[nodiscard]] static DirectX::XMVECTOR Load(const Vector3D& vec) noexcept requires std::same_as<TScalar, f32>;
 		static void Store(Vector3D& d, DirectX::XMVECTOR s) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static bool IsApproximately(const Vector3D& lhs, const Vector3D& rhs, f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static bool IsApproximately(
+			const Vector3D& lhs,
+			const Vector3D& rhs,
+			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Max(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D Min(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Max(const Vector3D& a, const Vector3D& b) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Min(const Vector3D& a, const Vector3D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Clamp(const Vector3D& value, const Vector3D& min, const Vector3D& max) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D ClampMagnitude(const Vector3D& vector, f32 maxLength) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Clamp(const Vector3D& value, const Vector3D& min, const Vector3D& max) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D ClampMagnitude(const Vector3D& vector, f32 maxLength) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Scale(const Vector3D& vector, const Vector3D& scale) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Scale(const Vector3D& vector, const Vector3D& scale) noexcept
+			requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector3D Normalize(const Vector3D& value) noexcept requires std::same_as<TScalar, f32>;
 		static void OrthoNormalize(Vector3D& normal, Vector3D& tangent) noexcept requires std::same_as<TScalar, f32>;
-		static void OrthoNormalize(Vector3D& normal, Vector3D& tangent, Vector3D& binormal) noexcept requires std::same_as<TScalar, f32>;
+		static void OrthoNormalize(Vector3D& normal, Vector3D& tangent, Vector3D& binormal) noexcept
+			requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static f32 Dot(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D Cross(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Cross(const Vector3D& a, const Vector3D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static f32 Distance(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Distance(const Vector3D& a, const Vector3D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static f32 Angle(const Vector3D& a, const Vector3D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static f32 SignedAngle(const Vector3D& from, const Vector3D& to, const Vector3D& axis) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Angle(const Vector3D& a, const Vector3D& b) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 SignedAngle(const Vector3D& from, const Vector3D& to, const Vector3D& axis) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Project(const Vector3D& vector, const Vector3D& onNormal) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D ProjectOnPlane(const Vector3D& vector, const Vector3D& planeNormal) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Project(const Vector3D& vector, const Vector3D& onNormal) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D ProjectOnPlane(const Vector3D& vector, const Vector3D& planeNormal) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Reflect(const Vector3D& vector, const Vector3D& normal) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D Refract(const Vector3D& vector, const Vector3D& normal, f32 eta) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Reflect(const Vector3D& vector, const Vector3D& normal) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Refract(const Vector3D& vector, const Vector3D& normal, f32 eta) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Lerp(const Vector3D& a, const Vector3D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D LerpUnclamped(const Vector3D& a, const Vector3D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Lerp(const Vector3D& a, const Vector3D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D LerpUnclamped(const Vector3D& a, const Vector3D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D Slerp(const Vector3D& a, const Vector3D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D SlerpUnclamped(const Vector3D& a, const Vector3D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D Slerp(const Vector3D& a, const Vector3D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D SlerpUnclamped(const Vector3D& a, const Vector3D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector3D MoveTowards(const Vector3D& current, const Vector3D& target, f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector3D RotateTowards(const Vector3D& current, const Vector3D& target, f32 maxRadiansDelta, f32 maxMagnitudeDelta) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D MoveTowards(
+			const Vector3D& current,
+			const Vector3D& target,
+			f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector3D RotateTowards(
+			const Vector3D& current,
+			const Vector3D& target,
+			f32 maxRadiansDelta,
+			f32 maxMagnitudeDelta) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector3D SmoothDamp(
 			const Vector3D& current,

@@ -63,7 +63,8 @@ namespace TUK
 		f32 cellSize,
 		f32 heightScale) noexcept
 	{
-		if (width < 2 || height < 2 || cellSize <= 0.0f || normalizedHeights.size() < static_cast<usize>(width) * height)
+		if (width < 2 || height < 2 || cellSize <= 0.0f ||
+			normalizedHeights.size() < static_cast<usize>(width) * height)
 		{
 			return Vector3D<f32>::GetUp();
 		}

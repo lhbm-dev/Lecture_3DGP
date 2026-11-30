@@ -57,17 +57,16 @@ namespace TUK
 				std::is_same_v<T, char*> || std::is_same_v<T, const char*> || std::is_same_v<T, std::string_view>;
 
 			template <class T>
-			static constexpr bool IS_WIDE_TEXT =
-				std::is_same_v<T, wchar_t*> || std::is_same_v<T, const wchar_t*> || std::is_same_v<T, std::wstring_view>;
+			static constexpr bool IS_WIDE_TEXT = std::is_same_v<T, wchar_t*> || std::is_same_v<T, const wchar_t*> ||
+												 std::is_same_v<T, std::wstring_view>;
 
 		public:
 			template <class T>
-			Value& operator=(T&& input)
-				requires (IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>);
+			Value& operator=(T&& input) requires(
+				IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>);
 
 			template <class T>
-			[[nodiscard]] const T* GetIf() const noexcept
-				requires IS_STORED_TYPE<T>;
+			[[nodiscard]] const T* GetIf() const noexcept requires IS_STORED_TYPE<T>;
 
 		private:
 			Storage data;
@@ -85,7 +84,7 @@ namespace TUK
 
 	template <class T>
 	OptionParams::Value& OptionParams::Value::operator=(T&& input)
-		requires (IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>)
+		requires(IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>)
 	{
 		using InputType = std::decay_t<T>;
 		using SourceType = std::remove_reference_t<T>;
@@ -117,8 +116,7 @@ namespace TUK
 	}
 
 	template <class T>
-	const T* OptionParams::Value::GetIf() const noexcept
-		requires IS_STORED_TYPE<T>
+	const T* OptionParams::Value::GetIf() const noexcept requires IS_STORED_TYPE<T>
 	{
 		return std::get_if<T>(&data);
 	}

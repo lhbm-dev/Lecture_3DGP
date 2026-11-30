@@ -20,7 +20,8 @@
 	return (terrain && terrain->IsValid()) ? terrain : nullptr;
 }
 
-[[nodiscard]] inline TUK::Quaternion<TUK::f32> ExtractHorizontalYawRotation(const TUK::Quaternion<TUK::f32>& rotation) noexcept
+[[nodiscard]] inline TUK::Quaternion<TUK::f32> ExtractHorizontalYawRotation(
+	const TUK::Quaternion<TUK::f32>& rotation) noexcept
 {
 	TUK::Vector3D<TUK::f32> horizontalForward = rotation * TUK::Vector3D<TUK::f32>::GetForward();
 	horizontalForward.SetY(0.0f);

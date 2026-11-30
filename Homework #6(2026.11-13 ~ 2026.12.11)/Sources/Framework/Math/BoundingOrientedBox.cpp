@@ -15,10 +15,8 @@ namespace TUK
 
 		[[nodiscard]] bool IsAffineMatrix(const Matrix4x4<f32>& matrix) noexcept
 		{
-			return std::abs(matrix[3]) <= Mathf::Epsilon &&
-				   std::abs(matrix[7]) <= Mathf::Epsilon &&
-				   std::abs(matrix[11]) <= Mathf::Epsilon &&
-				   std::abs(matrix[15] - 1.0f) <= Mathf::Epsilon;
+			return std::abs(matrix[3]) <= Mathf::Epsilon && std::abs(matrix[7]) <= Mathf::Epsilon &&
+				   std::abs(matrix[11]) <= Mathf::Epsilon && std::abs(matrix[15] - 1.0f) <= Mathf::Epsilon;
 		}
 
 		[[nodiscard]] Quaternion<f32> BuildOrientationFromBasis(
@@ -41,8 +39,8 @@ namespace TUK
 			usize activeIndex) noexcept
 		{
 			const Vector3D<f32> reference = (std::abs(Vector3D<f32>::Dot(axis, Vector3D<f32>::GetUp())) < 0.99f)
-				? Vector3D<f32>::GetUp()
-				: Vector3D<f32>::GetRight();
+												? Vector3D<f32>::GetUp()
+												: Vector3D<f32>::GetRight();
 			const Vector3D<f32> ortho1 = Vector3D<f32>::Normalize(Vector3D<f32>::Cross(reference, axis));
 			const Vector3D<f32> ortho2 = Vector3D<f32>::Normalize(Vector3D<f32>::Cross(axis, ortho1));
 
@@ -61,8 +59,8 @@ namespace TUK
 		{
 			const usize missingIndex = 3 - indexA - indexB;
 			const Vector3D<f32> missingAxis = (indexB == (indexA + 1) % 3)
-				? Vector3D<f32>::Normalize(Vector3D<f32>::Cross(axisA, axisB))
-				: Vector3D<f32>::Normalize(Vector3D<f32>::Cross(axisB, axisA));
+												  ? Vector3D<f32>::Normalize(Vector3D<f32>::Cross(axisA, axisB))
+												  : Vector3D<f32>::Normalize(Vector3D<f32>::Cross(axisB, axisA));
 
 			std::array<Vector3D<f32>, 3> basis{};
 			basis[indexA] = axisA;
@@ -95,15 +93,18 @@ namespace TUK
 	{
 	}
 
-	BoundingOrientedBox::BoundingOrientedBox(const Vector3D<f32>& center, const Vector3D<f32>& extents, const Quaternion<f32>& orientation) noexcept
+	BoundingOrientedBox::BoundingOrientedBox(
+		const Vector3D<f32>& center,
+		const Vector3D<f32>& extents,
+		const Quaternion<f32>& orientation) noexcept
 		: value(
-			static_cast<DirectX::XMFLOAT3>(center),
-			static_cast<DirectX::XMFLOAT3>(extents),
-			static_cast<DirectX::XMFLOAT4>(Detail::NormalizeRotation(orientation)))
+			  static_cast<DirectX::XMFLOAT3>(center),
+			  static_cast<DirectX::XMFLOAT3>(extents),
+			  static_cast<DirectX::XMFLOAT4>(Detail::NormalizeRotation(orientation)))
 	{
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-			       extents.GetY() >= 0.0f &&
-			       extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 	}
 
 	BoundingOrientedBox::BoundingOrientedBox(const DirectX::BoundingOrientedBox& source) noexcept
@@ -118,8 +119,7 @@ namespace TUK
 
 	bool BoundingOrientedBox::operator==(const BoundingOrientedBox& other) const noexcept
 	{
-		return GetCenter() == other.GetCenter() &&
-			   GetExtents() == other.GetExtents() &&
+		return GetCenter() == other.GetCenter() && GetExtents() == other.GetExtents() &&
 			   GetOrientation() == other.GetOrientation();
 	}
 
@@ -160,9 +160,9 @@ namespace TUK
 
 	void BoundingOrientedBox::SetExtents(const Vector3D<f32>& extents) noexcept
 	{
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-				   extents.GetY() >= 0.0f &&
-				   extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 		value.Extents = static_cast<DirectX::XMFLOAT3>(extents);
 	}
 
@@ -176,7 +176,10 @@ namespace TUK
 		value.Orientation = static_cast<DirectX::XMFLOAT4>(Detail::NormalizeRotation(orientation));
 	}
 
-	void BoundingOrientedBox::Set(const Vector3D<f32>& center, const Vector3D<f32>& extents, const Quaternion<f32>& orientation) noexcept
+	void BoundingOrientedBox::Set(
+		const Vector3D<f32>& center,
+		const Vector3D<f32>& extents,
+		const Quaternion<f32>& orientation) noexcept
 	{
 		SetCenter(center);
 		SetExtents(extents);
@@ -197,10 +200,7 @@ namespace TUK
 	{
 		const Vector3D<f32> extents = GetExtents();
 		const Quaternion<f32> orientation = GetOrientation();
-		return IsFinite() &&
-			   extents.GetX() >= 0.0f &&
-			   extents.GetY() >= 0.0f &&
-			   extents.GetZ() >= 0.0f &&
+		return IsFinite() && extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f &&
 			   orientation.IsNormalized(Mathf::Epsilon);
 	}
 
@@ -227,7 +227,10 @@ namespace TUK
 		return result;
 	}
 
-	BoundingOrientedBox BoundingOrientedBox::GetTransformed(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept
+	BoundingOrientedBox BoundingOrientedBox::GetTransformed(
+		f32 scale,
+		const Quaternion<f32>& rotation,
+		const Vector3D<f32>& translation) const noexcept
 	{
 		BoundingOrientedBox result{};
 		Transform(result, scale, rotation, translation);
@@ -239,7 +242,10 @@ namespace TUK
 		*this = GetTransformed(matrix);
 	}
 
-	void BoundingOrientedBox::Transform(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) noexcept
+	void BoundingOrientedBox::Transform(
+		f32 scale,
+		const Quaternion<f32>& rotation,
+		const Vector3D<f32>& translation) noexcept
 	{
 		*this = GetTransformed(scale, rotation, translation);
 	}
@@ -258,15 +264,14 @@ namespace TUK
 		}
 
 		const Vector3D<f32> extents = GetExtents();
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-			       extents.GetY() >= 0.0f &&
-			       extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 
 		const Quaternion<f32> currentOrientation = Detail::NormalizeRotation(GetOrientation());
 		const Vector3D<f32> transformedCenter = matrix.MultiplyPoint3x4(GetCenter());
 
-		const std::array<Vector3D<f32>, 3> transformedAxes
-		{
+		const std::array<Vector3D<f32>, 3> transformedAxes{
 			matrix.MultiplyVector((currentOrientation * Vector3D<f32>::GetRight()) * extents.GetX()),
 			matrix.MultiplyVector((currentOrientation * Vector3D<f32>::GetUp()) * extents.GetY()),
 			matrix.MultiplyVector((currentOrientation * Vector3D<f32>::GetForward()) * extents.GetZ())
@@ -319,10 +324,9 @@ namespace TUK
 			return;
 		}
 
-		const bool isOrthogonal =
-			std::abs(Vector3D<f32>::Dot(unitAxes[0], unitAxes[1])) <= Mathf::Epsilon &&
-			std::abs(Vector3D<f32>::Dot(unitAxes[0], unitAxes[2])) <= Mathf::Epsilon &&
-			std::abs(Vector3D<f32>::Dot(unitAxes[1], unitAxes[2])) <= Mathf::Epsilon;
+		const bool isOrthogonal = std::abs(Vector3D<f32>::Dot(unitAxes[0], unitAxes[1])) <= Mathf::Epsilon &&
+								  std::abs(Vector3D<f32>::Dot(unitAxes[0], unitAxes[2])) <= Mathf::Epsilon &&
+								  std::abs(Vector3D<f32>::Dot(unitAxes[1], unitAxes[2])) <= Mathf::Epsilon;
 
 		if (!isOrthogonal)
 		{
@@ -337,27 +341,30 @@ namespace TUK
 
 		unitAxes[2] = Vector3D<f32>::Normalize(Vector3D<f32>::Cross(unitAxes[0], unitAxes[1]));
 		unitAxes[1] = Vector3D<f32>::Normalize(Vector3D<f32>::Cross(unitAxes[2], unitAxes[0]));
-		out.Set(transformedCenter, transformedExtents, BuildOrientationFromBasis(unitAxes[0], unitAxes[1], unitAxes[2]));
+		out.Set(
+			transformedCenter,
+			transformedExtents,
+			BuildOrientationFromBasis(unitAxes[0], unitAxes[1], unitAxes[2]));
 	}
 
-	void BoundingOrientedBox::Transform(BoundingOrientedBox& out, f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept
+	void BoundingOrientedBox::Transform(
+		BoundingOrientedBox& out,
+		f32 scale,
+		const Quaternion<f32>& rotation,
+		const Vector3D<f32>& translation) const noexcept
 	{
 		const Quaternion<f32> normalizedRotation = Detail::NormalizeRotation(rotation);
 		const Quaternion<f32> currentOrientation = Detail::NormalizeRotation(GetOrientation());
 		const Vector3D<f32> extents = GetExtents();
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-			       extents.GetY() >= 0.0f &&
-			       extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 
 		DirectX::BoundingOrientedBox source(
 			static_cast<DirectX::XMFLOAT3>(GetCenter()),
 			static_cast<DirectX::XMFLOAT3>(extents),
 			static_cast<DirectX::XMFLOAT4>(currentOrientation));
-		source.Transform(
-			out.value,
-			scale,
-			Quaternion<f32>::Load(normalizedRotation),
-			Vector3D<f32>::Load(translation));
+		source.Transform(out.value, scale, Quaternion<f32>::Load(normalizedRotation), Vector3D<f32>::Load(translation));
 
 		out.value.Extents = static_cast<DirectX::XMFLOAT3>(extents * std::abs(scale));
 		out.SetOrientation(out.GetOrientation());
@@ -368,12 +375,13 @@ namespace TUK
 		return static_cast<ContainmentType>(value.Contains(Vector3D<f32>::Load(point)));
 	}
 
-	ContainmentType BoundingOrientedBox::Contains(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept
+	ContainmentType BoundingOrientedBox::Contains(
+		const Vector3D<f32>& v0,
+		const Vector3D<f32>& v1,
+		const Vector3D<f32>& v2) const noexcept
 	{
-		return static_cast<ContainmentType>(value.Contains(
-			Vector3D<f32>::Load(v0),
-			Vector3D<f32>::Load(v1),
-			Vector3D<f32>::Load(v2)));
+		return static_cast<ContainmentType>(
+			value.Contains(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2)));
 	}
 
 	ContainmentType BoundingOrientedBox::Contains(const BoundingSphere& sphere) const noexcept
@@ -416,13 +424,13 @@ namespace TUK
 		return value.Intersects(frustum);
 	}
 
-	bool BoundingOrientedBox::Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept
+	bool BoundingOrientedBox::Intersects(
+		const Vector3D<f32>& v0,
+		const Vector3D<f32>& v1,
+		const Vector3D<f32>& v2) const noexcept
 	{
 		Detail::AssertNonDegenerateTriangle(v0, v1, v2);
-		return value.Intersects(
-			Vector3D<f32>::Load(v0),
-			Vector3D<f32>::Load(v1),
-			Vector3D<f32>::Load(v2));
+		return value.Intersects(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2));
 	}
 
 	PlaneIntersectionType BoundingOrientedBox::Intersects(const Vector4D<f32>& plane) const noexcept
@@ -430,12 +438,12 @@ namespace TUK
 		return static_cast<PlaneIntersectionType>(value.Intersects(Detail::NormalizePlane(plane)));
 	}
 
-	bool BoundingOrientedBox::Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance) const noexcept
+	bool BoundingOrientedBox::Intersects(
+		const Vector3D<f32>& origin,
+		const Vector3D<f32>& direction,
+		f32& distance) const noexcept
 	{
-		return value.Intersects(
-			Vector3D<f32>::Load(origin),
-			Detail::NormalizeDirection(direction),
-			distance);
+		return value.Intersects(Vector3D<f32>::Load(origin), Detail::NormalizeDirection(direction), distance);
 	}
 
 	ContainmentType BoundingOrientedBox::ContainedBy(
@@ -455,7 +463,10 @@ namespace TUK
 			Detail::NormalizePlane(plane5)));
 	}
 
-	bool BoundingOrientedBox::IsApproximately(const BoundingOrientedBox& lhs, const BoundingOrientedBox& rhs, f32 epsilon) noexcept
+	bool BoundingOrientedBox::IsApproximately(
+		const BoundingOrientedBox& lhs,
+		const BoundingOrientedBox& rhs,
+		f32 epsilon) noexcept
 	{
 		return Vector3D<f32>::IsApproximately(lhs.GetCenter(), rhs.GetCenter(), epsilon) &&
 			   Vector3D<f32>::IsApproximately(lhs.GetExtents(), rhs.GetExtents(), epsilon) &&
@@ -474,7 +485,10 @@ namespace TUK
 		return CreateFromPoints(points.size(), Detail::AsXMFloat3Pointer(points), sizeof(Vector3D<f32>));
 	}
 
-	BoundingOrientedBox BoundingOrientedBox::CreateFromPoints(usize count, const DirectX::XMFLOAT3* points, usize stride) noexcept
+	BoundingOrientedBox BoundingOrientedBox::CreateFromPoints(
+		usize count,
+		const DirectX::XMFLOAT3* points,
+		usize stride) noexcept
 	{
 		ASSERT_FMT(count > 0, "count는 0보다 커야 합니다.");
 		ASSERT_FMT(points != nullptr, "points가 nullptr입니다.");

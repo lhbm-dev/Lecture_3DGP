@@ -12,7 +12,10 @@ namespace TUK
 		const std::filesystem::path& path) const
 	{
 		std::string extension = path.extension().string();
-		std::ranges::transform(extension, extension.begin(), [](unsigned char character)
+		std::ranges::transform(
+			extension,
+			extension.begin(),
+			[](unsigned char character)
 		{
 			return static_cast<char>(std::tolower(character));
 		});
@@ -27,8 +30,15 @@ namespace TUK
 		std::unique_ptr<uint8_t[]> pixels;
 		std::vector<D3D12_SUBRESOURCE_DATA> subresources;
 		bool isCubeMap = false;
-		const HRESULT result = DirectX::LoadDDSTextureFromFile(&d3dDevice, path.c_str(),
-			content.GetAddressOf(), pixels, subresources, 0, nullptr, &isCubeMap);
+		const HRESULT result = DirectX::LoadDDSTextureFromFile(
+			&d3dDevice,
+			path.c_str(),
+			content.GetAddressOf(),
+			pixels,
+			subresources,
+			0,
+			nullptr,
+			&isCubeMap);
 		if (FAILED(result))
 		{
 			return std::unexpected("이미지 디코딩에 실패했습니다: " + path.generic_string());
@@ -54,13 +64,19 @@ namespace TUK
 		}
 
 		Microsoft::WRL::ComPtr<ID3D12CommandAllocator> allocator;
-		if (FAILED(d3dDevice.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT, IID_PPV_ARGS(allocator.GetAddressOf()))))
+		if (FAILED(d3dDevice.CreateCommandAllocator(
+				D3D12_COMMAND_LIST_TYPE_DIRECT,
+				IID_PPV_ARGS(allocator.GetAddressOf()))))
 		{
 			return std::unexpected("이미지 업로드 명령 할당자 생성에 실패했습니다.");
 		}
 		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commands;
-		if (FAILED(d3dDevice.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, allocator.Get(), nullptr,
-			IID_PPV_ARGS(commands.GetAddressOf()))))
+		if (FAILED(d3dDevice.CreateCommandList(
+				0,
+				D3D12_COMMAND_LIST_TYPE_DIRECT,
+				allocator.Get(),
+				nullptr,
+				IID_PPV_ARGS(commands.GetAddressOf()))))
 		{
 			return std::unexpected("이미지 업로드 명령 리스트 생성에 실패했습니다.");
 		}
@@ -70,12 +86,19 @@ namespace TUK
 			return std::unexpected("이미지 업로드 펜스 생성에 실패했습니다.");
 		}
 
-		if (UpdateSubresources(commands.Get(), content.Get(), &upload->GetD3DResource(),
-			0, 0, subresourceCount, subresources.data()) == 0)
+		if (UpdateSubresources(
+				commands.Get(),
+				content.Get(),
+				&upload->GetD3DResource(),
+				0,
+				0,
+				subresourceCount,
+				subresources.data()) == 0)
 		{
 			return std::unexpected("업로드 버퍼로 이미지 데이터를 복사하지 못했습니다.");
 		}
-		const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(content.Get(),
+		const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+			content.Get(),
 			D3D12_RESOURCE_STATE_COPY_DEST,
 			D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE | D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
 		commands->ResourceBarrier(1, &barrier);

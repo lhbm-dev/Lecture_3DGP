@@ -30,7 +30,8 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
 		Camera* camera = cameraGameObject->AddComponent<Camera>();
-		camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+		camera->SetViewport(
+			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 		camera->SetClearColor(ColorRGBA<f32>::GetBlack());
 	}
@@ -46,9 +47,12 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 
 		TextView* titleText = titleGameObject->AddComponent<TextView>();
 		titleText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		titleText->SetText("GAME OVER");
 		titleText->SetFontSize(60.0f);
 		titleText->SetColor(ColorRGBA<f32>::GetWhite());
@@ -65,9 +69,12 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 
 		TextView* returnText = returnGameObject->AddComponent<TextView>();
 		returnText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		returnText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		returnText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		returnText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		returnText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		returnText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		returnText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		returnText->SetText("RETURN TO TITLE");
 		returnText->SetFontSize(36.0f);
 		returnText->SetColor(ColorRGBA<f32>::GetWhite());

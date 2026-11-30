@@ -43,8 +43,18 @@ namespace TUK
 		std::string domainShader;
 		std::string geometryShader;
 		std::string pixelShader;
-		if (!reader.Read(base, emission, metallic, roughness, textureReferences,
-			vertexShader, hullShader, domainShader, geometryShader, pixelShader) || !reader.IsAtEnd())
+		if (!reader.Read(
+				base,
+				emission,
+				metallic,
+				roughness,
+				textureReferences,
+				vertexShader,
+				hullShader,
+				domainShader,
+				geometryShader,
+				pixelShader) ||
+			!reader.IsAtEnd())
 		{
 			return std::unexpected("머티리얼 데이터가 유효하지 않습니다: " + path.generic_string());
 		}
@@ -108,12 +118,9 @@ namespace TUK
 		const ShaderContent* hull = nullptr;
 		const ShaderContent* domain = nullptr;
 		const ShaderContent* geometry = nullptr;
-		const std::pair<const std::string*, const ShaderContent**> extraShaders[]
-		{
-			{ &hullShader, &hull },
+		const std::pair<const std::string*, const ShaderContent**> extraShaders[]{ { &hullShader, &hull },
 			{ &domainShader, &domain },
-			{ &geometryShader, &geometry }
-		};
+			{ &geometryShader, &geometry } };
 		for (const auto& [name, target] : extraShaders)
 		{
 			if (name->empty())

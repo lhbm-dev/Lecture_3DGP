@@ -28,7 +28,8 @@ namespace TUK
 
 	bool Terrain::IsValid() const noexcept
 	{
-		return content != nullptr && content->GetWidth() >= 2 && content->GetHeight() >= 2 && content->GetCellSize() > 0.0f;
+		return content != nullptr && content->GetWidth() >= 2 && content->GetHeight() >= 2 &&
+			   content->GetCellSize() > 0.0f;
 	}
 
 	f32 Terrain::GetLocalWidth() const noexcept
@@ -51,8 +52,7 @@ namespace TUK
 		const f32 halfWidth = GetLocalWidth() * 0.5f;
 		const f32 halfDepth = GetLocalDepth() * 0.5f;
 
-		return localX >= -halfWidth && localX <= halfWidth &&
-			   localZ >= -halfDepth && localZ <= halfDepth;
+		return localX >= -halfWidth && localX <= halfWidth && localZ >= -halfDepth && localZ <= halfDepth;
 	}
 
 	f32 Terrain::SampleHeightAtLocalPosition(f32 localX, f32 localZ) const noexcept
@@ -141,8 +141,8 @@ namespace TUK
 
 		const Vector3D<f32> localPosition = inverseWorld.MultiplyPoint3x4(worldPosition);
 		const f32 localHeight = SampleHeightAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
-		const Vector3D<f32> worldSurface = worldMatrix.MultiplyPoint3x4(
-			Vector3D<f32>(localPosition.GetX(), localHeight, localPosition.GetZ()));
+		const Vector3D<f32> worldSurface =
+			worldMatrix.MultiplyPoint3x4(Vector3D<f32>(localPosition.GetX(), localHeight, localPosition.GetZ()));
 		return worldSurface.GetY();
 	}
 

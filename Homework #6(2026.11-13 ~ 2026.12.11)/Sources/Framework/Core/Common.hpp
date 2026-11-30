@@ -161,8 +161,14 @@ namespace TUK
 		template <class... TArgs>
 		using FormatWide = Format<wchar_t, std::type_identity_t<TArgs>...>;
 
-		void Log(Category level, std::string_view message, const std::source_location& location = std::source_location::current());
-		void Log(Category level, std::wstring_view message, const std::source_location& location = std::source_location::current());
+		void Log(
+			Category level,
+			std::string_view message,
+			const std::source_location& location = std::source_location::current());
+		void Log(
+			Category level,
+			std::wstring_view message,
+			const std::source_location& location = std::source_location::current());
 
 		template <class... TArgs>
 		void LogTrace(FormatAscii<TArgs...> fmt, TArgs&&... args)
@@ -242,32 +248,32 @@ namespace TUK
 
 #ifndef ABORT
 	#define ABORT() \
-			do \
-			{ \
-				__debugbreak(); \
-				::exit(1); \
-			} while (0)
+		do \
+		{ \
+			__debugbreak(); \
+			::exit(1); \
+		} while (0)
 #endif
 
 #ifndef ASSERT
 	#define ASSERT(condition) \
-				do \
-				{ \
-					if (!(condition)) \
-					{ \
-						ABORT(); \
-					} \
-				} while (0)
+		do \
+		{ \
+			if (!(condition)) \
+			{ \
+				ABORT(); \
+			} \
+		} while (0)
 #endif
 
 #ifndef ASSERT_FMT
 	#define ASSERT_FMT(condition, msg, ...) \
-			do \
+		do \
+		{ \
+			if (!(condition)) \
 			{ \
-				if (!(condition)) \
-				{ \
-					LOG_CRITICAL(msg __VA_OPT__(,) __VA_ARGS__); \
-					ABORT(); \
-				} \
-			} while (0)
+				LOG_CRITICAL(msg __VA_OPT__(, ) __VA_ARGS__); \
+				ABORT(); \
+			} \
+		} while (0)
 #endif

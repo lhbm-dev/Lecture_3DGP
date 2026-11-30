@@ -90,8 +90,7 @@ namespace TUK
 	bool Collider::IsQueryEnabled() const noexcept
 	{
 		const GameObject* owner = GetOwner();
-		return IsEnabled() && !IsDestroyed() &&
-			owner && owner->IsEnabled() && !owner->IsDestroyed() && IsValid();
+		return IsEnabled() && !IsDestroyed() && owner && owner->IsEnabled() && !owner->IsDestroyed() && IsValid();
 	}
 
 	bool Collider::Intersects(const Collider* other) const noexcept
@@ -138,8 +137,8 @@ namespace TUK
 	{
 		const auto world = GetWorldMatrix();
 		Matrix4x4<f32> inverse{};
-		return world[3] == 0.0f && world[7] == 0.0f && world[11] == 0.0f &&
-			world[15] == 1.0f && world.TryGetInverse(inverse);
+		return world[3] == 0.0f && world[7] == 0.0f && world[11] == 0.0f && world[15] == 1.0f &&
+			   world.TryGetInverse(inverse);
 	}
 
 	bool Collider::TryNormalizeRay(
@@ -149,8 +148,7 @@ namespace TUK
 		Vector3D<f32>& normalizedDirection) noexcept
 	{
 		const f32 lengthSquared = direction.GetSqrMagnitude();
-		if (!origin.IsFinite() || !direction.IsFinite() ||
-			!std::isfinite(lengthSquared) || lengthSquared <= 0.0f ||
+		if (!origin.IsFinite() || !direction.IsFinite() || !std::isfinite(lengthSquared) || lengthSquared <= 0.0f ||
 			!std::isfinite(maxDistance) || maxDistance < 0.0f)
 		{
 			return false;

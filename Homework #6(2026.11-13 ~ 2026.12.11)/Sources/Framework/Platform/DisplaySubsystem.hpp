@@ -21,7 +21,9 @@ namespace TUK
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
 		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
-		[[nodiscard]] std::expected<Display*, std::string> CreateDisplay(SystemContext& systemContext, const DisplayOptions& options) noexcept;
+		[[nodiscard]] std::expected<Display*, std::string> CreateDisplay(
+			SystemContext& systemContext,
+			const DisplayOptions& options) noexcept;
 		void DestroyDisplay(Display* display) noexcept;
 
 		[[nodiscard]] auto GetDisplays() noexcept;
@@ -63,17 +65,19 @@ namespace TUK
 
 	inline auto DisplaySubsystem::GetDisplays() noexcept
 	{
-		return displays | std::views::transform([](const std::unique_ptr<Display>& displayPtr) -> Display*
-			{
-				return displayPtr.get();
-			});
+		return displays | std::views::transform(
+							  [](const std::unique_ptr<Display>& displayPtr) -> Display*
+		{
+			return displayPtr.get();
+		});
 	}
 
 	inline auto DisplaySubsystem::GetDisplays() const noexcept
 	{
-		return displays | std::views::transform([](const std::unique_ptr<Display>& displayPtr) -> const Display*
-			{
-				return displayPtr.get();
-			});
+		return displays | std::views::transform(
+							  [](const std::unique_ptr<Display>& displayPtr) -> const Display*
+		{
+			return displayPtr.get();
+		});
 	}
 }

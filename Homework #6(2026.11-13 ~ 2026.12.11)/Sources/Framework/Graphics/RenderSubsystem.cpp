@@ -142,14 +142,14 @@ namespace TUK
 	{
 		UINT factoryFlags = 0;
 
-	#ifdef _DEBUG
+#ifdef _DEBUG
 		Microsoft::WRL::ComPtr<ID3D12Debug> debugController;
 		if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(debugController.GetAddressOf()))))
 		{
 			debugController->EnableDebugLayer();
 			factoryFlags |= DXGI_CREATE_FACTORY_DEBUG;
 		}
-	#endif
+#endif
 
 		Microsoft::WRL::ComPtr<IDXGIFactory6> dxgiFactory;
 		if (FAILED(CreateDXGIFactory2(factoryFlags, IID_PPV_ARGS(dxgiFactory.GetAddressOf()))))
@@ -157,7 +157,7 @@ namespace TUK
 			return std::unexpected("DXGI 팩토리 생성에 실패했습니다.");
 		}
 
-		for (UINT adapterIndex = 0; ; ++adapterIndex)
+		for (UINT adapterIndex = 0;; ++adapterIndex)
 		{
 			Microsoft::WRL::ComPtr<IDXGIAdapter1> adapter;
 			if (FAILED(dxgiFactory->EnumAdapters1(adapterIndex, adapter.GetAddressOf())))
@@ -173,7 +173,8 @@ namespace TUK
 			}
 
 			Microsoft::WRL::ComPtr<ID3D12Device> d3dDevice;
-			if (FAILED(D3D12CreateDevice(adapter.Get(), D3D_FEATURE_LEVEL_12_0, IID_PPV_ARGS(d3dDevice.GetAddressOf()))))
+			if (FAILED(
+					D3D12CreateDevice(adapter.Get(), D3D_FEATURE_LEVEL_12_0, IID_PPV_ARGS(d3dDevice.GetAddressOf()))))
 			{
 				continue;
 			}
@@ -202,31 +203,30 @@ namespace TUK
 
 			CD3DX12_DESCRIPTOR_RANGE1 textureRange{};
 			textureRange.Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, GPUCommandBuffer::TEXTURE_SLOT_COUNT, 0);
-			parameters[CONSTANT_BUFFER_SLOT_COUNT].InitAsDescriptorTable(1, &textureRange, D3D12_SHADER_VISIBILITY_PIXEL);
+			parameters[CONSTANT_BUFFER_SLOT_COUNT].InitAsDescriptorTable(
+				1,
+				&textureRange,
+				D3D12_SHADER_VISIBILITY_PIXEL);
 			parameters[GPUCommandBuffer::ROOT_CONSTANT_SLOT].InitAsConstants(
-				GPUCommandBuffer::ROOT_CONSTANT_COUNT, CONSTANT_BUFFER_SLOT_COUNT, 0, D3D12_SHADER_VISIBILITY_PIXEL);
+				GPUCommandBuffer::ROOT_CONSTANT_COUNT,
+				CONSTANT_BUFFER_SLOT_COUNT,
+				0,
+				D3D12_SHADER_VISIBILITY_PIXEL);
 
-			const std::array samplers =
-			{
-				D3D12_STATIC_SAMPLER_DESC
-				{
-					.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
-					.AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-					.AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-					.AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-					.MipLODBias = 0.0f,
-					.MaxAnisotropy = 1,
-					.ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
-					.BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
-					.MinLOD = 0.0f,
-					.MaxLOD = D3D12_FLOAT32_MAX,
-					.ShaderRegister = 0,
-					.RegisterSpace = 0,
-					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL
-				},
-				D3D12_STATIC_SAMPLER_DESC
-				{
-					.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+			const std::array samplers = { D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+											  .AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+											  .AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+											  .AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+											  .MipLODBias = 0.0f,
+											  .MaxAnisotropy = 1,
+											  .ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
+											  .BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
+											  .MinLOD = 0.0f,
+											  .MaxLOD = D3D12_FLOAT32_MAX,
+											  .ShaderRegister = 0,
+											  .RegisterSpace = 0,
+											  .ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
+				D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
 					.AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
 					.AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
 					.AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
@@ -238,11 +238,8 @@ namespace TUK
 					.MaxLOD = D3D12_FLOAT32_MAX,
 					.ShaderRegister = 1,
 					.RegisterSpace = 0,
-					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL
-				},
-				D3D12_STATIC_SAMPLER_DESC
-				{
-					.Filter = D3D12_FILTER_MIN_MAG_MIP_POINT,
+					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
+				D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_POINT,
 					.AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
 					.AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
 					.AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
@@ -254,9 +251,7 @@ namespace TUK
 					.MaxLOD = D3D12_FLOAT32_MAX,
 					.ShaderRegister = 2,
 					.RegisterSpace = 0,
-					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL
-				}
-			};
+					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL } };
 
 			CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC rootSignatureDescription{};
 			rootSignatureDescription.Init_1_1(
@@ -302,17 +297,17 @@ namespace TUK
 				IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
 			if (FAILED(createResult))
 			{
-				return std::unexpected(std::format(
-					"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
-					static_cast<u32>(createResult)));
+				return std::unexpected(
+					std::format(
+						"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
+						static_cast<u32>(createResult)));
 			}
 
-			return GPUDevice(GPUDeviceCreateInfo{
-				.dxgiFactory = std::move(dxgiFactory),
-				.d3dDevice = std::move(d3dDevice),
-				.d3dCommandQueue = std::move(d3dCommandQueue),
-				.d3dRootSignature = std::move(d3dRootSignature)
-			});
+			return GPUDevice(
+				GPUDeviceCreateInfo{ .dxgiFactory = std::move(dxgiFactory),
+					.d3dDevice = std::move(d3dDevice),
+					.d3dCommandQueue = std::move(d3dCommandQueue),
+					.d3dRootSignature = std::move(d3dRootSignature) });
 		}
 
 		return std::unexpected("GPU 디바이스 생성에 실패했습니다.");

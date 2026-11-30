@@ -14,8 +14,10 @@ using namespace TUK;
 
 void PlayerTankController::OnStart(SystemContext& systemContext)
 {
-	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>(
+		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		"Content/Materials/Bullets_M.tukmat");
 
 	if (GameObject* owner = GetOwner())
 	{
@@ -53,12 +55,15 @@ void PlayerTankController::OnUpdate(SystemContext& systemContext)
 	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 
 	yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetDown() * (axis.GetX() * rotationSpeed * deltaTime));
-	yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetUp() * (static_cast<f32>(mouseDelta.GetX()) * mouseSensitivity));
+	yawRotation *=
+		Quaternion<f32>::Euler(Vector3D<f32>::GetUp() * (static_cast<f32>(mouseDelta.GetX()) * mouseSensitivity));
 	yawRotation.Normalize();
 
-	const f32 speedMultiplier = systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+	const f32 speedMultiplier =
+		systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 	Vector3D<f32> movement = transform->GetWorldPosition();
-	movement += (transform->GetWorldRotation() * Vector3D<f32>::GetForward()) * (axis.GetY() * moveSpeed * speedMultiplier * deltaTime);
+	movement += (transform->GetWorldRotation() * Vector3D<f32>::GetForward()) *
+				(axis.GetY() * moveSpeed * speedMultiplier * deltaTime);
 
 	const f32 blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
 	const Quaternion<f32> alignedRotation = AlignTankToTerrain(

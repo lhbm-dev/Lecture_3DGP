@@ -47,11 +47,18 @@ namespace TUK
 		GameObject* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
 		GameObject* Instantiate(const ModelContent* model);
-		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation);
+		GameObject* Instantiate(
+			const ModelContent* model,
+			const Vector3D<f32>& position,
+			const Quaternion<f32>& rotation);
 		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position);
 		GameObject* Instantiate(const ModelContent* model, const Quaternion<f32>& rotation);
 		GameObject* Instantiate(const ModelContent* model, Transform* parent);
-		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
+		GameObject* Instantiate(
+			const ModelContent* model,
+			const Vector3D<f32>& position,
+			const Quaternion<f32>& rotation,
+			Transform* parent);
 
 		void Destroy(GameObject* gameObject) noexcept;
 
@@ -132,18 +139,20 @@ namespace TUK
 
 	inline auto Scene::GetObjects() noexcept
 	{
-		return objects | std::views::transform([](const std::unique_ptr<GameObject>& gameObjectPtr) -> GameObject*
-			{
-				return gameObjectPtr.get();
-			});
+		return objects | std::views::transform(
+							 [](const std::unique_ptr<GameObject>& gameObjectPtr) -> GameObject*
+		{
+			return gameObjectPtr.get();
+		});
 	}
 
 	inline auto Scene::GetObjects() const noexcept
 	{
-		return objects | std::views::transform([](const std::unique_ptr<GameObject>& gameObjectPtr) -> const GameObject*
-			{
-				return gameObjectPtr.get();
-			});
+		return objects | std::views::transform(
+							 [](const std::unique_ptr<GameObject>& gameObjectPtr) -> const GameObject*
+		{
+			return gameObjectPtr.get();
+		});
 	}
 
 	inline std::span<Camera* const> Scene::GetCameras() noexcept

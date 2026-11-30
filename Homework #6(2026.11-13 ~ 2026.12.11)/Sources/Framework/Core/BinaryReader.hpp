@@ -23,7 +23,7 @@ namespace TUK
 		BinaryReader& operator=(BinaryReader&&) = delete;
 
 		template <class T>
-		requires ((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
+		requires((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
 		[[nodiscard]] bool Read(T& value);
 
 		[[nodiscard]] bool Read(bool& value);
@@ -70,8 +70,7 @@ namespace TUK
 	}
 
 	template <class T>
-	requires ((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
-	bool BinaryReader::Read(T& value)
+	requires((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>) bool BinaryReader::Read(T& value)
 	{
 		std::array<char, sizeof(T)> encoded{};
 		if (!ReadBytes(encoded.data(), encoded.size()))

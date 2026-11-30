@@ -150,7 +150,9 @@ namespace TUK
 		pointer->OnShutdown(systemContext);
 
 		subsystemsByType.erase(result);
-		std::erase_if(subsystems, [pointer](const std::unique_ptr<TSubsystem>& subsystem)
+		std::erase_if(
+			subsystems,
+			[pointer](const std::unique_ptr<TSubsystem>& subsystem)
 		{
 			return subsystem.get() == pointer;
 		});
@@ -185,7 +187,8 @@ namespace TUK
 	template <std::derived_from<Subsystem> TSubsystem>
 	auto System<TSubsystem>::GetSubsystems() noexcept
 	{
-		return subsystems | std::views::transform([](const auto& subsystem) -> TSubsystem*
+		return subsystems | std::views::transform(
+								[](const auto& subsystem) -> TSubsystem*
 		{
 			return subsystem.get();
 		});
@@ -194,7 +197,8 @@ namespace TUK
 	template <std::derived_from<Subsystem> TSubsystem>
 	auto System<TSubsystem>::GetSubsystems() const noexcept
 	{
-		return subsystems | std::views::transform([](const auto& subsystem) -> const TSubsystem*
+		return subsystems | std::views::transform(
+								[](const auto& subsystem) -> const TSubsystem*
 		{
 			return subsystem.get();
 		});
@@ -206,17 +210,19 @@ namespace TUK
 	{
 		return onSubsystemAdded[std::type_index(typeid(TResult))].AddListener(
 			[callback = std::move(callback)](TSubsystem* subsystem)
+		{
+			if (callback)
 			{
-				if (callback)
-				{
-					callback(static_cast<TResult*>(subsystem));
-				}
-			});
+				callback(static_cast<TResult*>(subsystem));
+			}
+		});
 	}
 
 	template <std::derived_from<Subsystem> TSubsystem>
 	template <std::derived_from<TSubsystem> TResult, class TObject>
-	Delegate<TSubsystem*>::ListenerId System<TSubsystem>::OnSubsystemAdded(TObject* object, void (TObject::*method)(TResult*))
+	Delegate<TSubsystem*>::ListenerId System<TSubsystem>::OnSubsystemAdded(
+		TObject* object,
+		void (TObject::*method)(TResult*))
 	{
 		return OnSubsystemAdded<TResult>(std::bind_front(method, object));
 	}
@@ -227,17 +233,19 @@ namespace TUK
 	{
 		return onSubsystemRemoved[std::type_index(typeid(TResult))].AddListener(
 			[callback = std::move(callback)](TSubsystem* subsystem)
+		{
+			if (callback)
 			{
-				if (callback)
-				{
-					callback(static_cast<TResult*>(subsystem));
-				}
-			});
+				callback(static_cast<TResult*>(subsystem));
+			}
+		});
 	}
 
 	template <std::derived_from<Subsystem> TSubsystem>
 	template <std::derived_from<TSubsystem> TResult, class TObject>
-	Delegate<TSubsystem*>::ListenerId System<TSubsystem>::OnSubsystemRemoved(TObject* object, void (TObject::*method)(TResult*))
+	Delegate<TSubsystem*>::ListenerId System<TSubsystem>::OnSubsystemRemoved(
+		TObject* object,
+		void (TObject::*method)(TResult*))
 	{
 		return OnSubsystemRemoved<TResult>(std::bind_front(method, object));
 	}

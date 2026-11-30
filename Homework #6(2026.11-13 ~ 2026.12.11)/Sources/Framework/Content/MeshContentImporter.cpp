@@ -89,8 +89,8 @@ namespace TUK
 		}
 
 		if (!reader.IsAtEnd() || parsedPositions.empty() || parsedNormals.size() != parsedPositions.size() ||
-			(!parsedUVs.empty() && parsedUVs.size() != parsedPositions.size()) ||
-			parsedIndices.empty() || parsedIndices.size() % 3 != 0)
+			(!parsedUVs.empty() && parsedUVs.size() != parsedPositions.size()) || parsedIndices.empty() ||
+			parsedIndices.size() % 3 != 0)
 		{
 			return std::unexpected("메시 정점 속성 또는 인덱스 개수가 유효하지 않습니다.");
 		}
@@ -113,15 +113,10 @@ namespace TUK
 			const Vector3D<f32>& norm = parsedNormals[i];
 
 			const Vector2D<f32> uv = parsedUVs.empty()
-				? Vector2D<f32>::GetZero()
-				: Vector2D<f32>{ parsedUVs[i].GetX(), 1.0f - parsedUVs[i].GetY() };
+										 ? Vector2D<f32>::GetZero()
+										 : Vector2D<f32>{ parsedUVs[i].GetX(), 1.0f - parsedUVs[i].GetY() };
 
-			builtVertices[i] = MeshVertex{
-				pos,
-				norm,
-				ColorRGBA<f32>::GetWhite(),
-				uv
-			};
+			builtVertices[i] = MeshVertex{ pos, norm, ColorRGBA<f32>::GetWhite(), uv };
 		}
 
 		auto gpuMesh = device.CreateMesh(

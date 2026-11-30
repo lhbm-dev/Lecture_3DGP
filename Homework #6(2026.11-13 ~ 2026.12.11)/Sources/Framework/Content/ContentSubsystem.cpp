@@ -14,7 +14,9 @@ namespace TUK
 
 		const Content* target = cached->second;
 		contentByPath.erase(cached);
-		std::erase_if(content, [target](const std::unique_ptr<Content>& content)
+		std::erase_if(
+			content,
+			[target](const std::unique_ptr<Content>& content)
 		{
 			return content.get() == target;
 		});

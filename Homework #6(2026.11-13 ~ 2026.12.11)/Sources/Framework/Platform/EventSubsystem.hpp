@@ -29,15 +29,13 @@ namespace TUK
 		void PushEvent(const TEvent& event);
 
 		template <EventType TEvent, class... TArgs>
-			requires std::constructible_from<TEvent, TArgs...>
-		void PushEvent(TArgs&&... args);
+		requires std::constructible_from<TEvent, TArgs...> void PushEvent(TArgs&&... args);
 
 		template <EventType TEvent>
 		void DispatchEvent(const TEvent& event);
 
 		template <EventType TEvent, class... TArgs>
-			requires std::constructible_from<TEvent, TArgs...>
-		void DispatchEvent(TArgs&&... args);
+		requires std::constructible_from<TEvent, TArgs...> void DispatchEvent(TArgs&&... args);
 
 		template <EventType TEvent>
 		ListenerId AddListener(Action<const TEvent&> callback);
@@ -69,8 +67,7 @@ namespace TUK
 	}
 
 	template <EventType TEvent, class... TArgs>
-		requires std::constructible_from<TEvent, TArgs...>
-	void EventSubsystem::PushEvent(TArgs&&... args)
+	requires std::constructible_from<TEvent, TArgs...> void EventSubsystem::PushEvent(TArgs&&... args)
 	{
 		writeBuffer.emplace_back(std::in_place_type<TEvent>, std::forward<TArgs>(args)...);
 	}
@@ -82,8 +79,7 @@ namespace TUK
 	}
 
 	template <EventType TEvent, class... TArgs>
-		requires std::constructible_from<TEvent, TArgs...>
-	void EventSubsystem::DispatchEvent(TArgs&&... args)
+	requires std::constructible_from<TEvent, TArgs...> void EventSubsystem::DispatchEvent(TArgs&&... args)
 	{
 		const TEvent event(std::forward<TArgs>(args)...);
 		DispatchEvent(event);

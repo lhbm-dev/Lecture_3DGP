@@ -15,11 +15,14 @@ void PlayerJetController::OnStart(SystemContext& systemContext)
 {
 	if (InputAction* moveAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Move"))
 	{
-		moveListenerId = moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
+		moveListenerId =
+			moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
 	}
 
-	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>(
+		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		"Content/Materials/Bullets_M.tukmat");
 }
 
 void PlayerJetController::OnUpdate(SystemContext& systemContext)
@@ -94,7 +97,8 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 		direction.Normalize();
 	}
 
-	const f32 speedMultiplier = systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+	const f32 speedMultiplier =
+		systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 	const Quaternion<f32> rotation = transform->GetWorldRotation();
 	const Vector3D<f32> movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
 	transform->SetWorldPosition(transform->GetWorldPosition() + movement);

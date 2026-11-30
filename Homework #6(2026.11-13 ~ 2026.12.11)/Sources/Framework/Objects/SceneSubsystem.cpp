@@ -30,7 +30,9 @@ namespace TUK
 			return false;
 		}
 
-		const bool isRegistered = std::ranges::any_of(scenes, [targetScene](const std::unique_ptr<Scene>& scene)
+		const bool isRegistered = std::ranges::any_of(
+			scenes,
+			[targetScene](const std::unique_ptr<Scene>& scene)
 		{
 			return scene.get() == targetScene;
 		});

@@ -42,23 +42,20 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::Vector3D(DirectX::XMVECTOR vector) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar>::Vector3D(DirectX::XMVECTOR vector) noexcept requires std::same_as<TScalar, f32>
 		: value(TScalar{}, TScalar{}, TScalar{})
 	{
 		Store(*this, vector);
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::Vector3D(const DirectX::XMFLOAT3& source) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar>::Vector3D(const DirectX::XMFLOAT3& source) noexcept requires std::same_as<TScalar, f32>
 		: value(source)
 	{
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::Vector3D(const DirectX::XMINT3& source) noexcept
-		requires std::same_as<TScalar, i32>
+	Vector3D<TScalar>::Vector3D(const DirectX::XMINT3& source) noexcept requires std::same_as<TScalar, i32>
 		: value(source)
 	{
 	}
@@ -76,22 +73,19 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::operator DirectX::XMVECTOR() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar>::operator DirectX::XMVECTOR() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Load(*this);
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::operator DirectX::XMFLOAT3() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar>::operator DirectX::XMFLOAT3() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return value;
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar>::operator DirectX::XMINT3() const noexcept
-		requires std::same_as<TScalar, i32>
+	Vector3D<TScalar>::operator DirectX::XMINT3() const noexcept requires std::same_as<TScalar, i32>
 	{
 		return value;
 	}
@@ -103,12 +97,9 @@ namespace TUK
 
 		switch (index)
 		{
-			case 0:
-				return value.x;
-			case 1:
-				return value.y;
-			default:
-				return value.z;
+			case 0: return value.x;
+			case 1: return value.y;
+			default: return value.z;
 		}
 	}
 
@@ -119,12 +110,9 @@ namespace TUK
 
 		switch (index)
 		{
-			case 0:
-				return value.x;
-			case 1:
-				return value.y;
-			default:
-				return value.z;
+			case 0: return value.x;
+			case 1: return value.y;
+			default: return value.z;
 		}
 	}
 
@@ -301,36 +289,31 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::GetMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::GetMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMVector3Length(Load(*this)));
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::GetSqrMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::GetSqrMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, *this);
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::GetLength() const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::GetLength() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetMagnitude();
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::GetLengthSquared() const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::GetLengthSquared() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetSqrMagnitude();
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::GetNormalized() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::GetNormalized() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Normalize(*this);
 	}
@@ -340,25 +323,25 @@ namespace TUK
 	{
 		ASSERT_FMT(epsilon >= 0.0f, "epsilon이 0 이상이어야 합니다.");
 
-		return std::abs(static_cast<f64>(GetX())) <= epsilon && std::abs(static_cast<f64>(GetY())) <= epsilon && std::abs(static_cast<f64>(GetZ())) <= epsilon;
+		return std::abs(static_cast<f64>(GetX())) <= epsilon && std::abs(static_cast<f64>(GetY())) <= epsilon &&
+			   std::abs(static_cast<f64>(GetZ())) <= epsilon;
 	}
 
 	template <Scalarable TScalar>
 	bool Vector3D<TScalar>::IsFinite() const noexcept
 	{
-		return std::isfinite(static_cast<f64>(GetX())) && std::isfinite(static_cast<f64>(GetY())) && std::isfinite(static_cast<f64>(GetZ()));
+		return std::isfinite(static_cast<f64>(GetX())) && std::isfinite(static_cast<f64>(GetY())) &&
+			   std::isfinite(static_cast<f64>(GetZ()));
 	}
 
 	template <Scalarable TScalar>
-	void Vector3D<TScalar>::Normalize() noexcept
-		requires std::same_as<TScalar, f32>
+	void Vector3D<TScalar>::Normalize() noexcept requires std::same_as<TScalar, f32>
 	{
 		*this = GetNormalized();
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::Dot(const Vector3D& other) const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::Dot(const Vector3D& other) const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, other);
 	}
@@ -412,24 +395,21 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::GetPositiveInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::GetPositiveInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 infinity = std::numeric_limits<f32>::infinity();
 		return Vector3D<TScalar>(infinity, infinity, infinity);
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::GetNegativeInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::GetNegativeInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 negativeInfinity = -std::numeric_limits<f32>::infinity();
 		return Vector3D<TScalar>(negativeInfinity, negativeInfinity, negativeInfinity);
 	}
 
 	template <Scalarable TScalar>
-	DirectX::XMVECTOR Vector3D<TScalar>::Load(const Vector3D& vector) noexcept
-		requires std::same_as<TScalar, f32>
+	DirectX::XMVECTOR Vector3D<TScalar>::Load(const Vector3D& vector) noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMLoadFloat3(&vector.value);
 	}
@@ -442,11 +422,12 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	bool Vector3D<TScalar>::IsApproximately(const Vector3D<TScalar>& lhs, const Vector3D<TScalar>& rhs, f32 epsilon) noexcept
-		requires std::same_as<TScalar, f32>
+	bool Vector3D<TScalar>::IsApproximately(
+		const Vector3D<TScalar>& lhs,
+		const Vector3D<TScalar>& rhs,
+		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
-		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon &&
-			   std::abs(lhs.GetY() - rhs.GetY()) <= epsilon &&
+		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon &&
 			   std::abs(lhs.GetZ() - rhs.GetZ()) <= epsilon;
 	}
 
@@ -454,25 +435,32 @@ namespace TUK
 	Vector3D<TScalar> Vector3D<TScalar>::Max(const Vector3D<TScalar>& a, const Vector3D<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector3D<TScalar>(std::max(a.GetX(), b.GetX()), std::max(a.GetY(), b.GetY()), std::max(a.GetZ(), b.GetZ()));
+		return Vector3D<TScalar>(
+			std::max(a.GetX(), b.GetX()),
+			std::max(a.GetY(), b.GetY()),
+			std::max(a.GetZ(), b.GetZ()));
 	}
 
 	template <Scalarable TScalar>
 	Vector3D<TScalar> Vector3D<TScalar>::Min(const Vector3D<TScalar>& a, const Vector3D<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector3D<TScalar>(std::min(a.GetX(), b.GetX()), std::min(a.GetY(), b.GetY()), std::min(a.GetZ(), b.GetZ()));
+		return Vector3D<TScalar>(
+			std::min(a.GetX(), b.GetX()),
+			std::min(a.GetY(), b.GetY()),
+			std::min(a.GetZ(), b.GetZ()));
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::Clamp(const Vector3D<TScalar>& value, const Vector3D<TScalar>& min, const Vector3D<TScalar>& max) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::Clamp(
+		const Vector3D<TScalar>& value,
+		const Vector3D<TScalar>& min,
+		const Vector3D<TScalar>& max) noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector3D<TScalar>(
 			std::clamp(value.GetX(), min.GetX(), max.GetX()),
 			std::clamp(value.GetY(), min.GetY(), max.GetY()),
-			std::clamp(value.GetZ(), min.GetZ(), max.GetZ())
-		);
+			std::clamp(value.GetZ(), min.GetZ(), max.GetZ()));
 	}
 
 	template <Scalarable TScalar>
@@ -493,7 +481,10 @@ namespace TUK
 	Vector3D<TScalar> Vector3D<TScalar>::Scale(const Vector3D<TScalar>& vector, const Vector3D<TScalar>& scale) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector3D<TScalar>(vector.GetX() * scale.GetX(), vector.GetY() * scale.GetY(), vector.GetZ() * scale.GetZ());
+		return Vector3D<TScalar>(
+			vector.GetX() * scale.GetX(),
+			vector.GetY() * scale.GetY(),
+			vector.GetZ() * scale.GetZ());
 	}
 
 	template <Scalarable TScalar>
@@ -515,8 +506,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	void Vector3D<TScalar>::OrthoNormalize(Vector3D<TScalar>& normal, Vector3D<TScalar>& tangent, Vector3D<TScalar>& binormal) noexcept
-		requires std::same_as<TScalar, f32>
+	void Vector3D<TScalar>::OrthoNormalize(
+		Vector3D<TScalar>& normal,
+		Vector3D<TScalar>& tangent,
+		Vector3D<TScalar>& binormal) noexcept requires std::same_as<TScalar, f32>
 	{
 		OrthoNormalize(normal, tangent);
 		binormal = Normalize(Cross(normal, tangent));
@@ -556,8 +549,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	f32 Vector3D<TScalar>::SignedAngle(const Vector3D<TScalar>& from, const Vector3D<TScalar>& to, const Vector3D<TScalar>& axis) noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Vector3D<TScalar>::SignedAngle(
+		const Vector3D<TScalar>& from,
+		const Vector3D<TScalar>& to,
+		const Vector3D<TScalar>& axis) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector3D<TScalar> cross = Cross(from, to);
 		const f32 angle = Angle(from, to);
@@ -566,8 +561,9 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::Project(const Vector3D<TScalar>& vector, const Vector3D<TScalar>& onNormal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::Project(
+		const Vector3D<TScalar>& vector,
+		const Vector3D<TScalar>& onNormal) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 denominator = Dot(onNormal, onNormal);
 		if (denominator <= std::numeric_limits<f32>::epsilon())
@@ -580,15 +576,17 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::ProjectOnPlane(const Vector3D<TScalar>& vector, const Vector3D<TScalar>& planeNormal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::ProjectOnPlane(
+		const Vector3D<TScalar>& vector,
+		const Vector3D<TScalar>& planeNormal) noexcept requires std::same_as<TScalar, f32>
 	{
 		return vector - Project(vector, planeNormal);
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::Reflect(const Vector3D<TScalar>& vector, const Vector3D<TScalar>& normal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::Reflect(
+		const Vector3D<TScalar>& vector,
+		const Vector3D<TScalar>& normal) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector3D<TScalar> res{};
 		Store(res, DirectX::XMVector3Reflect(Load(vector), Load(normal)));
@@ -596,8 +594,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::Refract(const Vector3D<TScalar>& vector, const Vector3D<TScalar>& normal, f32 eta) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::Refract(
+		const Vector3D<TScalar>& vector,
+		const Vector3D<TScalar>& normal,
+		f32 eta) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector3D<TScalar> res{};
 		Store(res, DirectX::XMVector3Refract(Load(vector), Load(normal), eta));
@@ -614,8 +614,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::LerpUnclamped(const Vector3D<TScalar>& a, const Vector3D<TScalar>& b, f32 t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::LerpUnclamped(
+		const Vector3D<TScalar>& a,
+		const Vector3D<TScalar>& b,
+		f32 t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector3D<TScalar> res{};
 		Store(res, DirectX::XMVectorLerp(Load(a), Load(b), t));
@@ -630,8 +632,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::SlerpUnclamped(const Vector3D<TScalar>& a, const Vector3D<TScalar>& b, f32 t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::SlerpUnclamped(
+		const Vector3D<TScalar>& a,
+		const Vector3D<TScalar>& b,
+		f32 t) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 aMag = a.GetMagnitude();
 		const f32 bMag = b.GetMagnitude();
@@ -662,8 +666,10 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::MoveTowards(const Vector3D<TScalar>& current, const Vector3D<TScalar>& target, f32 maxDistanceDelta) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::MoveTowards(
+		const Vector3D<TScalar>& current,
+		const Vector3D<TScalar>& target,
+		f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector3D<TScalar> delta = target - current;
 		const f32 distance = delta.GetMagnitude();
@@ -677,8 +683,11 @@ namespace TUK
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<TScalar> Vector3D<TScalar>::RotateTowards(const Vector3D<TScalar>& current, const Vector3D<TScalar>& target, f32 maxRadiansDelta, f32 maxMagnitudeDelta) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<TScalar> Vector3D<TScalar>::RotateTowards(
+		const Vector3D<TScalar>& current,
+		const Vector3D<TScalar>& target,
+		f32 maxRadiansDelta,
+		f32 maxMagnitudeDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 currentMag = current.GetMagnitude();
 		const f32 targetMag = target.GetMagnitude();
@@ -705,13 +714,12 @@ namespace TUK
 
 	template <Scalarable TScalar>
 	Vector3D<TScalar> Vector3D<TScalar>::SmoothDamp(
-	const Vector3D<TScalar>& current,
-	const Vector3D<TScalar>& target,
-	Vector3D<TScalar>& currentVelocity,
-	f32 smoothTime,
-	f32 maxSpeed,
-	f32 deltaTime) noexcept
-		requires std::same_as<TScalar, f32>
+		const Vector3D<TScalar>& current,
+		const Vector3D<TScalar>& target,
+		Vector3D<TScalar>& currentVelocity,
+		f32 smoothTime,
+		f32 maxSpeed,
+		f32 deltaTime) noexcept requires std::same_as<TScalar, f32>
 	{
 		smoothTime = std::max(0.0001f, smoothTime);
 		const f32 omega = 2.0f / smoothTime;

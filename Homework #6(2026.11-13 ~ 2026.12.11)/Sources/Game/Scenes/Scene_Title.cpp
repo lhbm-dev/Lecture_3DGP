@@ -35,7 +35,8 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		const Vector2D<i32> clientSize = display->GetClientSize();
 
 		Camera* camera = cameraGameObject->AddComponent<Camera>();
-		camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+		camera->SetViewport(
+			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 		camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
@@ -53,8 +54,10 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-			skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
-			skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
+			skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>(
+				"Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+			skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+				"Content/Materials/Skybox.tukmat"));
 		}
 
 		{
@@ -63,8 +66,10 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* nightSkybox = skybox->AddComponent<SkyboxRenderer>();
-			nightSkybox->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
-			nightSkybox->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
+			nightSkybox->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>(
+				"Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+			nightSkybox->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+				"Content/Materials/Skybox.tukmat"));
 			sequence->SetNightSkybox(nightSkybox);
 		}
 	}
@@ -95,9 +100,12 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 			logoTransform->SetLocalScale({ 588.0f, 60.0f, 1.0f });
 
 			TextView* titleText = logoGameObject->AddComponent<TextView>();
-			titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-			titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-			titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+			titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+				"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+				"Content/Materials/TextUI.tukmat"));
 			titleText->SetText("3D GAME PROGRAMMING");
 			titleText->SetFontSize(48.0f);
 		}
@@ -112,9 +120,12 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 			subtitleTransform->SetLocalScale({ 150.0f, 25.0f, 1.0f });
 
 			TextView* subtitleText = subtitleGameObject->AddComponent<TextView>();
-			subtitleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-			subtitleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-			subtitleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+			subtitleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			subtitleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+				"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			subtitleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+				"Content/Materials/TextUI.tukmat"));
 			subtitleText->SetText("2nd Homework");
 			subtitleText->SetFontSize(20.0f);
 		}
@@ -130,16 +141,20 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		tankTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
 		TextView* tankText = tankGameObject->AddComponent<TextView>();
-		tankText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		tankText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		tankText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		tankText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		tankText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		tankText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		tankText->SetText("PLAY WITH TANK");
 		tankText->SetFontSize(32.0f);
 		tankText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
 		ButtonUI* tankButton = tankGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		tankButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
+		tankButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/DebugUI.tukmat"));
 #endif
 		tankButton->OnEnter() += [tankText]()
 		{
@@ -165,16 +180,20 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		jetTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
 		TextView* jetText = jetGameObject->AddComponent<TextView>();
-		jetText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		jetText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		jetText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		jetText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		jetText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		jetText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		jetText->SetText("PLAY WITH JET");
 		jetText->SetFontSize(32.0f);
 		jetText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
 		ButtonUI* jetButton = jetGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		jetButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
+		jetButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/DebugUI.tukmat"));
 #endif
 		jetButton->OnEnter() += [jetText]()
 		{
@@ -200,15 +219,19 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		exitTransform->SetLocalScale({ 73.6f, 44.8f, 1.0f });
 
 		TextView* exitText = exitGameObject->AddComponent<TextView>();
-		exitText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		exitText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		exitText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		exitText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		exitText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		exitText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		exitText->SetText("EXIT");
 		exitText->SetFontSize(32.0f);
 
 		ButtonUI* exitButton = exitGameObject->AddComponent<ButtonUI>();
 #ifdef _DEBUG
-		exitButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/DebugUI.tukmat"));
+		exitButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/DebugUI.tukmat"));
 #endif
 		exitButton->OnEnter() += [exitText]()
 		{
@@ -234,9 +257,12 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		studentInfoTransform->SetLocalScale({ 400.0f, 30.0f, 1.0f });
 
 		TextView* studentInfoText = studentInfoGameObject->AddComponent<TextView>();
-		studentInfoText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		studentInfoText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		studentInfoText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+		studentInfoText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+		studentInfoText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+		studentInfoText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/TextUI.tukmat"));
 		studentInfoText->SetText("2023180030 LEE HYEOUN BEOM");
 		studentInfoText->SetFontSize(20.0f);
 	}

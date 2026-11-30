@@ -71,36 +71,31 @@ namespace TUK
 			D3D12_DEPTH_STENCIL_DESC& depthStencilState,
 			D3D_PRIMITIVE_TOPOLOGY& primitive) noexcept
 		{
-			static constexpr std::array<std::pair<std::string_view, D3D12_CULL_MODE>, 3> CULL_MODES
-			{ {
-				{ "Back", D3D12_CULL_MODE_BACK },
-				{ "Front", D3D12_CULL_MODE_FRONT },
-				{ "None", D3D12_CULL_MODE_NONE }
-			} };
-			static constexpr std::array<std::pair<std::string_view, D3D12_FILL_MODE>, 2> FILL_MODES
-			{ {
-				{ "Solid", D3D12_FILL_MODE_SOLID },
-				{ "Wireframe", D3D12_FILL_MODE_WIREFRAME }
-			} };
-			static constexpr std::array<std::pair<std::string_view, D3D12_COMPARISON_FUNC>, 8> DEPTH_FUNCS
-			{ {
-				{ "Never", D3D12_COMPARISON_FUNC_NEVER },
-				{ "Less", D3D12_COMPARISON_FUNC_LESS },
-				{ "Equal", D3D12_COMPARISON_FUNC_EQUAL },
-				{ "LessEqual", D3D12_COMPARISON_FUNC_LESS_EQUAL },
-				{ "Greater", D3D12_COMPARISON_FUNC_GREATER },
-				{ "NotEqual", D3D12_COMPARISON_FUNC_NOT_EQUAL },
-				{ "GreaterEqual", D3D12_COMPARISON_FUNC_GREATER_EQUAL },
-				{ "Always", D3D12_COMPARISON_FUNC_ALWAYS }
-			} };
-			static constexpr std::array<std::pair<std::string_view, D3D_PRIMITIVE_TOPOLOGY>, 5> TOPOLOGIES
-			{ {
-				{ "TriangleList", D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST },
-				{ "TriangleStrip", D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP },
-				{ "LineList", D3D_PRIMITIVE_TOPOLOGY_LINELIST },
-				{ "LineStrip", D3D_PRIMITIVE_TOPOLOGY_LINESTRIP },
-				{ "PointList", D3D_PRIMITIVE_TOPOLOGY_POINTLIST }
-			} };
+			static constexpr std::array<std::pair<std::string_view, D3D12_CULL_MODE>, 3> CULL_MODES{
+				{ { "Back", D3D12_CULL_MODE_BACK },
+					{ "Front", D3D12_CULL_MODE_FRONT },
+					{ "None", D3D12_CULL_MODE_NONE } }
+			};
+			static constexpr std::array<std::pair<std::string_view, D3D12_FILL_MODE>, 2> FILL_MODES{
+				{ { "Solid", D3D12_FILL_MODE_SOLID }, { "Wireframe", D3D12_FILL_MODE_WIREFRAME } }
+			};
+			static constexpr std::array<std::pair<std::string_view, D3D12_COMPARISON_FUNC>, 8> DEPTH_FUNCS{
+				{ { "Never", D3D12_COMPARISON_FUNC_NEVER },
+					{ "Less", D3D12_COMPARISON_FUNC_LESS },
+					{ "Equal", D3D12_COMPARISON_FUNC_EQUAL },
+					{ "LessEqual", D3D12_COMPARISON_FUNC_LESS_EQUAL },
+					{ "Greater", D3D12_COMPARISON_FUNC_GREATER },
+					{ "NotEqual", D3D12_COMPARISON_FUNC_NOT_EQUAL },
+					{ "GreaterEqual", D3D12_COMPARISON_FUNC_GREATER_EQUAL },
+					{ "Always", D3D12_COMPARISON_FUNC_ALWAYS } }
+			};
+			static constexpr std::array<std::pair<std::string_view, D3D_PRIMITIVE_TOPOLOGY>, 5> TOPOLOGIES{
+				{ { "TriangleList", D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST },
+					{ "TriangleStrip", D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP },
+					{ "LineList", D3D_PRIMITIVE_TOPOLOGY_LINELIST },
+					{ "LineStrip", D3D_PRIMITIVE_TOPOLOGY_LINESTRIP },
+					{ "PointList", D3D_PRIMITIVE_TOPOLOGY_POINTLIST } }
+			};
 
 			if (key == "cull")
 			{
@@ -216,12 +211,9 @@ namespace TUK
 			return std::unexpected("셰이더 파일 로드에 실패했습니다.");
 		}
 
-		const DxcBuffer reflectionBuffer
-		{
-			.Ptr = dxcBlob->GetBufferPointer(),
+		const DxcBuffer reflectionBuffer{ .Ptr = dxcBlob->GetBufferPointer(),
 			.Size = dxcBlob->GetBufferSize(),
-			.Encoding = DXC_CP_ACP
-		};
+			.Encoding = DXC_CP_ACP };
 
 		Microsoft::WRL::ComPtr<ID3D12ShaderReflection> reflection;
 		if (FAILED(utils->CreateReflection(&reflectionBuffer, IID_PPV_ARGS(&reflection))))
@@ -265,10 +257,11 @@ namespace TUK
 
 				if (!matchedElement)
 				{
-					return std::unexpected(std::format(
-						"지원하지 않는 정점 입력 시맨틱입니다: {}{}",
-						parameterDescription.SemanticName ? parameterDescription.SemanticName : "",
-						parameterDescription.SemanticIndex));
+					return std::unexpected(
+						std::format(
+							"지원하지 않는 정점 입력 시맨틱입니다: {}{}",
+							parameterDescription.SemanticName ? parameterDescription.SemanticName : "",
+							parameterDescription.SemanticIndex));
 				}
 
 				inputElements.push_back(*matchedElement);

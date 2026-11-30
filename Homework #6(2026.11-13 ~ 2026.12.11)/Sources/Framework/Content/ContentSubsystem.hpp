@@ -61,7 +61,8 @@ namespace TUK
 	void ContentSubsystem::AddImporter(TArgs&&... args)
 	{
 		const auto getContentType = []<class TImporter, std::derived_from<Content> TContent>(
-			std::expected<std::unique_ptr<TContent>, std::string>(TImporter::*)(const std::filesystem::path&) const) noexcept
+										std::expected<std::unique_ptr<TContent>, std::string> (TImporter::*)(
+											const std::filesystem::path&) const) noexcept
 		{
 			return std::type_index(typeid(TContent));
 		};

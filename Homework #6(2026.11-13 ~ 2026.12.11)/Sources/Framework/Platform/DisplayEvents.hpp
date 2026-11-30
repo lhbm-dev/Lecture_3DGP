@@ -32,12 +32,12 @@ namespace TUK
 	struct DisplayMoveEvent
 	{
 		const Display* display = nullptr;
-		Vector2D<i32> position{ 0, 0};
+		Vector2D<i32> position{ 0, 0 };
 	};
 
 	struct DisplayResizeEvent
 	{
 		const Display* display = nullptr;
-		Vector2D<i32> size{ 0 , 0 };
+		Vector2D<i32> size{ 0, 0 };
 	};
 }

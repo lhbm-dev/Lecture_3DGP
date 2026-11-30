@@ -61,8 +61,7 @@ namespace TUK
 	SystemStatus TimeSubsystem::OnStartup([[maybe_unused]] SystemContext& systemContext) noexcept
 	{
 		LARGE_INTEGER frequency{};
-		if (!QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0 ||
-			!QueryPerformanceCounter(&startTime))
+		if (!QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0 || !QueryPerformanceCounter(&startTime))
 		{
 			return SystemStatus::FAILURE;
 		}
@@ -90,7 +89,9 @@ namespace TUK
 			return SystemStatus::FAILURE;
 		}
 
-		deltaTime = (frameCount == 0 || now.QuadPart < previousTime.QuadPart) ? 0.0 : static_cast<f64>(now.QuadPart - previousTime.QuadPart) * secondsPerCount;
+		deltaTime = (frameCount == 0 || now.QuadPart < previousTime.QuadPart)
+						? 0.0
+						: static_cast<f64>(now.QuadPart - previousTime.QuadPart) * secondsPerCount;
 		totalTime = static_cast<f64>(now.QuadPart - startTime.QuadPart) * secondsPerCount;
 		previousTime = now;
 

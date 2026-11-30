@@ -37,17 +37,18 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
 		terrain = terrainGameObject->AddComponent<Terrain>();
-		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>("Content/Terrains/Terrain_LevelTank.tukterrain"));
+		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>(
+			"Content/Terrains/Terrain_LevelTank.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainGameObject->AddComponent<MeshRenderer>();
-		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/ForrestGround.tukmat"));
+		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/ForrestGround.tukmat"));
 
 		terrainGameObject->AddComponent<TerrainCollider>();
 	}
 
-	const f32 terrainHeight = (terrain && terrain->IsValid())
-		? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero())
-		: 0.0f;
+	const f32 terrainHeight =
+		(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero()) : 0.0f;
 
 	PlayerCameraController* cameraController = nullptr;
 	{
@@ -66,11 +67,14 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		ASSERT_FMT(display, "타이틀 화면을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
-		systemContext.GetAppSubsystem<InputSubsystem>()->SetCursorBoundary(systemContext, D3D12_RECT{ 0, 0, clientSize.GetX(), clientSize.GetY() });
+		systemContext.GetAppSubsystem<InputSubsystem>()->SetCursorBoundary(
+			systemContext,
+			D3D12_RECT{ 0, 0, clientSize.GetX(), clientSize.GetY() });
 		systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, true);
 
 		Camera* camera = cameraGameObject->AddComponent<Camera>();
-		camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+		camera->SetViewport(
+			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 		camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
@@ -84,8 +88,10 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>("Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
-		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Skybox.tukmat"));
+		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>(
+			"Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			"Content/Materials/Skybox.tukmat"));
 	}
 
 	{
@@ -104,7 +110,9 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* playerObject = Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>("Content/Models/E_50.tukmodel"));
+		GameObject* playerObject =
+			Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
+				"Content/Models/E_50.tukmodel"));
 		playerObject->SetName("Tank");
 		playerObject->SetTag("Player");
 
@@ -132,7 +140,8 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		const f32 columnWidth = spawnWidth / static_cast<f32>(COLUMN_COUNT);
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
-		const ModelContent* enemyModel = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>("Content/Models/Panzer_VI_E.tukmodel");
+		const ModelContent* enemyModel = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
+			"Content/Models/Panzer_VI_E.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
@@ -142,12 +151,13 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 			enemyObject->SetName(std::format("Enemy Tank {}", index + 1));
 			enemyObject->SetTag("Enemy");
 
-			const f32 x = -spawnWidth * 0.5f + (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
-			const f32 z = -spawnDepth * 0.5f + (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
+			const f32 x = -spawnWidth * 0.5f +
+						  (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
+			const f32 z = -spawnDepth * 0.5f +
+						  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
 			Vector3D<f32> enemyPosition(x, 0.0f, z);
-			const f32 enemyTerrainHeight = (terrain && terrain->IsValid())
-				? terrain->SampleHeightAtWorldPosition(enemyPosition)
-				: 0.0f;
+			const f32 enemyTerrainHeight =
+				(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
 			enemyPosition.SetY(enemyTerrainHeight);
 
 			Transform* enemyTransform = enemyObject->GetComponent<Transform>();
@@ -179,7 +189,8 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		const f32 hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
 		const f32 firstRowY = -static_cast<f32>(clientSize.GetY()) * 0.5f + HUD_ROW_HEIGHT * 0.5f + HUD_MARGIN_Y;
 
-		const auto createHudTextView = [this, hudX, &systemContext](std::string_view name, f32 y, std::string text) -> TextView*
+		const auto createHudTextView =
+			[this, hudX, &systemContext](std::string_view name, f32 y, std::string text) -> TextView*
 		{
 			GameObject* hudGameObject = Instantiate();
 			hudGameObject->SetName(name);
@@ -191,17 +202,24 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 
 			TextView* textView = hudGameObject->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
-			textView->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>("Content/Fonts/BMDOHYEON_ttf_0.dds"));
-			textView->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>("Content/Fonts/BMDOHYEON_ttf.tukfont"));
-			textView->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/TextUI.tukmat"));
+			textView->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
+			textView->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+				"Content/Fonts/BMDOHYEON_ttf.tukfont"));
+			textView->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+				"Content/Materials/TextUI.tukmat"));
 			textView->SetFontSize(28.0f);
 			textView->SetColor(ColorRGBA<f32>::GetWhite());
 			textView->SetText(std::move(text));
 			return textView;
 		};
 
-		hpTextView = createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
-		leftTextView = createHudTextView("Left Text", firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP, std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
+		hpTextView =
+			createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
+		leftTextView = createHudTextView(
+			"Left Text",
+			firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP,
+			std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
 	}
 
 	if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))

@@ -14,20 +14,18 @@ using namespace TUK;
 
 void EnemyTankController::OnStart(SystemContext& systemContext)
 {
-	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>("Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>("Content/Materials/Bullets_M.tukmat");
+	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>(
+		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
+	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		"Content/Materials/Bullets_M.tukmat");
 
 	if (GameObject* owner = GetOwner())
 	{
 		if (Transform* transform = owner->GetComponent<Transform>())
 		{
 			Vector3D<f32> position = transform->GetWorldPosition();
-			const Quaternion<f32> alignedRotation = AlignTankToTerrain(
-				owner->GetScene(),
-				position,
-				smoothedUp,
-				wanderDirection,
-				1.0f);
+			const Quaternion<f32> alignedRotation =
+				AlignTankToTerrain(owner->GetScene(), position, smoothedUp, wanderDirection, 1.0f);
 			transform->SetWorldPosition(position);
 			transform->SetWorldRotation(alignedRotation);
 		}
@@ -82,12 +80,8 @@ void EnemyTankController::OnUpdate(SystemContext& systemContext)
 
 	Vector3D<f32> nextPosition = position + direction * movementDistance;
 	const f32 blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
-	const Quaternion<f32> alignedRotation = AlignTankToTerrain(
-		owner->GetScene(),
-		nextPosition,
-		smoothedUp,
-		direction,
-		blendFactor);
+	const Quaternion<f32> alignedRotation =
+		AlignTankToTerrain(owner->GetScene(), nextPosition, smoothedUp, direction, blendFactor);
 
 	transform->SetWorldRotation(alignedRotation);
 	transform->SetWorldPosition(nextPosition);
@@ -101,7 +95,8 @@ void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	fireTimeRemaining = std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
+	fireTimeRemaining =
+		std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
 	const GameObject* attackTarget = GetTarget();
 	const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
@@ -113,7 +108,8 @@ void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 	const Vector3D<f32> offset = targetTransform->GetWorldPosition() - transform->GetWorldPosition();
 	if (offset.GetSqrMagnitude() <= attackRange * attackRange && fireTimeRemaining <= 0.0f)
 	{
-		const Vector3D<f32> muzzlePosition = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+		const Vector3D<f32> muzzlePosition =
+			transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
 		const Vector3D<f32> aimPosition = targetTransform->GetWorldPosition() + aimOffset;
 		const Vector3D<f32> direction = aimPosition - muzzlePosition;
 		if (!direction.IsZero())
@@ -133,7 +129,9 @@ GameObject* EnemyTankController::GetTarget() const noexcept
 		{
 			if (gameObject == target)
 			{
-				return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player") ? target : nullptr;
+				return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player")
+						   ? target
+						   : nullptr;
 			}
 		}
 	}
@@ -162,7 +160,9 @@ void EnemyTankController::UpdateTarget()
 	if (target)
 	{
 		const Transform* targetTransform = target->GetComponent<Transform>();
-		if (!targetTransform || (targetTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() > releaseRange * releaseRange)
+		if (!targetTransform ||
+			(targetTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() >
+				releaseRange * releaseRange)
 		{
 			target = nullptr;
 		}
@@ -172,7 +172,9 @@ void EnemyTankController::UpdateTarget()
 	{
 		GameObject* player = scene->FindGameObjectByTag("Player");
 		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
-		if (playerTransform && player->IsEnabled() && (playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <= detectionRange * detectionRange)
+		if (playerTransform && player->IsEnabled() &&
+			(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
+				detectionRange * detectionRange)
 		{
 			target = player;
 		}
@@ -195,7 +197,8 @@ void EnemyTankController::Fire(const Vector3D<f32>& direction)
 
 	for (i32 index = -1; index <= 1; ++index)
 	{
-		const Quaternion<f32> rotation = aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
+		const Quaternion<f32> rotation =
+			aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
 		const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
 

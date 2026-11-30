@@ -39,7 +39,10 @@ namespace TUK
 			return nullptr;
 		}
 
-		bool HitTestButton(const Transform* transform, const Camera* camera, const Vector2D<i32>& cursor,
+		bool HitTestButton(
+			const Transform* transform,
+			const Camera* camera,
+			const Vector2D<i32>& cursor,
 			const Vector2D<i32>& clientSize) noexcept
 		{
 			const auto& viewport = camera->GetViewport();
@@ -47,7 +50,8 @@ namespace TUK
 			const i32 clientX = cursor.GetX();
 			const i32 clientY = cursor.GetY();
 			if (clientX < 0 || clientY < 0 || clientX >= clientSize.GetX() || clientY >= clientSize.GetY() ||
-				clientX < scissor.left || clientY < scissor.top || clientX >= scissor.right || clientY >= scissor.bottom)
+				clientX < scissor.left || clientY < scissor.top || clientX >= scissor.right ||
+				clientY >= scissor.bottom)
 			{
 				return false;
 			}
@@ -99,7 +103,8 @@ namespace TUK
 			return;
 		}
 
-		const bool hoveredNow = HitTestButton(transform, camera, provider->GetMousePosition(), display->GetClientSize());
+		const bool hoveredNow =
+			HitTestButton(transform, camera, provider->GetMousePosition(), display->GetClientSize());
 		const bool hasButtonState = provider->HasMouseButtonState();
 		const bool pressedNow = hasButtonState && provider->IsMouseButtonPressed(ButtonCode::LEFT);
 		const bool releasedNow = hasButtonState && provider->IsMouseButtonReleased(ButtonCode::LEFT);
@@ -155,10 +160,7 @@ namespace TUK
 			return;
 		}
 
-		const ObjectConstants objectConstants
-		{
-			.world = transform->GetWorldMatrix()
-		};
+		const ObjectConstants objectConstants{ .world = transform->GetWorldMatrix() };
 		if (auto result = commandBuffer.SetGraphicsConstants(objectConstants); !result)
 		{
 			return;
@@ -166,18 +168,14 @@ namespace TUK
 
 		const D3D12_VIEWPORT& viewport = commandBuffer.GetActiveViewport();
 		const Vector2D<f32> viewportSize = (viewport.Width > 0.0f && viewport.Height > 0.0f)
-			? Vector2D<f32>{ viewport.Width, viewport.Height }
-			: Vector2D<f32>{ 1280.0f, 960.0f };
+											   ? Vector2D<f32>{ viewport.Width, viewport.Height }
+											   : Vector2D<f32>{ 1280.0f, 960.0f };
 
 		const ColorRGBA<f32> debugColor = isPressed
-			? ColorRGBA<f32>::GetRed()
-			: (isHovered ? ColorRGBA<f32>::GetYellow() : ColorRGBA<f32>::GetGreen());
+											  ? ColorRGBA<f32>::GetRed()
+											  : (isHovered ? ColorRGBA<f32>::GetYellow() : ColorRGBA<f32>::GetGreen());
 
-		const ImageUIConstants constants
-		{
-			.viewportSize = viewportSize,
-			.color = debugColor
-		};
+		const ImageUIConstants constants{ .viewportSize = viewportSize, .color = debugColor };
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{
 			return;

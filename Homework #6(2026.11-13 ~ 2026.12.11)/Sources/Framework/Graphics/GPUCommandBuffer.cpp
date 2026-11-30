@@ -56,7 +56,8 @@ namespace TUK
 	}
 
 	std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(
-		u32 rootSlot, std::span<const std::byte> bytes)
+		u32 rootSlot,
+		std::span<const std::byte> bytes)
 	{
 		auto allocation = UploadConstants(bytes);
 		if (!allocation)
@@ -69,8 +70,7 @@ namespace TUK
 		return {};
 	}
 
-	void GPUCommandBuffer::SetGraphicsRootConstants(
-		u32 rootSlot, std::span<const std::byte> bytes, u32 offset) noexcept
+	void GPUCommandBuffer::SetGraphicsRootConstants(u32 rootSlot, std::span<const std::byte> bytes, u32 offset) noexcept
 	{
 		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
 		ASSERT_FMT(rootSlot == ROOT_CONSTANT_SLOT, "루트 상수 슬롯이 아닙니다.");
@@ -79,7 +79,10 @@ namespace TUK
 		ASSERT_FMT(bytes.size() / sizeof(u32) <= ROOT_CONSTANT_COUNT - offset, "루트 상수 데이터가 범위를 초과합니다.");
 
 		d3dCommandList->SetGraphicsRoot32BitConstants(
-			rootSlot, static_cast<u32>(bytes.size() / sizeof(u32)), bytes.data(), offset);
+			rootSlot,
+			static_cast<u32>(bytes.size() / sizeof(u32)),
+			bytes.data(),
+			offset);
 	}
 
 	void GPUCommandBuffer::Transition(
@@ -122,13 +125,23 @@ namespace TUK
 		u64 sourceOffset,
 		u64 sizeInBytes)
 	{
-		ASSERT_FMT(&destination.GetD3DResource() != &source.GetD3DResource(), "destination과 source가 같은 리소스를 가리킵니다.");
-		ASSERT_FMT(destination.GetD3DHeapType() != D3D12_HEAP_TYPE_UPLOAD, "destination은 UPLOAD 힙에 있을 수 없습니다.");
+		ASSERT_FMT(
+			&destination.GetD3DResource() != &source.GetD3DResource(),
+			"destination과 source가 같은 리소스를 가리킵니다.");
+		ASSERT_FMT(
+			destination.GetD3DHeapType() != D3D12_HEAP_TYPE_UPLOAD,
+			"destination은 UPLOAD 힙에 있을 수 없습니다.");
 		ASSERT_FMT(source.GetD3DHeapType() != D3D12_HEAP_TYPE_READBACK, "source는 READBACK 힙에 있을 수 없습니다.");
-		ASSERT_FMT(destinationOffset <= destination.GetSizeInBytes(), "destinationOffset이 destination 크기를 초과합니다.");
-		ASSERT_FMT(sizeInBytes <= destination.GetSizeInBytes() - destinationOffset, "sizeInBytes가 destination의 남은 범위를 초과합니다.");
+		ASSERT_FMT(
+			destinationOffset <= destination.GetSizeInBytes(),
+			"destinationOffset이 destination 크기를 초과합니다.");
+		ASSERT_FMT(
+			sizeInBytes <= destination.GetSizeInBytes() - destinationOffset,
+			"sizeInBytes가 destination의 남은 범위를 초과합니다.");
 		ASSERT_FMT(sourceOffset <= source.GetSizeInBytes(), "sourceOffset이 source 크기를 초과합니다.");
-		ASSERT_FMT(sizeInBytes <= source.GetSizeInBytes() - sourceOffset, "sizeInBytes가 source의 남은 범위를 초과합니다.");
+		ASSERT_FMT(
+			sizeInBytes <= source.GetSizeInBytes() - sourceOffset,
+			"sizeInBytes가 source의 남은 범위를 초과합니다.");
 
 		if (sizeInBytes == 0)
 		{
@@ -138,8 +151,11 @@ namespace TUK
 		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
 
 		d3dCommandList->CopyBufferRegion(
-			&destination.GetD3DResource(), destinationOffset,
-			&source.GetD3DResource(), sourceOffset, sizeInBytes);
+			&destination.GetD3DResource(),
+			destinationOffset,
+			&source.GetD3DResource(),
+			sourceOffset,
+			sizeInBytes);
 	}
 
 	void GPUCommandBuffer::SetGPUGraphicsPipeline(const GPUGraphicsPipeline& pipeline) noexcept
@@ -207,8 +223,8 @@ namespace TUK
 		u32 firstInstance)
 	{
 		ASSERT_FMT(d3dCommandList.Get(), "d3dCommandList가 nullptr입니다.");
-		d3dCommandList->DrawIndexedInstanced(
-			indexCountPerInstance, instanceCount, firstIndex, baseVertex, firstInstance);
+		d3dCommandList
+			->DrawIndexedInstanced(indexCountPerInstance, instanceCount, firstIndex, baseVertex, firstInstance);
 	}
 
 	void GPUCommandBuffer::ClearRenderTarget(const f32 (&color)[4], const D3D12_RECT& rect) noexcept
@@ -341,7 +357,9 @@ namespace TUK
 		const u64 offset = constantBufferOffset;
 		GPUBuffer& page = constantBufferPages[constantBufferPageIndex];
 
-		if (auto result = page.Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size()), offset); !result)
+		if (auto result =
+				page.Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size()), offset);
+			!result)
 		{
 			return std::unexpected(result.error());
 		}

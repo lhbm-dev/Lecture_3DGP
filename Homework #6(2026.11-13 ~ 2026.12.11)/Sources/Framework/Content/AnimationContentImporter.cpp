@@ -77,8 +77,8 @@ namespace TUK
 				{
 					magnitude += component * component;
 				}
-				if (frame.time < 0.0f || frame.time < previous || frame.time > length ||
-					!std::isfinite(magnitude) || magnitude < 0.000001f)
+				if (frame.time < 0.0f || frame.time < previous || frame.time > length || !std::isfinite(magnitude) ||
+					magnitude < 0.000001f)
 				{
 					return std::unexpected("애니메이션 프레임 시간 또는 회전값이 유효하지 않습니다.");
 				}

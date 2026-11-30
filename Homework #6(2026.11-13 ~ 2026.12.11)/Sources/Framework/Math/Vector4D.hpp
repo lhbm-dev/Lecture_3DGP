@@ -95,35 +95,54 @@ namespace TUK
 		[[nodiscard]] static DirectX::XMVECTOR Load(const Vector4D& vec) noexcept requires std::same_as<TScalar, f32>;
 		static void Store(Vector4D& d, DirectX::XMVECTOR s) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static bool IsApproximately(const Vector4D& lhs, const Vector4D& rhs, f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static bool IsApproximately(
+			const Vector4D& lhs,
+			const Vector4D& rhs,
+			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Max(const Vector4D& a, const Vector4D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector4D Min(const Vector4D& a, const Vector4D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Max(const Vector4D& a, const Vector4D& b) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Min(const Vector4D& a, const Vector4D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Clamp(const Vector4D& value, const Vector4D& min, const Vector4D& max) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector4D ClampMagnitude(const Vector4D& vector, f32 maxLength) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Clamp(const Vector4D& value, const Vector4D& min, const Vector4D& max) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D ClampMagnitude(const Vector4D& vector, f32 maxLength) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Scale(const Vector4D& vector, const Vector4D& scale) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Scale(const Vector4D& vector, const Vector4D& scale) noexcept
+			requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector4D Normalize(const Vector4D& value) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static f32 Dot(const Vector4D& a, const Vector4D& b) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static f32 Distance(const Vector4D& a, const Vector4D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Distance(const Vector4D& a, const Vector4D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static f32 Angle(const Vector4D& a, const Vector4D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Angle(const Vector4D& a, const Vector4D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Project(const Vector4D& vector, const Vector4D& onNormal) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Project(const Vector4D& vector, const Vector4D& onNormal) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Reflect(const Vector4D& vector, const Vector4D& normal) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Reflect(const Vector4D& vector, const Vector4D& normal) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Lerp(const Vector4D& a, const Vector4D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector4D LerpUnclamped(const Vector4D& a, const Vector4D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Lerp(const Vector4D& a, const Vector4D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D LerpUnclamped(const Vector4D& a, const Vector4D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D Slerp(const Vector4D& a, const Vector4D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector4D SlerpUnclamped(const Vector4D& a, const Vector4D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D Slerp(const Vector4D& a, const Vector4D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D SlerpUnclamped(const Vector4D& a, const Vector4D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector4D MoveTowards(const Vector4D& current, const Vector4D& target, f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector4D MoveTowards(
+			const Vector4D& current,
+			const Vector4D& target,
+			f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT4, DirectX::XMFLOAT4> value;

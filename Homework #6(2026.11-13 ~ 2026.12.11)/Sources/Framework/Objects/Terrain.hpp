@@ -40,7 +40,9 @@ namespace TUK
 		[[nodiscard]] Vector3D<f32> SampleNormalAtWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
 
 	private:
-		[[nodiscard]] bool TryGetWorldMatrices(Matrix4x4<f32>& outWorld, Matrix4x4<f32>& outInverseWorld) const noexcept;
+		[[nodiscard]] bool TryGetWorldMatrices(
+			Matrix4x4<f32>& outWorld,
+			Matrix4x4<f32>& outInverseWorld) const noexcept;
 
 		const TerrainContent* content = nullptr;
 	};

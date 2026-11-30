@@ -154,13 +154,21 @@ namespace TUK
 
 				const f32 targetWidth = static_cast<f32>(bounds.right);
 				const f32 targetHeight = static_cast<f32>(bounds.bottom);
-				const D3D12_RECT clearRect
-				{
-					std::max(scissor.left, static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftX, 0.0f, targetWidth)))),
-					std::max(scissor.top, static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftY, 0.0f, targetHeight)))),
-					std::min(scissor.right, static_cast<LONG>(std::ceil(std::clamp(viewport.TopLeftX + viewport.Width, 0.0f, targetWidth)))),
-					std::min(scissor.bottom, static_cast<LONG>(std::ceil(std::clamp(viewport.TopLeftY + viewport.Height, 0.0f, targetHeight))))
-				};
+				const D3D12_RECT clearRect{ std::max(
+												scissor.left,
+												static_cast<LONG>(
+													std::floor(std::clamp(viewport.TopLeftX, 0.0f, targetWidth)))),
+					std::max(
+						scissor.top,
+						static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftY, 0.0f, targetHeight)))),
+					std::min(
+						scissor.right,
+						static_cast<LONG>(
+							std::ceil(std::clamp(viewport.TopLeftX + viewport.Width, 0.0f, targetWidth)))),
+					std::min(
+						scissor.bottom,
+						static_cast<LONG>(
+							std::ceil(std::clamp(viewport.TopLeftY + viewport.Height, 0.0f, targetHeight)))) };
 				if (clearRect.left >= clearRect.right || clearRect.top >= clearRect.bottom)
 				{
 					continue;
@@ -179,15 +187,12 @@ namespace TUK
 					ambientColor = mainLight->GetAmbientColor();
 				}
 
-				const CameraConstants constants
-				{
-					.view = activeCamera->GetViewMatrix(),
+				const CameraConstants constants{ .view = activeCamera->GetViewMatrix(),
 					.projection = activeCamera->GetProjectionMatrix(),
 					.lightDirection = lightDir,
 					.lightIntensity = lightIntensity,
 					.lightColor = lightColor,
-					.ambientLightColor = ambientColor
-				};
+					.ambientLightColor = ambientColor };
 				if (auto uploaded = commandBuffer.SetGraphicsConstants(constants); !uploaded)
 				{
 					LOG_ERROR("월드의 카메라 상수 설정에 실패했습니다: {}", uploaded.error());
@@ -324,7 +329,10 @@ namespace TUK
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
-	GameObject* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation)
+	GameObject* Scene::Instantiate(
+		const ModelContent* model,
+		const Vector3D<f32>& position,
+		const Quaternion<f32>& rotation)
 	{
 		return Instantiate(model, position, rotation, nullptr);
 	}
@@ -440,7 +448,9 @@ namespace TUK
 			return;
 		}
 
-		const auto destroyedCount = std::ranges::count_if(objects, [](const auto& gameObject)
+		const auto destroyedCount = std::ranges::count_if(
+			objects,
+			[](const auto& gameObject)
 		{
 			return gameObject->IsDestroyed();
 		});
@@ -476,7 +486,7 @@ namespace TUK
 		if (objects.empty())
 		{
 			activeCameras.clear();
-		activeDirectionalLights.clear();
+			activeDirectionalLights.clear();
 			return;
 		}
 

@@ -54,14 +54,8 @@ void SceneTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffe
 	commandBuffer.SetViewport(viewport);
 	commandBuffer.SetScissorRect(bounds);
 
-	const ColorRGBA<f32> color{
-		fadeColor.GetR(),
-		fadeColor.GetG(),
-		fadeColor.GetB(),
-		fadeColor.GetA() * opacity
-	};
-	commandBuffer.SetGraphicsRootConstants(
-		GPUCommandBuffer::ROOT_CONSTANT_SLOT, std::as_bytes(std::span(&color, 1)));
+	const ColorRGBA<f32> color{ fadeColor.GetR(), fadeColor.GetG(), fadeColor.GetB(), fadeColor.GetA() * opacity };
+	commandBuffer.SetGraphicsRootConstants(GPUCommandBuffer::ROOT_CONSTANT_SLOT, std::as_bytes(std::span(&color, 1)));
 
 	commandBuffer.SetGPUGraphicsPipeline(material->GetGraphicsPipeline());
 	commandBuffer.SetPrimitiveTopology(material->GetPrimitive());

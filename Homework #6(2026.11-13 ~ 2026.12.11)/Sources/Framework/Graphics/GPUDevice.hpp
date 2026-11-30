@@ -38,8 +38,7 @@ namespace TUK
 			u64 sizeInBytes,
 			D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_COMMON,
 			D3D12_RESOURCE_FLAGS flags = D3D12_RESOURCE_FLAG_NONE) const;
-		[[nodiscard]] std::expected<GPUBuffer, std::string> CreateUploadBuffer(
-			std::span<const std::byte> data) const;
+		[[nodiscard]] std::expected<GPUBuffer, std::string> CreateUploadBuffer(std::span<const std::byte> data) const;
 		[[nodiscard]] std::expected<GPUCommandBuffer, std::string> CreateCommandBuffer() const;
 		[[nodiscard]] std::expected<GPUFence, std::string> CreateFence() const;
 		[[nodiscard]] std::expected<GPUSwapChain, std::string> CreateSwapChain(
