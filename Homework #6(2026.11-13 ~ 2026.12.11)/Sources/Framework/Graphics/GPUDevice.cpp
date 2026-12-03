@@ -285,15 +285,19 @@ namespace TUK
 	std::expected<GPUComputePipeline, std::string> GPUDevice::CreateComputePipeline(
 		const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const
 	{
-		D3D12_COMPUTE_PIPELINE_STATE_DESC pipelineDescription = description;
-		if (!pipelineDescription.pRootSignature)
+		if (!description.pRootSignature)
 		{
-			pipelineDescription.pRootSignature = &GetD3DRootSignature();
+			return std::unexpected("컴퓨트 파이프라인의 루트 시그니처를 명시해야 합니다.");
+		}
+
+		if (!description.CS.pShaderBytecode || description.CS.BytecodeLength == 0)
+		{
+			return std::unexpected("컴퓨트 셰이더 바이트코드가 비어 있습니다.");
 		}
 
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState;
 		const HRESULT result = GetD3DDevice().CreateComputePipelineState(
-			&pipelineDescription,
+			&description,
 			IID_PPV_ARGS(d3dPipelineState.GetAddressOf()));
 		if (FAILED(result))
 		{

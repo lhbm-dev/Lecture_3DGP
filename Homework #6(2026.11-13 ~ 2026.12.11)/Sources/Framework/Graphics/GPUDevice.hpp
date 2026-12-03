@@ -56,6 +56,11 @@ namespace TUK
 		[[nodiscard]] std::expected<Microsoft::WRL::ComPtr<ID3D12RootSignature>, std::string> CreateRootSignature(
 			const D3D12_VERSIONED_ROOT_SIGNATURE_DESC& description) const;
 
+		/**
+		 * @brief 셰이더와 명시적으로 지정된 루트 시그니처로 컴퓨트 파이프라인을 생성합니다.
+		 * @param description 유효한 CS 바이트코드와 호환되는 pRootSignature를 포함한 생성 정보
+		 * @return 생성된 컴퓨트 파이프라인 또는 오류 메시지
+		 */
 		[[nodiscard]] std::expected<GPUComputePipeline, std::string> CreateComputePipeline(
 			const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const;
 
