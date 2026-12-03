@@ -237,6 +237,51 @@ namespace TUK
 		return GPUGraphicsPipeline(std::move(d3dPipelineState));
 	}
 
+	std::expected<Microsoft::WRL::ComPtr<ID3D12RootSignature>, std::string> GPUDevice::CreateRootSignature(
+		const D3D12_VERSIONED_ROOT_SIGNATURE_DESC& description) const
+	{
+		Microsoft::WRL::ComPtr<ID3DBlob> serializedBlob;
+		Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
+		const HRESULT serializeResult = D3D12SerializeVersionedRootSignature(
+			&description,
+			serializedBlob.GetAddressOf(),
+			errorBlob.GetAddressOf());
+		if (FAILED(serializeResult))
+		{
+			std::string message = std::format(
+				"루트 시그니처 직렬화에 실패했습니다. HRESULT: 0x{:08X}",
+				static_cast<u32>(serializeResult));
+			if (errorBlob && errorBlob->GetBufferSize() > 0)
+			{
+				const char* text = static_cast<const char*>(errorBlob->GetBufferPointer());
+				usize length = errorBlob->GetBufferSize();
+				if (text[length - 1] == '\0')
+				{
+					--length;
+				}
+
+				message += '\n';
+				message.append(text, length);
+			}
+
+			return std::unexpected(std::move(message));
+		}
+
+		Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature;
+		const HRESULT createResult = GetD3DDevice().CreateRootSignature(
+			0,
+			serializedBlob->GetBufferPointer(),
+			serializedBlob->GetBufferSize(),
+			IID_PPV_ARGS(rootSignature.GetAddressOf()));
+		if (FAILED(createResult))
+		{
+			return std::unexpected(
+				std::format("루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}", static_cast<u32>(createResult)));
+		}
+
+		return rootSignature;
+	}
+
 	std::expected<GPUComputePipeline, std::string> GPUDevice::CreateComputePipeline(
 		const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const
 	{

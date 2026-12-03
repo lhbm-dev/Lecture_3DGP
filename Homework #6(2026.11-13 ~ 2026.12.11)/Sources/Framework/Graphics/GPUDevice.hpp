@@ -48,6 +48,14 @@ namespace TUK
 
 		[[nodiscard]] std::expected<GPUGraphicsPipeline, std::string> CreateGraphicsPipeline(
 			const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const;
+		/**
+		 * @brief 주어진 바인딩 레이아웃으로 D3D12 루트 시그니처를 생성합니다.
+		 * @param description 생성할 루트 시그니처의 버전 및 바인딩 레이아웃
+		 * @return 생성된 루트 시그니처 또는 오류 메시지
+		 */
+		[[nodiscard]] std::expected<Microsoft::WRL::ComPtr<ID3D12RootSignature>, std::string> CreateRootSignature(
+			const D3D12_VERSIONED_ROOT_SIGNATURE_DESC& description) const;
+
 		[[nodiscard]] std::expected<GPUComputePipeline, std::string> CreateComputePipeline(
 			const D3D12_COMPUTE_PIPELINE_STATE_DESC& description) const;
 
