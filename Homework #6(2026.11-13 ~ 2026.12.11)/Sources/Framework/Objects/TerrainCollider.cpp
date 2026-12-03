@@ -80,9 +80,9 @@ namespace TUK
 	}
 
 #ifdef _DEBUG
-	void TerrainCollider::OnAwake([[maybe_unused]] SystemContext& systemContext)
+	void TerrainCollider::OnAwake(SystemContext& systemContext)
 	{
-		LoadDebugMaterial("Content/Materials/DebugTerrainCollider.tukmat");
+		LoadDebugMaterial(systemContext, "Content/Materials/DebugTerrainCollider.tukmat");
 	}
 
 	void TerrainCollider::OnDrawGizmos([[maybe_unused]] SystemContext& systemContext, GPUCommandBuffer& commandBuffer)

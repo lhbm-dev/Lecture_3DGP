@@ -21,12 +21,12 @@
 namespace TUK
 {
 #ifdef _DEBUG
-	void Collider::OnAwake([[maybe_unused]] SystemContext& systemContext)
+	void Collider::OnAwake(SystemContext& systemContext)
 	{
-		LoadDebugMaterial("Content/Materials/DebugCollider.tukmat");
+		LoadDebugMaterial(systemContext, "Content/Materials/DebugCollider.tukmat");
 	}
 
-	void Collider::LoadDebugMaterial(const std::filesystem::path& path)
+	void Collider::LoadDebugMaterial(SystemContext& systemContext, const std::filesystem::path& path)
 	{
 		if (ContentSubsystem* content = systemContext.GetAppSubsystem<ContentSubsystem>())
 		{

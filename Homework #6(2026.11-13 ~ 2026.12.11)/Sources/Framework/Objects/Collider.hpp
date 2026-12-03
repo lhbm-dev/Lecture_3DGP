@@ -51,7 +51,7 @@ namespace TUK
 
 	protected:
 #ifdef _DEBUG
-		void LoadDebugMaterial(const std::filesystem::path& path);
+		void LoadDebugMaterial(SystemContext& systemContext, const std::filesystem::path& path);
 		[[nodiscard]] bool PrepareDebugRender(GPUCommandBuffer& commandBuffer, const Matrix4x4<f32>& world) const;
 		void DrawDebugLines(GPUCommandBuffer& commandBuffer, std::span<const Vector3D<f32>> vertices) const;
 #endif
