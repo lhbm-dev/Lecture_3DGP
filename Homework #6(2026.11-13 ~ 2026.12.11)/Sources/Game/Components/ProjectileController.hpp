@@ -32,7 +32,7 @@ public:
 	void SetElapsedTime(TUK::f32 value) noexcept;
 
 private:
-	static void DestroyHierarchy(TUK::GameObject* gameObject) noexcept;
+	static void DestroyHierarchy(TUK::Entity* entity) noexcept;
 
 	TUK::Vector3D<TUK::f32> launchPosition = TUK::Vector3D<TUK::f32>::GetZero();
 	TUK::Vector3D<TUK::f32> launchDirection = TUK::Vector3D<TUK::f32>::GetForward();
@@ -51,7 +51,7 @@ inline const TUK::Vector3D<TUK::f32>& ProjectileController::GetLaunchPosition() 
 inline void ProjectileController::SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept
 {
 	launchPosition = value;
-	if (TUK::GameObject* owner = GetOwner())
+	if (TUK::Entity* owner = GetOwner())
 	{
 		if (TUK::Transform* transform = owner->GetComponent<TUK::Transform>())
 		{

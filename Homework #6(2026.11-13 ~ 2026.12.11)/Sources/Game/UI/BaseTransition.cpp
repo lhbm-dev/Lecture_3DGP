@@ -29,7 +29,7 @@ void BaseTransition::Reset() noexcept
 
 void BaseTransition::Open()
 {
-	if (GameObject* owner = GetOwner())
+	if (Entity* owner = GetOwner())
 	{
 		owner->SetEnabled(true);
 	}

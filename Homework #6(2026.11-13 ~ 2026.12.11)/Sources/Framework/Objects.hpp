@@ -5,7 +5,7 @@
 #include "Objects/BoxCollider.hpp"
 #include "Objects/SphereCollider.hpp"
 #include "Objects/TerrainCollider.hpp"
-#include "Objects/GameObject.hpp"
+#include "Objects/Entity.hpp"
 #include "Objects/Transform.hpp"
 #include "Objects/Scene.hpp"
 #include "Objects/SceneSubsystem.hpp"

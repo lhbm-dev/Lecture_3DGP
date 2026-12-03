@@ -10,7 +10,7 @@
 		return nullptr;
 	}
 
-	const TUK::GameObject* terrainObject = scene->FindGameObjectByTag("Terrain");
+	const TUK::Entity* terrainObject = scene->FindEntityByTag("Terrain");
 	if (!terrainObject)
 	{
 		return nullptr;

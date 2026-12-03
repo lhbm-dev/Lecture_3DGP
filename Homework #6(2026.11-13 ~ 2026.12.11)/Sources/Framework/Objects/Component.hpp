@@ -6,13 +6,13 @@ namespace TUK
 {
 	class SystemContext;
 
-	class GameObject;
+	class Entity;
 	class GPUCommandBuffer;
 
 	class Component
 	{
 	public:
-		explicit Component(GameObject* owner) noexcept;
+		explicit Component(Entity* owner) noexcept;
 		virtual ~Component() noexcept = default;
 
 		Component(const Component&) = delete;
@@ -40,8 +40,8 @@ namespace TUK
 
 		virtual void OnDestroy(SystemContext&);
 
-		[[nodiscard]] const GameObject* GetOwner() const noexcept;
-		[[nodiscard]] GameObject* GetOwner() noexcept;
+		[[nodiscard]] const Entity* GetOwner() const noexcept;
+		[[nodiscard]] Entity* GetOwner() noexcept;
 
 		[[nodiscard]] bool IsStarted() const noexcept;
 		void SetStarted(bool value) noexcept;
@@ -56,14 +56,14 @@ namespace TUK
 		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
 
 	private:
-		GameObject* owner = nullptr;
+		Entity* owner = nullptr;
 
 		bool isStarted = false;
 		bool isEnabled = true;
 		bool isDestroyed = false;
 	};
 
-	inline Component::Component(GameObject* owner) noexcept
+	inline Component::Component(Entity* owner) noexcept
 		: owner(owner)
 	{
 		ASSERT_FMT(owner, "컴포넌트 소유자가 nullptr입니다.");
@@ -119,12 +119,12 @@ namespace TUK
 	{
 	}
 
-	inline const GameObject* Component::GetOwner() const noexcept
+	inline const Entity* Component::GetOwner() const noexcept
 	{
 		return owner;
 	}
 
-	inline GameObject* Component::GetOwner() noexcept
+	inline Entity* Component::GetOwner() noexcept
 	{
 		return owner;
 	}

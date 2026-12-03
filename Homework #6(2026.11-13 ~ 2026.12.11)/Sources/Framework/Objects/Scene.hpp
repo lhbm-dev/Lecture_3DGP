@@ -11,7 +11,7 @@ namespace TUK
 {
 	class Camera;
 	class DirectionalLight;
-	class GameObject;
+	class Entity;
 	class GPUCommandBuffer;
 	class ModelContent;
 	class Transform;
@@ -39,28 +39,28 @@ namespace TUK
 		void PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 		void Exit();
 
-		GameObject* Instantiate();
-		GameObject* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation);
-		GameObject* Instantiate(const Vector3D<f32>& position);
-		GameObject* Instantiate(const Quaternion<f32>& rotation);
-		GameObject* Instantiate(Transform* parent);
-		GameObject* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
+		Entity* Instantiate();
+		Entity* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation);
+		Entity* Instantiate(const Vector3D<f32>& position);
+		Entity* Instantiate(const Quaternion<f32>& rotation);
+		Entity* Instantiate(Transform* parent);
+		Entity* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
-		GameObject* Instantiate(const ModelContent* model);
-		GameObject* Instantiate(
+		Entity* Instantiate(const ModelContent* model);
+		Entity* Instantiate(
 			const ModelContent* model,
 			const Vector3D<f32>& position,
 			const Quaternion<f32>& rotation);
-		GameObject* Instantiate(const ModelContent* model, const Vector3D<f32>& position);
-		GameObject* Instantiate(const ModelContent* model, const Quaternion<f32>& rotation);
-		GameObject* Instantiate(const ModelContent* model, Transform* parent);
-		GameObject* Instantiate(
+		Entity* Instantiate(const ModelContent* model, const Vector3D<f32>& position);
+		Entity* Instantiate(const ModelContent* model, const Quaternion<f32>& rotation);
+		Entity* Instantiate(const ModelContent* model, Transform* parent);
+		Entity* Instantiate(
 			const ModelContent* model,
 			const Vector3D<f32>& position,
 			const Quaternion<f32>& rotation,
 			Transform* parent);
 
-		void Destroy(GameObject* gameObject) noexcept;
+		void Destroy(Entity* entity) noexcept;
 
 		void AddCamera(Camera* camera);
 		void RemoveCamera(const Camera* camera);
@@ -71,23 +71,23 @@ namespace TUK
 		[[nodiscard]] DirectionalLight* GetMainLight() noexcept;
 		[[nodiscard]] const DirectionalLight* GetMainLight() const noexcept;
 
-		[[nodiscard]] std::vector<std::unique_ptr<GameObject>> ExtractPersistentObjects();
-		void AdoptObjects(std::vector<std::unique_ptr<GameObject>>&& adopted);
+		[[nodiscard]] std::vector<std::unique_ptr<Entity>> ExtractPersistentEntities();
+		void AdoptEntities(std::vector<std::unique_ptr<Entity>>&& adopted);
 
 		[[nodiscard]] bool IsEntered() const noexcept;
 
-		[[nodiscard]] GameObject* FindGameObjectByName(std::string_view name) noexcept;
-		[[nodiscard]] const GameObject* FindGameObjectByName(std::string_view name) const noexcept;
-		[[nodiscard]] std::vector<GameObject*> FindObjectsByName(std::string_view name);
-		[[nodiscard]] std::vector<const GameObject*> FindObjectsByName(std::string_view name) const;
+		[[nodiscard]] Entity* FindEntityByName(std::string_view name) noexcept;
+		[[nodiscard]] const Entity* FindEntityByName(std::string_view name) const noexcept;
+		[[nodiscard]] std::vector<Entity*> FindEntitiesByName(std::string_view name);
+		[[nodiscard]] std::vector<const Entity*> FindEntitiesByName(std::string_view name) const;
 
-		[[nodiscard]] GameObject* FindGameObjectByTag(std::string_view tag) noexcept;
-		[[nodiscard]] const GameObject* FindGameObjectByTag(std::string_view tag) const noexcept;
-		[[nodiscard]] std::vector<GameObject*> FindObjectsByTag(std::string_view tag);
-		[[nodiscard]] std::vector<const GameObject*> FindObjectsByTag(std::string_view tag) const;
+		[[nodiscard]] Entity* FindEntityByTag(std::string_view tag) noexcept;
+		[[nodiscard]] const Entity* FindEntityByTag(std::string_view tag) const noexcept;
+		[[nodiscard]] std::vector<Entity*> FindEntitiesByTag(std::string_view tag);
+		[[nodiscard]] std::vector<const Entity*> FindEntitiesByTag(std::string_view tag) const;
 
-		[[nodiscard]] auto GetObjects() noexcept;
-		[[nodiscard]] auto GetObjects() const noexcept;
+		[[nodiscard]] auto GetEntities() noexcept;
+		[[nodiscard]] auto GetEntities() const noexcept;
 
 		[[nodiscard]] std::span<Camera* const> GetCameras() noexcept;
 		[[nodiscard]] std::span<const Camera* const> GetCameras() const noexcept;
@@ -106,28 +106,28 @@ namespace TUK
 		virtual void OnLateUpdate(SystemContext&);
 
 	private:
-		friend class GameObject;
+		friend class Entity;
 
 		using SceneCallback = void (Scene::*)(SystemContext&);
-		using GameObjectCallback = void (GameObject::*)();
-		using RenderCallback = void (GameObject::*)(SystemContext&, GPUCommandBuffer&);
+		using EntityCallback = void (Entity::*)();
+		using RenderCallback = void (Entity::*)(SystemContext&, GPUCommandBuffer&);
 
 		template <class TCallback>
 		void RunPhase(TCallback callback);
 
 		template <class TCallback>
-		void ForEachGameObject(TCallback callback);
+		void ForEachEntity(TCallback callback);
 
-		void UpdateObjects(SceneCallback sceneCallback, GameObjectCallback gameObjectCallback);
-		void RenderObjects(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
-		void DestroyObjects();
-		void ClearObjects();
+		void UpdateEntities(SceneCallback sceneCallback, EntityCallback entityCallback);
+		void RenderEntities(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
+		void DestroyEntities();
+		void ClearEntities();
 
 		SystemContext* context = nullptr;
 		bool isEntered = false;
 		bool isRunningPhase = false;
 
-		std::vector<std::unique_ptr<GameObject>> objects{};
+		std::vector<std::unique_ptr<Entity>> objects{};
 		std::vector<Camera*> activeCameras{};
 		std::vector<DirectionalLight*> activeDirectionalLights{};
 	};
@@ -137,21 +137,21 @@ namespace TUK
 		return isEntered;
 	}
 
-	inline auto Scene::GetObjects() noexcept
+	inline auto Scene::GetEntities() noexcept
 	{
 		return objects | std::views::transform(
-							 [](const std::unique_ptr<GameObject>& gameObjectPtr) -> GameObject*
+							 [](const std::unique_ptr<Entity>& entityPtr) -> Entity*
 		{
-			return gameObjectPtr.get();
+			return entityPtr.get();
 		});
 	}
 
-	inline auto Scene::GetObjects() const noexcept
+	inline auto Scene::GetEntities() const noexcept
 	{
 		return objects | std::views::transform(
-							 [](const std::unique_ptr<GameObject>& gameObjectPtr) -> const GameObject*
+							 [](const std::unique_ptr<Entity>& entityPtr) -> const Entity*
 		{
-			return gameObjectPtr.get();
+			return entityPtr.get();
 		});
 	}
 

@@ -10,7 +10,7 @@ SceneTransition* SceneManager::GetTransition(Scene* scene)
 		return nullptr;
 	}
 
-	if (GameObject* transitionObject = scene->FindGameObjectByName("Scene Transition"))
+	if (Entity* transitionObject = scene->FindEntityByName("Scene Transition"))
 	{
 		if (SceneTransition* transition = transitionObject->GetComponent<SceneTransition>())
 		{
@@ -18,7 +18,7 @@ SceneTransition* SceneManager::GetTransition(Scene* scene)
 		}
 	}
 
-	GameObject* transitionObject = scene->Instantiate();
+	Entity* transitionObject = scene->Instantiate();
 	transitionObject->SetName("Scene Transition");
 	transitionObject->SetDontDestroyOnLoad(true);
 

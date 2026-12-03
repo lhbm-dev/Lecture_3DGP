@@ -211,7 +211,7 @@
     <ClInclude Include="Sources\Framework\Graphics\GPUComputePipeline.hpp" />
     <ClInclude Include="Sources\Framework\Objects.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Component.hpp" />
-    <ClInclude Include="Sources\Framework\Objects\GameObject.hpp" />
+    <ClInclude Include="Sources\Framework\Objects\Entity.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Transform.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Scene.hpp" />
     <ClInclude Include="Sources\Framework\Objects\SceneSubsystem.hpp" />
@@ -326,7 +326,7 @@
     <ClCompile Include="Sources\Framework\Content\AnimationContentImporter.cpp" />
     <ClCompile Include="Sources\Framework\Core\App.cpp" />
     <ClCompile Include="Sources\Framework\Graphics\GPUComputePipeline.cpp" />
-    <ClCompile Include="Sources\Framework\Objects\GameObject.cpp" />
+    <ClCompile Include="Sources\Framework\Objects\Entity.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Transform.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Scene.cpp" />
     <ClCompile Include="Sources\Framework\Objects\SceneSubsystem.cpp" />

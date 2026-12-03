@@ -22,7 +22,7 @@ void EnemyJetController::OnStart(SystemContext& systemContext)
 
 void EnemyJetController::OnUpdate(SystemContext& systemContext)
 {
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	ASSERT_FMT(owner, "EnemyJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -38,7 +38,7 @@ void EnemyJetController::OnUpdate(SystemContext& systemContext)
 	const Vector3D<f32> position = transform->GetWorldPosition();
 	bool isChasing = false;
 
-	const GameObject* player = GetTarget();
+	const Entity* player = GetTarget();
 	const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 	if (playerTransform)
 	{
@@ -73,7 +73,7 @@ void EnemyJetController::OnUpdate(SystemContext& systemContext)
 
 	if (Scene* scene = owner->GetScene())
 	{
-		if (const GameObject* terrainObject = scene->FindGameObjectByTag("Terrain"))
+		if (const Entity* terrainObject = scene->FindEntityByTag("Terrain"))
 		{
 			if (const Terrain* terrain = terrainObject->GetComponent<Terrain>(); terrain && terrain->IsValid())
 			{
@@ -107,7 +107,7 @@ void EnemyJetController::OnLateUpdate(SystemContext& systemContext)
 	fireTimeRemaining =
 		std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
-	const GameObject* attackTarget = GetTarget();
+	const Entity* attackTarget = GetTarget();
 	const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
 	if (!targetTransform)
 	{
@@ -129,16 +129,16 @@ void EnemyJetController::OnLateUpdate(SystemContext& systemContext)
 	}
 }
 
-GameObject* EnemyJetController::GetTarget() const noexcept
+Entity* EnemyJetController::GetTarget() const noexcept
 {
 	const Scene* scene = GetOwner()->GetScene();
 	if (target && scene)
 	{
-		for (const GameObject* gameObject : scene->GetObjects())
+		for (const Entity* entity : scene->GetEntities())
 		{
-			if (gameObject == target)
+			if (entity == target)
 			{
-				return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player")
+				return !entity->IsDestroyed() && entity->IsEnabled() && entity->CompareTag("Player")
 						   ? target
 						   : nullptr;
 			}
@@ -153,11 +153,11 @@ void EnemyJetController::SelectRandomDirection()
 	const f32 yaw = Random::RandFloat(-std::numbers::pi_v<f32>, std::numbers::pi_v<f32>);
 	f32 minHeightRatio = -0.5f;
 
-	if (const GameObject* owner = GetOwner())
+	if (const Entity* owner = GetOwner())
 	{
 		if (const Scene* scene = owner->GetScene())
 		{
-			if (const GameObject* terrainObject = scene->FindGameObjectByTag("Terrain"))
+			if (const Entity* terrainObject = scene->FindEntityByTag("Terrain"))
 			{
 				if (const Terrain* terrain = terrainObject->GetComponent<Terrain>(); terrain && terrain->IsValid())
 				{
@@ -207,7 +207,7 @@ void EnemyJetController::UpdateTarget()
 
 	if (!target)
 	{
-		GameObject* player = scene->FindGameObjectByTag("Player");
+		Entity* player = scene->FindEntityByTag("Player");
 		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 		if (playerTransform && player->IsEnabled() &&
 			(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
@@ -238,7 +238,7 @@ void EnemyJetController::Fire(const Vector3D<f32>& direction)
 			aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
 		const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
-		GameObject* projectile = scene->Instantiate(position, projectileRotation);
+		Entity* projectile = scene->Instantiate(position, projectileRotation);
 		projectile->SetName("Enemy Projectile");
 		projectile->SetTag("EnemyProjectile");
 		projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

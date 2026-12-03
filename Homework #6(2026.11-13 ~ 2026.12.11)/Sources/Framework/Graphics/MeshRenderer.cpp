@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/GameObject.hpp"
+#include "../Objects/Entity.hpp"
 #include "../Objects/Terrain.hpp"
 #include "../Objects/Transform.hpp"
 
@@ -86,7 +86,7 @@ namespace TUK
 			return;
 		}
 
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const GPUMesh* gpuMesh = nullptr;
 		if (mesh)
 		{

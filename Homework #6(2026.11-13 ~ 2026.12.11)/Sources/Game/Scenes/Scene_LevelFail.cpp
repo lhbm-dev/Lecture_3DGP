@@ -14,11 +14,11 @@ using namespace TUK;
 void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 {
 	{
-		GameObject* cameraGameObject = Instantiate();
-		cameraGameObject->SetName("Camera");
-		cameraGameObject->SetTag("Main Camera");
+		Entity* cameraEntity = Instantiate();
+		cameraEntity->SetName("Camera");
+		cameraEntity->SetTag("Main Camera");
 
-		Transform* cameraTransform = cameraGameObject->AddComponent<Transform>();
+		Transform* cameraTransform = cameraEntity->AddComponent<Transform>();
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
 		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, 0.0f, -10.0f));
 
@@ -29,7 +29,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 		ASSERT_FMT(display, "게임 오버 화면을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
-		Camera* camera = cameraGameObject->AddComponent<Camera>();
+		Camera* camera = cameraEntity->AddComponent<Camera>();
 		camera->SetViewport(
 			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
@@ -37,15 +37,15 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* titleGameObject = Instantiate();
-		titleGameObject->SetName("Game Over Text");
+		Entity* titleEntity = Instantiate();
+		titleEntity->SetName("Game Over Text");
 
-		Transform* titleTransform = titleGameObject->AddComponent<Transform>();
+		Transform* titleTransform = titleEntity->AddComponent<Transform>();
 		titleTransform->SetLocalPosition({ 0.0f, -48.0f, 0.0f });
 		titleTransform->SetLocalRotation(Quaternion<f32>{});
 		titleTransform->SetLocalScale({ 400.0f, 72.0f, 1.0f });
 
-		TextView* titleText = titleGameObject->AddComponent<TextView>();
+		TextView* titleText = titleEntity->AddComponent<TextView>();
 		titleText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 		titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
@@ -59,15 +59,15 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* returnGameObject = Instantiate();
-		returnGameObject->SetName("Return To Title Button");
+		Entity* returnEntity = Instantiate();
+		returnEntity->SetName("Return To Title Button");
 
-		Transform* returnTransform = returnGameObject->AddComponent<Transform>();
+		Transform* returnTransform = returnEntity->AddComponent<Transform>();
 		returnTransform->SetLocalPosition({ 0.0f, 56.0f, 0.0f });
 		returnTransform->SetLocalRotation(Quaternion<f32>{});
 		returnTransform->SetLocalScale({ 400.0f, 56.0f, 1.0f });
 
-		TextView* returnText = returnGameObject->AddComponent<TextView>();
+		TextView* returnText = returnEntity->AddComponent<TextView>();
 		returnText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 		returnText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
@@ -79,7 +79,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 		returnText->SetFontSize(36.0f);
 		returnText->SetColor(ColorRGBA<f32>::GetWhite());
 
-		ButtonUI* returnButton = returnGameObject->AddComponent<ButtonUI>();
+		ButtonUI* returnButton = returnEntity->AddComponent<ButtonUI>();
 		returnButton->OnEnter() += [returnText]()
 		{
 			returnText->SetColor(ColorRGBA<f32>::GetYellow());

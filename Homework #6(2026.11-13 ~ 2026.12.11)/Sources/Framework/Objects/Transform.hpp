@@ -10,7 +10,7 @@
 
 namespace TUK
 {
-	class GameObject;
+	class Entity;
 
 	class Transform : public Component
 	{

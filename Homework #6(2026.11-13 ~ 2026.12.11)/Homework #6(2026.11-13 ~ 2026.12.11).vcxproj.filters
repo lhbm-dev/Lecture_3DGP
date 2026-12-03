@@ -333,7 +333,7 @@
     <ClInclude Include="Sources\Framework\Objects\Component.hpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Objects\GameObject.hpp">
+    <ClInclude Include="Sources\Framework\Objects\Entity.hpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Framework\Objects\Scene.hpp">
@@ -623,7 +623,7 @@
     <ClCompile Include="Sources\Framework\Math\Vector4D.cpp">
       <Filter>Sources\Framework\Math</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Objects\GameObject.cpp">
+    <ClCompile Include="Sources\Framework\Objects\Entity.cpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Framework\Objects\Scene.cpp">

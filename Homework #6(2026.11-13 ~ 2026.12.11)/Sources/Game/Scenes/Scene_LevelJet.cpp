@@ -27,24 +27,24 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 
 	Terrain* terrain = nullptr;
 	{
-		GameObject* terrainGameObject = Instantiate();
-		terrainGameObject->SetName("Terrain");
-		terrainGameObject->SetTag("Terrain");
+		Entity* terrainEntity = Instantiate();
+		terrainEntity->SetName("Terrain");
+		terrainEntity->SetTag("Terrain");
 
-		Transform* terrainTransform = terrainGameObject->AddComponent<Transform>();
+		Transform* terrainTransform = terrainEntity->AddComponent<Transform>();
 		terrainTransform->SetLocalPosition(Vector3D<f32>::GetZero());
 		terrainTransform->SetLocalRotation({});
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
-		terrain = terrainGameObject->AddComponent<Terrain>();
+		terrain = terrainEntity->AddComponent<Terrain>();
 		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>(
 			"Content/Terrains/Terrain_LevelJet.tukterrain"));
 
-		MeshRenderer* terrainRenderer = terrainGameObject->AddComponent<MeshRenderer>();
+		MeshRenderer* terrainRenderer = terrainEntity->AddComponent<MeshRenderer>();
 		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/RockyTerrain.tukmat"));
 
-		terrainGameObject->AddComponent<TerrainCollider>();
+		terrainEntity->AddComponent<TerrainCollider>();
 	}
 
 	const f32 terrainHeight =
@@ -52,11 +52,11 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 
 	PlayerCameraController* cameraController = nullptr;
 	{
-		GameObject* cameraGameObject = Instantiate();
-		cameraGameObject->SetName("Camera");
-		cameraGameObject->SetTag("Main Camera");
+		Entity* cameraEntity = Instantiate();
+		cameraEntity->SetName("Camera");
+		cameraEntity->SetTag("Main Camera");
 
-		Transform* cameraTransform = cameraGameObject->AddComponent<Transform>();
+		Transform* cameraTransform = cameraEntity->AddComponent<Transform>();
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
 		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 30.0f, -10.0f));
 
@@ -72,17 +72,17 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 			D3D12_RECT{ 0, 0, clientSize.GetX(), clientSize.GetY() });
 		systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, true);
 
-		Camera* camera = cameraGameObject->AddComponent<Camera>();
+		Camera* camera = cameraEntity->AddComponent<Camera>();
 		camera->SetViewport(
 			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 		camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
-		cameraController = cameraGameObject->AddComponent<PlayerCameraController>();
+		cameraController = cameraEntity->AddComponent<PlayerCameraController>();
 	}
 
 	{
-		GameObject* skybox = Instantiate();
+		Entity* skybox = Instantiate();
 		skybox->SetName("Skybox Night");
 		skybox->SetTag("Skybox");
 
@@ -94,22 +94,22 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* lightGameObject = Instantiate();
-		lightGameObject->SetName("Directional Light");
-		lightGameObject->SetTag("Light");
+		Entity* lightEntity = Instantiate();
+		lightEntity->SetName("Directional Light");
+		lightEntity->SetTag("Light");
 
-		Transform* lightTransform = lightGameObject->AddComponent<Transform>();
+		Transform* lightTransform = lightEntity->AddComponent<Transform>();
 		lightTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 200.0f, 0.0f));
 		lightTransform->SetLocalRotation(Quaternion<f32>::Euler(65.0f, 135.0f, 0.0f));
 
-		DirectionalLight* light = lightGameObject->AddComponent<DirectionalLight>();
+		DirectionalLight* light = lightEntity->AddComponent<DirectionalLight>();
 		light->SetColor(ColorRGBA<f32>(0.65f, 0.78f, 1.0f, 1.0f));
 		light->SetIntensity(0.8f);
 		light->SetAmbientColor(ColorRGBA<f32>(0.08f, 0.10f, 0.16f, 1.0f));
 	}
 
 	{
-		GameObject* playerObject =
+		Entity* playerObject =
 			Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
 				"Content/Models/StarSparrow1.tukmodel"));
 		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
@@ -145,7 +145,7 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
-			GameObject* enemyObject = Instantiate(enemyModel);
+			Entity* enemyObject = Instantiate(enemyModel);
 			ASSERT_FMT(enemyObject, "적군 모델을 생성하지 못했습니다.");
 
 			enemyObject->SetName(std::format("Enemy Jet {}", index + 1));
@@ -191,15 +191,15 @@ void Scene_LevelJet::OnEnter(SystemContext& systemContext)
 		const auto createHudTextView =
 			[this, hudX, &systemContext](std::string_view name, f32 y, std::string text) -> TextView*
 		{
-			GameObject* hudGameObject = Instantiate();
-			hudGameObject->SetName(name);
+			Entity* hudEntity = Instantiate();
+			hudEntity->SetName(name);
 
-			Transform* hudTransform = hudGameObject->AddComponent<Transform>();
+			Transform* hudTransform = hudEntity->AddComponent<Transform>();
 			hudTransform->SetLocalPosition(Vector3D<f32>(hudX, y, 0.0f));
 			hudTransform->SetLocalRotation(Quaternion<f32>{});
 			hudTransform->SetLocalScale(Vector3D<f32>(HUD_WIDTH, HUD_ROW_HEIGHT, 1.0f));
 
-			TextView* textView = hudGameObject->AddComponent<TextView>();
+			TextView* textView = hudEntity->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
 			textView->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
@@ -235,16 +235,16 @@ void Scene_LevelJet::OnLateUpdate(SystemContext& systemContext)
 	systemContext.GetAppSubsystem<InputSubsystem>()->UpdateCursorClip(systemContext);
 
 	enemyCount = 0;
-	for (const GameObject* gameObject : GetObjects())
+	for (const Entity* entity : GetEntities())
 	{
-		if (!gameObject->IsDestroyed() && gameObject->CompareTag("Enemy"))
+		if (!entity->IsDestroyed() && entity->CompareTag("Enemy"))
 		{
 			++enemyCount;
 		}
 	}
 
 	i32 currentPlayerHealth = 0;
-	if (const GameObject* playerObject = FindGameObjectByTag("Player"))
+	if (const Entity* playerObject = FindEntityByTag("Player"))
 	{
 		if (const PlayerJetController* controller = playerObject->GetComponent<PlayerJetController>())
 		{
@@ -261,11 +261,11 @@ void Scene_LevelJet::OnLateUpdate(SystemContext& systemContext)
 		leftTextView->SetText(std::format("LEFT: {}/{}", enemyCount, totalEnemyCount));
 	}
 
-	if (!FindGameObjectByTag("Player"))
+	if (!FindEntityByTag("Player"))
 	{
-		for (GameObject* gameObject : GetObjects())
+		for (Entity* entity : GetEntities())
 		{
-			if (PlayerCameraController* camera = gameObject->GetComponent<PlayerCameraController>())
+			if (PlayerCameraController* camera = entity->GetComponent<PlayerCameraController>())
 			{
 				camera->SetTarget(nullptr);
 			}
@@ -290,33 +290,33 @@ void Scene_LevelJet::OnLateUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	const GameObject* terrainObject = FindGameObjectByTag("Terrain");
+	const Entity* terrainObject = FindEntityByTag("Terrain");
 	const TerrainCollider* terrainCollider = terrainObject ? terrainObject->GetComponent<TerrainCollider>() : nullptr;
 	if (!terrainCollider)
 	{
 		return;
 	}
 
-	for (GameObject* gameObject : GetObjects())
+	for (Entity* entity : GetEntities())
 	{
-		if (gameObject->IsDestroyed() || !gameObject->IsEnabled())
+		if (entity->IsDestroyed() || !entity->IsEnabled())
 		{
 			continue;
 		}
 
-		if (!gameObject->CompareTag("Player"))
+		if (!entity->CompareTag("Player"))
 		{
 			continue;
 		}
 
-		const BoxCollider* collider = gameObject->GetComponent<BoxCollider>();
+		const BoxCollider* collider = entity->GetComponent<BoxCollider>();
 		if (terrainCollider->Intersects(collider))
 		{
 			LOG_INFO(
 				"LevelJet 게임 오버: 지형 충돌 발생 (오브젝트 이름={}, 태그={})",
-				gameObject->GetName(),
-				gameObject->GetTag());
-			gameObject->Destroy();
+				entity->GetName(),
+				entity->GetTag());
+			entity->Destroy();
 			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Over", 0.0f);
 			return;
 		}

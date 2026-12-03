@@ -49,8 +49,8 @@ public:
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetAimOffset() const noexcept;
 	void SetAimOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
-	[[nodiscard]] TUK::GameObject* GetTarget() const noexcept;
-	void SetTarget(TUK::GameObject* value) noexcept;
+	[[nodiscard]] TUK::Entity* GetTarget() const noexcept;
+	void SetTarget(TUK::Entity* value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
 	void SetHealth(TUK::i32 value) noexcept;
@@ -100,7 +100,7 @@ private:
 	TUK::f32 fireTimeRemaining = 0.0f;
 	TUK::Vector3D<TUK::f32> wanderDirection = TUK::Vector3D<TUK::f32>::GetForward();
 	TUK::Vector3D<TUK::f32> smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
-	TUK::GameObject* target = nullptr;
+	TUK::Entity* target = nullptr;
 
 	const TUK::MeshContent* projectileMesh = nullptr;
 	const TUK::MaterialContent* projectileMaterial = nullptr;
@@ -226,7 +226,7 @@ inline void EnemyTankController::SetAimOffset(const TUK::Vector3D<TUK::f32>& val
 	aimOffset = value;
 }
 
-inline void EnemyTankController::SetTarget(TUK::GameObject* value) noexcept
+inline void EnemyTankController::SetTarget(TUK::Entity* value) noexcept
 {
 	target = value;
 }

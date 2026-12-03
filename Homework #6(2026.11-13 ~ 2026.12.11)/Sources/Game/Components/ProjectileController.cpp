@@ -31,7 +31,7 @@ namespace
 			return;
 		}
 
-		GameObject* explosion = scene->Instantiate();
+		Entity* explosion = scene->Instantiate();
 		explosion->SetName("ExplosionBillboard");
 
 		Transform* transform = explosion->AddComponent<Transform>();
@@ -54,18 +54,18 @@ void ProjectileController::OnStart([[maybe_unused]] SystemContext& systemContext
 
 void ProjectileController::OnUpdate(SystemContext& systemContext)
 {
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	const f32 previousTime = elapsedTime;
 	elapsedTime = std::min(lifetime, elapsedTime + systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
 	const Vector3D<f32> previousPosition = launchPosition + launchDirection * (moveSpeed * previousTime);
 	const Vector3D<f32> position = launchPosition + launchDirection * (moveSpeed * elapsedTime);
 	f32 nearestDistance = moveSpeed * (elapsedTime - previousTime);
-	GameObject* hitObject = nullptr;
+	Entity* hitObject = nullptr;
 
 	if (Scene* scene = owner->GetScene(); scene && !targetTag.empty() && nearestDistance > 0.0f)
 	{
-		for (GameObject* candidate : scene->GetObjects())
+		for (Entity* candidate : scene->GetEntities())
 		{
 			if (candidate->IsDestroyed() || !candidate->IsEnabled())
 			{
@@ -146,9 +146,9 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 	}
 }
 
-void ProjectileController::DestroyHierarchy(GameObject* gameObject) noexcept
+void ProjectileController::DestroyHierarchy(Entity* entity) noexcept
 {
-	if (Transform* transform = gameObject->GetComponent<Transform>())
+	if (Transform* transform = entity->GetComponent<Transform>())
 	{
 		for (Transform* child : transform->GetChildren())
 		{
@@ -156,5 +156,5 @@ void ProjectileController::DestroyHierarchy(GameObject* gameObject) noexcept
 		}
 	}
 
-	gameObject->Destroy();
+	entity->Destroy();
 }

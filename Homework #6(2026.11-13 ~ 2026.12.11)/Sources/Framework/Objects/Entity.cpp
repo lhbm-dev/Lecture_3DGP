@@ -1,5 +1,5 @@
 ﻿#include "Precompiled.hpp"
-#include "GameObject.hpp"
+#include "Entity.hpp"
 
 #include "../Core/Common.hpp"
 
@@ -7,14 +7,14 @@
 
 namespace TUK
 {
-	GameObject::~GameObject() noexcept
+	Entity::~Entity() noexcept
 	{
 		DestroyAllComponents();
 	}
 
-	SystemContext& GameObject::GetSystemContext() const noexcept
+	SystemContext& Entity::GetSystemContext() const noexcept
 	{
-		ASSERT_FMT(scene, "GameObject has no scene.");
+		ASSERT_FMT(scene, "Entity has no scene.");
 		return scene->GetSystemContext();
 	}
 
@@ -24,44 +24,44 @@ namespace TUK
 		return owner->GetSystemContext();
 	}
 
-	void GameObject::FixedUpdate()
+	void Entity::FixedUpdate()
 	{
 		UpdateComponents(&Component::OnFixedUpdate);
 	}
 
-	void GameObject::Update()
+	void Entity::Update()
 	{
 		UpdateComponents(&Component::OnUpdate);
 	}
 
-	void GameObject::LateUpdate()
+	void Entity::LateUpdate()
 	{
 		UpdateComponents(&Component::OnLateUpdate);
 	}
 
-	void GameObject::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void Entity::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		RenderComponents(&Component::OnPreRender, systemContext, commandBuffer);
 	}
 
-	void GameObject::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void Entity::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		RenderComponents(&Component::OnRender, systemContext, commandBuffer);
 	}
 
-	void GameObject::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void Entity::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		RenderComponents(&Component::OnPostRender, systemContext, commandBuffer);
 	}
 
 #ifdef _DEBUG
-	void GameObject::DrawGizmos(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void Entity::DrawGizmos(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		RenderComponents(&Component::OnDrawGizmos, systemContext, commandBuffer);
 	}
 #endif
 
-	void GameObject::UpdateComponents(ComponentCallback callback)
+	void Entity::UpdateComponents(ComponentCallback callback)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
@@ -96,7 +96,7 @@ namespace TUK
 		}
 	}
 
-	void GameObject::RenderComponents(
+	void Entity::RenderComponents(
 		RenderCallback callback,
 		SystemContext& systemContext,
 		GPUCommandBuffer& commandBuffer)
@@ -114,7 +114,7 @@ namespace TUK
 		}
 	}
 
-	void GameObject::DestroyComponents()
+	void Entity::DestroyComponents()
 	{
 		const auto destroyedCount = std::ranges::count_if(
 			components,
@@ -169,7 +169,7 @@ namespace TUK
 		}
 	}
 
-	void GameObject::DestroyAllComponents()
+	void Entity::DestroyAllComponents()
 	{
 		if (components.empty())
 		{

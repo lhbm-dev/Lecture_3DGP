@@ -8,19 +8,19 @@ namespace TUK
 {
 	class Scene;
 
-	class GameObject
+	class Entity
 	{
 	public:
-		explicit GameObject(Scene* scene) noexcept;
-		explicit GameObject(Scene* scene, std::string_view name) noexcept;
-		explicit GameObject(Scene* scene, std::string_view name, std::string_view tag) noexcept;
-		virtual ~GameObject() noexcept;
+		explicit Entity(Scene* scene) noexcept;
+		explicit Entity(Scene* scene, std::string_view name) noexcept;
+		explicit Entity(Scene* scene, std::string_view name, std::string_view tag) noexcept;
+		virtual ~Entity() noexcept;
 
-		GameObject(const GameObject&) = delete;
-		GameObject& operator=(const GameObject&) = delete;
+		Entity(const Entity&) = delete;
+		Entity& operator=(const Entity&) = delete;
 
-		GameObject(GameObject&&) noexcept = default;
-		GameObject& operator=(GameObject&&) noexcept = default;
+		Entity(Entity&&) noexcept = default;
+		Entity& operator=(Entity&&) noexcept = default;
 
 		void FixedUpdate();
 		void Update();
@@ -97,20 +97,20 @@ namespace TUK
 		bool isDestroyed = false;
 	};
 
-	inline GameObject::GameObject(Scene* scene) noexcept
+	inline Entity::Entity(Scene* scene) noexcept
 		: scene(scene)
 	{
 		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline GameObject::GameObject(Scene* scene, std::string_view name) noexcept
+	inline Entity::Entity(Scene* scene, std::string_view name) noexcept
 		: name(name)
 		, scene(scene)
 	{
 		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline GameObject::GameObject(Scene* scene, std::string_view name, std::string_view tag) noexcept
+	inline Entity::Entity(Scene* scene, std::string_view name, std::string_view tag) noexcept
 		: name(name)
 		, tag(tag)
 		, scene(scene)
@@ -118,73 +118,73 @@ namespace TUK
 		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline const std::string& GameObject::GetName() const noexcept
+	inline const std::string& Entity::GetName() const noexcept
 	{
 		return name;
 	}
 
-	inline void GameObject::SetName(std::string_view value) noexcept
+	inline void Entity::SetName(std::string_view value) noexcept
 	{
 		name = value;
 	}
 
-	inline const std::string& GameObject::GetTag() const noexcept
+	inline const std::string& Entity::GetTag() const noexcept
 	{
 		return tag;
 	}
 
-	inline void GameObject::SetTag(std::string_view value) noexcept
+	inline void Entity::SetTag(std::string_view value) noexcept
 	{
 		tag = value;
 	}
 
-	inline bool GameObject::CompareTag(std::string_view value) const noexcept
+	inline bool Entity::CompareTag(std::string_view value) const noexcept
 	{
 		return std::string_view(tag) == value;
 	}
 
-	inline const Scene* GameObject::GetScene() const noexcept
+	inline const Scene* Entity::GetScene() const noexcept
 	{
 		return scene;
 	}
 
-	inline Scene* GameObject::GetScene() noexcept
+	inline Scene* Entity::GetScene() noexcept
 	{
 		return scene;
 	}
 
-	inline bool GameObject::IsEnabled() const noexcept
+	inline bool Entity::IsEnabled() const noexcept
 	{
 		return isEnabled;
 	}
 
-	inline void GameObject::SetEnabled(bool value) noexcept
+	inline void Entity::SetEnabled(bool value) noexcept
 	{
 		isEnabled = value;
 	}
 
-	inline bool GameObject::ShouldDontDestoryOnLoad() const noexcept
+	inline bool Entity::ShouldDontDestoryOnLoad() const noexcept
 	{
 		return dontDestroyOnLoad;
 	}
 
-	inline void GameObject::SetDontDestroyOnLoad(bool value) noexcept
+	inline void Entity::SetDontDestroyOnLoad(bool value) noexcept
 	{
 		dontDestroyOnLoad = value;
 	}
 
-	inline bool GameObject::IsDestroyed() const noexcept
+	inline bool Entity::IsDestroyed() const noexcept
 	{
 		return isDestroyed;
 	}
 
-	inline void GameObject::Destroy() noexcept
+	inline void Entity::Destroy() noexcept
 	{
 		isDestroyed = true;
 	}
 
 	template <std::derived_from<Component> TComponent>
-	TComponent* GameObject::AddComponent()
+	TComponent* Entity::AddComponent()
 	{
 		auto component = std::make_unique<TComponent>(this);
 		TComponent* componentPtr = component.get();
@@ -203,7 +203,7 @@ namespace TUK
 	}
 
 	template <std::derived_from<Component> TComponent>
-	TComponent* GameObject::GetComponent() noexcept
+	TComponent* Entity::GetComponent() noexcept
 	{
 		const auto result = componentsByType.find(std::type_index(typeid(TComponent)));
 		if (result != componentsByType.end() && !result->second->IsDestroyed())
@@ -215,7 +215,7 @@ namespace TUK
 	}
 
 	template <std::derived_from<Component> TComponent>
-	const TComponent* GameObject::GetComponent() const noexcept
+	const TComponent* Entity::GetComponent() const noexcept
 	{
 		const auto result = componentsByType.find(std::type_index(typeid(TComponent)));
 		if (result != componentsByType.end() && !result->second->IsDestroyed())
@@ -227,13 +227,13 @@ namespace TUK
 	}
 
 	template <std::derived_from<Component> TComponent>
-	bool GameObject::HasComponent() const noexcept
+	bool Entity::HasComponent() const noexcept
 	{
 		return GetComponent<TComponent>() != nullptr;
 	}
 
 	template <std::derived_from<Component> TComponent>
-	bool GameObject::RemoveComponent() noexcept
+	bool Entity::RemoveComponent() noexcept
 	{
 		TComponent* component = GetComponent<TComponent>();
 		if (!component)
@@ -245,7 +245,7 @@ namespace TUK
 		return true;
 	}
 
-	inline auto GameObject::GetComponents() noexcept
+	inline auto Entity::GetComponents() noexcept
 	{
 		return components | std::views::transform(
 								[](const std::unique_ptr<Component>& componentPtr) -> Component*
@@ -254,7 +254,7 @@ namespace TUK
 		});
 	}
 
-	inline auto GameObject::GetComponents() const noexcept
+	inline auto Entity::GetComponents() const noexcept
 	{
 		return components | std::views::transform(
 								[](const std::unique_ptr<Component>& componentPtr) -> const Component*

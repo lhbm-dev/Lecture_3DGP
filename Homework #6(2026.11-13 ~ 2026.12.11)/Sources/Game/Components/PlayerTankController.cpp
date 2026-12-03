@@ -19,7 +19,7 @@ void PlayerTankController::OnStart(SystemContext& systemContext)
 	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 		"Content/Materials/Bullets_M.tukmat");
 
-	if (GameObject* owner = GetOwner())
+	if (Entity* owner = GetOwner())
 	{
 		if (Transform* transform = owner->GetComponent<Transform>())
 		{
@@ -39,7 +39,7 @@ void PlayerTankController::OnStart(SystemContext& systemContext)
 
 void PlayerTankController::OnUpdate(SystemContext& systemContext)
 {
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerTankController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -107,7 +107,7 @@ void PlayerTankController::Fire(const Vector3D<f32>& direction)
 	const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
 	const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
-	GameObject* projectile = scene->Instantiate(position, projectileRotation);
+	Entity* projectile = scene->Instantiate(position, projectileRotation);
 	projectile->SetName("Player Projectile");
 	projectile->SetTag("PlayerProjectile");
 	projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

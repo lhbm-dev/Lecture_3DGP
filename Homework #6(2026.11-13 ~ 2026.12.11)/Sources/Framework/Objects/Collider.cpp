@@ -14,7 +14,7 @@
 #endif
 
 #include "BoxCollider.hpp"
-#include "GameObject.hpp"
+#include "Entity.hpp"
 #include "SphereCollider.hpp"
 #include "Transform.hpp"
 
@@ -89,7 +89,7 @@ namespace TUK
 
 	bool Collider::IsQueryEnabled() const noexcept
 	{
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		return IsEnabled() && !IsDestroyed() && owner && owner->IsEnabled() && !owner->IsDestroyed() && IsValid();
 	}
 
@@ -128,7 +128,7 @@ namespace TUK
 
 	Matrix4x4<f32> Collider::GetWorldMatrix() const noexcept
 	{
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		return transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 	}

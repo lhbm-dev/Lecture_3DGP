@@ -19,7 +19,7 @@ void EnemyTankController::OnStart(SystemContext& systemContext)
 	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 		"Content/Materials/Bullets_M.tukmat");
 
-	if (GameObject* owner = GetOwner())
+	if (Entity* owner = GetOwner())
 	{
 		if (Transform* transform = owner->GetComponent<Transform>())
 		{
@@ -34,7 +34,7 @@ void EnemyTankController::OnStart(SystemContext& systemContext)
 
 void EnemyTankController::OnUpdate(SystemContext& systemContext)
 {
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	ASSERT_FMT(owner, "EnemyTankController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -52,7 +52,7 @@ void EnemyTankController::OnUpdate(SystemContext& systemContext)
 	f32 movementDistance = moveSpeed * deltaTime;
 	bool isChasing = false;
 
-	const GameObject* player = GetTarget();
+	const Entity* player = GetTarget();
 	const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 	if (playerTransform)
 	{
@@ -98,7 +98,7 @@ void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 	fireTimeRemaining =
 		std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
-	const GameObject* attackTarget = GetTarget();
+	const Entity* attackTarget = GetTarget();
 	const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
 	if (!targetTransform)
 	{
@@ -120,16 +120,16 @@ void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 	}
 }
 
-GameObject* EnemyTankController::GetTarget() const noexcept
+Entity* EnemyTankController::GetTarget() const noexcept
 {
 	const Scene* scene = GetOwner()->GetScene();
 	if (target && scene)
 	{
-		for (const GameObject* gameObject : scene->GetObjects())
+		for (const Entity* entity : scene->GetEntities())
 		{
-			if (gameObject == target)
+			if (entity == target)
 			{
-				return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player")
+				return !entity->IsDestroyed() && entity->IsEnabled() && entity->CompareTag("Player")
 						   ? target
 						   : nullptr;
 			}
@@ -170,7 +170,7 @@ void EnemyTankController::UpdateTarget()
 
 	if (!target)
 	{
-		GameObject* player = scene->FindGameObjectByTag("Player");
+		Entity* player = scene->FindEntityByTag("Player");
 		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 		if (playerTransform && player->IsEnabled() &&
 			(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
@@ -202,7 +202,7 @@ void EnemyTankController::Fire(const Vector3D<f32>& direction)
 		const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
 
-		GameObject* projectile = scene->Instantiate(position, projectileRotation);
+		Entity* projectile = scene->Instantiate(position, projectileRotation);
 		projectile->SetName("Enemy Projectile");
 		projectile->SetTag("EnemyProjectile");
 		projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

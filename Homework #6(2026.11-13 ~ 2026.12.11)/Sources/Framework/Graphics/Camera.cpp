@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/GameObject.hpp"
+#include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 #include "../Objects/Scene.hpp"
 

@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "GameObject.hpp"
+#include "Entity.hpp"
 #include "Scene.hpp"
 
 namespace TUK
@@ -89,14 +89,14 @@ namespace TUK
 
 	SystemStatus SceneSubsystem::OnEarlyUpdate(SystemContext& systemContext)
 	{
-		std::vector<std::unique_ptr<GameObject>> persistentObjects;
+		std::vector<std::unique_ptr<Entity>> persistentEntities;
 		if (nextScene)
 		{
 			if (nextScene != currentScene)
 			{
 				if (currentScene)
 				{
-					persistentObjects = currentScene->ExtractPersistentObjects();
+					persistentEntities = currentScene->ExtractPersistentEntities();
 				}
 				ExitCurrentScene();
 			}
@@ -112,9 +112,9 @@ namespace TUK
 		{
 			Scene* enteringScene = currentScene;
 			enteringScene->Enter(systemContext);
-			if (currentScene == enteringScene && !persistentObjects.empty())
+			if (currentScene == enteringScene && !persistentEntities.empty())
 			{
-				enteringScene->AdoptObjects(std::move(persistentObjects));
+				enteringScene->AdoptEntities(std::move(persistentEntities));
 			}
 			if (currentScene == enteringScene)
 			{
@@ -122,9 +122,9 @@ namespace TUK
 				NotifyIfSceneExited(enteringScene);
 			}
 		}
-		else if (!persistentObjects.empty())
+		else if (!persistentEntities.empty())
 		{
-			currentScene->AdoptObjects(std::move(persistentObjects));
+			currentScene->AdoptEntities(std::move(persistentEntities));
 		}
 
 		if (currentScene)

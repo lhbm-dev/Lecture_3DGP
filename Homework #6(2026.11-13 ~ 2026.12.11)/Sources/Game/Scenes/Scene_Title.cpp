@@ -18,11 +18,11 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	TitleAnimationSequence* sequence = nullptr;
 
 	{
-		GameObject* cameraGameObject = Instantiate();
-		cameraGameObject->SetName("Camera");
-		cameraGameObject->SetTag("Main Camera");
+		Entity* cameraEntity = Instantiate();
+		cameraEntity->SetName("Camera");
+		cameraEntity->SetTag("Main Camera");
 
-		Transform* cameraTransform = cameraGameObject->AddComponent<Transform>();
+		Transform* cameraTransform = cameraEntity->AddComponent<Transform>();
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
 		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, 0.0f, -10.0f));
 
@@ -34,22 +34,22 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
 
-		Camera* camera = cameraGameObject->AddComponent<Camera>();
+		Camera* camera = cameraEntity->AddComponent<Camera>();
 		camera->SetViewport(
 			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 		camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
-		GameObject* cameraTarget = Instantiate(Vector3D<f32>::GetZero());
+		Entity* cameraTarget = Instantiate(Vector3D<f32>::GetZero());
 		cameraTarget->SetName("Title Camera Target");
 
-		sequence = cameraGameObject->AddComponent<TitleAnimationSequence>();
+		sequence = cameraEntity->AddComponent<TitleAnimationSequence>();
 		sequence->SetTarget(cameraTarget);
 	}
 
 	{
 		{
-			GameObject* skybox = Instantiate();
+			Entity* skybox = Instantiate();
 			skybox->SetName("Skybox Day");
 			skybox->SetTag("Skybox");
 
@@ -61,7 +61,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		}
 
 		{
-			GameObject* skybox = Instantiate();
+			Entity* skybox = Instantiate();
 			skybox->SetName("Skybox Night");
 			skybox->SetTag("Skybox");
 
@@ -75,15 +75,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* lightGameObject = Instantiate();
-		lightGameObject->SetName("Directional Light");
-		lightGameObject->SetTag("Light");
+		Entity* lightEntity = Instantiate();
+		lightEntity->SetName("Directional Light");
+		lightEntity->SetTag("Light");
 
-		Transform* lightTransform = lightGameObject->AddComponent<Transform>();
+		Transform* lightTransform = lightEntity->AddComponent<Transform>();
 		lightTransform->SetLocalPosition(Vector3D<f32>(0.0f, 50.0f, 0.0f));
 		lightTransform->SetLocalRotation(Quaternion<f32>::Euler(50.0f, -30.0f, 0.0f));
 
-		DirectionalLight* light = lightGameObject->AddComponent<DirectionalLight>();
+		DirectionalLight* light = lightEntity->AddComponent<DirectionalLight>();
 		light->SetColor(ColorRGBA<f32>::GetWhite());
 		light->SetIntensity(1.0f);
 		light->SetAmbientColor(ColorRGBA<f32>(0.20f, 0.20f, 0.25f, 1.0f));
@@ -91,15 +91,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 
 	{
 		{
-			GameObject* logoGameObject = Instantiate();
-			logoGameObject->SetName("Title Logo");
+			Entity* logoEntity = Instantiate();
+			logoEntity->SetName("Title Logo");
 
-			Transform* logoTransform = logoGameObject->AddComponent<Transform>();
+			Transform* logoTransform = logoEntity->AddComponent<Transform>();
 			logoTransform->SetLocalPosition({ 0.0f, -145.0f, 0.0f });
 			logoTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 			logoTransform->SetLocalScale({ 588.0f, 60.0f, 1.0f });
 
-			TextView* titleText = logoGameObject->AddComponent<TextView>();
+			TextView* titleText = logoEntity->AddComponent<TextView>();
 			titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 			titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
@@ -111,15 +111,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		}
 
 		{
-			GameObject* subtitleGameObject = Instantiate();
-			subtitleGameObject->SetName("Title Subtitle");
+			Entity* subtitleEntity = Instantiate();
+			subtitleEntity->SetName("Title Subtitle");
 
-			Transform* subtitleTransform = subtitleGameObject->AddComponent<Transform>();
+			Transform* subtitleTransform = subtitleEntity->AddComponent<Transform>();
 			subtitleTransform->SetLocalPosition({ 219.0f, -90.0f, 0.0f });
 			subtitleTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 			subtitleTransform->SetLocalScale({ 150.0f, 25.0f, 1.0f });
 
-			TextView* subtitleText = subtitleGameObject->AddComponent<TextView>();
+			TextView* subtitleText = subtitleEntity->AddComponent<TextView>();
 			subtitleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 			subtitleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
@@ -132,15 +132,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* tankGameObject = Instantiate();
-		tankGameObject->SetName("Play Tank Button");
+		Entity* tankEntity = Instantiate();
+		tankEntity->SetName("Play Tank Button");
 
-		Transform* tankTransform = tankGameObject->AddComponent<Transform>();
+		Transform* tankTransform = tankEntity->AddComponent<Transform>();
 		tankTransform->SetLocalPosition({ 0.0f, 40.0f, 0.0f });
 		tankTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 		tankTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
-		TextView* tankText = tankGameObject->AddComponent<TextView>();
+		TextView* tankText = tankEntity->AddComponent<TextView>();
 		tankText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 		tankText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
@@ -151,7 +151,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		tankText->SetFontSize(32.0f);
 		tankText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
-		ButtonUI* tankButton = tankGameObject->AddComponent<ButtonUI>();
+		ButtonUI* tankButton = tankEntity->AddComponent<ButtonUI>();
 #ifdef _DEBUG
 		tankButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/DebugUI.tukmat"));
@@ -171,15 +171,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* jetGameObject = Instantiate();
-		jetGameObject->SetName("Play Jet Button");
+		Entity* jetEntity = Instantiate();
+		jetEntity->SetName("Play Jet Button");
 
-		Transform* jetTransform = jetGameObject->AddComponent<Transform>();
+		Transform* jetTransform = jetEntity->AddComponent<Transform>();
 		jetTransform->SetLocalPosition({ 0.0f, 120.0f, 0.0f });
 		jetTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 		jetTransform->SetLocalScale({ 304.0f, 44.8f, 1.0f });
 
-		TextView* jetText = jetGameObject->AddComponent<TextView>();
+		TextView* jetText = jetEntity->AddComponent<TextView>();
 		jetText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 		jetText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
@@ -190,7 +190,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		jetText->SetFontSize(32.0f);
 		jetText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
 
-		ButtonUI* jetButton = jetGameObject->AddComponent<ButtonUI>();
+		ButtonUI* jetButton = jetEntity->AddComponent<ButtonUI>();
 #ifdef _DEBUG
 		jetButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/DebugUI.tukmat"));
@@ -210,15 +210,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* exitGameObject = Instantiate();
-		exitGameObject->SetName("Exit Button");
+		Entity* exitEntity = Instantiate();
+		exitEntity->SetName("Exit Button");
 
-		Transform* exitTransform = exitGameObject->AddComponent<Transform>();
+		Transform* exitTransform = exitEntity->AddComponent<Transform>();
 		exitTransform->SetLocalPosition({ 0.0f, 200.0f, 0.0f });
 		exitTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 		exitTransform->SetLocalScale({ 73.6f, 44.8f, 1.0f });
 
-		TextView* exitText = exitGameObject->AddComponent<TextView>();
+		TextView* exitText = exitEntity->AddComponent<TextView>();
 		exitText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 		exitText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
@@ -228,7 +228,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		exitText->SetText("EXIT");
 		exitText->SetFontSize(32.0f);
 
-		ButtonUI* exitButton = exitGameObject->AddComponent<ButtonUI>();
+		ButtonUI* exitButton = exitEntity->AddComponent<ButtonUI>();
 #ifdef _DEBUG
 		exitButton->SetDebugMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/DebugUI.tukmat"));
@@ -248,15 +248,15 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		GameObject* studentInfoGameObject = Instantiate();
-		studentInfoGameObject->SetName("Student Info");
+		Entity* studentInfoEntity = Instantiate();
+		studentInfoEntity->SetName("Student Info");
 
-		Transform* studentInfoTransform = studentInfoGameObject->AddComponent<Transform>();
+		Transform* studentInfoTransform = studentInfoEntity->AddComponent<Transform>();
 		studentInfoTransform->SetLocalPosition({ -190.0f, 275.0f, 0.0f });
 		studentInfoTransform->SetLocalRotation({ 0.0f, 0.0f, 0.0f, 1.0f });
 		studentInfoTransform->SetLocalScale({ 400.0f, 30.0f, 1.0f });
 
-		TextView* studentInfoText = studentInfoGameObject->AddComponent<TextView>();
+		TextView* studentInfoText = studentInfoEntity->AddComponent<TextView>();
 		studentInfoText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
 		studentInfoText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(

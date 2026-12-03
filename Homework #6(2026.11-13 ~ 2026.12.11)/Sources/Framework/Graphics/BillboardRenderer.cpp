@@ -6,7 +6,7 @@
 #include "../Core/Common.hpp"
 #include "../Core/Engine.hpp"
 
-#include "../Objects/GameObject.hpp"
+#include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 
 #include "../Platform/TimeSubsystem.hpp"
@@ -67,7 +67,7 @@ namespace TUK
 				frameIndex = totalFrames - 1;
 				if (isAutoDestroyOnFinish)
 				{
-					if (GameObject* owner = GetOwner())
+					if (Entity* owner = GetOwner())
 					{
 						owner->Destroy();
 					}
@@ -88,7 +88,7 @@ namespace TUK
 			return;
 		}
 
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		const Matrix4x4<f32>& worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 

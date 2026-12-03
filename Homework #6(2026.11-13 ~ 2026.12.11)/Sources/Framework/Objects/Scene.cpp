@@ -12,7 +12,7 @@
 
 #include "../Content/ModelContent.hpp"
 
-#include "GameObject.hpp"
+#include "Entity.hpp"
 #include "Transform.hpp"
 
 namespace TUK
@@ -30,21 +30,21 @@ namespace TUK
 
 		if (!isEntered)
 		{
-			ClearObjects();
+			ClearEntities();
 		}
 		isRunningPhase = false;
 	}
 
 	template <class TCallback>
-	void Scene::ForEachGameObject(TCallback callback)
+	void Scene::ForEachEntity(TCallback callback)
 	{
 		const usize count = objects.size();
 		for (usize index = 0; index < count && isEntered; ++index)
 		{
-			GameObject& gameObject = *objects[index];
-			if (!gameObject.IsDestroyed())
+			Entity& entity = *objects[index];
+			if (!entity.IsDestroyed())
 			{
-				callback(gameObject);
+				callback(entity);
 			}
 		}
 	}
@@ -76,24 +76,24 @@ namespace TUK
 		{
 			RunPhase([this]()
 			{
-				DestroyObjects();
+				DestroyEntities();
 			});
 		}
 	}
 
 	void Scene::FixedUpdate()
 	{
-		UpdateObjects(&Scene::OnFixedUpdate, &GameObject::FixedUpdate);
+		UpdateEntities(&Scene::OnFixedUpdate, &Entity::FixedUpdate);
 	}
 
 	void Scene::Update()
 	{
-		UpdateObjects(&Scene::OnUpdate, &GameObject::Update);
+		UpdateEntities(&Scene::OnUpdate, &Entity::Update);
 	}
 
 	void Scene::LateUpdate()
 	{
-		UpdateObjects(&Scene::OnLateUpdate, &GameObject::LateUpdate);
+		UpdateEntities(&Scene::OnLateUpdate, &Entity::LateUpdate);
 	}
 
 	void Scene::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
@@ -102,7 +102,7 @@ namespace TUK
 		{
 			RunPhase([this, &systemContext, &commandBuffer]()
 			{
-				RenderObjects(&GameObject::PreRender, systemContext, commandBuffer);
+				RenderEntities(&Entity::PreRender, systemContext, commandBuffer);
 			});
 		}
 	}
@@ -130,7 +130,7 @@ namespace TUK
 					continue;
 				}
 
-				const GameObject* owner = activeCamera->GetOwner();
+				const Entity* owner = activeCamera->GetOwner();
 				ASSERT_FMT(owner, "활성화된 카메라의 소유자가 nullptr입니다.");
 
 				if (!owner->IsEnabled() || owner->IsDestroyed())
@@ -206,9 +206,9 @@ namespace TUK
 				commandBuffer.ClearRenderTarget(color, clearRect);
 				commandBuffer.ClearDepthStencil(GPUTarget::DEPTH_CLEAR_VALUE, clearRect);
 
-				RenderObjects(&GameObject::Render, systemContext, commandBuffer);
+				RenderEntities(&Entity::Render, systemContext, commandBuffer);
 #ifdef _DEBUG
-				RenderObjects(&GameObject::DrawGizmos, systemContext, commandBuffer);
+				RenderEntities(&Entity::DrawGizmos, systemContext, commandBuffer);
 #endif
 			}
 		});
@@ -220,7 +220,7 @@ namespace TUK
 		{
 			RunPhase([this, &systemContext, &commandBuffer]()
 			{
-				RenderObjects(&GameObject::PostRender, systemContext, commandBuffer);
+				RenderEntities(&Entity::PostRender, systemContext, commandBuffer);
 			});
 		}
 	}
@@ -246,90 +246,90 @@ namespace TUK
 		}
 	}
 
-	void Scene::UpdateObjects(SceneCallback sceneCallback, GameObjectCallback gameObjectCallback)
+	void Scene::UpdateEntities(SceneCallback sceneCallback, EntityCallback entityCallback)
 	{
 		ASSERT_FMT(sceneCallback, "sceneCallback이 nullptr입니다.");
-		ASSERT_FMT(gameObjectCallback, "gameObjectCallback이 nullptr입니다.");
+		ASSERT_FMT(entityCallback, "entityCallback이 nullptr입니다.");
 
 		if (!isEntered)
 		{
 			return;
 		}
 
-		RunPhase([this, sceneCallback, gameObjectCallback]()
+		RunPhase([this, sceneCallback, entityCallback]()
 		{
-			DestroyObjects();
+			DestroyEntities();
 			if (!isEntered)
 			{
 				return;
 			}
 			(this->*sceneCallback)(GetSystemContext());
-			ForEachGameObject([gameObjectCallback](GameObject& gameObject)
+			ForEachEntity([entityCallback](Entity& entity)
 			{
-				(gameObject.*gameObjectCallback)();
+				(entity.*entityCallback)();
 			});
 		});
 	}
 
-	void Scene::RenderObjects(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void Scene::RenderEntities(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
-		ForEachGameObject([callback, &systemContext, &commandBuffer](GameObject& gameObject)
+		ForEachEntity([callback, &systemContext, &commandBuffer](Entity& entity)
 		{
-			(gameObject.*callback)(systemContext, commandBuffer);
+			(entity.*callback)(systemContext, commandBuffer);
 		});
 	}
 
-	GameObject* Scene::Instantiate()
+	Entity* Scene::Instantiate()
 	{
-		auto gameObject = std::make_unique<GameObject>(this);
-		GameObject* result = gameObject.get();
-		objects.push_back(std::move(gameObject));
+		auto entity = std::make_unique<Entity>(this);
+		Entity* result = entity.get();
+		objects.push_back(std::move(entity));
 		return result;
 	}
 
-	GameObject* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation)
+	Entity* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation)
 	{
 		return Instantiate(position, rotation, nullptr);
 	}
 
-	GameObject* Scene::Instantiate(const Vector3D<f32>& position)
+	Entity* Scene::Instantiate(const Vector3D<f32>& position)
 	{
-		GameObject* gameObject = Instantiate(static_cast<Transform*>(nullptr));
-		gameObject->GetComponent<Transform>()->SetLocalPosition(position);
-		return gameObject;
+		Entity* entity = Instantiate(static_cast<Transform*>(nullptr));
+		entity->GetComponent<Transform>()->SetLocalPosition(position);
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(const Quaternion<f32>& rotation)
+	Entity* Scene::Instantiate(const Quaternion<f32>& rotation)
 	{
-		GameObject* gameObject = Instantiate(static_cast<Transform*>(nullptr));
-		gameObject->GetComponent<Transform>()->SetLocalRotation(rotation);
-		return gameObject;
+		Entity* entity = Instantiate(static_cast<Transform*>(nullptr));
+		entity->GetComponent<Transform>()->SetLocalRotation(rotation);
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(Transform* parent)
+	Entity* Scene::Instantiate(Transform* parent)
 	{
-		GameObject* gameObject = Instantiate();
-		gameObject->AddComponent<Transform>()->SetParent(parent);
-		return gameObject;
+		Entity* entity = Instantiate();
+		entity->AddComponent<Transform>()->SetParent(parent);
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent)
+	Entity* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent)
 	{
-		GameObject* gameObject = Instantiate(parent);
-		Transform* transform = gameObject->GetComponent<Transform>();
+		Entity* entity = Instantiate(parent);
+		Transform* transform = entity->GetComponent<Transform>();
 		transform->SetLocalPosition(position);
 		transform->SetLocalRotation(rotation);
-		return gameObject;
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(const ModelContent* model)
+	Entity* Scene::Instantiate(const ModelContent* model)
 	{
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
-	GameObject* Scene::Instantiate(
+	Entity* Scene::Instantiate(
 		const ModelContent* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation)
@@ -337,27 +337,27 @@ namespace TUK
 		return Instantiate(model, position, rotation, nullptr);
 	}
 
-	GameObject* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
+	Entity* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
 	{
-		GameObject* gameObject = Instantiate(model);
-		if (gameObject)
+		Entity* entity = Instantiate(model);
+		if (entity)
 		{
-			gameObject->GetComponent<Transform>()->SetLocalPosition(position);
+			entity->GetComponent<Transform>()->SetLocalPosition(position);
 		}
-		return gameObject;
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
+	Entity* Scene::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
 	{
-		GameObject* gameObject = Instantiate(model);
-		if (gameObject)
+		Entity* entity = Instantiate(model);
+		if (entity)
 		{
-			gameObject->GetComponent<Transform>()->SetLocalRotation(rotation);
+			entity->GetComponent<Transform>()->SetLocalRotation(rotation);
 		}
-		return gameObject;
+		return entity;
 	}
 
-	GameObject* Scene::Instantiate(const ModelContent* modelContent, Transform* parent)
+	Entity* Scene::Instantiate(const ModelContent* modelContent, Transform* parent)
 	{
 		ASSERT_FMT(modelContent, "인스턴스화할 모델이 nullptr입니다.");
 
@@ -379,16 +379,16 @@ namespace TUK
 			}
 		}
 
-		std::vector<GameObject*> nodeObjects(submodels.size(), nullptr);
+		std::vector<Entity*> nodeObjects(submodels.size(), nullptr);
 		std::vector<Transform*> nodeTransforms(submodels.size(), nullptr);
 		for (usize index = 0; index < submodels.size(); ++index)
 		{
 			const Submodel& node = submodels[index];
 
-			GameObject* gameObject = Instantiate();
-			gameObject->SetName(model.GetName());
+			Entity* entity = Instantiate();
+			entity->SetName(model.GetName());
 
-			Transform* transform = gameObject->AddComponent<Transform>();
+			Transform* transform = entity->AddComponent<Transform>();
 			if (node.parentIndex >= 0 && static_cast<usize>(node.parentIndex) < index)
 			{
 				transform->SetParent(nodeTransforms[static_cast<usize>(node.parentIndex)]);
@@ -404,44 +404,44 @@ namespace TUK
 
 			if (node.mesh && node.material)
 			{
-				MeshRenderer* renderer = gameObject->AddComponent<MeshRenderer>();
+				MeshRenderer* renderer = entity->AddComponent<MeshRenderer>();
 				renderer->SetMesh(node.mesh);
 				renderer->SetMaterial(node.material);
 			}
 
-			nodeObjects[index] = gameObject;
+			nodeObjects[index] = entity;
 			nodeTransforms[index] = transform;
 		}
 		return nodeObjects.front();
 	}
 
-	GameObject* Scene::Instantiate(
+	Entity* Scene::Instantiate(
 		const ModelContent* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation,
 		Transform* parent)
 	{
-		GameObject* gameObject = Instantiate(model, parent);
-		if (gameObject)
+		Entity* entity = Instantiate(model, parent);
+		if (entity)
 		{
-			Transform* transform = gameObject->GetComponent<Transform>();
+			Transform* transform = entity->GetComponent<Transform>();
 			transform->SetLocalPosition(position);
 			transform->SetLocalRotation(rotation);
 		}
-		return gameObject;
+		return entity;
 	}
 
-	void Scene::Destroy(GameObject* gameObject) noexcept
+	void Scene::Destroy(Entity* entity) noexcept
 	{
-		ASSERT_FMT(gameObject, "삭제할 엔티티가 nullptr입니다.");
+		ASSERT_FMT(entity, "삭제할 엔티티가 nullptr입니다.");
 
-		if (gameObject)
+		if (entity)
 		{
-			gameObject->Destroy();
+			entity->Destroy();
 		}
 	}
 
-	void Scene::DestroyObjects()
+	void Scene::DestroyEntities()
 	{
 		if (!isEntered)
 		{
@@ -450,16 +450,16 @@ namespace TUK
 
 		const auto destroyedCount = std::ranges::count_if(
 			objects,
-			[](const auto& gameObject)
+			[](const auto& entity)
 		{
-			return gameObject->IsDestroyed();
+			return entity->IsDestroyed();
 		});
 		if (destroyedCount == 0)
 		{
 			return;
 		}
 
-		std::vector<std::unique_ptr<GameObject>> destroyed;
+		std::vector<std::unique_ptr<Entity>> destroyed;
 		destroyed.reserve(static_cast<usize>(destroyedCount));
 
 		usize remainingCount = 0;
@@ -481,7 +481,7 @@ namespace TUK
 		objects.resize(remainingCount);
 	}
 
-	void Scene::ClearObjects()
+	void Scene::ClearEntities()
 	{
 		if (objects.empty())
 		{
@@ -490,13 +490,13 @@ namespace TUK
 			return;
 		}
 
-		std::vector<std::unique_ptr<GameObject>> removing = std::move(objects);
+		std::vector<std::unique_ptr<Entity>> removing = std::move(objects);
 		objects.clear();
 
-		for (std::unique_ptr<GameObject>& gameObject : removing | std::views::reverse)
+		for (std::unique_ptr<Entity>& entity : removing | std::views::reverse)
 		{
-			gameObject->Destroy();
-			gameObject.reset();
+			entity->Destroy();
+			entity.reset();
 		}
 
 		activeCameras.clear();
@@ -543,7 +543,7 @@ namespace TUK
 		{
 			if (light && light->IsEnabled() && !light->IsDestroyed())
 			{
-				const GameObject* owner = light->GetOwner();
+				const Entity* owner = light->GetOwner();
 				if (owner && owner->IsEnabled() && !owner->IsDestroyed())
 				{
 					return light;
@@ -560,7 +560,7 @@ namespace TUK
 		{
 			if (light && light->IsEnabled() && !light->IsDestroyed())
 			{
-				const GameObject* owner = light->GetOwner();
+				const Entity* owner = light->GetOwner();
 				if (owner && owner->IsEnabled() && !owner->IsDestroyed())
 				{
 					return light;
@@ -571,15 +571,15 @@ namespace TUK
 		return nullptr;
 	}
 
-	std::vector<std::unique_ptr<GameObject>> Scene::ExtractPersistentObjects()
+	std::vector<std::unique_ptr<Entity>> Scene::ExtractPersistentEntities()
 	{
-		std::vector<std::unique_ptr<GameObject>> extracted;
+		std::vector<std::unique_ptr<Entity>> extracted;
 		for (auto object = objects.begin(); object != objects.end();)
 		{
-			GameObject* gameObject = object->get();
-			if (gameObject->ShouldDontDestoryOnLoad() && !gameObject->IsDestroyed())
+			Entity* entity = object->get();
+			if (entity->ShouldDontDestoryOnLoad() && !entity->IsDestroyed())
 			{
-				if (Camera* camera = gameObject->GetComponent<Camera>())
+				if (Camera* camera = entity->GetComponent<Camera>())
 				{
 					RemoveCamera(camera);
 				}
@@ -596,127 +596,127 @@ namespace TUK
 		return extracted;
 	}
 
-	void Scene::AdoptObjects(std::vector<std::unique_ptr<GameObject>>&& adopted)
+	void Scene::AdoptEntities(std::vector<std::unique_ptr<Entity>>&& adopted)
 	{
-		for (std::unique_ptr<GameObject>& gameObject : adopted)
+		for (std::unique_ptr<Entity>& entity : adopted)
 		{
-			if (!gameObject)
+			if (!entity)
 			{
 				continue;
 			}
 
-			gameObject->scene = this;
-			if (Camera* camera = gameObject->GetComponent<Camera>())
+			entity->scene = this;
+			if (Camera* camera = entity->GetComponent<Camera>())
 			{
 				AddCamera(camera);
 			}
 
-			objects.push_back(std::move(gameObject));
+			objects.push_back(std::move(entity));
 		}
 	}
 
-	GameObject* Scene::FindGameObjectByName(std::string_view name) noexcept
+	Entity* Scene::FindEntityByName(std::string_view name) noexcept
 	{
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->GetName() == name)
+			if (!entity->IsDestroyed() && entity->GetName() == name)
 			{
-				return gameObject.get();
+				return entity.get();
 			}
 		}
 
 		return nullptr;
 	}
 
-	const GameObject* Scene::FindGameObjectByName(std::string_view name) const noexcept
+	const Entity* Scene::FindEntityByName(std::string_view name) const noexcept
 	{
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->GetName() == name)
+			if (!entity->IsDestroyed() && entity->GetName() == name)
 			{
-				return gameObject.get();
+				return entity.get();
 			}
 		}
 
 		return nullptr;
 	}
 
-	std::vector<GameObject*> Scene::FindObjectsByName(std::string_view name)
+	std::vector<Entity*> Scene::FindEntitiesByName(std::string_view name)
 	{
-		std::vector<GameObject*> result;
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		std::vector<Entity*> result;
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->GetName() == name)
+			if (!entity->IsDestroyed() && entity->GetName() == name)
 			{
-				result.push_back(gameObject.get());
+				result.push_back(entity.get());
 			}
 		}
 
 		return result;
 	}
 
-	std::vector<const GameObject*> Scene::FindObjectsByName(std::string_view name) const
+	std::vector<const Entity*> Scene::FindEntitiesByName(std::string_view name) const
 	{
-		std::vector<const GameObject*> result;
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		std::vector<const Entity*> result;
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->GetName() == name)
+			if (!entity->IsDestroyed() && entity->GetName() == name)
 			{
-				result.push_back(gameObject.get());
+				result.push_back(entity.get());
 			}
 		}
 
 		return result;
 	}
 
-	GameObject* Scene::FindGameObjectByTag(std::string_view tag) noexcept
+	Entity* Scene::FindEntityByTag(std::string_view tag) noexcept
 	{
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->CompareTag(tag))
+			if (!entity->IsDestroyed() && entity->CompareTag(tag))
 			{
-				return gameObject.get();
+				return entity.get();
 			}
 		}
 
 		return nullptr;
 	}
 
-	const GameObject* Scene::FindGameObjectByTag(std::string_view tag) const noexcept
+	const Entity* Scene::FindEntityByTag(std::string_view tag) const noexcept
 	{
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->CompareTag(tag))
+			if (!entity->IsDestroyed() && entity->CompareTag(tag))
 			{
-				return gameObject.get();
+				return entity.get();
 			}
 		}
 
 		return nullptr;
 	}
 
-	std::vector<GameObject*> Scene::FindObjectsByTag(std::string_view tag)
+	std::vector<Entity*> Scene::FindEntitiesByTag(std::string_view tag)
 	{
-		std::vector<GameObject*> result;
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		std::vector<Entity*> result;
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->CompareTag(tag))
+			if (!entity->IsDestroyed() && entity->CompareTag(tag))
 			{
-				result.push_back(gameObject.get());
+				result.push_back(entity.get());
 			}
 		}
 
 		return result;
 	}
 
-	std::vector<const GameObject*> Scene::FindObjectsByTag(std::string_view tag) const
+	std::vector<const Entity*> Scene::FindEntitiesByTag(std::string_view tag) const
 	{
-		std::vector<const GameObject*> result;
-		for (const std::unique_ptr<GameObject>& gameObject : objects)
+		std::vector<const Entity*> result;
+		for (const std::unique_ptr<Entity>& entity : objects)
 		{
-			if (!gameObject->IsDestroyed() && gameObject->CompareTag(tag))
+			if (!entity->IsDestroyed() && entity->CompareTag(tag))
 			{
-				result.push_back(gameObject.get());
+				result.push_back(entity.get());
 			}
 		}
 

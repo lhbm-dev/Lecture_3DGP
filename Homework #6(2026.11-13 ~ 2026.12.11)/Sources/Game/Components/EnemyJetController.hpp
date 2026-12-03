@@ -45,8 +45,8 @@ public:
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
 	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
-	[[nodiscard]] TUK::GameObject* GetTarget() const noexcept;
-	void SetTarget(TUK::GameObject* value) noexcept;
+	[[nodiscard]] TUK::Entity* GetTarget() const noexcept;
+	void SetTarget(TUK::Entity* value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetMinAltitude() const noexcept;
 	void SetMinAltitude(TUK::f32 value) noexcept;
@@ -98,7 +98,7 @@ private:
 	TUK::f32 directionChangeTimeRemaining = 0.0f;
 	TUK::f32 fireTimeRemaining = 0.0f;
 	TUK::Quaternion<TUK::f32> targetRotation{};
-	TUK::GameObject* target = nullptr;
+	TUK::Entity* target = nullptr;
 
 	const TUK::MeshContent* projectileMesh = nullptr;
 	const TUK::MaterialContent* projectileMaterial = nullptr;
@@ -214,7 +214,7 @@ inline void EnemyJetController::SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& v
 	muzzleOffset = value;
 }
 
-inline void EnemyJetController::SetTarget(TUK::GameObject* value) noexcept
+inline void EnemyJetController::SetTarget(TUK::Entity* value) noexcept
 {
 	target = value;
 }

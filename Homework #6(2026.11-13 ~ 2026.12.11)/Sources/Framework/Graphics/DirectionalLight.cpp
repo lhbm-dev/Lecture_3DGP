@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/GameObject.hpp"
+#include "../Objects/Entity.hpp"
 #include "../Objects/Scene.hpp"
 #include "../Objects/Transform.hpp"
 
@@ -13,7 +13,7 @@ namespace TUK
 {
 	void DirectionalLight::OnEnable([[maybe_unused]] SystemContext& systemContext)
 	{
-		if (GameObject* owner = GetOwner())
+		if (Entity* owner = GetOwner())
 		{
 			if (Scene* scene = owner->GetScene())
 			{
@@ -24,7 +24,7 @@ namespace TUK
 
 	void DirectionalLight::OnDisable([[maybe_unused]] SystemContext& systemContext)
 	{
-		if (GameObject* owner = GetOwner())
+		if (Entity* owner = GetOwner())
 		{
 			if (Scene* scene = owner->GetScene())
 			{
@@ -37,7 +37,7 @@ namespace TUK
 	{
 		if (useTransformRotation)
 		{
-			const GameObject* owner = GetOwner();
+			const Entity* owner = GetOwner();
 			if (owner)
 			{
 				const Transform* transform = owner->GetComponent<Transform>();

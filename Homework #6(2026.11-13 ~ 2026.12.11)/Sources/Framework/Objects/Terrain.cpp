@@ -5,7 +5,7 @@
 
 #include "../Content/TerrainContent.hpp"
 
-#include "GameObject.hpp"
+#include "Entity.hpp"
 #include "Transform.hpp"
 
 namespace TUK
@@ -169,7 +169,7 @@ namespace TUK
 
 	bool Terrain::TryGetWorldMatrices(Matrix4x4<f32>& outWorld, Matrix4x4<f32>& outInverseWorld) const noexcept
 	{
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		if (!transform)
 		{

@@ -5,7 +5,7 @@
 
 #include "../Core/App.hpp"
 
-#include "../Objects/GameObject.hpp"
+#include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 #include "../Objects/Scene.hpp"
 
@@ -30,7 +30,7 @@ namespace TUK
 		{
 			for (const Camera* camera : scene->GetCameras() | std::views::reverse)
 			{
-				const GameObject* owner = camera->GetOwner();
+				const Entity* owner = camera->GetOwner();
 				if (camera->IsEnabled() && !camera->IsDestroyed() && owner->IsEnabled() && !owner->IsDestroyed())
 				{
 					return camera;
@@ -81,7 +81,7 @@ namespace TUK
 
 	void ButtonUI::OnUpdate(SystemContext& systemContext)
 	{
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const Scene* scene = owner->GetScene();
 		const auto isActive = [this, owner, scene]()
 		{

@@ -33,7 +33,7 @@ void PlayerJetController::OnUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -78,7 +78,7 @@ void PlayerJetController::OnDestroy(SystemContext& systemContext)
 void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 {
 	SystemContext& systemContext = GetSystemContext();
-	GameObject* owner = GetOwner();
+	Entity* owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -120,7 +120,7 @@ void PlayerJetController::Fire(const Vector3D<f32>& direction)
 	const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
 	const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
-	GameObject* projectile = scene->Instantiate(position, projectileRotation);
+	Entity* projectile = scene->Instantiate(position, projectileRotation);
 	projectile->SetName("Player Projectile");
 	projectile->SetTag("PlayerProjectile");
 	projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

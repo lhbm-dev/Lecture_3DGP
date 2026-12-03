@@ -7,7 +7,7 @@
 
 #include "../Content/TerrainContent.hpp"
 
-#include "GameObject.hpp"
+#include "Entity.hpp"
 #include "Terrain.hpp"
 
 namespace TUK
@@ -112,7 +112,7 @@ namespace TUK
 			return content;
 		}
 
-		const GameObject* owner = GetOwner();
+		const Entity* owner = GetOwner();
 		const Terrain* terrain = owner ? owner->GetComponent<Terrain>() : nullptr;
 		return terrain ? terrain->GetTerrain() : nullptr;
 	}
