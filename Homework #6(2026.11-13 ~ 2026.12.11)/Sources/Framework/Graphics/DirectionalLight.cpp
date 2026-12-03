@@ -4,7 +4,7 @@
 #include "../Core/Common.hpp"
 
 #include "../Objects/Entity.hpp"
-#include "../Objects/Scene.hpp"
+#include "../Objects/World.hpp"
 #include "../Objects/Transform.hpp"
 
 #include "../Math/Quaternion.hpp"
@@ -15,9 +15,9 @@ namespace TUK
 	{
 		if (Entity* owner = GetOwner())
 		{
-			if (Scene* scene = owner->GetScene())
+			if (World* world = owner->GetWorld())
 			{
-				scene->AddDirectionalLight(this);
+				world->AddDirectionalLight(this);
 			}
 		}
 	}
@@ -26,9 +26,9 @@ namespace TUK
 	{
 		if (Entity* owner = GetOwner())
 		{
-			if (Scene* scene = owner->GetScene())
+			if (World* world = owner->GetWorld())
 			{
-				scene->RemoveDirectionalLight(this);
+				world->RemoveDirectionalLight(this);
 			}
 		}
 	}

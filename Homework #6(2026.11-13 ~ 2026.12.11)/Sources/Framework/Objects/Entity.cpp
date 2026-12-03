@@ -3,7 +3,7 @@
 
 #include "../Core/Common.hpp"
 
-#include "Scene.hpp"
+#include "World.hpp"
 
 namespace TUK
 {
@@ -14,8 +14,8 @@ namespace TUK
 
 	SystemContext& Entity::GetSystemContext() const noexcept
 	{
-		ASSERT_FMT(scene, "Entity has no scene.");
-		return scene->GetSystemContext();
+		ASSERT_FMT(world, "Entity has no world.");
+		return world->GetSystemContext();
 	}
 
 	SystemContext& Component::GetSystemContext() const noexcept
@@ -65,7 +65,7 @@ namespace TUK
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
-		if (!scene || !scene->IsEntered() || isDestroyed)
+		if (!world || !world->IsEntered() || isDestroyed)
 		{
 			return;
 		}
@@ -73,7 +73,7 @@ namespace TUK
 		DestroyComponents();
 
 		const usize count = components.size();
-		for (usize index = 0; index < count && scene->IsEntered() && isEnabled && !isDestroyed; ++index)
+		for (usize index = 0; index < count && world->IsEntered() && isEnabled && !isDestroyed; ++index)
 		{
 			Component* component = components[index].get();
 			if (!component->IsEnabled() || component->IsDestroyed())
@@ -85,7 +85,7 @@ namespace TUK
 			{
 				component->SetStarted(true);
 				component->OnStart(GetSystemContext());
-				if (!scene->IsEntered() || !isEnabled || isDestroyed || !component->IsEnabled() ||
+				if (!world->IsEntered() || !isEnabled || isDestroyed || !component->IsEnabled() ||
 					component->IsDestroyed())
 				{
 					continue;
@@ -104,7 +104,7 @@ namespace TUK
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
 		const usize count = components.size();
-		for (usize index = 0; index < count && scene->IsEntered() && isEnabled && !isDestroyed; ++index)
+		for (usize index = 0; index < count && world->IsEntered() && isEnabled && !isDestroyed; ++index)
 		{
 			Component* component = components[index].get();
 			if (component->IsStarted() && component->IsEnabled() && !component->IsDestroyed())

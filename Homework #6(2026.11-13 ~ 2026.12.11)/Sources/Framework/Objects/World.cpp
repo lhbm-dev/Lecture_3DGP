@@ -1,5 +1,5 @@
 ﻿#include "Precompiled.hpp"
-#include "Scene.hpp"
+#include "World.hpp"
 
 #include "../Core/Common.hpp"
 
@@ -18,7 +18,7 @@
 namespace TUK
 {
 	template <class TCallback>
-	void Scene::RunPhase(TCallback callback)
+	void World::RunPhase(TCallback callback)
 	{
 		if (isRunningPhase)
 		{
@@ -36,7 +36,7 @@ namespace TUK
 	}
 
 	template <class TCallback>
-	void Scene::ForEachEntity(TCallback callback)
+	void World::ForEachEntity(TCallback callback)
 	{
 		const usize count = objects.size();
 		for (usize index = 0; index < count && isEntered; ++index)
@@ -49,7 +49,7 @@ namespace TUK
 		}
 	}
 
-	void Scene::Enter(SystemContext& systemContext)
+	void World::Enter(SystemContext& systemContext)
 	{
 		if (isEntered)
 		{
@@ -64,13 +64,13 @@ namespace TUK
 		});
 	}
 
-	SystemContext& Scene::GetSystemContext() const noexcept
+	SystemContext& World::GetSystemContext() const noexcept
 	{
-		ASSERT_FMT(context, "Scene has no system context.");
+		ASSERT_FMT(context, "World has no system context.");
 		return *context;
 	}
 
-	void Scene::EarlyUpdate()
+	void World::EarlyUpdate()
 	{
 		if (isEntered)
 		{
@@ -81,22 +81,22 @@ namespace TUK
 		}
 	}
 
-	void Scene::FixedUpdate()
+	void World::FixedUpdate()
 	{
-		UpdateEntities(&Scene::OnFixedUpdate, &Entity::FixedUpdate);
+		UpdateEntities(&World::OnFixedUpdate, &Entity::FixedUpdate);
 	}
 
-	void Scene::Update()
+	void World::Update()
 	{
-		UpdateEntities(&Scene::OnUpdate, &Entity::Update);
+		UpdateEntities(&World::OnUpdate, &Entity::Update);
 	}
 
-	void Scene::LateUpdate()
+	void World::LateUpdate()
 	{
-		UpdateEntities(&Scene::OnLateUpdate, &Entity::LateUpdate);
+		UpdateEntities(&World::OnLateUpdate, &Entity::LateUpdate);
 	}
 
-	void Scene::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void World::PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (isEntered)
 		{
@@ -107,7 +107,7 @@ namespace TUK
 		}
 	}
 
-	void Scene::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void World::Render(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (!isEntered)
 		{
@@ -214,7 +214,7 @@ namespace TUK
 		});
 	}
 
-	void Scene::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void World::PostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		if (isEntered)
 		{
@@ -225,7 +225,7 @@ namespace TUK
 		}
 	}
 
-	void Scene::Exit()
+	void World::Exit()
 	{
 		const auto exit = [this]()
 		{
@@ -246,9 +246,9 @@ namespace TUK
 		}
 	}
 
-	void Scene::UpdateEntities(SceneCallback sceneCallback, EntityCallback entityCallback)
+	void World::UpdateEntities(WorldCallback worldCallback, EntityCallback entityCallback)
 	{
-		ASSERT_FMT(sceneCallback, "sceneCallback이 nullptr입니다.");
+		ASSERT_FMT(worldCallback, "worldCallback이 nullptr입니다.");
 		ASSERT_FMT(entityCallback, "entityCallback이 nullptr입니다.");
 
 		if (!isEntered)
@@ -256,14 +256,14 @@ namespace TUK
 			return;
 		}
 
-		RunPhase([this, sceneCallback, entityCallback]()
+		RunPhase([this, worldCallback, entityCallback]()
 		{
 			DestroyEntities();
 			if (!isEntered)
 			{
 				return;
 			}
-			(this->*sceneCallback)(GetSystemContext());
+			(this->*worldCallback)(GetSystemContext());
 			ForEachEntity([entityCallback](Entity& entity)
 			{
 				(entity.*entityCallback)();
@@ -271,7 +271,7 @@ namespace TUK
 		});
 	}
 
-	void Scene::RenderEntities(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+	void World::RenderEntities(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");
 
@@ -281,7 +281,7 @@ namespace TUK
 		});
 	}
 
-	Entity* Scene::Instantiate()
+	Entity* World::Instantiate()
 	{
 		auto entity = std::make_unique<Entity>(this);
 		Entity* result = entity.get();
@@ -289,33 +289,33 @@ namespace TUK
 		return result;
 	}
 
-	Entity* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation)
+	Entity* World::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation)
 	{
 		return Instantiate(position, rotation, nullptr);
 	}
 
-	Entity* Scene::Instantiate(const Vector3D<f32>& position)
+	Entity* World::Instantiate(const Vector3D<f32>& position)
 	{
 		Entity* entity = Instantiate(static_cast<Transform*>(nullptr));
 		entity->GetComponent<Transform>()->SetLocalPosition(position);
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(const Quaternion<f32>& rotation)
+	Entity* World::Instantiate(const Quaternion<f32>& rotation)
 	{
 		Entity* entity = Instantiate(static_cast<Transform*>(nullptr));
 		entity->GetComponent<Transform>()->SetLocalRotation(rotation);
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(Transform* parent)
+	Entity* World::Instantiate(Transform* parent)
 	{
 		Entity* entity = Instantiate();
 		entity->AddComponent<Transform>()->SetParent(parent);
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent)
+	Entity* World::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent)
 	{
 		Entity* entity = Instantiate(parent);
 		Transform* transform = entity->GetComponent<Transform>();
@@ -324,12 +324,12 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(const ModelContent* model)
+	Entity* World::Instantiate(const ModelContent* model)
 	{
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
-	Entity* Scene::Instantiate(
+	Entity* World::Instantiate(
 		const ModelContent* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation)
@@ -337,7 +337,7 @@ namespace TUK
 		return Instantiate(model, position, rotation, nullptr);
 	}
 
-	Entity* Scene::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
+	Entity* World::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
 	{
 		Entity* entity = Instantiate(model);
 		if (entity)
@@ -347,7 +347,7 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
+	Entity* World::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
 	{
 		Entity* entity = Instantiate(model);
 		if (entity)
@@ -357,7 +357,7 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* Scene::Instantiate(const ModelContent* modelContent, Transform* parent)
+	Entity* World::Instantiate(const ModelContent* modelContent, Transform* parent)
 	{
 		ASSERT_FMT(modelContent, "인스턴스화할 모델이 nullptr입니다.");
 
@@ -415,7 +415,7 @@ namespace TUK
 		return nodeObjects.front();
 	}
 
-	Entity* Scene::Instantiate(
+	Entity* World::Instantiate(
 		const ModelContent* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation,
@@ -431,7 +431,7 @@ namespace TUK
 		return entity;
 	}
 
-	void Scene::Destroy(Entity* entity) noexcept
+	void World::Destroy(Entity* entity) noexcept
 	{
 		ASSERT_FMT(entity, "삭제할 엔티티가 nullptr입니다.");
 
@@ -441,7 +441,7 @@ namespace TUK
 		}
 	}
 
-	void Scene::DestroyEntities()
+	void World::DestroyEntities()
 	{
 		if (!isEntered)
 		{
@@ -481,7 +481,7 @@ namespace TUK
 		objects.resize(remainingCount);
 	}
 
-	void Scene::ClearEntities()
+	void World::ClearEntities()
 	{
 		if (objects.empty())
 		{
@@ -503,7 +503,7 @@ namespace TUK
 		activeDirectionalLights.clear();
 	}
 
-	void Scene::AddCamera(Camera* camera)
+	void World::AddCamera(Camera* camera)
 	{
 		ASSERT_FMT(camera, "등록할 카메라가 nullptr입니다.");
 
@@ -513,14 +513,14 @@ namespace TUK
 		}
 	}
 
-	void Scene::RemoveCamera(const Camera* camera)
+	void World::RemoveCamera(const Camera* camera)
 	{
 		ASSERT_FMT(camera, "등록 해제할 카메라가 nullptr입니다.");
 
 		std::erase(activeCameras, camera);
 	}
 
-	void Scene::AddDirectionalLight(DirectionalLight* light)
+	void World::AddDirectionalLight(DirectionalLight* light)
 	{
 		ASSERT_FMT(light, "등록할 라이트가 nullptr입니다.");
 
@@ -530,14 +530,14 @@ namespace TUK
 		}
 	}
 
-	void Scene::RemoveDirectionalLight(const DirectionalLight* light)
+	void World::RemoveDirectionalLight(const DirectionalLight* light)
 	{
 		ASSERT_FMT(light, "등록 해제할 라이트가 nullptr입니다.");
 
 		std::erase(activeDirectionalLights, light);
 	}
 
-	DirectionalLight* Scene::GetMainLight() noexcept
+	DirectionalLight* World::GetMainLight() noexcept
 	{
 		for (DirectionalLight* light : activeDirectionalLights)
 		{
@@ -554,7 +554,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	const DirectionalLight* Scene::GetMainLight() const noexcept
+	const DirectionalLight* World::GetMainLight() const noexcept
 	{
 		for (const DirectionalLight* light : activeDirectionalLights)
 		{
@@ -571,7 +571,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	std::vector<std::unique_ptr<Entity>> Scene::ExtractPersistentEntities()
+	std::vector<std::unique_ptr<Entity>> World::ExtractPersistentEntities()
 	{
 		std::vector<std::unique_ptr<Entity>> extracted;
 		for (auto object = objects.begin(); object != objects.end();)
@@ -596,7 +596,7 @@ namespace TUK
 		return extracted;
 	}
 
-	void Scene::AdoptEntities(std::vector<std::unique_ptr<Entity>>&& adopted)
+	void World::AdoptEntities(std::vector<std::unique_ptr<Entity>>&& adopted)
 	{
 		for (std::unique_ptr<Entity>& entity : adopted)
 		{
@@ -605,7 +605,7 @@ namespace TUK
 				continue;
 			}
 
-			entity->scene = this;
+			entity->world = this;
 			if (Camera* camera = entity->GetComponent<Camera>())
 			{
 				AddCamera(camera);
@@ -615,7 +615,7 @@ namespace TUK
 		}
 	}
 
-	Entity* Scene::FindEntityByName(std::string_view name) noexcept
+	Entity* World::FindEntityByName(std::string_view name) noexcept
 	{
 		for (const std::unique_ptr<Entity>& entity : objects)
 		{
@@ -628,7 +628,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	const Entity* Scene::FindEntityByName(std::string_view name) const noexcept
+	const Entity* World::FindEntityByName(std::string_view name) const noexcept
 	{
 		for (const std::unique_ptr<Entity>& entity : objects)
 		{
@@ -641,7 +641,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	std::vector<Entity*> Scene::FindEntitiesByName(std::string_view name)
+	std::vector<Entity*> World::FindEntitiesByName(std::string_view name)
 	{
 		std::vector<Entity*> result;
 		for (const std::unique_ptr<Entity>& entity : objects)
@@ -655,7 +655,7 @@ namespace TUK
 		return result;
 	}
 
-	std::vector<const Entity*> Scene::FindEntitiesByName(std::string_view name) const
+	std::vector<const Entity*> World::FindEntitiesByName(std::string_view name) const
 	{
 		std::vector<const Entity*> result;
 		for (const std::unique_ptr<Entity>& entity : objects)
@@ -669,7 +669,7 @@ namespace TUK
 		return result;
 	}
 
-	Entity* Scene::FindEntityByTag(std::string_view tag) noexcept
+	Entity* World::FindEntityByTag(std::string_view tag) noexcept
 	{
 		for (const std::unique_ptr<Entity>& entity : objects)
 		{
@@ -682,7 +682,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	const Entity* Scene::FindEntityByTag(std::string_view tag) const noexcept
+	const Entity* World::FindEntityByTag(std::string_view tag) const noexcept
 	{
 		for (const std::unique_ptr<Entity>& entity : objects)
 		{
@@ -695,7 +695,7 @@ namespace TUK
 		return nullptr;
 	}
 
-	std::vector<Entity*> Scene::FindEntitiesByTag(std::string_view tag)
+	std::vector<Entity*> World::FindEntitiesByTag(std::string_view tag)
 	{
 		std::vector<Entity*> result;
 		for (const std::unique_ptr<Entity>& entity : objects)
@@ -709,7 +709,7 @@ namespace TUK
 		return result;
 	}
 
-	std::vector<const Entity*> Scene::FindEntitiesByTag(std::string_view tag) const
+	std::vector<const Entity*> World::FindEntitiesByTag(std::string_view tag) const
 	{
 		std::vector<const Entity*> result;
 		for (const std::unique_ptr<Entity>& entity : objects)

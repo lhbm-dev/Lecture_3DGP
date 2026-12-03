@@ -4,10 +4,10 @@
 #include "Framework/Platform.hpp"
 #include "Framework/UI.hpp"
 
-class Scene_LevelJet : public TUK::Scene
+class World_LevelJet : public TUK::World
 {
 public:
-	using Scene::Scene;
+	using World::World;
 
 	[[nodiscard]] TUK::usize GetEnemyCount() const noexcept;
 
@@ -28,7 +28,7 @@ private:
 	TUK::InputAction::ActionCallback::ListenerId returnListenerId = -1;
 };
 
-inline TUK::usize Scene_LevelJet::GetEnemyCount() const noexcept
+inline TUK::usize World_LevelJet::GetEnemyCount() const noexcept
 {
 	return enemyCount;
 }

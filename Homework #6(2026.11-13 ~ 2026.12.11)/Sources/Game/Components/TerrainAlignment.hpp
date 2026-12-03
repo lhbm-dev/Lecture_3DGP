@@ -3,14 +3,14 @@
 #include "Framework/Math.hpp"
 #include "Framework/Objects.hpp"
 
-[[nodiscard]] inline const TUK::Terrain* FindValidTerrain(const TUK::Scene* scene) noexcept
+[[nodiscard]] inline const TUK::Terrain* FindValidTerrain(const TUK::World* world) noexcept
 {
-	if (!scene)
+	if (!world)
 	{
 		return nullptr;
 	}
 
-	const TUK::Entity* terrainObject = scene->FindEntityByTag("Terrain");
+	const TUK::Entity* terrainObject = world->FindEntityByTag("Terrain");
 	if (!terrainObject)
 	{
 		return nullptr;
@@ -77,14 +77,14 @@
 }
 
 [[nodiscard]] inline TUK::Quaternion<TUK::f32> AlignTankToTerrain(
-	const TUK::Scene* scene,
+	const TUK::World* world,
 	TUK::Vector3D<TUK::f32>& worldPosition,
 	TUK::Vector3D<TUK::f32>& smoothedUp,
 	const TUK::Vector3D<TUK::f32>& forwardDirection,
 	TUK::f32 blendFactor) noexcept
 {
 	TUK::Vector3D<TUK::f32> targetUp = TUK::Vector3D<TUK::f32>::GetUp();
-	if (const TUK::Terrain* terrain = FindValidTerrain(scene))
+	if (const TUK::Terrain* terrain = FindValidTerrain(world))
 	{
 		worldPosition.SetY(terrain->SampleHeightAtWorldPosition(worldPosition));
 		targetUp = terrain->SampleNormalAtWorldPosition(worldPosition);

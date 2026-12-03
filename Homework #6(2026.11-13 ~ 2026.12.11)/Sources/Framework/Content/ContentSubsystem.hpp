@@ -9,7 +9,7 @@
 namespace TUK
 {
 	class MaterialContent;
-	class Scene;
+	class World;
 
 	class ContentSubsystem : public AppSubsystem
 	{
@@ -25,8 +25,8 @@ namespace TUK
 		void UnloadContent(const std::filesystem::path& path);
 		void UnloadAllContent() noexcept;
 
-		void OnSceneEntered(const Scene* scene);
-		void OnSceneExited(const Scene* scene);
+		void OnWorldEntered(const World* world);
+		void OnWorldExited(const World* world);
 
 		SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnEarlyUpdate([[maybe_unused]] SystemContext& systemContext) override;

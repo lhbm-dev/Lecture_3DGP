@@ -2,20 +2,20 @@
 
 #include "Framework/Core.hpp"
 #include "Framework/Content.hpp"
-#include "SceneTransition.hpp"
+#include "WorldTransition.hpp"
 
 using namespace TUK;
 
-void SceneTransition::OnAwake(SystemContext& systemContext)
+void WorldTransition::OnAwake(SystemContext& systemContext)
 {
 	Transition::OnAwake(systemContext);
 
-	scenes = systemContext.GetAppSubsystem<SceneSubsystem>();
+	worlds = systemContext.GetAppSubsystem<WorldSubsystem>();
 	input = systemContext.GetAppSubsystem<InputSubsystem>();
 
-	if (scenes && exitSceneListenerId == 0)
+	if (worlds && exitWorldListenerId == 0)
 	{
-		exitSceneListenerId = scenes->OnExitScene().AddListener([this]([[maybe_unused]] Scene* exitedScene)
+		exitWorldListenerId = worlds->OnExitWorld().AddListener([this]([[maybe_unused]] World* exitedWorld)
 		{
 			material = nullptr;
 		});
@@ -27,7 +27,7 @@ void SceneTransition::OnAwake(SystemContext& systemContext)
 	}
 }
 
-void SceneTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
+void WorldTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 {
 	const f32 opacity = GetProgress();
 	if (opacity <= 0.0f)
@@ -63,32 +63,32 @@ void SceneTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffe
 	commandBuffer.Draw(FULLSCREEN_VERTEX_COUNT);
 }
 
-void SceneTransition::OnDestroy([[maybe_unused]] SystemContext& systemContext)
+void WorldTransition::OnDestroy([[maybe_unused]] SystemContext& systemContext)
 {
 	if (IsActive() && input)
 	{
 		input->SetInputEnabled(wasInputEnabled);
 	}
 
-	if (scenes && exitSceneListenerId != 0)
+	if (worlds && exitWorldListenerId != 0)
 	{
-		scenes->OnExitScene().RemoveListener(exitSceneListenerId);
-		exitSceneListenerId = 0;
+		worlds->OnExitWorld().RemoveListener(exitWorldListenerId);
+		exitWorldListenerId = 0;
 	}
 
 	Reset();
 	material = nullptr;
-	scenes = nullptr;
+	worlds = nullptr;
 	input = nullptr;
 }
 
-void SceneTransition::Reset() noexcept
+void WorldTransition::Reset() noexcept
 {
 	Transition::Reset();
-	targetScene = nullptr;
+	targetWorld = nullptr;
 }
 
-void SceneTransition::OpenComplete()
+void WorldTransition::OpenComplete()
 {
 	if (GetState() == TransitionState::OPEN_COMPLETE)
 	{
@@ -96,10 +96,10 @@ void SceneTransition::OpenComplete()
 	}
 
 	Transition::OpenComplete();
-	NextScene();
+	NextWorld();
 }
 
-void SceneTransition::CloseComplete()
+void WorldTransition::CloseComplete()
 {
 	if (GetState() == TransitionState::CLOSE_COMPLETE)
 	{
@@ -112,13 +112,13 @@ void SceneTransition::CloseComplete()
 		input->SetInputEnabled(wasInputEnabled);
 	}
 
-	targetScene = nullptr;
+	targetWorld = nullptr;
 	Stop();
 }
 
-bool SceneTransition::Go(Scene* scene, f32 duration)
+bool WorldTransition::Go(World* world, f32 duration)
 {
-	if (!scenes || IsActive() || !scene || scene == scenes->GetCurrentScene())
+	if (!worlds || IsActive() || !world || world == worlds->GetCurrentWorld())
 	{
 		return false;
 	}
@@ -128,7 +128,7 @@ bool SceneTransition::Go(Scene* scene, f32 duration)
 		return false;
 	}
 
-	targetScene = scene;
+	targetWorld = world;
 	SetDuration(duration);
 	if (input)
 	{
@@ -140,17 +140,17 @@ bool SceneTransition::Go(Scene* scene, f32 duration)
 	return true;
 }
 
-void SceneTransition::NextScene()
+void WorldTransition::NextWorld()
 {
 	Close();
 
-	if (scenes && targetScene)
+	if (worlds && targetWorld)
 	{
-		if (!scenes->RequestSceneChange(targetScene))
+		if (!worlds->RequestWorldChange(targetWorld))
 		{
 			LOG_ERROR("페이드 후 월드 전환을 예약하지 못했습니다.");
 		}
 	}
 
-	onNextScene.Broadcast();
+	onNextWorld.Broadcast();
 }

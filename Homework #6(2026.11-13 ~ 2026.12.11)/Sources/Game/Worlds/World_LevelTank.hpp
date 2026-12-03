@@ -4,10 +4,10 @@
 #include "Framework/Platform.hpp"
 #include "Framework/UI.hpp"
 
-class Scene_LevelTank : public TUK::Scene
+class World_LevelTank : public TUK::World
 {
 public:
-	using Scene::Scene;
+	using World::World;
 
 	[[nodiscard]] TUK::usize GetEnemyCount() const noexcept;
 
@@ -28,7 +28,7 @@ private:
 	TUK::InputAction::ActionCallback::ListenerId cancelListenerId = -1;
 };
 
-inline TUK::usize Scene_LevelTank::GetEnemyCount() const noexcept
+inline TUK::usize World_LevelTank::GetEnemyCount() const noexcept
 {
 	return enemyCount;
 }

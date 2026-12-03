@@ -25,7 +25,7 @@ void EnemyTankController::OnStart(SystemContext& systemContext)
 		{
 			Vector3D<f32> position = transform->GetWorldPosition();
 			const Quaternion<f32> alignedRotation =
-				AlignTankToTerrain(owner->GetScene(), position, smoothedUp, wanderDirection, 1.0f);
+				AlignTankToTerrain(owner->GetWorld(), position, smoothedUp, wanderDirection, 1.0f);
 			transform->SetWorldPosition(position);
 			transform->SetWorldRotation(alignedRotation);
 		}
@@ -81,7 +81,7 @@ void EnemyTankController::OnUpdate(SystemContext& systemContext)
 	Vector3D<f32> nextPosition = position + direction * movementDistance;
 	const f32 blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
 	const Quaternion<f32> alignedRotation =
-		AlignTankToTerrain(owner->GetScene(), nextPosition, smoothedUp, direction, blendFactor);
+		AlignTankToTerrain(owner->GetWorld(), nextPosition, smoothedUp, direction, blendFactor);
 
 	transform->SetWorldRotation(alignedRotation);
 	transform->SetWorldPosition(nextPosition);
@@ -122,10 +122,10 @@ void EnemyTankController::OnLateUpdate(SystemContext& systemContext)
 
 Entity* EnemyTankController::GetTarget() const noexcept
 {
-	const Scene* scene = GetOwner()->GetScene();
-	if (target && scene)
+	const World* world = GetOwner()->GetWorld();
+	if (target && world)
 	{
-		for (const Entity* entity : scene->GetEntities())
+		for (const Entity* entity : world->GetEntities())
 		{
 			if (entity == target)
 			{
@@ -149,8 +149,8 @@ void EnemyTankController::ChooseWanderDirection()
 void EnemyTankController::UpdateTarget()
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
-	Scene* scene = GetOwner()->GetScene();
-	if (!transform || !scene)
+	World* world = GetOwner()->GetWorld();
+	if (!transform || !world)
 	{
 		target = nullptr;
 		return;
@@ -170,7 +170,7 @@ void EnemyTankController::UpdateTarget()
 
 	if (!target)
 	{
-		Entity* player = scene->FindEntityByTag("Player");
+		Entity* player = world->FindEntityByTag("Player");
 		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 		if (playerTransform && player->IsEnabled() &&
 			(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
@@ -183,9 +183,9 @@ void EnemyTankController::UpdateTarget()
 
 void EnemyTankController::Fire(const Vector3D<f32>& direction)
 {
-	Scene* scene = GetOwner()->GetScene();
+	World* world = GetOwner()->GetWorld();
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
-	if (!scene || !transform || !projectileMesh || !projectileMaterial)
+	if (!world || !transform || !projectileMesh || !projectileMaterial)
 	{
 		return;
 	}
@@ -202,7 +202,7 @@ void EnemyTankController::Fire(const Vector3D<f32>& direction)
 		const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
 
-		Entity* projectile = scene->Instantiate(position, projectileRotation);
+		Entity* projectile = world->Instantiate(position, projectileRotation);
 		projectile->SetName("Enemy Projectile");
 		projectile->SetTag("EnemyProjectile");
 		projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

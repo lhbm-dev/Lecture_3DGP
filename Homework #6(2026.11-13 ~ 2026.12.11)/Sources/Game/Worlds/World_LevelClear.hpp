@@ -3,10 +3,10 @@
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
 
-class Scene_LevelFail final : public TUK::Scene
+class World_LevelClear final : public TUK::World
 {
 public:
-	using Scene::Scene;
+	using World::World;
 
 protected:
 	void OnEnter(TUK::SystemContext&) override;

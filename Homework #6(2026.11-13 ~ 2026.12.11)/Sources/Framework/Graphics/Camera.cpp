@@ -5,7 +5,7 @@
 
 #include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
-#include "../Objects/Scene.hpp"
+#include "../Objects/World.hpp"
 
 #include "../Math/Quaternion.hpp"
 #include "../Math/Vector3D.hpp"
@@ -18,12 +18,12 @@ namespace TUK
 {
 	void Camera::OnEnable([[maybe_unused]] SystemContext& systemContext)
 	{
-		GetOwner()->GetScene()->AddCamera(this);
+		GetOwner()->GetWorld()->AddCamera(this);
 	}
 
 	void Camera::OnDisable([[maybe_unused]] SystemContext& systemContext)
 	{
-		GetOwner()->GetScene()->RemoveCamera(this);
+		GetOwner()->GetWorld()->RemoveCamera(this);
 	}
 
 	Matrix4x4<f32> Camera::GetViewMatrix() const noexcept

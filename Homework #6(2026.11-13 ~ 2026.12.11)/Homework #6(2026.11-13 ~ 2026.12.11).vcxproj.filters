@@ -181,7 +181,7 @@
     <Filter Include="Sources\Game\Core">
       <UniqueIdentifier>{ef4c2b3b-f671-4f6f-a4b5-a4b4e1eaa823}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Sources\Game\Scenes">
+    <Filter Include="Sources\Game\Worlds">
       <UniqueIdentifier>{9A98B935-C06F-48B3-A38A-CB795E409464}</UniqueIdentifier>
     </Filter>
     <Filter Include="Sources\Game\UI">
@@ -336,10 +336,10 @@
     <ClInclude Include="Sources\Framework\Objects\Entity.hpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Objects\Scene.hpp">
+    <ClInclude Include="Sources\Framework\Objects\World.hpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Objects\SceneSubsystem.hpp">
+    <ClInclude Include="Sources\Framework\Objects\WorldSubsystem.hpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Framework\Objects\Terrain.hpp">
@@ -510,28 +510,28 @@
     <ClInclude Include="Sources\Game\Core\MyGame.hpp">
       <Filter>Sources\Game\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Core\SceneManager.hpp">
+    <ClInclude Include="Sources\Game\Core\WorldManager.hpp">
       <Filter>Sources\Game\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelClear.hpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClInclude Include="Sources\Game\Worlds\World_LevelClear.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelFail.hpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClInclude Include="Sources\Game\Worlds\World_LevelFail.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelJet.hpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClInclude Include="Sources\Game\Worlds\World_LevelJet.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelTank.hpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClInclude Include="Sources\Game\Worlds\World_LevelTank.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\Scenes\Scene_Title.hpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClInclude Include="Sources\Game\Worlds\World_Title.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Game\UI\BaseTransition.hpp">
       <Filter>Sources\Game\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Game\UI\SceneTransition.hpp">
+    <ClInclude Include="Sources\Game\UI\WorldTransition.hpp">
       <Filter>Sources\Game\UI</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Game\UI\Transition.hpp">
@@ -626,10 +626,10 @@
     <ClCompile Include="Sources\Framework\Objects\Entity.cpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Objects\Scene.cpp">
+    <ClCompile Include="Sources\Framework\Objects\World.cpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Objects\SceneSubsystem.cpp">
+    <ClCompile Include="Sources\Framework\Objects\WorldSubsystem.cpp">
       <Filter>Sources\Framework\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Framework\Objects\Terrain.cpp">
@@ -749,31 +749,31 @@
     <ClCompile Include="Sources\Game\Core\MyGame.cpp">
       <Filter>Sources\Game\Core</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Core\SceneManager.cpp">
+    <ClCompile Include="Sources\Game\Core\WorldManager.cpp">
       <Filter>Sources\Game\Core</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\Main.cpp">
       <Filter>Sources\Game</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelClear.cpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClCompile Include="Sources\Game\Worlds\World_LevelClear.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelFail.cpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClCompile Include="Sources\Game\Worlds\World_LevelFail.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelJet.cpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClCompile Include="Sources\Game\Worlds\World_LevelJet.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelTank.cpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClCompile Include="Sources\Game\Worlds\World_LevelTank.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\Scenes\Scene_Title.cpp">
-      <Filter>Sources\Game\Scenes</Filter>
+    <ClCompile Include="Sources\Game\Worlds\World_Title.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\UI\BaseTransition.cpp">
       <Filter>Sources\Game\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Game\UI\SceneTransition.cpp">
+    <ClCompile Include="Sources\Game\UI\WorldTransition.cpp">
       <Filter>Sources\Game\UI</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\UI\Transition.cpp">

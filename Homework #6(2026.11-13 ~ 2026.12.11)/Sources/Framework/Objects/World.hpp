@@ -5,7 +5,7 @@
 #include "../Math/Quaternion.hpp"
 #include "../Math/Vector3D.hpp"
 
-#define TUK_FRAMEWORK_SCENE using Scene::Scene
+#define TUK_FRAMEWORK_WORLD using World::World
 
 namespace TUK
 {
@@ -17,17 +17,17 @@ namespace TUK
 	class Transform;
 	class SystemContext;
 
-	class Scene
+	class World
 	{
 	public:
-		Scene() noexcept = default;
-		virtual ~Scene() noexcept = default;
+		World() noexcept = default;
+		virtual ~World() noexcept = default;
 
-		Scene(const Scene&) = delete;
-		Scene& operator=(const Scene&) = delete;
+		World(const World&) = delete;
+		World& operator=(const World&) = delete;
 
-		Scene(Scene&&) = delete;
-		Scene& operator=(Scene&&) = delete;
+		World(World&&) = delete;
+		World& operator=(World&&) = delete;
 
 		void Enter(SystemContext& systemContext);
 		void EarlyUpdate();
@@ -108,7 +108,7 @@ namespace TUK
 	private:
 		friend class Entity;
 
-		using SceneCallback = void (Scene::*)(SystemContext&);
+		using WorldCallback = void (World::*)(SystemContext&);
 		using EntityCallback = void (Entity::*)();
 		using RenderCallback = void (Entity::*)(SystemContext&, GPUCommandBuffer&);
 
@@ -118,7 +118,7 @@ namespace TUK
 		template <class TCallback>
 		void ForEachEntity(TCallback callback);
 
-		void UpdateEntities(SceneCallback sceneCallback, EntityCallback entityCallback);
+		void UpdateEntities(WorldCallback worldCallback, EntityCallback entityCallback);
 		void RenderEntities(RenderCallback callback, SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
 		void DestroyEntities();
 		void ClearEntities();
@@ -132,12 +132,12 @@ namespace TUK
 		std::vector<DirectionalLight*> activeDirectionalLights{};
 	};
 
-	inline bool Scene::IsEntered() const noexcept
+	inline bool World::IsEntered() const noexcept
 	{
 		return isEntered;
 	}
 
-	inline auto Scene::GetEntities() noexcept
+	inline auto World::GetEntities() noexcept
 	{
 		return objects | std::views::transform(
 							 [](const std::unique_ptr<Entity>& entityPtr) -> Entity*
@@ -146,7 +146,7 @@ namespace TUK
 		});
 	}
 
-	inline auto Scene::GetEntities() const noexcept
+	inline auto World::GetEntities() const noexcept
 	{
 		return objects | std::views::transform(
 							 [](const std::unique_ptr<Entity>& entityPtr) -> const Entity*
@@ -155,43 +155,43 @@ namespace TUK
 		});
 	}
 
-	inline std::span<Camera* const> Scene::GetCameras() noexcept
+	inline std::span<Camera* const> World::GetCameras() noexcept
 	{
 		return activeCameras;
 	}
 
-	inline std::span<const Camera* const> Scene::GetCameras() const noexcept
+	inline std::span<const Camera* const> World::GetCameras() const noexcept
 	{
 		return activeCameras;
 	}
 
-	inline std::span<DirectionalLight* const> Scene::GetDirectionalLights() noexcept
+	inline std::span<DirectionalLight* const> World::GetDirectionalLights() noexcept
 	{
 		return activeDirectionalLights;
 	}
 
-	inline std::span<const DirectionalLight* const> Scene::GetDirectionalLights() const noexcept
+	inline std::span<const DirectionalLight* const> World::GetDirectionalLights() const noexcept
 	{
 		return activeDirectionalLights;
 	}
 
-	inline void Scene::OnEnter(SystemContext&)
+	inline void World::OnEnter(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnExit(SystemContext&)
+	inline void World::OnExit(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnFixedUpdate(SystemContext&)
+	inline void World::OnFixedUpdate(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnUpdate(SystemContext&)
+	inline void World::OnUpdate(SystemContext&)
 	{
 	}
 
-	inline void Scene::OnLateUpdate(SystemContext&)
+	inline void World::OnLateUpdate(SystemContext&)
 	{
 	}
 }

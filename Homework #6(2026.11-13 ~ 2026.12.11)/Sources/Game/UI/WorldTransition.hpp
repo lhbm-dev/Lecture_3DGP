@@ -6,7 +6,7 @@
 
 #include "Transition.hpp"
 
-class SceneTransition : public Transition
+class WorldTransition : public Transition
 {
 public:
 	using Transition::Transition;
@@ -19,12 +19,12 @@ public:
 	void OpenComplete() override;
 	void CloseComplete() override;
 
-	[[nodiscard]] bool Go(TUK::Scene* scene, TUK::f32 duration = 0.35f);
-	virtual void NextScene();
+	[[nodiscard]] bool Go(TUK::World* world, TUK::f32 duration = 0.35f);
+	virtual void NextWorld();
 
 	[[nodiscard]] bool IsActive() const noexcept;
-	[[nodiscard]] TUK::Scene* GetTargetScene() const noexcept;
-	void SetTargetScene(TUK::Scene* scene) noexcept;
+	[[nodiscard]] TUK::World* GetTargetWorld() const noexcept;
+	void SetTargetWorld(TUK::World* world) noexcept;
 
 	[[nodiscard]] const TUK::MaterialContent* GetMaterial() const noexcept;
 	void SetMaterial(const TUK::MaterialContent* value) noexcept;
@@ -32,42 +32,42 @@ public:
 	[[nodiscard]] const TUK::ColorRGBA<TUK::f32>& GetFadeColor() const noexcept;
 	void SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept;
 
-	[[nodiscard]] TUK::Delegate<>& OnNextScene() noexcept;
+	[[nodiscard]] TUK::Delegate<>& OnNextWorld() noexcept;
 
 private:
-	TUK::SceneSubsystem* scenes = nullptr;
+	TUK::WorldSubsystem* worlds = nullptr;
 	TUK::InputSubsystem* input = nullptr;
 	const TUK::MaterialContent* material = nullptr;
 	std::filesystem::path materialPath = "Content/Materials/SceneTransition.tukmat";
 	TUK::ColorRGBA<TUK::f32> fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
-	TUK::Scene* targetScene = nullptr;
+	TUK::World* targetWorld = nullptr;
 	bool wasInputEnabled = true;
 
-	TUK::Delegate<TUK::Scene*>::ListenerId exitSceneListenerId = 0;
-	TUK::Delegate<> onNextScene;
+	TUK::Delegate<TUK::World*>::ListenerId exitWorldListenerId = 0;
+	TUK::Delegate<> onNextWorld;
 };
 
-inline bool SceneTransition::IsActive() const noexcept
+inline bool WorldTransition::IsActive() const noexcept
 {
 	return GetState() != TransitionState::IDLE && GetState() != TransitionState::CLOSE_COMPLETE;
 }
 
-inline TUK::Scene* SceneTransition::GetTargetScene() const noexcept
+inline TUK::World* WorldTransition::GetTargetWorld() const noexcept
 {
-	return targetScene;
+	return targetWorld;
 }
 
-inline void SceneTransition::SetTargetScene(TUK::Scene* scene) noexcept
+inline void WorldTransition::SetTargetWorld(TUK::World* world) noexcept
 {
-	targetScene = scene;
+	targetWorld = world;
 }
 
-inline const TUK::MaterialContent* SceneTransition::GetMaterial() const noexcept
+inline const TUK::MaterialContent* WorldTransition::GetMaterial() const noexcept
 {
 	return material;
 }
 
-inline void SceneTransition::SetMaterial(const TUK::MaterialContent* value) noexcept
+inline void WorldTransition::SetMaterial(const TUK::MaterialContent* value) noexcept
 {
 	material = value;
 	if (material)
@@ -76,17 +76,17 @@ inline void SceneTransition::SetMaterial(const TUK::MaterialContent* value) noex
 	}
 }
 
-inline const TUK::ColorRGBA<TUK::f32>& SceneTransition::GetFadeColor() const noexcept
+inline const TUK::ColorRGBA<TUK::f32>& WorldTransition::GetFadeColor() const noexcept
 {
 	return fadeColor;
 }
 
-inline void SceneTransition::SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept
+inline void WorldTransition::SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept
 {
 	fadeColor = value;
 }
 
-inline TUK::Delegate<>& SceneTransition::OnNextScene() noexcept
+inline TUK::Delegate<>& WorldTransition::OnNextWorld() noexcept
 {
-	return onNextScene;
+	return onNextWorld;
 }

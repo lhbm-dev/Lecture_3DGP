@@ -34,11 +34,11 @@ namespace TUK
 		content.clear();
 	}
 
-	void ContentSubsystem::OnSceneEntered([[maybe_unused]] const Scene* scene)
+	void ContentSubsystem::OnWorldEntered([[maybe_unused]] const World* world)
 	{
 	}
 
-	void ContentSubsystem::OnSceneExited([[maybe_unused]] const Scene* scene)
+	void ContentSubsystem::OnWorldExited([[maybe_unused]] const World* world)
 	{
 		UnloadAllContent();
 	}

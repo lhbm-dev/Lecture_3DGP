@@ -3,10 +3,10 @@
 #include "Framework/Core.hpp"
 #include "Framework/Objects.hpp"
 
-class Scene_Title : public TUK::Scene
+class World_Title : public TUK::World
 {
 public:
-	using Scene::Scene;
+	using World::World;
 
 	void OnEnter(TUK::SystemContext&) override;
 };

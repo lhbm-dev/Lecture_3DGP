@@ -7,7 +7,7 @@
 
 #include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
-#include "../Objects/Scene.hpp"
+#include "../Objects/World.hpp"
 
 #include "../Graphics/Camera.hpp"
 #ifdef _DEBUG
@@ -26,9 +26,9 @@ namespace TUK
 {
 	namespace
 	{
-		const Camera* FindUICamera(const Scene* scene) noexcept
+		const Camera* FindUICamera(const World* world) noexcept
 		{
-			for (const Camera* camera : scene->GetCameras() | std::views::reverse)
+			for (const Camera* camera : world->GetCameras() | std::views::reverse)
 			{
 				const Entity* owner = camera->GetOwner();
 				if (camera->IsEnabled() && !camera->IsDestroyed() && owner->IsEnabled() && !owner->IsDestroyed())
@@ -82,17 +82,17 @@ namespace TUK
 	void ButtonUI::OnUpdate(SystemContext& systemContext)
 	{
 		const Entity* owner = GetOwner();
-		const Scene* scene = owner->GetScene();
-		const auto isActive = [this, owner, scene]()
+		const World* world = owner->GetWorld();
+		const auto isActive = [this, owner, world]()
 		{
-			return IsEnabled() && !IsDestroyed() && owner->IsEnabled() && !owner->IsDestroyed() && scene->IsEntered();
+			return IsEnabled() && !IsDestroyed() && owner->IsEnabled() && !owner->IsDestroyed() && world->IsEntered();
 		};
 
 		const InputSubsystem* input = systemContext.GetAppSubsystem<InputSubsystem>();
 		const InputProvider* provider = input ? input->GetProvider() : nullptr;
 		const Display* display = input ? input->GetActiveDisplay() : nullptr;
 		const Transform* transform = owner->GetComponent<Transform>();
-		const Camera* camera = FindUICamera(scene);
+		const Camera* camera = FindUICamera(world);
 		if (!provider || !provider->HasMousePosition() || !display || !transform || !camera)
 		{
 			isPressed = false;

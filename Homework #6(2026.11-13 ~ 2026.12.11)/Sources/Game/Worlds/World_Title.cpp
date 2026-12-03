@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 
 #include "../Core/MyGame.hpp"
-#include "Scene_Title.hpp"
+#include "World_Title.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
@@ -13,7 +13,7 @@
 
 using namespace TUK;
 
-void Scene_Title::OnEnter(SystemContext& systemContext)
+void World_Title::OnEnter(SystemContext& systemContext)
 {
 	TitleAnimationSequence* sequence = nullptr;
 
@@ -166,7 +166,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		};
 		tankButton->OnClick() += [this]()
 		{
-			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Stage Tank");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetWorldManager().LoadWorld("Stage Tank");
 		};
 	}
 
@@ -205,7 +205,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		};
 		jetButton->OnClick() += [this]()
 		{
-			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Stage Jet");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetWorldManager().LoadWorld("Stage Jet");
 		};
 	}
 
@@ -243,7 +243,7 @@ void Scene_Title::OnEnter(SystemContext& systemContext)
 		};
 		exitButton->OnClick() += [this]()
 		{
-			GetSystemContext().GetAppSubsystem<SceneSubsystem>()->ExitScene();
+			GetSystemContext().GetAppSubsystem<WorldSubsystem>()->ExitWorld();
 		};
 	}
 

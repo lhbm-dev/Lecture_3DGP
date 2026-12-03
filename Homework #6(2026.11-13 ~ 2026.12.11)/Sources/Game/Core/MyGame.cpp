@@ -7,13 +7,13 @@
 #include "Framework/Platform.hpp"
 #include "Framework/Content.hpp"
 
-#include "../Scenes/Scene_LevelJet.hpp"
-#include "../Scenes/Scene_LevelClear.hpp"
-#include "../Scenes/Scene_LevelFail.hpp"
-#include "../Scenes/Scene_LevelTank.hpp"
-#include "../Scenes/Scene_Title.hpp"
+#include "../Worlds/World_LevelJet.hpp"
+#include "../Worlds/World_LevelClear.hpp"
+#include "../Worlds/World_LevelFail.hpp"
+#include "../Worlds/World_LevelTank.hpp"
+#include "../Worlds/World_Title.hpp"
 
-#include "SceneManager.hpp"
+#include "WorldManager.hpp"
 
 using namespace TUK;
 
@@ -50,11 +50,11 @@ SystemStatus MyGame::Startup(SystemContext& systemContext)
 		return SystemStatus::FAILURE;
 	}
 
-	OnSubsystemAdded<SceneSubsystem>(this, &MyGame::OnSceneSubsystemAdded);
-	OnSubsystemRemoved<SceneSubsystem>(this, &MyGame::OnSceneSubsystemRemoved);
+	OnSubsystemAdded<WorldSubsystem>(this, &MyGame::OnWorldSubsystemAdded);
+	OnSubsystemRemoved<WorldSubsystem>(this, &MyGame::OnWorldSubsystemRemoved);
 
-	sceneSubsystem = AddSubsystem<SceneSubsystem>();
-	if (!sceneSubsystem)
+	worldSubsystem = AddSubsystem<WorldSubsystem>();
+	if (!worldSubsystem)
 	{
 		LOG_ERROR("월드 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
@@ -138,11 +138,11 @@ void MyGame::OnInputSubsystemRemoved([[maybe_unused]] InputSubsystem* subsystem)
 	}
 }
 
-void MyGame::OnSceneSubsystemAdded(SceneSubsystem* subsystem)
+void MyGame::OnWorldSubsystemAdded(WorldSubsystem* subsystem)
 {
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	renderSceneListenerId = renderSubsystem->OnRender().AddListener(
+	renderWorldListenerId = renderSubsystem->OnRender().AddListener(
 		[subsystem](SystemContext& systemContext, GPUCommandBuffer& commandBuffer)
 	{
 		subsystem->PreRender(systemContext, commandBuffer);
@@ -150,32 +150,32 @@ void MyGame::OnSceneSubsystemAdded(SceneSubsystem* subsystem)
 		subsystem->PostRender(systemContext, commandBuffer);
 	});
 
-	sceneManager.Initialize(subsystem);
+	worldManager.Initialize(subsystem);
 
-	sceneManager.AddScene("Title", std::make_unique<Scene_Title>());
-	sceneManager.AddScene("Stage Jet", std::make_unique<Scene_LevelJet>());
-	sceneManager.AddScene("Stage Tank", std::make_unique<Scene_LevelTank>());
-	sceneManager.AddScene("Game Over", std::make_unique<Scene_LevelFail>());
-	sceneManager.AddScene("Game Clear", std::make_unique<Scene_LevelClear>());
+	worldManager.AddWorld("Title", std::make_unique<World_Title>());
+	worldManager.AddWorld("Stage Jet", std::make_unique<World_LevelJet>());
+	worldManager.AddWorld("Stage Tank", std::make_unique<World_LevelTank>());
+	worldManager.AddWorld("Game Over", std::make_unique<World_LevelFail>());
+	worldManager.AddWorld("Game Clear", std::make_unique<World_LevelClear>());
 }
 
-void MyGame::OnSceneSubsystemRemoved([[maybe_unused]] SceneSubsystem* subsystem)
+void MyGame::OnWorldSubsystemRemoved([[maybe_unused]] WorldSubsystem* subsystem)
 {
-	if (renderSubsystem && renderSceneListenerId != 0)
+	if (renderSubsystem && renderWorldListenerId != 0)
 	{
-		renderSubsystem->OnRender().RemoveListener(renderSceneListenerId);
-		renderSceneListenerId = 0;
+		renderSubsystem->OnRender().RemoveListener(renderWorldListenerId);
+		renderWorldListenerId = 0;
 	}
-	sceneManager.Release();
+	worldManager.Release();
 }
 
 void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
 {
-	ASSERT_FMT(sceneSubsystem, "월드 서브시스템이 nullptr입니다.");
+	ASSERT_FMT(worldSubsystem, "월드 서브시스템이 nullptr입니다.");
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	sceneSubsystem->OnEnterScene() += std::bind_front(&ContentSubsystem::OnSceneEntered, subsystem);
-	sceneSubsystem->OnExitScene() += std::bind_front(&ContentSubsystem::OnSceneExited, subsystem);
+	worldSubsystem->OnEnterWorld() += std::bind_front(&ContentSubsystem::OnWorldEntered, subsystem);
+	worldSubsystem->OnExitWorld() += std::bind_front(&ContentSubsystem::OnWorldExited, subsystem);
 
 	const GPUDevice& device = renderSubsystem->GetDevice();
 	subsystem->AddImporter<ModelContentImporter>();

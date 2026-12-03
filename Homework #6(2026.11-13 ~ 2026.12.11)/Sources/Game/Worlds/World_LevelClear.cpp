@@ -1,7 +1,7 @@
 ﻿#include "Precompiled.hpp"
 
 #include "../Core/MyGame.hpp"
-#include "Scene_LevelFail.hpp"
+#include "World_LevelClear.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
@@ -11,7 +11,7 @@
 
 using namespace TUK;
 
-void Scene_LevelFail::OnEnter(SystemContext& systemContext)
+void World_LevelClear::OnEnter(SystemContext& systemContext)
 {
 	{
 		Entity* cameraEntity = Instantiate();
@@ -26,7 +26,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 		ASSERT_FMT(displays, "디스플레이 서브시스템을 가져오지 못했습니다.");
 
 		const Display* display = displays->GetDisplay(0);
-		ASSERT_FMT(display, "게임 오버 화면을 표시할 디스플레이가 없습니다.");
+		ASSERT_FMT(display, "게임 클리어 화면을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
 		Camera* camera = cameraEntity->AddComponent<Camera>();
@@ -38,7 +38,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 
 	{
 		Entity* titleEntity = Instantiate();
-		titleEntity->SetName("Game Over Text");
+		titleEntity->SetName("Game Clear Text");
 
 		Transform* titleTransform = titleEntity->AddComponent<Transform>();
 		titleTransform->SetLocalPosition({ 0.0f, -48.0f, 0.0f });
@@ -53,7 +53,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
 		titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/TextUI.tukmat"));
-		titleText->SetText("GAME OVER");
+		titleText->SetText("GAME CLEAR");
 		titleText->SetFontSize(60.0f);
 		titleText->SetColor(ColorRGBA<f32>::GetWhite());
 	}
@@ -90,7 +90,7 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 		};
 		returnButton->OnClick() += [this]()
 		{
-			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetWorldManager().LoadWorld("Title");
 		};
 	}
 
@@ -98,12 +98,12 @@ void Scene_LevelFail::OnEnter(SystemContext& systemContext)
 	{
 		returnListenerId = cancelAction->OnStarted().AddListener([this](const InputActionContext&)
 		{
-			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetWorldManager().LoadWorld("Title");
 		});
 	}
 }
 
-void Scene_LevelFail::OnExit(SystemContext& systemContext)
+void World_LevelClear::OnExit(SystemContext& systemContext)
 {
 	if (returnListenerId != -1)
 	{

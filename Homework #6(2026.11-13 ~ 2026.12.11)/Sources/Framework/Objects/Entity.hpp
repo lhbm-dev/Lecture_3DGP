@@ -6,14 +6,14 @@
 
 namespace TUK
 {
-	class Scene;
+	class World;
 
 	class Entity
 	{
 	public:
-		explicit Entity(Scene* scene) noexcept;
-		explicit Entity(Scene* scene, std::string_view name) noexcept;
-		explicit Entity(Scene* scene, std::string_view name, std::string_view tag) noexcept;
+		explicit Entity(World* world) noexcept;
+		explicit Entity(World* world, std::string_view name) noexcept;
+		explicit Entity(World* world, std::string_view name, std::string_view tag) noexcept;
 		virtual ~Entity() noexcept;
 
 		Entity(const Entity&) = delete;
@@ -40,8 +40,8 @@ namespace TUK
 
 		[[nodiscard]] bool CompareTag(std::string_view value) const noexcept;
 
-		[[nodiscard]] const Scene* GetScene() const noexcept;
-		[[nodiscard]] Scene* GetScene() noexcept;
+		[[nodiscard]] const World* GetWorld() const noexcept;
+		[[nodiscard]] World* GetWorld() noexcept;
 
 		[[nodiscard]] bool IsEnabled() const noexcept;
 		void SetEnabled(bool value) noexcept;
@@ -71,7 +71,7 @@ namespace TUK
 		[[nodiscard]] auto GetComponents() const noexcept;
 
 	private:
-		friend class Scene;
+		friend class World;
 		friend class Component;
 
 		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
@@ -90,32 +90,32 @@ namespace TUK
 		std::vector<std::unique_ptr<Component>> components;
 		std::unordered_map<std::type_index, Component*> componentsByType;
 
-		Scene* scene = nullptr;
+		World* world = nullptr;
 
 		bool isEnabled = true;
 		bool dontDestroyOnLoad = false;
 		bool isDestroyed = false;
 	};
 
-	inline Entity::Entity(Scene* scene) noexcept
-		: scene(scene)
+	inline Entity::Entity(World* world) noexcept
+		: world(world)
 	{
-		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline Entity::Entity(Scene* scene, std::string_view name) noexcept
+	inline Entity::Entity(World* world, std::string_view name) noexcept
 		: name(name)
-		, scene(scene)
+		, world(world)
 	{
-		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline Entity::Entity(Scene* scene, std::string_view name, std::string_view tag) noexcept
+	inline Entity::Entity(World* world, std::string_view name, std::string_view tag) noexcept
 		: name(name)
 		, tag(tag)
-		, scene(scene)
+		, world(world)
 	{
-		ASSERT_FMT(scene, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
 	}
 
 	inline const std::string& Entity::GetName() const noexcept
@@ -143,14 +143,14 @@ namespace TUK
 		return std::string_view(tag) == value;
 	}
 
-	inline const Scene* Entity::GetScene() const noexcept
+	inline const World* Entity::GetWorld() const noexcept
 	{
-		return scene;
+		return world;
 	}
 
-	inline Scene* Entity::GetScene() noexcept
+	inline World* Entity::GetWorld() noexcept
 	{
-		return scene;
+		return world;
 	}
 
 	inline bool Entity::IsEnabled() const noexcept

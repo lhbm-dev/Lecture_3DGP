@@ -22,16 +22,16 @@ namespace
 
 	void SpawnExplosionBillboard(
 		SystemContext& systemContext,
-		Scene* scene,
+		World* world,
 		const Vector3D<f32>& position,
 		f32 size) noexcept
 	{
-		if (!scene)
+		if (!world)
 		{
 			return;
 		}
 
-		Entity* explosion = scene->Instantiate();
+		Entity* explosion = world->Instantiate();
 		explosion->SetName("ExplosionBillboard");
 
 		Transform* transform = explosion->AddComponent<Transform>();
@@ -63,9 +63,9 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 	f32 nearestDistance = moveSpeed * (elapsedTime - previousTime);
 	Entity* hitObject = nullptr;
 
-	if (Scene* scene = owner->GetScene(); scene && !targetTag.empty() && nearestDistance > 0.0f)
+	if (World* world = owner->GetWorld(); world && !targetTag.empty() && nearestDistance > 0.0f)
 	{
-		for (Entity* candidate : scene->GetEntities())
+		for (Entity* candidate : world->GetEntities())
 		{
 			if (candidate->IsDestroyed() || !candidate->IsEnabled())
 			{
@@ -93,7 +93,7 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 	{
 		const Vector3D<f32> hitPosition = previousPosition + launchDirection * nearestDistance;
 		const bool isTargetHit = hitObject->CompareTag(targetTag);
-		SpawnExplosionBillboard(systemContext, owner->GetScene(), hitPosition, isTargetHit ? 8.0f : 5.0f);
+		SpawnExplosionBillboard(systemContext, owner->GetWorld(), hitPosition, isTargetHit ? 8.0f : 5.0f);
 
 		if (isTargetHit)
 		{

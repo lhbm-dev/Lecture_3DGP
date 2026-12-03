@@ -1,22 +1,22 @@
 ﻿#include "Precompiled.hpp"
 
-#include "Framework/Platform.hpp"
 #include "../Core/MyGame.hpp"
-#include "Scene_LevelTank.hpp"
+#include "World_LevelJet.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
+#include "Framework/Platform.hpp"
 #include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
 
-#include "../Components/EnemyTankController.hpp"
+#include "../Components/EnemyJetController.hpp"
 #include "../Components/PlayerCameraController.hpp"
-#include "../Components/PlayerTankController.hpp"
+#include "../Components/PlayerJetController.hpp"
 
 using namespace TUK;
 
-void Scene_LevelTank::OnEnter(SystemContext& systemContext)
+void World_LevelJet::OnEnter(SystemContext& systemContext)
 {
 	enemyCount = 0;
 	totalEnemyCount = 10;
@@ -38,11 +38,11 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 
 		terrain = terrainEntity->AddComponent<Terrain>();
 		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>(
-			"Content/Terrains/Terrain_LevelTank.tukterrain"));
+			"Content/Terrains/Terrain_LevelJet.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainEntity->AddComponent<MeshRenderer>();
 		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
-			"Content/Materials/ForrestGround.tukmat"));
+			"Content/Materials/RockyTerrain.tukmat"));
 
 		terrainEntity->AddComponent<TerrainCollider>();
 	}
@@ -58,13 +58,13 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 
 		Transform* cameraTransform = cameraEntity->AddComponent<Transform>();
 		cameraTransform->SetLocalRotation(Quaternion<f32>{});
-		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 3.0f, -10.0f));
+		cameraTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 30.0f, -10.0f));
 
 		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 		ASSERT_FMT(displays, "디스플레이 서브시스템을 가져오지 못했습니다.");
 
 		const Display* display = displays->GetDisplay(0);
-		ASSERT_FMT(display, "타이틀 화면을 표시할 디스플레이가 없습니다.");
+		ASSERT_FMT(display, "비행기 레벨을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
 		systemContext.GetAppSubsystem<InputSubsystem>()->SetCursorBoundary(
@@ -79,17 +79,16 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
 		cameraController = cameraEntity->AddComponent<PlayerCameraController>();
-		cameraController->SetFirstPersonOffset(Vector3D<f32>(0.0f, 3.3f, 0.5f));
 	}
 
 	{
 		Entity* skybox = Instantiate();
-		skybox->SetName("Skybox Day");
+		skybox->SetName("Skybox Night");
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
 		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>(
-			"Content/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+			"Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
 		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
 			"Content/Materials/Skybox.tukmat"));
 	}
@@ -100,34 +99,35 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		lightEntity->SetTag("Light");
 
 		Transform* lightTransform = lightEntity->AddComponent<Transform>();
-		lightTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 100.0f, 0.0f));
-		lightTransform->SetLocalRotation(Quaternion<f32>::Euler(55.0f, -45.0f, 0.0f));
+		lightTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 200.0f, 0.0f));
+		lightTransform->SetLocalRotation(Quaternion<f32>::Euler(65.0f, 135.0f, 0.0f));
 
 		DirectionalLight* light = lightEntity->AddComponent<DirectionalLight>();
-		light->SetColor(ColorRGBA<f32>(1.0f, 0.98f, 0.92f, 1.0f));
-		light->SetIntensity(1.2f);
-		light->SetAmbientColor(ColorRGBA<f32>(0.18f, 0.20f, 0.24f, 1.0f));
+		light->SetColor(ColorRGBA<f32>(0.65f, 0.78f, 1.0f, 1.0f));
+		light->SetIntensity(0.8f);
+		light->SetAmbientColor(ColorRGBA<f32>(0.08f, 0.10f, 0.16f, 1.0f));
 	}
 
 	{
 		Entity* playerObject =
 			Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
-				"Content/Models/E_50.tukmodel"));
-		playerObject->SetName("Tank");
+				"Content/Models/StarSparrow1.tukmodel"));
+		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
+
+		playerObject->SetName("Jet");
 		playerObject->SetTag("Player");
 
 		Transform* playerTransform = playerObject->GetComponent<Transform>();
-		playerTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight, 0.0f));
+		playerTransform->SetLocalPosition(Vector3D<f32>(0.0f, terrainHeight + 30.0f, 0.0f));
 		playerTransform->SetLocalRotation(Quaternion<f32>{});
 		playerTransform->SetLocalScale(Vector3D<f32>(1.0f, 1.0f, 1.0f));
 
-		[[maybe_unused]] PlayerTankController* playerController = playerObject->AddComponent<PlayerTankController>();
+		[[maybe_unused]] PlayerJetController* playerController = playerObject->AddComponent<PlayerJetController>();
 
 		cameraController->SetTarget(playerTransform);
 
 		BoxCollider* playerCollider = playerObject->AddComponent<BoxCollider>();
-		playerCollider->SetCenter(Vector3D<f32>(0.0f, 1.0f, 0.0f));
-		playerCollider->SetSize(Vector3D<f32>(2.4f, 2.0f, 3.6f));
+		playerCollider->SetSize(Vector3D<f32>(2.0f, 1.0f, 2.0f));
 	}
 
 	{
@@ -141,14 +141,14 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
 		const ModelContent* enemyModel = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
-			"Content/Models/Panzer_VI_E.tukmodel");
+			"Content/Models/StarSparrow40.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
 		{
 			Entity* enemyObject = Instantiate(enemyModel);
 			ASSERT_FMT(enemyObject, "적군 모델을 생성하지 못했습니다.");
 
-			enemyObject->SetName(std::format("Enemy Tank {}", index + 1));
+			enemyObject->SetName(std::format("Enemy Jet {}", index + 1));
 			enemyObject->SetTag("Enemy");
 
 			const f32 x = -spawnWidth * 0.5f +
@@ -158,19 +158,18 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 			Vector3D<f32> enemyPosition(x, 0.0f, z);
 			const f32 enemyTerrainHeight =
 				(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
-			enemyPosition.SetY(enemyTerrainHeight);
+			enemyPosition.SetY(enemyTerrainHeight + 30.0f);
 
 			Transform* enemyTransform = enemyObject->GetComponent<Transform>();
 			enemyTransform->SetLocalPosition(enemyPosition);
 			enemyTransform->SetLocalRotation(Quaternion<f32>{});
-			enemyTransform->SetLocalScale(Vector3D<f32>(2.0f, 2.0f, 2.0f));
+			enemyTransform->SetLocalScale(Vector3D<f32>(1.0f, 1.0f, 1.0f));
 
-			[[maybe_unused]] EnemyTankController* enemyController = enemyObject->AddComponent<EnemyTankController>();
+			[[maybe_unused]] EnemyJetController* enemyController = enemyObject->AddComponent<EnemyJetController>();
 			++enemyCount;
 
 			BoxCollider* enemyCollider = enemyObject->AddComponent<BoxCollider>();
-			enemyCollider->SetCenter(Vector3D<f32>(0.0f, 1.5f, 0.0f));
-			enemyCollider->SetSize(Vector3D<f32>(4.2f, 3.2f, 6.8f));
+			enemyCollider->SetSize(Vector3D<f32>(11.0f, 5.0f, 12.0f));
 		}
 
 		totalEnemyCount = ENEMY_COUNT;
@@ -224,14 +223,14 @@ void Scene_LevelTank::OnEnter(SystemContext& systemContext)
 
 	if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 	{
-		cancelListenerId = cancelAction->OnStarted().AddListener([this](const InputActionContext&)
+		returnListenerId = cancelAction->OnStarted().AddListener([this](const InputActionContext&)
 		{
-			static_cast<MyGame&>(GetSystemContext().GetApp()).GetSceneManager().LoadScene("Title");
+			static_cast<MyGame&>(GetSystemContext().GetApp()).GetWorldManager().LoadWorld("Title");
 		});
 	}
 }
 
-void Scene_LevelTank::OnLateUpdate(SystemContext& systemContext)
+void World_LevelJet::OnLateUpdate(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->UpdateCursorClip(systemContext);
 
@@ -247,7 +246,7 @@ void Scene_LevelTank::OnLateUpdate(SystemContext& systemContext)
 	i32 currentPlayerHealth = 0;
 	if (const Entity* playerObject = FindEntityByTag("Player"))
 	{
-		if (const PlayerTankController* controller = playerObject->GetComponent<PlayerTankController>())
+		if (const PlayerJetController* controller = playerObject->GetComponent<PlayerJetController>())
 		{
 			currentPlayerHealth = controller->GetHealth();
 		}
@@ -274,7 +273,8 @@ void Scene_LevelTank::OnLateUpdate(SystemContext& systemContext)
 
 		if (!isGameOver)
 		{
-			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Over", 0.0f);
+			LOG_INFO("LevelJet 게임 오버: 플레이어 오브젝트를 찾을 수 없습니다.");
+			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetWorldManager().LoadWorld("Game Over", 0.0f);
 		}
 		return;
 	}
@@ -286,22 +286,54 @@ void Scene_LevelTank::OnLateUpdate(SystemContext& systemContext)
 
 	if (enemyCount == 0)
 	{
-		isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetSceneManager().LoadScene("Game Clear");
+		isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetWorldManager().LoadWorld("Game Clear");
 		return;
+	}
+
+	const Entity* terrainObject = FindEntityByTag("Terrain");
+	const TerrainCollider* terrainCollider = terrainObject ? terrainObject->GetComponent<TerrainCollider>() : nullptr;
+	if (!terrainCollider)
+	{
+		return;
+	}
+
+	for (Entity* entity : GetEntities())
+	{
+		if (entity->IsDestroyed() || !entity->IsEnabled())
+		{
+			continue;
+		}
+
+		if (!entity->CompareTag("Player"))
+		{
+			continue;
+		}
+
+		const BoxCollider* collider = entity->GetComponent<BoxCollider>();
+		if (terrainCollider->Intersects(collider))
+		{
+			LOG_INFO(
+				"LevelJet 게임 오버: 지형 충돌 발생 (오브젝트 이름={}, 태그={})",
+				entity->GetName(),
+				entity->GetTag());
+			entity->Destroy();
+			isGameOver = static_cast<MyGame&>(systemContext.GetApp()).GetWorldManager().LoadWorld("Game Over", 0.0f);
+			return;
+		}
 	}
 }
 
-void Scene_LevelTank::OnExit(SystemContext& systemContext)
+void World_LevelJet::OnExit(SystemContext& systemContext)
 {
 	systemContext.GetAppSubsystem<InputSubsystem>()->EnableCursorBlock(systemContext, false);
 
-	if (cancelListenerId != -1)
+	if (returnListenerId != -1)
 	{
 		if (InputAction* cancelAction = systemContext.GetAppSubsystem<InputSubsystem>()->GetAction("Cancel"))
 		{
-			cancelAction->OnStarted().RemoveListener(cancelListenerId);
+			cancelAction->OnStarted().RemoveListener(returnListenerId);
 		}
 
-		cancelListenerId = -1;
+		returnListenerId = -1;
 	}
 }

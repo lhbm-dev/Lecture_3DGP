@@ -7,6 +7,6 @@
 #include "Objects/TerrainCollider.hpp"
 #include "Objects/Entity.hpp"
 #include "Objects/Transform.hpp"
-#include "Objects/Scene.hpp"
-#include "Objects/SceneSubsystem.hpp"
+#include "Objects/World.hpp"
+#include "Objects/WorldSubsystem.hpp"
 #include "Objects/Terrain.hpp"

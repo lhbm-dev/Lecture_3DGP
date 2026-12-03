@@ -106,9 +106,9 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 
 void PlayerJetController::Fire(const Vector3D<f32>& direction)
 {
-	Scene* scene = GetOwner()->GetScene();
+	World* world = GetOwner()->GetWorld();
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
-	if (!scene || !transform || !projectileMesh || !projectileMaterial)
+	if (!world || !transform || !projectileMesh || !projectileMaterial)
 	{
 		return;
 	}
@@ -120,7 +120,7 @@ void PlayerJetController::Fire(const Vector3D<f32>& direction)
 	const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
 	const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
-	Entity* projectile = scene->Instantiate(position, projectileRotation);
+	Entity* projectile = world->Instantiate(position, projectileRotation);
 	projectile->SetName("Player Projectile");
 	projectile->SetTag("PlayerProjectile");
 	projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

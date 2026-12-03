@@ -213,8 +213,8 @@
     <ClInclude Include="Sources\Framework\Objects\Component.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Entity.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Transform.hpp" />
-    <ClInclude Include="Sources\Framework\Objects\Scene.hpp" />
-    <ClInclude Include="Sources\Framework\Objects\SceneSubsystem.hpp" />
+    <ClInclude Include="Sources\Framework\Objects\World.hpp" />
+    <ClInclude Include="Sources\Framework\Objects\WorldSubsystem.hpp" />
     <ClInclude Include="Sources\Framework\Content\ContentPath.hpp" />
     <ClInclude Include="Sources\Framework\Content.hpp" />
     <ClInclude Include="Sources\Framework\Core.hpp" />
@@ -291,14 +291,14 @@
     <ClInclude Include="Sources\Game\Components\TitleAnimationSequence.hpp" />
     <ClInclude Include="Sources\Game\Core\MyEngine.hpp" />
     <ClInclude Include="Sources\Game\Core\MyGame.hpp" />
-    <ClInclude Include="Sources\Game\Core\SceneManager.hpp" />
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelClear.hpp" />
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelFail.hpp" />
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelJet.hpp" />
+    <ClInclude Include="Sources\Game\Core\WorldManager.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_LevelClear.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_LevelFail.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_LevelJet.hpp" />
     <ClInclude Include="Sources\Game\UI\BaseTransition.hpp" />
     <ClInclude Include="Sources\Game\UI\Transition.hpp" />
-    <ClInclude Include="Sources\Game\UI\SceneTransition.hpp" />
-    <ClInclude Include="Sources\Game\Scenes\Scene_LevelTank.hpp" />
+    <ClInclude Include="Sources\Game\UI\WorldTransition.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_LevelTank.hpp" />
     <ClInclude Include="Sources\Framework\Content\Content.hpp" />
     <ClInclude Include="Sources\Framework\Content\ContentImporter.hpp" />
     <ClInclude Include="Sources\Framework\Content\ContentSubsystem.hpp" />
@@ -310,7 +310,7 @@
     <ClInclude Include="Sources\Framework\Content\ModelContentImporter.hpp" />
     <ClInclude Include="Sources\Framework\Content\ShaderContent.hpp" />
     <ClInclude Include="Sources\Framework\Content\ShaderContentImporter.hpp" />
-    <ClInclude Include="Sources\Game\Scenes\Scene_Title.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_Title.hpp" />
     <ClInclude Include="Sources\Resources.hpp" />
     <ClInclude Include="Sources\Precompiled.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Terrain.hpp" />
@@ -328,8 +328,8 @@
     <ClCompile Include="Sources\Framework\Graphics\GPUComputePipeline.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Entity.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Transform.cpp" />
-    <ClCompile Include="Sources\Framework\Objects\Scene.cpp" />
-    <ClCompile Include="Sources\Framework\Objects\SceneSubsystem.cpp" />
+    <ClCompile Include="Sources\Framework\Objects\World.cpp" />
+    <ClCompile Include="Sources\Framework\Objects\WorldSubsystem.cpp" />
     <ClCompile Include="Sources\Framework\Content\TextureContent.cpp" />
     <ClCompile Include="Sources\Framework\Content\TextureContentImporter.cpp" />
     <ClCompile Include="Sources\Framework\Content\CubemapContentImporter.cpp" />
@@ -383,16 +383,16 @@
     <ClCompile Include="Sources\Game\Components\TitleAnimationSequence.cpp" />
     <ClCompile Include="Sources\Game\Core\MyEngine.cpp" />
     <ClCompile Include="Sources\Game\Core\MyGame.cpp" />
-    <ClCompile Include="Sources\Game\Core\SceneManager.cpp" />
+    <ClCompile Include="Sources\Game\Core\WorldManager.cpp" />
     <ClCompile Include="Sources\Game\Main.cpp" />
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelClear.cpp" />
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelFail.cpp" />
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelJet.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_LevelClear.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_LevelFail.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_LevelJet.cpp" />
     <ClCompile Include="Sources\Game\UI\BaseTransition.cpp" />
     <ClCompile Include="Sources\Game\UI\Transition.cpp" />
-    <ClCompile Include="Sources\Game\UI\SceneTransition.cpp" />
-    <ClCompile Include="Sources\Game\Scenes\Scene_LevelTank.cpp" />
-    <ClCompile Include="Sources\Game\Scenes\Scene_Title.cpp" />
+    <ClCompile Include="Sources\Game\UI\WorldTransition.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_LevelTank.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_Title.cpp" />
     <ClCompile Include="Sources\Precompiled.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

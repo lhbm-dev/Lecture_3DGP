@@ -6,7 +6,7 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
 
-#include "SceneManager.hpp"
+#include "WorldManager.hpp"
 
 class MyGame : public TUK::App
 {
@@ -17,31 +17,31 @@ public:
 	TUK::SystemStatus Routine(TUK::SystemContext& systemContext) override;
 	void Shutdown(TUK::SystemContext& systemContext) override;
 
-	[[nodiscard]] SceneManager& GetSceneManager() noexcept;
+	[[nodiscard]] WorldManager& GetWorldManager() noexcept;
 
 private:
-	SceneManager sceneManager;
+	WorldManager worldManager;
 	TUK::EventSubsystem::ListenerId inputActivationListenerId = 0;
 	TUK::EventSubsystem::ListenerId inputDisplayCreateListenerId = 0;
 	TUK::EventSubsystem::ListenerId inputDisplayCloseListenerId = 0;
 	TUK::EventSubsystem::ListenerId inputDisplayFocusListenerId = 0;
-	TUK::Delegate<TUK::SystemContext&, TUK::GPUCommandBuffer&>::ListenerId renderSceneListenerId = 0;
+	TUK::Delegate<TUK::SystemContext&, TUK::GPUCommandBuffer&>::ListenerId renderWorldListenerId = 0;
 
 	void OnInputSubsystemAdded(TUK::InputSubsystem* subsystem);
 	void OnInputSubsystemRemoved(TUK::InputSubsystem* subsystem);
-	void OnSceneSubsystemAdded(TUK::SceneSubsystem* subsystem);
-	void OnSceneSubsystemRemoved(TUK::SceneSubsystem* subsystem);
+	void OnWorldSubsystemAdded(TUK::WorldSubsystem* subsystem);
+	void OnWorldSubsystemRemoved(TUK::WorldSubsystem* subsystem);
 	void OnContentSubsystemAdded(TUK::ContentSubsystem* subsystem);
 
 	TUK::EventSubsystem* eventSubsystem = nullptr;
 	TUK::DisplaySubsystem* displaySubsystem = nullptr;
 	TUK::RenderSubsystem* renderSubsystem = nullptr;
-	TUK::SceneSubsystem* sceneSubsystem = nullptr;
+	TUK::WorldSubsystem* worldSubsystem = nullptr;
 	TUK::InputSubsystem* inputSubsystem = nullptr;
 	TUK::ContentSubsystem* contentSubsystem = nullptr;
 };
 
-inline SceneManager& MyGame::GetSceneManager() noexcept
+inline WorldManager& MyGame::GetWorldManager() noexcept
 {
-	return sceneManager;
+	return worldManager;
 }
