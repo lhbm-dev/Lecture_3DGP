@@ -16,11 +16,11 @@ namespace TUK::Framework
 		Component(Entity& owner) noexcept;
 		virtual ~Component() noexcept = default;
 
-		/** 복사 금지 */
+		/** @brief 복사를 허용하지 않습니다. */
 		Component(const Component&) = delete;
 		Component& operator=(const Component&) = delete;
 
-		/** 이동 금지 */
+		/** @brief 이동을 허용하지 않습니다. */
 		Component(Component&&) noexcept = default;
 		Component& operator=(Component&&) noexcept = default;
 

@@ -18,11 +18,11 @@ namespace TUK::Framework
 		World() noexcept;
 		virtual ~World() noexcept;
 
-		/** 복사 금지 */
+		/** @brief 복사를 허용하지 않습니다. */
 		World(const World&) = delete;
 		World& operator=(const World&) = delete;
 
-		/** 이동 금지 */
+		/** @brief 이동을 허용하지 않습니다. */
 		World(World&&) = delete;
 		World& operator=(World&&) = delete;
 

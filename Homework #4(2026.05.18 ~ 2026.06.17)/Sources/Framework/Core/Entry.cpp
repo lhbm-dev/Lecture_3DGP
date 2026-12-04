@@ -4,13 +4,13 @@
 #include "App.hpp"
 #include "Memory.hpp"
 
-/** 기본 8MB */
+/** @brief 기본 메모리 풀 크기인 8MB를 나타냅니다. */
 std::size_t frameBufferSize = 8 * 1024 * 1024;
 
-/** 기본 32MB */
+/** @brief 기본 메모리 풀 크기인 32MB를 나타냅니다. */
 std::size_t persistentBufferSize = 32 * 1024 * 1024;
 
-/** 종료 코드 */
+/** @brief 프로세스 종료 코드를 저장합니다. */
 INT exitCode = 0;
 
 using namespace TUK::Framework;

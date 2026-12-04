@@ -10,16 +10,16 @@ namespace TUK::Framework
 
 	namespace Memory
 	{
-		/** 메모리 풀 할당 */
+		/** @brief 메모리 풀을 할당합니다. */
 		void Initialize(std::size_t persistentBufferSize, std::size_t frameBufferSize);
 
-		/** 메모리 풀 해제 */
+		/** @brief 메모리 풀을 해제합니다. */
 		void Release();
 
-		/** 영구 보관용 메모리 리소스 반환 */
+		/** @brief 영구 보관에 사용하는 메모리 리소스를 반환합니다. */
 		[[nodiscard]] MemoryResource GetPersistentResource() noexcept;
 
-		/** 영구 풀에서 단일 객체 생성 */
+		/** @brief 영구 메모리 풀에서 객체 하나를 생성합니다. */
 		template <class T, class... TArgs>
 		[[nodiscard]] T* Allocate(TArgs&&... args)
 		{
@@ -27,7 +27,7 @@ namespace TUK::Framework
 			return alloc.new_object<T>(std::forward<TArgs>(args)...);
 		}
 
-		/** 영구 풀에서 단일 객체 해제 */
+		/** @brief 영구 메모리 풀의 객체 하나를 해제합니다. */
 		template <class T>
 		void Deallocate(T* ptr)
 		{
