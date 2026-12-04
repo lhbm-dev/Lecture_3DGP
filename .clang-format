@@ -15,8 +15,10 @@ IndentCaseLabels: true
 IndentPPDirectives: BeforeHash
 PPIndentWidth: 4
 MaxEmptyLinesToKeep: 1
+InsertNewlineAtEOF: true
 
 # 긴 함수의 매개변수별 개행 규칙
+# AlwaysBreak은 여러 줄 함수 선언·호출에서 여는 괄호 뒤를 개행하고, 닫는 괄호는 마지막 인자 뒤에 둔다.
 ColumnLimit: 120
 BinPackParameters: false
 BinPackArguments: false
@@ -57,6 +59,13 @@ AllowShortLambdasOnASingleLine: None
 AllowShortLoopsOnASingleLine: false
 LambdaBodyIndentation: OuterScope
 
+# 연속된 변수 선언의 자료형과 이름을 열 단위로 정렬
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignFunctionDeclarations: false
+
 # 포인터, 참조 및 생성자 초기화 목록
 PointerAlignment: Left
 ReferenceAlignment: Pointer
@@ -66,6 +75,7 @@ PackConstructorInitializers: Never
 ConstructorInitializerIndentWidth: 4
 
 # 헤더 인클루드 (AGENTS.md 범주별 수동 그룹화 유지)
+IncludeBlocks: Preserve
 SortIncludes: Never
 
 # 기타 스타일
