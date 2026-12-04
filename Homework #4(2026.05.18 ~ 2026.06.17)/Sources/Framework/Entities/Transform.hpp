@@ -57,7 +57,7 @@ namespace TUK::Framework
 		void UpdateMatrices() noexcept;
 
 		Vector3D<f32> localPosition{ 0.0f };
-		Quaternion<f32> localRotation{ 0.0f };
+		Quaternion<f32> localRotation{};
 		Vector3D<f32> localScale{ 1.0f };
 
 		Transform* parent = nullptr;
