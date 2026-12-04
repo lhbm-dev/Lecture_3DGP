@@ -5,17 +5,19 @@
 
 namespace TUK::Framework
 {
-	using namespace GameInput::v3;
-
 	SystemStatus InputSubsystem::OnStartup()
 	{
-		if (FAILED(GameInputCreate(&gameInput)))
-		{
-			return SystemStatus::FAILURE;
-		}
-
-		gameInput->SetFocusPolicy(GameInputDefaultFocusPolicy);
 		return SystemStatus::CONTINUE;
+	}
+
+	Vector2D<i32> InputSubsystem::GetClientSize() const noexcept
+	{
+		RECT size{};
+		if (activeDisplay && GetClientRect(activeDisplay->GetHWND(), &size))
+		{
+			return { static_cast<i32>(size.right - size.left), static_cast<i32>(size.bottom - size.top) };
+		}
+		return {};
 	}
 
 	SystemStatus InputSubsystem::OnEarlyUpdate()
@@ -58,7 +60,6 @@ namespace TUK::Framework
 
 	void InputSubsystem::OnShutdown()
 	{
-		gameInput.Reset();
 		activeDisplay = nullptr;
 		providers.clear();
 		hasMouseHistory = false;
@@ -136,75 +137,34 @@ namespace TUK::Framework
 
 	void InputSubsystem::PollKeyboard(InputProvider& provider) noexcept
 	{
-		ComPtr<IGameInputReading> reading;
-		if (FAILED(gameInput->GetCurrentReading(GameInputKindKeyboard, nullptr, &reading)))
+		for (int key = 8; key < 256; ++key)
 		{
-			return;
+			provider.SetKey(static_cast<KeyCode>(key), (GetAsyncKeyState(key) & 0x8000) != 0);
 		}
-
-		const u32 KEY_COUNT = reading->GetKeyCount();
-		if (KEY_COUNT == 0)
-		{
-			return;
-		}
-
-		std::array<GameInputKeyState, 32> keyStates{};
-		const u32                         READ_COUNT =
-			reading->GetKeyState(std::min(KEY_COUNT, static_cast<u32>(keyStates.size())), keyStates.data());
-
-		for (u32 i = 0; i < READ_COUNT; ++i)
-		{
-			const KeyCode KEY = static_cast<KeyCode>(keyStates[i].virtualKey);
-			provider.SetKey(KEY, true);
-		}
-
-		provider.SetKey(
-			KeyCode::SHIFT,
-			provider.IsKeyHeld(KeyCode::LEFT_SHIFT) || provider.IsKeyHeld(KeyCode::RIGHT_SHIFT));
-		provider.SetKey(
-			KeyCode::CONTROL,
-			provider.IsKeyHeld(KeyCode::LEFT_CONTROL) || provider.IsKeyHeld(KeyCode::RIGHT_CONTROL));
-		provider.SetKey(KeyCode::ALT, provider.IsKeyHeld(KeyCode::LEFT_ALT) || provider.IsKeyHeld(KeyCode::RIGHT_ALT));
 	}
 
 	void InputSubsystem::PollMouse(InputProvider& provider) noexcept
 	{
-		POINT cursorPos{};
-		if (GetCursorPos(&cursorPos) && ScreenToClient(activeDisplay->GetHWND(), &cursorPos))
+		POINT cursor{};
+		if (GetCursorPos(&cursor) && ScreenToClient(activeDisplay->GetHWND(), &cursor))
 		{
-			provider.SetMousePosition({ cursorPos.x, cursorPos.y });
+			const Vector2D<i32> current(static_cast<i32>(cursor.x), static_cast<i32>(cursor.y));
+			provider.SetMousePosition(current);
+			if (hasMouseHistory)
+			{
+				provider.AddMousePositionDelta(current - lastMousePosition);
+			}
+			lastMousePosition = current;
+			hasMouseHistory = true;
 		}
-
-		ComPtr<IGameInputReading> reading;
-		if (FAILED(gameInput->GetCurrentReading(GameInputKindMouse, nullptr, &reading)))
+		else
 		{
 			hasMouseHistory = false;
-			return;
 		}
-
-		GameInputMouseState mouseState{};
-		if (!reading->GetMouseState(&mouseState))
-		{
-			return;
-		}
-
-		provider.SetMouseButtons(static_cast<u32>(mouseState.buttons));
-
-		const Vector2D<i32> CURRENT_POS{ static_cast<i32>(mouseState.positionX),
-										 static_cast<i32>(mouseState.positionY) };
-		const Vector2D<i32> CURRENT_WHEEL{ static_cast<i32>(mouseState.wheelX), static_cast<i32>(mouseState.wheelY) };
-
-		if (hasMouseHistory)
-		{
-			const Vector2D<i32> POS_DELTA = CURRENT_POS - lastMousePosition;
-			const Vector2D<i32> WHEEL_OFFSET = CURRENT_WHEEL - lastMouseWheel;
-
-			provider.AddMousePositionDelta(POS_DELTA);
-			provider.AddMouseWheelDelta(WHEEL_OFFSET);
-		}
-
-		lastMousePosition = CURRENT_POS;
-		lastMouseWheel = CURRENT_WHEEL;
-		hasMouseHistory = true;
+		provider.SetMouseButton(ButtonCode::LEFT, (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0);
+		provider.SetMouseButton(ButtonCode::RIGHT, (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0);
+		provider.SetMouseButton(ButtonCode::MIDDLE, (GetAsyncKeyState(VK_MBUTTON) & 0x8000) != 0);
+		provider.SetMouseButton(ButtonCode::X1, (GetAsyncKeyState(VK_XBUTTON1) & 0x8000) != 0);
+		provider.SetMouseButton(ButtonCode::X2, (GetAsyncKeyState(VK_XBUTTON2) & 0x8000) != 0);
 	}
 }

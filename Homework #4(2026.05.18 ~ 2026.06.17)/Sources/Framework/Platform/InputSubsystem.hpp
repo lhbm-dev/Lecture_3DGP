@@ -7,9 +7,6 @@
 #endif
 
 #include <windows.h>
-#include <wrl.h>
-
-#include <gameinput/gameinput.h>
 
 #include "../Core/AppSubsystem.hpp"
 #include "../Core/Common.hpp"
@@ -20,7 +17,6 @@
 
 namespace TUK::Framework
 {
-	using namespace GameInput::v3;
 
 	class Display;
 
@@ -38,6 +34,7 @@ namespace TUK::Framework
 		void OnShutdown() override;
 
 		void AddProvider(const Display& display);
+		[[nodiscard]] Vector2D<i32> GetClientSize() const noexcept;
 		void RemoveProvider(const Display& display);
 
 		void OnCreate(const DisplayCreateEvent& event);
@@ -52,25 +49,20 @@ namespace TUK::Framework
 		void PollKeyboard(InputProvider& provider) noexcept;
 		void PollMouse(InputProvider& provider) noexcept;
 
-		ComPtr<IGameInput> gameInput;
-
 		const Display* activeDisplay;
 
 		std::unordered_map<const Display*, InputProvider> providers;
 
 		bool          hasMouseHistory;
 		Vector2D<i32> lastMousePosition;
-		Vector2D<i32> lastMouseWheel;
 	};
 
 	inline InputSubsystem::InputSubsystem() noexcept
 		: AppSubsystem(0)
-		, gameInput(nullptr)
 		, activeDisplay(nullptr)
 		, providers()
 		, hasMouseHistory(false)
 		, lastMousePosition()
-		, lastMouseWheel()
 	{
 	}
 

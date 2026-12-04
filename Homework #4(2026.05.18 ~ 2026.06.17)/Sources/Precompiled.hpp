@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #if defined(_M_IX86)
-	#error "This project is designed for x64 architecture. Please build for x64 instead of x86!"
+    #error "This project is designed for x64 architecture. Please build for x64 instead of x86!"
 #endif
 
 #ifndef _CRT_SECURE_NO_WARNINGS
@@ -76,7 +76,6 @@
 #include <dxgi1_6.h>
 #include <dxgidebug.h>
 
-#include <directx-dxc/dxcapi.h>
 
 #include <directxmath/DirectXCollision.h>
 #include <directxmath/DirectXColors.h>
@@ -86,7 +85,6 @@
 #include <directxtk12/Audio.h>
 #include <directxtk12/BufferHelpers.h>
 #include <directxtk12/CommonStates.h>
-#include <directxtk12/DDSTextureLoader.h>
 #include <directxtk12/DescriptorHeap.h>
 #include <directxtk12/DirectXHelpers.h>
 #include <directxtk12/EffectPipelineStateDescription.h>
@@ -103,12 +101,3 @@
 #include <directxtk12/SpriteBatch.h>
 #include <directxtk12/SpriteFont.h>
 #include <directxtk12/VertexTypes.h>
-#include <directxtk12/WICTextureLoader.h>
-
-#include <gameinput/gameinput.h>
-
-#include <xaudio2redist/xaudio2Redist.h>
-#include <xaudio2redist/xaudio2fxRedist.h>
-#include <xaudio2redist/x3daudioRedist.h>
-#include <xaudio2redist/xapobaseRedist.h>
-#include <xaudio2redist/xapofxRedist.h>

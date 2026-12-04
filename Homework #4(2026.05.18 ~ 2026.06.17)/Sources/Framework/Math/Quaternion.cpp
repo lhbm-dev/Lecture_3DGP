@@ -1,41 +1,43 @@
 ﻿#include "Precompiled.hpp"
 #include "Quaternion.hpp"
 
+#include <cstring>
+
 #include "Matrix4x4.hpp"
 
 namespace TUK::Framework
 {
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>::Quaternion() noexcept
 		: value(static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(1))
 	{
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>::Quaternion(TScalar value) noexcept
 		: value(value, value, value, value)
 	{
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>::Quaternion(TScalar x, TScalar y, TScalar z, TScalar w) noexcept
 		: value(x, y, z, w)
 	{
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>::Quaternion(const Quaternion<TScalar>& other) noexcept
 		: value(other.value)
 	{
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>::Quaternion(Quaternion<TScalar>&& other) noexcept
 		: value(other.value)
 	{
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator=(const Quaternion<TScalar>& _other) noexcept
 	{
 		value.x = _other.GetX();
@@ -45,7 +47,7 @@ namespace TUK::Framework
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator=(Quaternion<TScalar>&& _other) noexcept
 	{
 		value.x = _other.GetX();
@@ -55,42 +57,46 @@ namespace TUK::Framework
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar Quaternion<TScalar>::operator[](size_t index) const noexcept
 	{
 		assert(index < 4);
 		switch (index)
 		{
-			case 0: return value.x;
-			case 1: return value.y;
-			case 2: return value.z;
-			default: return value.w;
+		case 0:
+			return value.x;
+		case 1:
+			return value.y;
+		case 2:
+			return value.z;
+		default:
+			return value.w;
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar& Quaternion<TScalar>::operator[](size_t index) noexcept
 	{
 		assert(index < 4);
 		switch (index)
 		{
-			case 0: return value.x;
-			case 1: return value.y;
-			case 2: return value.z;
-			default: return value.w;
+		case 0:
+			return value.x;
+		case 1:
+			return value.y;
+		case 2:
+			return value.z;
+		default:
+			return value.w;
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::operator+(const Quaternion<TScalar>& _other) const noexcept
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return Quaternion<TScalar>(
-				value.x + _other.value.x,
-				value.y + _other.value.y,
-				value.z + _other.value.z,
-				value.w + _other.value.w);
+			return Quaternion<TScalar>(value.x + _other.value.x, value.y + _other.value.y, value.z + _other.value.z, value.w + _other.value.w);
 		}
 		else
 		{
@@ -100,23 +106,19 @@ namespace TUK::Framework
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator+=(const Quaternion<TScalar>& _other) noexcept
 	{
 		*this = *this + _other;
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::operator-(const Quaternion<TScalar>& _other) const noexcept
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return Quaternion<TScalar>(
-				value.x - _other.value.x,
-				value.y - _other.value.y,
-				value.z - _other.value.z,
-				value.w - _other.value.w);
+			return Quaternion<TScalar>(value.x - _other.value.x, value.y - _other.value.y, value.z - _other.value.z, value.w - _other.value.w);
 		}
 		else
 		{
@@ -126,14 +128,14 @@ namespace TUK::Framework
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator-=(const Quaternion<TScalar>& _other) noexcept
 	{
 		*this = *this - _other;
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::operator*(TScalar _scalar) const noexcept
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
@@ -148,20 +150,16 @@ namespace TUK::Framework
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::operator*(const Quaternion<TScalar>& _other) const noexcept
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
 			return Quaternion<TScalar>(
-				_other.value.w * value.x + _other.value.x * value.w + _other.value.y * value.z -
-					_other.value.z * value.y,
-				_other.value.w * value.y - _other.value.x * value.z + _other.value.y * value.w +
-					_other.value.z * value.x,
-				_other.value.w * value.z + _other.value.x * value.y - _other.value.y * value.x +
-					_other.value.z * value.w,
-				_other.value.w * value.w - _other.value.x * value.x - _other.value.y * value.y -
-					_other.value.z * value.z);
+				_other.value.w * value.x + _other.value.x * value.w + _other.value.y * value.z - _other.value.z * value.y,
+				_other.value.w * value.y - _other.value.x * value.z + _other.value.y * value.w + _other.value.z * value.x,
+				_other.value.w * value.z + _other.value.x * value.y - _other.value.y * value.x + _other.value.z * value.w,
+				_other.value.w * value.w - _other.value.x * value.x - _other.value.y * value.y - _other.value.z * value.z);
 		}
 		else
 		{
@@ -171,7 +169,7 @@ namespace TUK::Framework
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Vector3D<float> Quaternion<TScalar>::operator*(const Vector3D<float>& vector) const noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -180,21 +178,21 @@ namespace TUK::Framework
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator*=(TScalar _scalar) noexcept
 	{
 		*this = *this * _scalar;
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator*=(const Quaternion<TScalar>& _other) noexcept
 	{
 		*this = *this * _other;
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::operator/(TScalar _scalar) const noexcept
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
@@ -211,26 +209,26 @@ namespace TUK::Framework
 		}
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar>& Quaternion<TScalar>::operator/=(TScalar _scalar) noexcept
 	{
 		*this = *this / _scalar;
 		return *this;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	bool Quaternion<TScalar>::operator==(const Quaternion<TScalar>& other) const noexcept
 	{
 		return (*this <=> other) == std::partial_ordering::equivalent;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	bool Quaternion<TScalar>::operator!=(const Quaternion<TScalar>& other) const noexcept
 	{
 		return !(*this == other);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	std::partial_ordering Quaternion<TScalar>::operator<=>(const Quaternion<TScalar>& other) const noexcept
 	{
 		if (const auto order = value.x <=> other.GetX(); order != 0)
@@ -249,55 +247,55 @@ namespace TUK::Framework
 		return value.w <=> other.GetW();
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar Quaternion<TScalar>::GetX() const noexcept
 	{
 		return value.x;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetX(TScalar component) noexcept
 	{
 		value.x = component;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar Quaternion<TScalar>::GetY() const noexcept
 	{
 		return value.y;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetY(TScalar component) noexcept
 	{
 		value.y = component;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar Quaternion<TScalar>::GetZ() const noexcept
 	{
 		return value.z;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetZ(TScalar component) noexcept
 	{
 		value.z = component;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	TScalar Quaternion<TScalar>::GetW() const noexcept
 	{
 		return value.w;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetW(TScalar component) noexcept
 	{
 		value.w = component;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::Set(TScalar x, TScalar y, TScalar z, TScalar w) noexcept
 	{
 		value.x = x;
@@ -306,15 +304,16 @@ namespace TUK::Framework
 		value.w = w;
 	}
 
-	template <ScalarType TScalar>
-	Vector3D<float> Quaternion<TScalar>::GetEulerAngles() const noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Vector3D<float> Quaternion<TScalar>::GetEulerAngles() const noexcept
+		requires std::same_as<TScalar, f32>
 	{
-		const auto          rotation = Normalize(*this);
+		const auto rotation = Normalize(*this);
 		DirectX::XMFLOAT4X4 matrix;
 		DirectX::XMStoreFloat4x4(&matrix, DirectX::XMMatrixRotationQuaternion(Load(rotation)));
 		const float pitch = std::asin(std::clamp(-matrix._32, -1.0f, 1.0f));
-		float       yaw;
-		float       roll;
+		float yaw;
+		float roll;
 		if (std::abs(std::cos(pitch)) > 0.00001f)
 		{
 			yaw = std::atan2(matrix._31, matrix._33);
@@ -328,32 +327,35 @@ namespace TUK::Framework
 		return Vector3D<float>(pitch, yaw, roll) * (180.0f / std::numbers::pi_v<float>);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetEulerAngles(const Vector3D<float>& eulerDegrees) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		*this = Euler(eulerDegrees);
 	}
 
-	template <ScalarType TScalar>
-	float Quaternion<TScalar>::GetMagnitude() const noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	float Quaternion<TScalar>::GetMagnitude() const noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMVector4Length(Load(*this)));
 	}
 
-	template <ScalarType TScalar>
-	float Quaternion<TScalar>::GetSqrMagnitude() const noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	float Quaternion<TScalar>::GetSqrMagnitude() const noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, *this);
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::GetNormalized() const noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::GetNormalized() const noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return Normalize(*this);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetFromToRotation(const Vector3D<float>& from, const Vector3D<float>& to) noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -381,55 +383,58 @@ namespace TUK::Framework
 		}
 
 		Vector3D<float> axis = Vector3D<float>::Cross(normalizedFrom, normalizedTo);
-		const float     angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<float>);
+		const float angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<float>);
 		*this = AngleAxis(angleDegrees, axis);
 	}
 
-	template <ScalarType TScalar>
-	void Quaternion<TScalar>::SetLookRotation(const Vector3D<float>& view) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	void Quaternion<TScalar>::SetLookRotation(const Vector3D<float>& view) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		*this = LookRotation(view, Vector3D<float>::GetUp());
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::SetLookRotation(const Vector3D<float>& view, const Vector3D<float>& up) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		*this = LookRotation(view, up);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	bool Quaternion<TScalar>::IsFinite() const noexcept
 	{
 		return std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z) && std::isfinite(value.w);
 	}
 
-	template <ScalarType TScalar>
-	bool Quaternion<TScalar>::IsNormalized(float epsilon) const noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	bool Quaternion<TScalar>::IsNormalized(float epsilon) const noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		const float lenSqr = GetSqrMagnitude();
 		return std::abs(lenSqr - 1.0f) <= epsilon;
 	}
 
-	template <ScalarType TScalar>
-	void Quaternion<TScalar>::Normalize() noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	void Quaternion<TScalar>::Normalize() noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		*this = GetNormalized();
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::ToAngleAxis(float& angleDegrees, Vector3D<float>& axis) const noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMVECTOR axisVector;
-		float             angleRadians;
+		float angleRadians;
 		DirectX::XMQuaternionToAxisAngle(&axisVector, &angleRadians, Load(*this));
 
 		Vector3D<float>::Store(axis, axisVector);
 		angleDegrees = angleRadians * (180.0f / std::numbers::pi_v<float>);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::Normalize(const Quaternion<TScalar>& rotation) noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -438,36 +443,34 @@ namespace TUK::Framework
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::GetIdentity() noexcept
 	{
 		return Quaternion<TScalar>(TScalar{}, TScalar{}, TScalar{}, static_cast<TScalar>(1));
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	DirectX::XMVECTOR Quaternion<TScalar>::Load(const Quaternion<TScalar>& quat) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMLoadFloat4(&quat.value);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	void Quaternion<TScalar>::Store(Quaternion<TScalar>& d, DirectX::XMVECTOR s) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMStoreFloat4(&d.value, s);
 	}
 
-	template <ScalarType TScalar>
-	bool Quaternion<TScalar>::IsApproximately(
-		const Quaternion<TScalar>& lhs,
-		const Quaternion<TScalar>& rhs,
-		float                      epsilon) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	bool Quaternion<TScalar>::IsApproximately(const Quaternion<TScalar>& lhs, const Quaternion<TScalar>& rhs, float epsilon) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return std::abs(Dot(lhs, rhs)) >= (1.0f - epsilon);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	float Quaternion<TScalar>::Angle(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -475,43 +478,34 @@ namespace TUK::Framework
 		return (2.0f * std::acos(d)) * (180.0f / std::numbers::pi_v<float>);
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::AngleAxis(float angleDegrees, Vector3D<float> axis) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		Vector3D<float> normalizedAxis = Vector3D<float>::Normalize(axis);
 
 		Quaternion<TScalar> result{};
-		Store(
-			result,
-			DirectX::XMQuaternionRotationAxis(
-				Vector3D<float>::Load(normalizedAxis),
-				angleDegrees * (std::numbers::pi_v<float> / 180.0f)));
+		Store(result, DirectX::XMQuaternionRotationAxis(Vector3D<float>::Load(normalizedAxis), angleDegrees * (std::numbers::pi_v<float> / 180.0f)));
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::Euler(float xDegrees, float yDegrees, float zDegrees) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		Quaternion<TScalar> result{};
-		Store(
-			result,
-			DirectX::XMQuaternionRotationRollPitchYaw(
-				xDegrees * (std::numbers::pi_v<float> / 180.0f),
-				yDegrees * (std::numbers::pi_v<float> / 180.0f),
-				zDegrees * (std::numbers::pi_v<float> / 180.0f)));
+		Store(result, DirectX::XMQuaternionRotationRollPitchYaw(xDegrees * (std::numbers::pi_v<float> / 180.0f), yDegrees * (std::numbers::pi_v<float> / 180.0f), zDegrees * (std::numbers::pi_v<float> / 180.0f)));
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::Euler(const Vector3D<float>& eulerDegrees) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		return Euler(eulerDegrees.GetX(), eulerDegrees.GetY(), eulerDegrees.GetZ());
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::Inverse(const Quaternion<TScalar>& rotation) noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -520,7 +514,7 @@ namespace TUK::Framework
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	Quaternion<TScalar> Quaternion<TScalar>::Conjugate(const Quaternion<TScalar>& rotation) noexcept
 		requires std::same_as<TScalar, f32>
 	{
@@ -529,57 +523,48 @@ namespace TUK::Framework
 		return result;
 	}
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	float Quaternion<TScalar>::Dot(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMVector4Dot(Load(a), Load(b)));
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::Lerp(
-		const Quaternion<TScalar>& a,
-		const Quaternion<TScalar>& b,
-		float                      t) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::Lerp(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b, float t) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return LerpUnclamped(a, b, std::clamp(t, 0.0f, 1.0f));
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::LerpUnclamped(
-		const Quaternion<TScalar>& a,
-		const Quaternion<TScalar>& b,
-		float                      t) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::LerpUnclamped(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b, float t) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		Quaternion<TScalar> result{};
 		Store(result, DirectX::XMQuaternionNormalize(DirectX::XMVectorLerp(Load(a), Load(b), t)));
 		return result;
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::Slerp(
-		const Quaternion<TScalar>& a,
-		const Quaternion<TScalar>& b,
-		float                      t) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::Slerp(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b, float t) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		return SlerpUnclamped(a, b, std::clamp(t, 0.0f, 1.0f));
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::SlerpUnclamped(
-		const Quaternion<TScalar>& a,
-		const Quaternion<TScalar>& b,
-		float                      t) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::SlerpUnclamped(const Quaternion<TScalar>& a, const Quaternion<TScalar>& b, float t) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		Quaternion<TScalar> result{};
 		Store(result, DirectX::XMQuaternionSlerp(Load(a), Load(b), t));
 		return result;
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::FromToRotation(
-		const Vector3D<float>& fromDirection,
-		const Vector3D<float>& toDirection) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::FromToRotation(const Vector3D<float>& fromDirection, const Vector3D<float>& toDirection) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		Vector3D<float> from = Vector3D<float>::Normalize(fromDirection);
 		Vector3D<float> to = Vector3D<float>::Normalize(toDirection);
@@ -603,14 +588,13 @@ namespace TUK::Framework
 		}
 
 		Vector3D<float> axis = Vector3D<float>::Cross(from, to);
-		const float     angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<float>);
+		const float angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<float>);
 		return AngleAxis(angleDegrees, axis);
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::LookRotation(
-		const Vector3D<float>& forward,
-		const Vector3D<float>& up) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::LookRotation(const Vector3D<float>& forward, const Vector3D<float>& up) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		Vector3D<float> normalizedForward = Vector3D<float>::Normalize(forward);
 		if (normalizedForward.GetSqrMagnitude() <= std::numeric_limits<float>::epsilon())
@@ -624,8 +608,7 @@ namespace TUK::Framework
 			right = Vector3D<float>::Normalize(Vector3D<float>::Cross(Vector3D<float>::GetUp(), normalizedForward));
 			if (right.GetSqrMagnitude() <= std::numeric_limits<float>::epsilon())
 			{
-				right =
-					Vector3D<float>::Normalize(Vector3D<float>::Cross(Vector3D<float>::GetRight(), normalizedForward));
+				right = Vector3D<float>::Normalize(Vector3D<float>::Cross(Vector3D<float>::GetRight(), normalizedForward));
 			}
 		}
 
@@ -641,11 +624,9 @@ namespace TUK::Framework
 		return result;
 	}
 
-	template <ScalarType TScalar>
-	Quaternion<TScalar> Quaternion<TScalar>::RotateTowards(
-		const Quaternion<TScalar>& from,
-		const Quaternion<TScalar>& to,
-		float                      maxDegreesDelta) noexcept requires std::same_as<TScalar, f32>
+	template <Scalarable TScalar>
+	Quaternion<TScalar> Quaternion<TScalar>::RotateTowards(const Quaternion<TScalar>& from, const Quaternion<TScalar>& to, float maxDegreesDelta) noexcept
+		requires std::same_as<TScalar, f32>
 	{
 		const float angleDegrees = Angle(from, to);
 		if (angleDegrees <= std::numeric_limits<float>::epsilon())
@@ -655,6 +636,27 @@ namespace TUK::Framework
 
 		const float t = std::min(1.0f, maxDegreesDelta / angleDegrees);
 		return SlerpUnclamped(from, to, t);
+	}
+
+	template <Scalarable TScalar>
+	std::string Quaternion<TScalar>::Serialize() const
+	{
+		const TScalar components[]{ GetX(), GetY(), GetZ(), GetW() };
+		return std::string(reinterpret_cast<const char*>(components), sizeof(components));
+	}
+
+	template <Scalarable TScalar>
+	bool Quaternion<TScalar>::Deserialize(std::string_view text) noexcept
+	{
+		TScalar components[4]{};
+		if (text.size() != sizeof(components))
+		{
+			return false;
+		}
+
+		std::memcpy(components, text.data(), sizeof(components));
+		*this = Quaternion<TScalar>{ components[0], components[1], components[2], components[3] };
+		return true;
 	}
 
 	template class Quaternion<std::int32_t>;

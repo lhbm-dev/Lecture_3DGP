@@ -28,7 +28,7 @@ namespace TUK::Framework
 			return Matrix4x4<float>::GetIdentity();
 		}
 
-		const Vector3D<float>   position = transform->GetWorldPosition();
+		const Vector3D<float> position = transform->GetWorldPosition();
 		const Quaternion<float> rotation = transform->GetWorldRotation();
 
 		const Matrix4x4<float> translationMatrix = Matrix4x4<float>::Translate(-position);
