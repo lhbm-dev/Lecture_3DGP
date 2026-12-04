@@ -26,8 +26,8 @@ namespace TUK::Framework
 		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 	private:
-		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
-		const MeshAsset* mesh = nullptr;
+		ColorRGBA<f32>       color = ColorRGBA<f32>::GetWhite();
+		const MeshAsset*     mesh = nullptr;
 		const MaterialAsset* material = nullptr;
 	};
 

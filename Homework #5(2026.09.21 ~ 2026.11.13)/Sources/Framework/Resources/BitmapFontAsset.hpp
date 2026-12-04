@@ -8,28 +8,28 @@ namespace TUK::Framework
 {
 	struct FontAtlasData final
 	{
-		i32 index = 0;
+		i32         index = 0;
 		std::string texture;
-		i32 width = 0;
-		i32 height = 0;
+		i32         width = 0;
+		i32         height = 0;
 	};
 
 	struct FontCharacterData final
 	{
-		u32 unicode = 0;
-		u32 glyphIndex = 0;
-		i32 atlasIndex = 0;
-		f32 characterScale = 0.0f;
-		f32 glyphScale = 0.0f;
+		u32                unicode = 0;
+		u32                glyphIndex = 0;
+		i32                atlasIndex = 0;
+		f32                characterScale = 0.0f;
+		f32                glyphScale = 0.0f;
 		std::array<f32, 4> glyphRect{};
 		std::array<f32, 4> sampleRect{};
 		std::array<f32, 2> uvMin{};
 		std::array<f32, 2> uvMax{};
-		f32 width = 0.0f;
-		f32 height = 0.0f;
-		f32 bearingX = 0.0f;
-		f32 bearingY = 0.0f;
-		f32 advance = 0.0f;
+		f32                width = 0.0f;
+		f32                height = 0.0f;
+		f32                bearingX = 0.0f;
+		f32                bearingY = 0.0f;
+		f32                advance = 0.0f;
 	};
 
 	class BitmapFontAsset final : public Asset
@@ -71,16 +71,16 @@ namespace TUK::Framework
 		void SetCharacters(std::vector<FontCharacterData>&& value) noexcept;
 
 	private:
-		std::string name;
-		std::string renderMode;
-		bool isDistanceField = false;
-		f32 pointSize = 0.0f;
-		f32 faceScale = 0.0f;
-		f32 lineHeight = 0.0f;
-		f32 ascentLine = 0.0f;
-		f32 descentLine = 0.0f;
-		i32 atlasPadding = 0;
-		std::vector<FontAtlasData> atlasData;
+		std::string                    name;
+		std::string                    renderMode;
+		bool                           isDistanceField = false;
+		f32                            pointSize = 0.0f;
+		f32                            faceScale = 0.0f;
+		f32                            lineHeight = 0.0f;
+		f32                            ascentLine = 0.0f;
+		f32                            descentLine = 0.0f;
+		i32                            atlasPadding = 0;
+		std::vector<FontAtlasData>     atlasData;
 		std::vector<FontCharacterData> characters;
 	};
 

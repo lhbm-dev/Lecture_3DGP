@@ -45,15 +45,15 @@ namespace TUK::Game
 		static constexpr f32 CROSSHAIR_SIZE = 32.0f;
 
 		const Transform* target = nullptr;
-		f32 followDistance = DEFAULT_FOLLOW_DISTANCE;
-		f32 followHeight = DEFAULT_FOLLOW_HEIGHT;
-		f32 smoothSpeed = DEFAULT_SMOOTH_SPEED;
-		Vector3D<f32> firstPersonOffset{ 0.0f, DEFAULT_FIRST_PERSON_HEIGHT, DEFAULT_FIRST_PERSON_FORWARD };
+		f32              followDistance = DEFAULT_FOLLOW_DISTANCE;
+		f32              followHeight = DEFAULT_FOLLOW_HEIGHT;
+		f32              smoothSpeed = DEFAULT_SMOOTH_SPEED;
+		Vector3D<f32>    firstPersonOffset{ 0.0f, DEFAULT_FIRST_PERSON_HEIGHT, DEFAULT_FIRST_PERSON_FORWARD };
 
 		bool isFirstPerson = false;
 		bool isFirstFrame = true;
 
-		const TextureAsset* crosshairTexture = nullptr;
+		const TextureAsset*  crosshairTexture = nullptr;
 		const MaterialAsset* crosshairMaterial = nullptr;
 	};
 

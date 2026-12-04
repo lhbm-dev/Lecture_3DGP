@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "AssetImporter.hpp"
 #include "AnimationAsset.hpp"
+#include "AssetImporter.hpp"
 
 namespace TUK::Framework
 {

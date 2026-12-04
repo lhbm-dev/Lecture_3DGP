@@ -1,15 +1,15 @@
 ﻿#include "Precompiled.hpp"
 #include "PlayerTankController.hpp"
 
-#include "ProjectileController.hpp"
-#include "TerrainAlignment.hpp"
+#include "../Core/Assets.hpp"
+#include "../Core/Input.hpp"
+#include "../Core/Time.hpp"
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Resources.hpp"
 
-#include "../Core/Assets.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/Time.hpp"
+#include "ProjectileController.hpp"
+#include "TerrainAlignment.hpp"
 
 namespace TUK::Game
 {
@@ -23,7 +23,7 @@ namespace TUK::Game
 			if (Transform* transform = owner->GetComponent<Transform>())
 			{
 				yawRotation = ExtractHorizontalYawRotation(transform->GetWorldRotation());
-				Vector3D<f32> position = transform->GetWorldPosition();
+				Vector3D<f32>         position = transform->GetWorldPosition();
 				const Quaternion<f32> alignedRotation = AlignTankToTerrain(
 					owner->GetScene(),
 					position,
@@ -48,20 +48,22 @@ namespace TUK::Game
 			return;
 		}
 
-		const InputAction* moveAction = Input::GetAction("Move");
+		const InputAction*  moveAction = Input::GetAction("Move");
 		const Vector2D<f32> axis = moveAction ? moveAction->GetValue() : Vector2D<f32>{};
 		const Vector2D<i32> mouseDelta = Input::GetMousePositionDelta();
-		const f32 deltaTime = Time::GetDeltaTime();
+		const f32           deltaTime = Time::GetDeltaTime();
 
 		yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetDown() * (axis.GetX() * rotationSpeed * deltaTime));
-		yawRotation *= Quaternion<f32>::Euler(Vector3D<f32>::GetUp() * (static_cast<f32>(mouseDelta.GetX()) * mouseSensitivity));
+		yawRotation *=
+			Quaternion<f32>::Euler(Vector3D<f32>::GetUp() * (static_cast<f32>(mouseDelta.GetX()) * mouseSensitivity));
 		yawRotation.Normalize();
 
-		const f32 speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+		const f32     speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 		Vector3D<f32> movement = transform->GetWorldPosition();
-		movement += (transform->GetWorldRotation() * Vector3D<f32>::GetForward()) * (axis.GetY() * moveSpeed * speedMultiplier * deltaTime);
+		movement += (transform->GetWorldRotation() * Vector3D<f32>::GetForward()) *
+					(axis.GetY() * moveSpeed * speedMultiplier * deltaTime);
 
-		const f32 blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
+		const f32             blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
 		const Quaternion<f32> alignedRotation = AlignTankToTerrain(
 			owner->GetScene(),
 			movement,
@@ -89,18 +91,18 @@ namespace TUK::Game
 
 	void PlayerTankController::Fire(const Vector3D<f32>& direction)
 	{
-		Scene* scene = GetOwner()->GetScene();
+		Scene*           scene = GetOwner()->GetScene();
 		const Transform* transform = GetOwner()->GetComponent<Transform>();
 		if (!scene || !transform || !projectileMesh || !projectileMaterial)
 		{
 			return;
 		}
 
-		const Vector3D<f32> position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
-		const Vector3D<f32> up = Vector3D<f32>::GetUp();
-		const Vector3D<f32> shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
+		const Vector3D<f32>   position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+		const Vector3D<f32>   up = Vector3D<f32>::GetUp();
+		const Vector3D<f32>   shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
 		const Quaternion<f32> aimRotation = Quaternion<f32>::LookRotation(direction, shotUp);
-		const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
+		const Vector3D<f32>   shotDirection = aimRotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
 		GameObject* projectile = scene->Instantiate(position, projectileRotation);

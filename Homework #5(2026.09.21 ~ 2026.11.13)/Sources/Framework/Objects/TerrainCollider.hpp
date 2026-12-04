@@ -30,8 +30,8 @@ namespace TUK::Framework
 		[[nodiscard]] bool Raycast(
 			const Vector3D<f32>& origin,
 			const Vector3D<f32>& direction,
-			f32& distance,
-			f32 maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
+			f32&                 distance,
+			f32                  maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
 
 	private:
 		const TerrainAsset* asset = nullptr;

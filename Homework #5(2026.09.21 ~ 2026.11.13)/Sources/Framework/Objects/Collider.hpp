@@ -7,7 +7,7 @@
 #include "../Math/BoundingSphere.hpp"
 
 #ifdef _DEBUG
-#include "../Math/ColorRGBA.hpp"
+	#include "../Math/ColorRGBA.hpp"
 #endif
 
 #include "Component.hpp"
@@ -46,8 +46,8 @@ namespace TUK::Framework
 		[[nodiscard]] virtual bool Raycast(
 			const Vector3D<f32>& origin,
 			const Vector3D<f32>& direction,
-			f32& distance,
-			f32 maxDistance = std::numeric_limits<f32>::max()) const noexcept = 0;
+			f32&                 distance,
+			f32                  maxDistance = std::numeric_limits<f32>::max()) const noexcept = 0;
 
 	protected:
 #ifdef _DEBUG
@@ -61,13 +61,13 @@ namespace TUK::Framework
 		[[nodiscard]] static bool TryNormalizeRay(
 			const Vector3D<f32>& origin,
 			const Vector3D<f32>& direction,
-			f32 maxDistance,
-			Vector3D<f32>& normalizedDirection) noexcept;
+			f32                  maxDistance,
+			Vector3D<f32>&       normalizedDirection) noexcept;
 
 #ifdef _DEBUG
 	private:
 		const MaterialAsset* debugMaterial = nullptr;
-		ColorRGBA<f32> debugColor{ 0.0f, 1.0f, 0.0f, 1.0f };
+		ColorRGBA<f32>       debugColor{ 0.0f, 1.0f, 0.0f, 1.0f };
 #endif
 	};
 

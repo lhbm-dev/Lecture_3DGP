@@ -80,11 +80,11 @@ namespace TUK::Game
 	}
 
 	[[nodiscard]] inline Quaternion<f32> AlignTankToTerrain(
-		const Scene* scene,
-		Vector3D<f32>& worldPosition,
-		Vector3D<f32>& smoothedUp,
+		const Scene*         scene,
+		Vector3D<f32>&       worldPosition,
+		Vector3D<f32>&       smoothedUp,
 		const Vector3D<f32>& forwardDirection,
-		f32 blendFactor) noexcept
+		f32                  blendFactor) noexcept
 	{
 		Vector3D<f32> targetUp = Vector3D<f32>::GetUp();
 		if (const Terrain* terrain = FindValidTerrain(scene))

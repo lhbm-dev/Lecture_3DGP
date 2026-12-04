@@ -2,13 +2,13 @@
 #include "Collider.hpp"
 
 #ifdef _DEBUG
-#include "../Core/App.hpp"
+	#include "../Core/App.hpp"
 
-#include "../Graphics/GPUCommandBuffer.hpp"
-#include "../Graphics/GPUConstants.hpp"
+	#include "../Graphics/GPUCommandBuffer.hpp"
+	#include "../Graphics/GPUConstants.hpp"
 
-#include "../Resources/AssetSubsystem.hpp"
-#include "../Resources/MaterialAsset.hpp"
+	#include "../Resources/AssetSubsystem.hpp"
+	#include "../Resources/MaterialAsset.hpp"
 #endif
 
 #include "BoxCollider.hpp"
@@ -56,7 +56,7 @@ namespace TUK::Framework
 	{
 		struct alignas(16) DebugLineConstants final
 		{
-			ColorRGBA<f32> color{};
+			ColorRGBA<f32>                     color{};
 			std::array<DirectX::XMFLOAT4, 192> positions{};
 		};
 
@@ -88,8 +88,7 @@ namespace TUK::Framework
 	bool Collider::IsQueryEnabled() const noexcept
 	{
 		const GameObject* owner = GetOwner();
-		return IsEnabled() && !IsDestroyed() &&
-			owner && owner->IsEnabled() && !owner->IsDestroyed() && IsValid();
+		return IsEnabled() && !IsDestroyed() && owner && owner->IsEnabled() && !owner->IsDestroyed() && IsValid();
 	}
 
 	bool Collider::Intersects(const Collider* other) const noexcept
@@ -128,27 +127,26 @@ namespace TUK::Framework
 	Matrix4x4<f32> Collider::GetWorldMatrix() const noexcept
 	{
 		const GameObject* owner = GetOwner();
-		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
+		const Transform*  transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		return transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 	}
 
 	bool Collider::HasValidTransform() const noexcept
 	{
-		const auto world = GetWorldMatrix();
+		const auto     world = GetWorldMatrix();
 		Matrix4x4<f32> inverse{};
-		return world[3] == 0.0f && world[7] == 0.0f && world[11] == 0.0f &&
-			world[15] == 1.0f && world.TryGetInverse(inverse);
+		return world[3] == 0.0f && world[7] == 0.0f && world[11] == 0.0f && world[15] == 1.0f &&
+			   world.TryGetInverse(inverse);
 	}
 
 	bool Collider::TryNormalizeRay(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32 maxDistance,
-		Vector3D<f32>& normalizedDirection) noexcept
+		f32                  maxDistance,
+		Vector3D<f32>&       normalizedDirection) noexcept
 	{
 		const f32 lengthSquared = direction.GetSqrMagnitude();
-		if (!origin.IsFinite() || !direction.IsFinite() ||
-			!std::isfinite(lengthSquared) || lengthSquared <= 0.0f ||
+		if (!origin.IsFinite() || !direction.IsFinite() || !std::isfinite(lengthSquared) || lengthSquared <= 0.0f ||
 			!std::isfinite(maxDistance) || maxDistance < 0.0f)
 		{
 			return false;

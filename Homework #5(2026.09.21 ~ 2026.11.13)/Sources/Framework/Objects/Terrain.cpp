@@ -51,8 +51,7 @@ namespace TUK::Framework
 		const f32 halfWidth = GetLocalWidth() * 0.5f;
 		const f32 halfDepth = GetLocalDepth() * 0.5f;
 
-		return localX >= -halfWidth && localX <= halfWidth &&
-			   localZ >= -halfDepth && localZ <= halfDepth;
+		return localX >= -halfWidth && localX <= halfWidth && localZ >= -halfDepth && localZ <= halfDepth;
 	}
 
 	f32 Terrain::SampleHeightAtLocalPosition(f32 localX, f32 localZ) const noexcept
@@ -102,7 +101,7 @@ namespace TUK::Framework
 
 		const Vector3D<f32> n0 = Vector3D<f32>::Lerp(n00, n10, tx);
 		const Vector3D<f32> n1 = Vector3D<f32>::Lerp(n01, n11, tx);
-		Vector3D<f32> normal = Vector3D<f32>::Lerp(n0, n1, tz);
+		Vector3D<f32>       normal = Vector3D<f32>::Lerp(n0, n1, tz);
 		normal.Normalize();
 		return normal;
 	}
@@ -140,9 +139,9 @@ namespace TUK::Framework
 		}
 
 		const Vector3D<f32> localPosition = inverseWorld.MultiplyPoint3x4(worldPosition);
-		const f32 localHeight = SampleHeightAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
-		const Vector3D<f32> worldSurface = worldMatrix.MultiplyPoint3x4(
-			Vector3D<f32>(localPosition.GetX(), localHeight, localPosition.GetZ()));
+		const f32           localHeight = SampleHeightAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
+		const Vector3D<f32> worldSurface =
+			worldMatrix.MultiplyPoint3x4(Vector3D<f32>(localPosition.GetX(), localHeight, localPosition.GetZ()));
 		return worldSurface.GetY();
 	}
 
@@ -162,7 +161,7 @@ namespace TUK::Framework
 
 		const Vector3D<f32> localPosition = inverseWorld.MultiplyPoint3x4(worldPosition);
 		const Vector3D<f32> localNormal = SampleNormalAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
-		Vector3D<f32> worldNormal = inverseWorld.GetTranspose().MultiplyVector(localNormal);
+		Vector3D<f32>       worldNormal = inverseWorld.GetTranspose().MultiplyVector(localNormal);
 		worldNormal.Normalize();
 		return worldNormal;
 	}
@@ -170,7 +169,7 @@ namespace TUK::Framework
 	bool Terrain::TryGetWorldMatrices(Matrix4x4<f32>& outWorld, Matrix4x4<f32>& outInverseWorld) const noexcept
 	{
 		const GameObject* owner = GetOwner();
-		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
+		const Transform*  transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		if (!transform)
 		{
 			return false;

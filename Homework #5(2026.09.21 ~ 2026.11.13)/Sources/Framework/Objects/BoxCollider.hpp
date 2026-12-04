@@ -31,8 +31,8 @@ namespace TUK::Framework
 		[[nodiscard]] bool Raycast(
 			const Vector3D<f32>& origin,
 			const Vector3D<f32>& direction,
-			f32& distance,
-			f32 maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
+			f32&                 distance,
+			f32                  maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
 
 	private:
 		BoundingOrientedBox box{ Vector3D<f32>{ 0.0f }, Vector3D<f32>{ 0.5f }, Quaternion<f32>::GetIdentity() };

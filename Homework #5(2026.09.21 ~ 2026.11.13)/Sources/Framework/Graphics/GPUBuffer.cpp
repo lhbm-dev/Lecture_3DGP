@@ -22,7 +22,7 @@ namespace TUK::Framework
 		}
 
 		const u64 begin = offset;
-		void* mappedData = nullptr;
+		void*     mappedData = nullptr;
 
 		const CD3DX12_RANGE readRange{ 0, 0 };
 		if (FAILED(d3dResource->Map(0, &readRange, &mappedData)))
@@ -57,7 +57,7 @@ namespace TUK::Framework
 		}
 
 		const u64 begin = offset;
-		void* mappedData = nullptr;
+		void*     mappedData = nullptr;
 
 		const CD3DX12_RANGE readRange{ begin, begin + data.size() };
 		if (FAILED(d3dResource->Map(0, &readRange, &mappedData)))

@@ -1,20 +1,20 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_LevelTank.hpp"
 
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
-#include "Framework/UI.hpp"
+#include "../Components/EnemyTankController.hpp"
+#include "../Components/PlayerCameraController.hpp"
+#include "../Components/PlayerTankController.hpp"
 
 #include "../Core/Assets.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 #include "../Core/Time.hpp"
 
-#include "../Components/EnemyTankController.hpp"
-#include "../Components/PlayerCameraController.hpp"
-#include "../Components/PlayerTankController.hpp"
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Resources.hpp"
+#include "Framework/UI.hpp"
 
 namespace TUK::Game
 {
@@ -47,9 +47,8 @@ namespace TUK::Game
 			terrainGameObject->AddComponent<TerrainCollider>();
 		}
 
-		const f32 terrainHeight = (terrain && terrain->IsValid())
-			? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero())
-			: 0.0f;
+		const f32 terrainHeight =
+			(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero()) : 0.0f;
 
 		PlayerCameraController* cameraController = nullptr;
 		{
@@ -72,7 +71,8 @@ namespace TUK::Game
 			Input::EnableCursorBlock(true);
 
 			Camera* camera = cameraGameObject->AddComponent<Camera>();
-			camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+			camera->SetViewport(
+				CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 			camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 			camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
@@ -86,7 +86,9 @@ namespace TUK::Game
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-			skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+			skyboxRenderer->SetCubemap(
+				Assets::LoadAsset<CubemapAsset>(
+					"Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
 			skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
 		}
 
@@ -115,7 +117,8 @@ namespace TUK::Game
 			playerTransform->SetLocalRotation(Quaternion<f32>{});
 			playerTransform->SetLocalScale(Vector3D<f32>(1.0f, 1.0f, 1.0f));
 
-			[[maybe_unused]] PlayerTankController* playerController = playerObject->AddComponent<PlayerTankController>();
+			[[maybe_unused]] PlayerTankController* playerController =
+				playerObject->AddComponent<PlayerTankController>();
 
 			cameraController->SetTarget(playerTransform);
 
@@ -144,12 +147,13 @@ namespace TUK::Game
 				enemyObject->SetName(std::format("Enemy Tank {}", index + 1));
 				enemyObject->SetTag("Enemy");
 
-				const f32 x = -spawnWidth * 0.5f + (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
-				const f32 z = -spawnDepth * 0.5f + (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
+				const f32 x = -spawnWidth * 0.5f +
+							  (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
+				const f32 z = -spawnDepth * 0.5f +
+							  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
 				Vector3D<f32> enemyPosition(x, 0.0f, z);
-				const f32 enemyTerrainHeight = (terrain && terrain->IsValid())
-					? terrain->SampleHeightAtWorldPosition(enemyPosition)
-					: 0.0f;
+				const f32     enemyTerrainHeight =
+					(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
 				enemyPosition.SetY(enemyTerrainHeight);
 
 				Transform* enemyTransform = enemyObject->GetComponent<Transform>();
@@ -157,7 +161,8 @@ namespace TUK::Game
 				enemyTransform->SetLocalRotation(Quaternion<f32>{});
 				enemyTransform->SetLocalScale(Vector3D<f32>(2.0f, 2.0f, 2.0f));
 
-				[[maybe_unused]] EnemyTankController* enemyController = enemyObject->AddComponent<EnemyTankController>();
+				[[maybe_unused]] EnemyTankController* enemyController =
+					enemyObject->AddComponent<EnemyTankController>();
 				++enemyCount;
 
 				BoxCollider* enemyCollider = enemyObject->AddComponent<BoxCollider>();
@@ -176,8 +181,8 @@ namespace TUK::Game
 			constexpr f32 HUD_MARGIN_Y = 14.0f;
 
 			const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
-			const Display* display = displays ? displays->GetDisplay(0) : nullptr;
-			const Vector2D<i32> clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
+			const Display*          display = displays ? displays->GetDisplay(0) : nullptr;
+			const Vector2D<i32>     clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
 			const f32 hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
 			const f32 firstRowY = -static_cast<f32>(clientSize.GetY()) * 0.5f + HUD_ROW_HEIGHT * 0.5f + HUD_MARGIN_Y;
 
@@ -202,8 +207,12 @@ namespace TUK::Game
 				return textView;
 			};
 
-			hpTextView = createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
-			leftTextView = createHudTextView("Left Text", firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP, std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
+			hpTextView =
+				createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
+			leftTextView = createHudTextView(
+				"Left Text",
+				firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP,
+				std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
 		}
 
 		if (InputAction* cancelAction = Input::GetAction("Cancel"))

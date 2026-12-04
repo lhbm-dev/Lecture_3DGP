@@ -40,9 +40,9 @@ namespace TUK::Game
 
 		Vector3D<f32> launchPosition = Vector3D<f32>::GetZero();
 		Vector3D<f32> launchDirection = Vector3D<f32>::GetForward();
-		f32 moveSpeed = 0.0f;
-		f32 lifetime = 0.0f;
-		std::string targetTag;
+		f32           moveSpeed = 0.0f;
+		f32           lifetime = 0.0f;
+		std::string   targetTag;
 
 		f32 elapsedTime = 0.0f;
 	};

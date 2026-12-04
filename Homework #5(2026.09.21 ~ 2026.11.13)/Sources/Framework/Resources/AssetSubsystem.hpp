@@ -61,7 +61,8 @@ namespace TUK::Framework
 	void AssetSubsystem::AddImporter(TArgs&&... args)
 	{
 		const auto getAssetType = []<class TImporter, std::derived_from<Asset> TAsset>(
-			std::expected<std::unique_ptr<TAsset>, std::string>(TImporter::*)(const std::filesystem::path&) const) noexcept
+									  std::expected<std::unique_ptr<TAsset>, std::string> (TImporter::*)(
+										  const std::filesystem::path&) const) noexcept
 		{
 			return std::type_index(typeid(TAsset));
 		};
@@ -72,7 +73,7 @@ namespace TUK::Framework
 			return;
 		}
 
-		auto importer = std::make_unique<TAssetImporter>(this, std::forward<TArgs>(args)...);
+		auto             importer = std::make_unique<TAssetImporter>(this, std::forward<TArgs>(args)...);
 		AssetImporter<>* pointer = importer.get();
 		assetImporters.emplace_back(std::move(importer));
 		assetImportersByType.emplace(assetType, pointer);
@@ -105,7 +106,7 @@ namespace TUK::Framework
 		}
 
 		const auto* importer = static_cast<const AssetImporter<TAsset>*>(assetImporter->second);
-		auto asset = importer->Import(normalizedPath);
+		auto        asset = importer->Import(normalizedPath);
 		if (!asset)
 		{
 			LOG_ERROR("에셋 로드에 실패했습니다: {}: {}", normalizedPath.generic_string(), asset.error());

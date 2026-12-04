@@ -9,16 +9,13 @@
 namespace TUK::Framework
 {
 	struct DisplayCreateEvent : Event
-	{
-	};
+	{};
 
 	struct DisplayCloseEvent : Event
-	{
-	};
+	{};
 
 	struct DisplayDestroyEvent : Event
-	{
-	};
+	{};
 
 	struct DisplayFocusEvent : Event
 	{
@@ -27,11 +24,11 @@ namespace TUK::Framework
 
 	struct DisplayMoveEvent : Event
 	{
-		Vector2D<i32> position{ 0, 0};
+		Vector2D<i32> position{ 0, 0 };
 	};
 
 	struct DisplayResizeEvent : Event
 	{
-		Vector2D<i32> size{ 0 , 0 };
+		Vector2D<i32> size{ 0, 0 };
 	};
 }

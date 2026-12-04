@@ -26,9 +26,9 @@ namespace TUK::Game
 		static constexpr f32 SKYBOX_CYCLE_DURATION = 30.0f;
 
 		const GameObject* target = nullptr;
-		SkyboxRenderer* nightSkybox = nullptr;
-		f32 orbitTime = 0.0f;
-		f32 skyboxCycleTime = 0.0f;
+		SkyboxRenderer*   nightSkybox = nullptr;
+		f32               orbitTime = 0.0f;
+		f32               skyboxCycleTime = 0.0f;
 	};
 
 	inline const GameObject* TitleAnimationSequence::GetTarget() const noexcept

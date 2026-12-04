@@ -13,11 +13,11 @@ namespace TUK::Framework
 	{
 		struct TerrainImportSettings final
 		{
-			u32 width = 0;
-			u32 height = 0;
-			u32 bitDepth = 0;
-			f32 cellSize = 4.0f;
-			f32 heightScale = 120.0f;
+			u32           width = 0;
+			u32           height = 0;
+			u32           bitDepth = 0;
+			f32           cellSize = 4.0f;
+			f32           heightScale = 120.0f;
 			Vector2D<f32> uvTiling{ 1.0f, 1.0f };
 		};
 
@@ -29,19 +29,19 @@ namespace TUK::Framework
 
 		template <class TSample>
 		[[nodiscard]] std::expected<std::vector<f32>, std::string> ReadAndNormalizeSamples(
-			std::ifstream& file,
-			usize sampleCount,
+			std::ifstream&               file,
+			usize                        sampleCount,
 			const std::filesystem::path& path)
 		{
 			std::vector<TSample> rawSamples(sampleCount, 0);
 			if (!static_cast<bool>(file.read(
-				reinterpret_cast<char*>(rawSamples.data()),
-				static_cast<std::streamsize>(sampleCount * sizeof(TSample)))))
+					reinterpret_cast<char*>(rawSamples.data()),
+					static_cast<std::streamsize>(sampleCount * sizeof(TSample)))))
 			{
 				return std::unexpected("높이맵 데이터를 읽지 못했습니다: " + path.generic_string());
 			}
 
-			constexpr f32 MAX_SAMPLE_VALUE = static_cast<f32>(std::numeric_limits<TSample>::max());
+			constexpr f32    MAX_SAMPLE_VALUE = static_cast<f32>(std::numeric_limits<TSample>::max());
 			std::vector<f32> normalizedHeights(sampleCount, 0.0f);
 			for (usize index = 0; index < sampleCount; ++index)
 			{
@@ -52,14 +52,14 @@ namespace TUK::Framework
 		}
 
 		void BuildTerrainMeshData(
-			std::span<const f32> normalizedHeights,
-			u32 width,
-			u32 height,
-			f32 cellSize,
-			f32 heightScale,
-			const Vector2D<f32>& uvTiling,
+			std::span<const f32>     normalizedHeights,
+			u32                      width,
+			u32                      height,
+			f32                      cellSize,
+			f32                      heightScale,
+			const Vector2D<f32>&     uvTiling,
 			std::vector<MeshVertex>& outVertices,
-			std::vector<u32>& outIndices)
+			std::vector<u32>&        outIndices)
 		{
 			const usize vertexCount = static_cast<usize>(width) * height;
 			const usize indexCount = static_cast<usize>(width - 1) * (height - 1) * 6;
@@ -77,10 +77,10 @@ namespace TUK::Framework
 			{
 				for (u32 x = 0; x < width; ++x)
 				{
-					const usize index = static_cast<usize>(z) * width + x;
-					const f32 posX = static_cast<f32>(x) * cellSize - halfWidth;
-					const f32 posY = normalizedHeights[index] * heightScale;
-					const f32 posZ = static_cast<f32>(z) * cellSize - halfDepth;
+					const usize         index = static_cast<usize>(z) * width + x;
+					const f32           posX = static_cast<f32>(x) * cellSize - halfWidth;
+					const f32           posY = normalizedHeights[index] * heightScale;
+					const f32           posZ = static_cast<f32>(z) * cellSize - halfDepth;
 					const Vector3D<f32> normal = TerrainAsset::CalculateGridNormal(
 						normalizedHeights,
 						width,
@@ -90,17 +90,12 @@ namespace TUK::Framework
 						cellSize,
 						heightScale);
 
-					outVertices[index] = MeshVertex
-					{
-						.position = Vector3D<f32>{ posX, posY, posZ },
-						.normal = normal,
-						.color = ColorRGBA<f32>::GetWhite(),
-						.textureCoordinate = Vector2D<f32>
-						{
-							static_cast<f32>(x) * invMaxX * uvTiling.GetX(),
-							static_cast<f32>(z) * invMaxZ * uvTiling.GetY()
-						}
-					};
+					outVertices[index] = MeshVertex{ .position = Vector3D<f32>{ posX, posY, posZ },
+													 .normal = normal,
+													 .color = ColorRGBA<f32>::GetWhite(),
+													 .textureCoordinate = Vector2D<f32>{
+														 static_cast<f32>(x) * invMaxX * uvTiling.GetX(),
+														 static_cast<f32>(z) * invMaxZ * uvTiling.GetY() } };
 				}
 			}
 
@@ -146,48 +141,52 @@ namespace TUK::Framework
 		}
 		file.seekg(0, std::ios::beg);
 
-		constexpr u64 HEADER_SIZE = 3 * sizeof(u32) + 4 * sizeof(f32);
-		BinaryReader reader(file);
+		constexpr u64         HEADER_SIZE = 3 * sizeof(u32) + 4 * sizeof(f32);
+		BinaryReader          reader(file);
 		TerrainImportSettings settings{};
-		f32 uvTilingX = 0.0f;
-		f32 uvTilingY = 0.0f;
-		if (!reader.Read(settings.width, settings.height, settings.bitDepth,
-			settings.cellSize, settings.heightScale, uvTilingX, uvTilingY))
+		f32                   uvTilingX = 0.0f;
+		f32                   uvTilingY = 0.0f;
+		if (!reader.Read(
+				settings.width,
+				settings.height,
+				settings.bitDepth,
+				settings.cellSize,
+				settings.heightScale,
+				uvTilingX,
+				uvTilingY))
 		{
 			return std::unexpected("지형 헤더를 읽지 못했습니다: " + path.generic_string());
 		}
 
-		if (settings.width < 2 || settings.height < 2
-			|| (settings.bitDepth != 8 && settings.bitDepth != 16)
-			|| settings.cellSize <= 0.0f || settings.heightScale < 0.0f
-			|| uvTilingX <= 0.0f || uvTilingY <= 0.0f)
+		if (settings.width < 2 || settings.height < 2 || (settings.bitDepth != 8 && settings.bitDepth != 16) ||
+			settings.cellSize <= 0.0f || settings.heightScale < 0.0f || uvTilingX <= 0.0f || uvTilingY <= 0.0f)
 		{
 			return std::unexpected("지형 헤더의 설정값이 유효하지 않습니다: " + path.generic_string());
 		}
 		settings.uvTiling = Vector2D<f32>{ uvTilingX, uvTilingY };
 
-		const u32 width = settings.width;
-		const u32 height = settings.height;
+		const u32  width = settings.width;
+		const u32  height = settings.height;
 		const bool is16Bit = settings.bitDepth == 16;
-		const u64 sampleCount64 = static_cast<u64>(width) * height;
-		const u64 sampleSize = is16Bit ? sizeof(u16) : sizeof(u8);
-		if (sampleCount64 > BinaryReader::MAX_ELEMENTS
-			|| static_cast<u64>(fileSize) != HEADER_SIZE + sampleCount64 * sampleSize)
+		const u64  sampleCount64 = static_cast<u64>(width) * height;
+		const u64  sampleSize = is16Bit ? sizeof(u16) : sizeof(u8);
+		if (sampleCount64 > BinaryReader::MAX_ELEMENTS ||
+			static_cast<u64>(fileSize) != HEADER_SIZE + sampleCount64 * sampleSize)
 		{
-			return std::unexpected("지형 높이 데이터 크기가 해상도 및 샘플 형식과 일치하지 않습니다: " + path.generic_string());
+			return std::unexpected(
+				"지형 높이 데이터 크기가 해상도 및 샘플 형식과 일치하지 않습니다: " + path.generic_string());
 		}
 
 		const usize sampleCount = static_cast<usize>(sampleCount64);
-		auto normalizedHeights = is16Bit
-			? ReadAndNormalizeSamples<u16>(file, sampleCount, path)
-			: ReadAndNormalizeSamples<u8>(file, sampleCount, path);
+		auto        normalizedHeights = is16Bit ? ReadAndNormalizeSamples<u16>(file, sampleCount, path)
+												: ReadAndNormalizeSamples<u8>(file, sampleCount, path);
 		if (!normalizedHeights)
 		{
 			return std::unexpected(normalizedHeights.error());
 		}
 
 		std::vector<MeshVertex> vertices;
-		std::vector<u32> indices;
+		std::vector<u32>        indices;
 		BuildTerrainMeshData(
 			*normalizedHeights,
 			width,

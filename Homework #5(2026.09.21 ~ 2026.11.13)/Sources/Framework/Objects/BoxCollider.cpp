@@ -11,13 +11,9 @@ namespace TUK::Framework
 			return;
 		}
 
-		const auto corners = GetWorldBox().GetCorners();
-		static constexpr std::array<u32, 24> EDGE_INDICES
-		{
-			0, 1, 1, 2, 2, 3, 3, 0,
-			4, 5, 5, 6, 6, 7, 7, 4,
-			0, 4, 1, 5, 2, 6, 3, 7
-		};
+		const auto                           corners = GetWorldBox().GetCorners();
+		static constexpr std::array<u32, 24> EDGE_INDICES{ 0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6,
+														   6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7 };
 
 		std::array<Vector3D<f32>, EDGE_INDICES.size()> vertices{};
 		for (usize index = 0; index < EDGE_INDICES.size(); ++index)
@@ -48,9 +44,9 @@ namespace TUK::Framework
 	void BoxCollider::SetSize(const Vector3D<f32>& value) noexcept
 	{
 		ASSERT_FMT(value.IsFinite(), "박스 크기는 유한한 값이어야 합니다.");
-		ASSERT_FMT(value.GetX() >= 0.0f &&
-			value.GetY() >= 0.0f &&
-			value.GetZ() >= 0.0f, "박스 크기는 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			value.GetX() >= 0.0f && value.GetY() >= 0.0f && value.GetZ() >= 0.0f,
+			"박스 크기는 0 이상이어야 합니다.");
 		box.SetExtents(value * 0.5f);
 	}
 
@@ -84,8 +80,8 @@ namespace TUK::Framework
 	bool BoxCollider::Raycast(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32& distance,
-		f32 maxDistance) const noexcept
+		f32&                 distance,
+		f32                  maxDistance) const noexcept
 	{
 		Vector3D<f32> normalizedDirection{};
 		if (!IsQueryEnabled() || !TryNormalizeRay(origin, direction, maxDistance, normalizedDirection))

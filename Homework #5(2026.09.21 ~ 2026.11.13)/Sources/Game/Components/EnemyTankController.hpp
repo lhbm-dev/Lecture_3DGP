@@ -78,8 +78,8 @@ namespace TUK::Game
 		static constexpr f32 DEFAULT_FIRE_INTERVAL = 1.0f;
 		static constexpr f32 DEFAULT_BARRAGE_ANGLE = 8.0f;
 
-		static constexpr f32 DEFAULT_PROJECTILE_SPEED = 120.0f;
-		static constexpr f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_SPEED = 120.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 		static inline const Vector3D<f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 2.15f, 5.18f };
 		static inline const Vector3D<f32> DEFAULT_AIM_OFFSET{ 0.0f, 1.0f, 0.0f };
 
@@ -95,18 +95,18 @@ namespace TUK::Game
 		f32 fireInterval = DEFAULT_FIRE_INTERVAL;
 		f32 barrageAngle = DEFAULT_BARRAGE_ANGLE;
 
-		f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-		f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+		f32           projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+		f32           projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 		Vector3D<f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 		Vector3D<f32> aimOffset = DEFAULT_AIM_OFFSET;
 
-		f32 wanderTimeRemaining = 0.0f;
-		f32 fireTimeRemaining = 0.0f;
+		f32           wanderTimeRemaining = 0.0f;
+		f32           fireTimeRemaining = 0.0f;
 		Vector3D<f32> wanderDirection = Vector3D<f32>::GetForward();
 		Vector3D<f32> smoothedUp = Vector3D<f32>::GetUp();
-		GameObject* target = nullptr;
+		GameObject*   target = nullptr;
 
-		const MeshAsset* projectileMesh = nullptr;
+		const MeshAsset*     projectileMesh = nullptr;
 		const MaterialAsset* projectileMaterial = nullptr;
 	};
 

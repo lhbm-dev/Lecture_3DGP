@@ -48,7 +48,7 @@ namespace TUK::Framework
 		HINSTANCE instance;
 
 		TCHAR wndClassName[WNDCLASS_NAME_LENGTH];
-		ATOM wndClass;
+		ATOM  wndClass;
 
 		std::vector<std::unique_ptr<Display>> displays;
 	};
@@ -63,17 +63,19 @@ namespace TUK::Framework
 
 	inline auto DisplaySubsystem::GetDisplays() noexcept
 	{
-		return displays | std::views::transform([](const std::unique_ptr<Display>& displayPtr) -> Display*
-			{
-				return displayPtr.get();
-			});
+		return displays | std::views::transform(
+							  [](const std::unique_ptr<Display>& displayPtr) -> Display*
+		{
+			return displayPtr.get();
+		});
 	}
 
 	inline auto DisplaySubsystem::GetDisplays() const noexcept
 	{
-		return displays | std::views::transform([](const std::unique_ptr<Display>& displayPtr) -> const Display*
-			{
-				return displayPtr.get();
-			});
+		return displays | std::views::transform(
+							  [](const std::unique_ptr<Display>& displayPtr) -> const Display*
+		{
+			return displayPtr.get();
+		});
 	}
 }

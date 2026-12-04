@@ -41,8 +41,8 @@ namespace TUK::Framework
 		void NotifyIfSceneExited(Scene* scene);
 
 		std::vector<std::unique_ptr<Scene>> scenes;
-		Scene* currentScene = nullptr;
-		Scene* nextScene = nullptr;
+		Scene*                              currentScene = nullptr;
+		Scene*                              nextScene = nullptr;
 
 		Delegate<Scene*> onEnterScene;
 		Delegate<Scene*> onExitScene;

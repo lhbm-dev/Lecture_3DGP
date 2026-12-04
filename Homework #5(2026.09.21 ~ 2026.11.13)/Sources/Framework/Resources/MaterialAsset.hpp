@@ -32,9 +32,9 @@ namespace TUK::Framework
 	{
 	public:
 		explicit MaterialAsset(
-			std::filesystem::path path,
-			const ShaderAsset* vertexShader,
-			const ShaderAsset* pixelShader,
+			std::filesystem::path      path,
+			const ShaderAsset*         vertexShader,
+			const ShaderAsset*         pixelShader,
 			GPUGraphicsPipelineState&& pipelineState) noexcept;
 
 		[[nodiscard]] D3D12_CULL_MODE GetCullMode() const noexcept;
@@ -86,19 +86,19 @@ namespace TUK::Framework
 		f32 metallic = 0.0f;
 		f32 roughness = 0.5f;
 
-		MaterialTextures textures{};
+		MaterialTextures   textures{};
 		const ShaderAsset* vertexShader = nullptr;
 		const ShaderAsset* pixelShader = nullptr;
 
 		GPUGraphicsPipelineState pipelineState;
-		DXGI_FORMAT targetFormat = DXGI_FORMAT_UNKNOWN;
-		D3D_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+		DXGI_FORMAT              targetFormat = DXGI_FORMAT_UNKNOWN;
+		D3D_PRIMITIVE_TOPOLOGY   primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 	};
 
 	inline MaterialAsset::MaterialAsset(
-		std::filesystem::path path,
-		const ShaderAsset* vertexShader,
-		const ShaderAsset* pixelShader,
+		std::filesystem::path      path,
+		const ShaderAsset*         vertexShader,
+		const ShaderAsset*         pixelShader,
 		GPUGraphicsPipelineState&& pipelineState) noexcept
 		: Asset(std::move(path))
 		, vertexShader(vertexShader)

@@ -23,12 +23,12 @@ namespace TUK::Game
 	private:
 		usize enemyCount = 0;
 		usize totalEnemyCount = 10;
-		i32 maxPlayerHealth = 10;
+		i32   maxPlayerHealth = 10;
 
 		bool isGameOver = false;
 
-		TextView* hpTextView = nullptr;
-		TextView* leftTextView = nullptr;
+		TextView*                               hpTextView = nullptr;
+		TextView*                               leftTextView = nullptr;
 		InputAction::ActionCallback::ListenerId cancelListenerId = -1;
 	};
 

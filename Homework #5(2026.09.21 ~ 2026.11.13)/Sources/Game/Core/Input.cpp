@@ -8,10 +8,10 @@ namespace TUK::Game
 	namespace
 	{
 		InputSubsystem* subsystem = nullptr;
-		bool cursorClipped = false;
-		bool cursorBlockEnabled = false;
-		D3D12_RECT cursorBoundary{};
-		i32 cursorHideCalls = 0;
+		bool            cursorClipped = false;
+		bool            cursorBlockEnabled = false;
+		D3D12_RECT      cursorBoundary{};
+		i32             cursorHideCalls = 0;
 
 		[[nodiscard]] const InputProvider* GetActiveProvider() noexcept
 		{
@@ -49,14 +49,14 @@ namespace TUK::Game
 	{
 		const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
 		const Display* display = displays && displays->GetDisplayCount() > 0 ? displays->GetDisplay(0) : nullptr;
-		const HWND window = display ? display->GetHWND() : nullptr;
+		const HWND     window = display ? display->GetHWND() : nullptr;
 
 		POINT topLeft{ cursorBoundary.left, cursorBoundary.top };
 		POINT bottomRight{ cursorBoundary.right, cursorBoundary.bottom };
 
-		if (cursorBlockEnabled && window && GetForegroundWindow() == window && !IsIconic(window)
-			&& cursorBoundary.right > cursorBoundary.left && cursorBoundary.bottom > cursorBoundary.top
-			&& ClientToScreen(window, &topLeft) && ClientToScreen(window, &bottomRight))
+		if (cursorBlockEnabled && window && GetForegroundWindow() == window && !IsIconic(window) &&
+			cursorBoundary.right > cursorBoundary.left && cursorBoundary.bottom > cursorBoundary.top &&
+			ClientToScreen(window, &topLeft) && ClientToScreen(window, &bottomRight))
 		{
 			const RECT rect{ topLeft.x, topLeft.y, bottomRight.x, bottomRight.y };
 			if (ClipCursor(&rect))

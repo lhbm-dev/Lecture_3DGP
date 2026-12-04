@@ -78,8 +78,8 @@ namespace TUK::Game
 		static constexpr f32 DEFAULT_FIRE_INTERVAL = 1.0f;
 		static constexpr f32 DEFAULT_BARRAGE_ANGLE = 8.0f;
 
-		static constexpr f32 DEFAULT_PROJECTILE_SPEED = 160.0f;
-		static constexpr f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_SPEED = 160.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 		static inline const Vector3D<f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 0.0f, 5.2f };
 
 		i32 health = DEFAULT_HEALTH;
@@ -95,16 +95,16 @@ namespace TUK::Game
 		f32 fireInterval = DEFAULT_FIRE_INTERVAL;
 		f32 barrageAngle = DEFAULT_BARRAGE_ANGLE;
 
-		f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-		f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+		f32           projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+		f32           projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 		Vector3D<f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
-		f32 directionChangeTimeRemaining = 0.0f;
-		f32 fireTimeRemaining = 0.0f;
+		f32             directionChangeTimeRemaining = 0.0f;
+		f32             fireTimeRemaining = 0.0f;
 		Quaternion<f32> targetRotation{};
-		GameObject* target = nullptr;
+		GameObject*     target = nullptr;
 
-		const MeshAsset* projectileMesh = nullptr;
+		const MeshAsset*     projectileMesh = nullptr;
 		const MaterialAsset* projectileMaterial = nullptr;
 	};
 

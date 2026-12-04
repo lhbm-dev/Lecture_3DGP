@@ -14,23 +14,21 @@ namespace TUK::Framework
 
 	struct Submodel final
 	{
-		i32 parentIndex = -1;
+		i32         parentIndex = -1;
 		std::string name;
 
-		Vector3D<f32> localPosition{ 0.0f, 0.0f, 0.0f };
+		Vector3D<f32>   localPosition{ 0.0f, 0.0f, 0.0f };
 		Quaternion<f32> localRotation{ 0.0f, 0.0f, 0.0f, 1.0f };
-		Vector3D<f32> localScale{ 1.0f, 1.0f, 1.0f };
+		Vector3D<f32>   localScale{ 1.0f, 1.0f, 1.0f };
 
-		const MeshAsset* mesh = nullptr;
+		const MeshAsset*     mesh = nullptr;
 		const MaterialAsset* material = nullptr;
 	};
 
 	class ModelAsset final : public Asset
 	{
 	public:
-		explicit ModelAsset(
-			std::filesystem::path path,
-			std::vector<Submodel>&& submodels) noexcept;
+		explicit ModelAsset(std::filesystem::path path, std::vector<Submodel>&& submodels) noexcept;
 
 		[[nodiscard]] std::span<const Submodel> GetSubmodels() const noexcept;
 
@@ -38,9 +36,7 @@ namespace TUK::Framework
 		std::vector<Submodel> submodels;
 	};
 
-	inline ModelAsset::ModelAsset(
-		std::filesystem::path path,
-		std::vector<Submodel>&& submodels) noexcept
+	inline ModelAsset::ModelAsset(std::filesystem::path path, std::vector<Submodel>&& submodels) noexcept
 		: Asset(std::move(path))
 		, submodels(std::move(submodels))
 	{

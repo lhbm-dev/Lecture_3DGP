@@ -1,8 +1,8 @@
 ﻿#pragma once
 
-#include "Framework/Objects.hpp"
-
 #include "../UI/SceneTransition.hpp"
+
+#include "Framework/Objects.hpp"
 
 namespace TUK::Game
 {
