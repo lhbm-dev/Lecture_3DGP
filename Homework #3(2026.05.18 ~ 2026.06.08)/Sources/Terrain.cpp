@@ -32,10 +32,10 @@ bool Terrain::Load()
 
 	const uint64_t byteCount{ static_cast<uint64_t>(fileSize) };
 	const uint32_t sizeAs8Bit{ static_cast<uint32_t>(std::sqrt(static_cast<double>(byteCount))) };
-	const bool isSquare8Bit{ static_cast<uint64_t>(sizeAs8Bit) * sizeAs8Bit == byteCount };
+	const bool     isSquare8Bit{ static_cast<uint64_t>(sizeAs8Bit) * sizeAs8Bit == byteCount };
 
 	uint32_t sizeAs16Bit{ 0 };
-	bool isSquare16Bit{ false };
+	bool     isSquare16Bit{ false };
 	if ((byteCount % sizeof(uint16_t)) == 0)
 	{
 		const uint64_t sampleCount16Bit{ byteCount / sizeof(uint16_t) };
@@ -59,7 +59,9 @@ bool Terrain::Load()
 
 	if (is16Bit)
 	{
-		if (!static_cast<bool>(file.read(reinterpret_cast<char*>(samples.data()), static_cast<std::streamsize>(sampleCount * sizeof(uint16_t)))))
+		if (!static_cast<bool>(file.read(
+				reinterpret_cast<char*>(samples.data()),
+				static_cast<std::streamsize>(sampleCount * sizeof(uint16_t)))))
 		{
 			Logger::Critical(L"[Terrain] Load failed: cannot read 16-bit samples. path={}", path);
 			return false;
@@ -68,7 +70,8 @@ bool Terrain::Load()
 	else
 	{
 		std::vector<uint8_t> bytes(static_cast<std::size_t>(sampleCount), 0);
-		if (!static_cast<bool>(file.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(sampleCount))))
+		if (!static_cast<bool>(
+				file.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(sampleCount))))
 		{
 			Logger::Critical(L"[Terrain] Load failed: cannot read 8-bit samples. path={}", path);
 			return false;
@@ -139,8 +142,7 @@ bool Terrain::ContainsLocalPosition(float localX_, float localZ_) const noexcept
 	const float halfWidth{ (static_cast<float>(width) - 1.0f) * cellSize * 0.5f };
 	const float halfHeight{ (static_cast<float>(height) - 1.0f) * cellSize * 0.5f };
 
-	return localX_ >= -halfWidth && localX_ <= halfWidth
-		&& localZ_ >= -halfHeight && localZ_ <= halfHeight;
+	return localX_ >= -halfWidth && localX_ <= halfWidth && localZ_ >= -halfHeight && localZ_ <= halfHeight;
 }
 
 float Terrain::SampleHeightAtLocalPosition(float localX_, float localZ_) const noexcept
@@ -183,8 +185,8 @@ bool Terrain::BuildMesh()
 		return false;
 	}
 
-	const std::size_t vertexCount{ static_cast<std::size_t>(width) * height };
-	std::vector<Vertex> vertices(vertexCount);
+	const std::size_t     vertexCount{ static_cast<std::size_t>(width) * height };
+	std::vector<Vertex>   vertices(vertexCount);
 	std::vector<uint32_t> indices;
 	indices.reserve(static_cast<std::size_t>(width - 1) * (height - 1) * 6);
 
@@ -249,7 +251,7 @@ float Terrain::SampleHeight(uint32_t x_, uint32_t z_) const noexcept
 	z_ = std::min(z_, height - 1);
 
 	const std::size_t index{ static_cast<std::size_t>(z_) * width + x_ };
-	const float maxValue{ is16Bit ? 65535.0f : 255.0f };
+	const float       maxValue{ is16Bit ? 65535.0f : 255.0f };
 	return (static_cast<float>(samples[index]) / maxValue) * heightScale;
 }
 

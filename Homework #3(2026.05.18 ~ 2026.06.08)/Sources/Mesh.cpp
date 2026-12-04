@@ -23,7 +23,7 @@ bool Mesh::Load()
 	}
 
 	const std::streampos beginPosition{ file.tellg() };
-	const std::string firstTag{ ReadTag(file) };
+	const std::string    firstTag{ ReadTag(file) };
 	if (firstTag == "<Mesh>:" || firstTag == "<SkinnedMesh>:")
 	{
 		if (!ReadValue(file, sourceVertexCount))
@@ -62,7 +62,10 @@ bool Mesh::Load()
 		else if (tag == "<Positions>:")
 		{
 			uint32_t count{ 0 };
-			if (!ReadValue(file, count)) return false;
+			if (!ReadValue(file, count))
+			{
+				return false;
+			}
 
 			positions.resize(count);
 			for (Vector3D& position : positions)
@@ -73,7 +76,10 @@ bool Mesh::Load()
 		else if (tag == "<Colors>:")
 		{
 			uint32_t count{ 0 };
-			if (!ReadValue(file, count)) return false;
+			if (!ReadValue(file, count))
+			{
+				return false;
+			}
 
 			colors.resize(count);
 			for (ColorRGBA& color : colors)
@@ -84,7 +90,10 @@ bool Mesh::Load()
 		else if (tag == "<Normals>:")
 		{
 			uint32_t count{ 0 };
-			if (!ReadValue(file, count)) return false;
+			if (!ReadValue(file, count))
+			{
+				return false;
+			}
 
 			normals.resize(count);
 			for (Vector3D& normal : normals)
@@ -95,7 +104,10 @@ bool Mesh::Load()
 		else if (tag == "<TextureCoords>:")
 		{
 			uint32_t count{ 0 };
-			if (!ReadValue(file, count)) return false;
+			if (!ReadValue(file, count))
+			{
+				return false;
+			}
 
 			textureCoordinates.resize(count);
 			for (Vector2D& uv : textureCoordinates)
@@ -106,7 +118,10 @@ bool Mesh::Load()
 		else if (tag == "<SubMeshes>:")
 		{
 			uint32_t subMeshCount{ 0 };
-			if (!ReadValue(file, subMeshCount)) return false;
+			if (!ReadValue(file, subMeshCount))
+			{
+				return false;
+			}
 
 			subMeshes.clear();
 			subMeshes.resize(subMeshCount);
@@ -115,8 +130,14 @@ bool Mesh::Load()
 		{
 			uint32_t subMeshIndex{ 0 };
 			uint32_t indexCount{ 0 };
-			if (!ReadValue(file, subMeshIndex)) return false;
-			if (!ReadValue(file, indexCount)) return false;
+			if (!ReadValue(file, subMeshIndex))
+			{
+				return false;
+			}
+			if (!ReadValue(file, indexCount))
+			{
+				return false;
+			}
 
 			if (subMeshes.size() <= subMeshIndex)
 			{
@@ -125,7 +146,8 @@ bool Mesh::Load()
 
 			std::vector<uint32_t>& subMeshIndices{ subMeshes[subMeshIndex] };
 			subMeshIndices.resize(indexCount);
-			if (!static_cast<bool>(file.read(reinterpret_cast<char*>(subMeshIndices.data()), sizeof(uint32_t) * indexCount)))
+			if (!static_cast<bool>(
+					file.read(reinterpret_cast<char*>(subMeshIndices.data()), sizeof(uint32_t) * indexCount)))
 			{
 				return false;
 			}
@@ -133,7 +155,10 @@ bool Mesh::Load()
 		else if (tag == "<Indices>:")
 		{
 			uint32_t indexCount{ 0 };
-			if (!ReadValue(file, indexCount)) return false;
+			if (!ReadValue(file, indexCount))
+			{
+				return false;
+			}
 
 			indices.resize(indexCount);
 			if (!static_cast<bool>(file.read(reinterpret_cast<char*>(indices.data()), sizeof(uint32_t) * indexCount)))
@@ -349,8 +374,12 @@ bool Mesh::CreateBuffers(ID3D12Device* device_)
 		bufferDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
 		if (FAILED(device_->CreateCommittedResource(
-			&heapProps, D3D12_HEAP_FLAG_NONE, &bufferDesc,
-			D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&vertexBuffer))))
+				&heapProps,
+				D3D12_HEAP_FLAG_NONE,
+				&bufferDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&vertexBuffer))))
 		{
 			return false;
 		}
@@ -386,8 +415,12 @@ bool Mesh::CreateBuffers(ID3D12Device* device_)
 		bufferDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
 		if (FAILED(device_->CreateCommittedResource(
-			&heapProps, D3D12_HEAP_FLAG_NONE, &bufferDesc,
-			D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&indexBuffer))))
+				&heapProps,
+				D3D12_HEAP_FLAG_NONE,
+				&bufferDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&indexBuffer))))
 		{
 			return false;
 		}

@@ -83,7 +83,7 @@ void EnemyController::OnUpdate()
 
 	const Vector3D toPlayerFull{ playerTarget->GetWorldPosition() - transform->GetWorldPosition() };
 	const Vector3D toPlayer{ Vector3D::ProjectOnPlane(toPlayerFull, Vector3D::GetUp()) };
-	const float distanceToPlayer{ toPlayer.GetMagnitude() };
+	const float    distanceToPlayer{ toPlayer.GetMagnitude() };
 
 	if (distanceToPlayer > detectionRange || !HasLineOfSightToPlayer(transform))
 	{
@@ -103,7 +103,9 @@ void EnemyController::OnUpdate()
 
 	if (distanceToPlayer <= attackRange && attackTimer >= attackCooldown)
 	{
-		FireProjectile(transform, toPlayer.IsZero() ? transform->GetWorldRotation() * Vector3D::GetForward() : toPlayer);
+		FireProjectile(
+			transform,
+			toPlayer.IsZero() ? transform->GetWorldRotation() * Vector3D::GetForward() : toPlayer);
 		attackTimer = 0.0f;
 	}
 }
@@ -224,12 +226,12 @@ void EnemyController::FaceDirection(Transform* transform_, const Vector3D& direc
 	}
 
 	horizontalDir.Normalize();
-	const float yawDegrees{ std::atan2(horizontalDir.x, horizontalDir.z) * Mathf::Rad2Deg };
+	const float      yawDegrees{ std::atan2(horizontalDir.x, horizontalDir.z) * Mathf::Rad2Deg };
 	const Quaternion finalTarget{ Quaternion::Euler(0.0f, yawDegrees + visualYawOffsetDegrees, 0.0f) };
-	
-	const float deltaTime{ TimeSystem::GetInstance().GetDeltaTime() };
+
+	const float      deltaTime{ TimeSystem::GetInstance().GetDeltaTime() };
 	const Quaternion currentRotation{ transform_->GetWorldRotation() };
-	
+
 	transform_->SetWorldRotation(Quaternion::RotateTowards(currentRotation, finalTarget, turnSpeed * deltaTime));
 }
 
@@ -259,8 +261,9 @@ void EnemyController::FireProjectile(Transform* transform_, const Vector3D& dire
 	projectile->SetName(L"EnemyProjectile");
 	projectile->SetTag(L"EnemyProjectile");
 
-	Mesh* const mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/PlayerProjectile.bin") };
-	Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/EnemyProjectile.bin") };
+	Mesh* const     mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/PlayerProjectile.bin") };
+	Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(
+		L"Resources/Materials/EnemyProjectile.bin") };
 	if (mesh == nullptr || material == nullptr)
 	{
 		scene->Destroy(projectile);
@@ -297,8 +300,9 @@ void EnemyController::SpawnExplosionParticles(const Vector3D& center_)
 		return;
 	}
 
-	Mesh* const particleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Particle.bin") };
-	Material* const particleMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/ExplodeParticle.bin") };
+	Mesh* const     particleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Particle.bin") };
+	Material* const particleMaterial{ ResourceSystem::GetInstance().GetResource<Material>(
+		L"Resources/Materials/ExplodeParticle.bin") };
 	if (particleMesh == nullptr || particleMaterial == nullptr)
 	{
 		return;
@@ -311,13 +315,12 @@ void EnemyController::SpawnExplosionParticles(const Vector3D& center_)
 		std::uniform_real_distribution<float> speedDist(20.0f, 40.0f);
 		std::uniform_real_distribution<float> verticalDist(10.0f, 30.0f);
 
-		const float angle{ angleDist(randomEngine) };
-		const float speed{ speedDist(randomEngine) };
+		const float    angle{ angleDist(randomEngine) };
+		const float    speed{ speedDist(randomEngine) };
 		const Vector3D horizontalDirection{ std::cos(angle), 0.0f, std::sin(angle) };
-		const Vector3D velocity{
-			horizontalDirection.x * speed,
-			verticalDist(randomEngine),
-			horizontalDirection.z * speed };
+		const Vector3D velocity{ horizontalDirection.x * speed,
+								 verticalDist(randomEngine),
+								 horizontalDirection.z * speed };
 
 		GameObject* const particle{ scene->Instantiate(center_, Quaternion::GetIdentity()) };
 		particle->SetName(L"ExplodeParticle");

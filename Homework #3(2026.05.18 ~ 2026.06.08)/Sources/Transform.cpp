@@ -108,10 +108,7 @@ Vector3D Transform::GetWorldScale() const noexcept
 	if (parent != nullptr)
 	{
 		const Vector3D parentWorldScale{ parent->GetWorldScale() };
-		return Vector3D(
-			scale.x * parentWorldScale.x,
-			scale.y * parentWorldScale.y,
-			scale.z * parentWorldScale.z);
+		return Vector3D(scale.x * parentWorldScale.x, scale.y * parentWorldScale.y, scale.z * parentWorldScale.z);
 	}
 	else
 	{
@@ -143,7 +140,7 @@ void Transform::SetWorldMatrix(const Matrix4x4& matrix_)
 	{
 		Matrix4x4 parentInverse{ parent->GetWorldMatrix().GetInverse() };
 		Matrix4x4 localMatrix{ matrix_ * parentInverse };
-		
+
 		scale = localMatrix.GetScale();
 		rotation = localMatrix.GetRotation();
 		position = localMatrix.GetWorldPosition();

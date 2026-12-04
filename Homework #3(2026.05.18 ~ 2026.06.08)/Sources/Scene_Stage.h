@@ -63,9 +63,9 @@ private:
 	[[nodiscard]] std::vector<Vector3D> GenerateEnemySpawnPositions(
 		const Vector3D& center_,
 		const Vector3D& playerPosition_,
-		int spawnCount_);
+		int             spawnCount_);
 
 	std::mt19937 randomEngine{ std::random_device{}() };
-	bool stageClearTriggered{ false };
-	int initialEnemySpawnCount{ 0 };
+	bool         stageClearTriggered{ false };
+	int          initialEnemySpawnCount{ 0 };
 };

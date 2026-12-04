@@ -25,10 +25,16 @@
 void PlayerController::OnStart()
 {
 	GameObject* const owner{ GetOwner() };
-	if (owner == nullptr) return;
+	if (owner == nullptr)
+	{
+		return;
+	}
 
 	Transform* const rootTransform{ owner->GetComponent<Transform>() };
-	if (rootTransform == nullptr) return;
+	if (rootTransform == nullptr)
+	{
+		return;
+	}
 
 	auto findNode = [&](this auto& self, Transform* current_, std::wstring_view name_) -> Transform*
 	{
@@ -39,7 +45,10 @@ void PlayerController::OnStart()
 
 		for (Transform* child : current_->GetChildren())
 		{
-			if (Transform* found = self(child, name_)) return found;
+			if (Transform* found = self(child, name_))
+			{
+				return found;
+			}
 		}
 		return nullptr;
 	};
@@ -63,7 +72,7 @@ void PlayerController::OnUpdate()
 	}
 
 	Quaternion rotation{ transform->GetLocalRotation() };
-	float yawInput{ 0.0f };
+	float      yawInput{ 0.0f };
 	if (InputSystem::GetInstance().IsKeyDown(KeyCode::A))
 	{
 		yawInput -= 1.0f;
@@ -73,11 +82,12 @@ void PlayerController::OnUpdate()
 		yawInput += 1.0f;
 	}
 
-	rotation = rotation * Quaternion::Euler(0.0f, yawInput * rotationSpeed * TimeSystem::GetInstance().GetDeltaTime(), 0.0f);
+	rotation =
+		rotation * Quaternion::Euler(0.0f, yawInput * rotationSpeed * TimeSystem::GetInstance().GetDeltaTime(), 0.0f);
 	transform->SetLocalRotation(rotation);
 
-	Vector3D moveDelta{ Vector3D::GetZero() };
-	const float deltaTime{ TimeSystem::GetInstance().GetDeltaTime() };
+	Vector3D       moveDelta{ Vector3D::GetZero() };
+	const float    deltaTime{ TimeSystem::GetInstance().GetDeltaTime() };
 	const Vector3D forward{ rotation * Vector3D::GetForward() };
 	if (InputSystem::GetInstance().IsKeyDown(KeyCode::W))
 	{
@@ -96,7 +106,7 @@ void PlayerController::OnUpdate()
 		moveDelta.y -= altitudeSpeed * deltaTime;
 	}
 
-	Vector3D currentPos{ transform->GetWorldPosition() };
+	Vector3D    currentPos{ transform->GetWorldPosition() };
 	const float maxStepHeight{ 0.5f };
 
 	if (std::abs(moveDelta.x) > Mathf::Epsilon)
@@ -105,7 +115,7 @@ void PlayerController::OnUpdate()
 
 		if (IsColliding(true))
 		{
-			bool climbed{ false };
+			bool  climbed{ false };
 			float testY{ currentPos.y };
 			while (testY < currentPos.y + maxStepHeight)
 			{
@@ -132,7 +142,7 @@ void PlayerController::OnUpdate()
 
 		if (IsColliding(true))
 		{
-			bool climbed{ false };
+			bool  climbed{ false };
 			float testY{ currentPos.y };
 			while (testY < currentPos.y + maxStepHeight)
 			{
@@ -172,16 +182,19 @@ void PlayerController::OnUpdate()
 		if (scene != nullptr)
 		{
 			const Vector3D projectileDirection{ (rotation * Vector3D::GetForward()).GetNormalized() };
-			
-			const Vector3D baseSpawnPos{ headTransform != nullptr ? headTransform->GetWorldPosition() : transform->GetWorldPosition() };
+
+			const Vector3D baseSpawnPos{ headTransform != nullptr ? headTransform->GetWorldPosition()
+																  : transform->GetWorldPosition() };
 			const Vector3D spawnPosition{ baseSpawnPos + projectileDirection * 5.0f };
 
 			GameObject* const projectile{ scene->Instantiate(spawnPosition, rotation) };
 			projectile->SetName(L"PlayerProjectile");
 			projectile->SetTag(L"PlayerProjectile");
 
-			Mesh* const mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/PlayerProjectile.bin") };
-			Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/PlayerProjectile.bin") };
+			Mesh* const     mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(
+				L"Resources/Meshes/PlayerProjectile.bin") };
+			Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(
+				L"Resources/Materials/PlayerProjectile.bin") };
 
 			MeshRenderer* const meshRenderer{ projectile->AddComponent<MeshRenderer>() };
 			meshRenderer->SetMesh(mesh);
@@ -208,12 +221,11 @@ void PlayerController::OnUpdate()
 		}
 		fireTimer = 0.0f;
 	}
-
 }
 
 bool PlayerController::IsColliding(bool ignoreFloor_)
 {
-	GameObject* const owner{ GetOwner() };
+	GameObject* const   owner{ GetOwner() };
 	CubeCollider* const myCollider{ owner->GetComponent<CubeCollider>() };
 	if (myCollider == nullptr)
 	{
@@ -254,7 +266,7 @@ void PlayerController::CacheTerrain()
 	terrainTransform = nullptr;
 
 	GameObject* const owner{ GetOwner() };
-	Scene* const scene{ owner != nullptr ? owner->GetScene() : nullptr };
+	Scene* const      scene{ owner != nullptr ? owner->GetScene() : nullptr };
 	if (scene == nullptr)
 	{
 		return;
@@ -309,7 +321,7 @@ bool PlayerController::IsCollidingWithTerrain() const
 	samplePoints.reserve(5);
 
 	Vector3D bottomCenter{ Vector3D::GetZero() };
-	int bottomCornerCount{ 0 };
+	int      bottomCornerCount{ 0 };
 	for (const Vector3D& corner : corners)
 	{
 		if (std::abs(corner.y - minY) <= 0.05f)

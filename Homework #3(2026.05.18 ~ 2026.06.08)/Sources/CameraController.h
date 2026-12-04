@@ -43,5 +43,5 @@ private:
 	Vector3D followVelocity{ 0.0f, 0.0f, 0.0f };
 
 	float followSmoothTime{ 0.1f };
-	bool isFirstPerson{ false };
+	bool  isFirstPerson{ false };
 };

@@ -39,27 +39,32 @@ template <class TResource>
 inline TResource* ResourceSystem::GetResource(std::wstring_view path_)
 {
 	const std::filesystem::path queryPath{ std::wstring(path_) };
-	const std::wstring key{ NormalizeKey(queryPath.lexically_normal().wstring()) };
-	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) }; it != resources.end())
+	const std::wstring          key{ NormalizeKey(queryPath.lexically_normal().wstring()) };
+	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) };
+		it != resources.end())
 	{
 		return static_cast<TResource*>(it->second.get());
 	}
 
-	std::error_code ec;
+	std::error_code             ec;
 	const std::filesystem::path absolute{ std::filesystem::absolute(queryPath, ec).lexically_normal() };
 	if (!ec)
 	{
 		const std::wstring absoluteKey{ NormalizeKey(absolute.wstring()) };
-		if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(absoluteKey) }; it != resources.end())
+		if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(absoluteKey) };
+			it != resources.end())
 		{
 			return static_cast<TResource*>(it->second.get());
 		}
 
-		const std::filesystem::path relative{ std::filesystem::relative(absolute, std::filesystem::current_path(), ec).lexically_normal() };
+		const std::filesystem::path relative{
+			std::filesystem::relative(absolute, std::filesystem::current_path(), ec).lexically_normal()
+		};
 		if (!ec)
 		{
 			const std::wstring relativeKey{ NormalizeKey(relative.wstring()) };
-			if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(relativeKey) }; it != resources.end())
+			if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(relativeKey) };
+				it != resources.end())
 			{
 				return static_cast<TResource*>(it->second.get());
 			}
@@ -75,8 +80,9 @@ template <class TResource, class... Args>
 inline TResource* ResourceSystem::LoadResource(const std::filesystem::path& path_, Args&&... args_)
 {
 	const std::filesystem::path normalizedPath{ path_.lexically_normal() };
-	const std::wstring key{ NormalizeKey(normalizedPath.wstring()) };
-	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) }; it != resources.end())
+	const std::wstring          key{ NormalizeKey(normalizedPath.wstring()) };
+	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) };
+		it != resources.end())
 	{
 		return static_cast<TResource*>(it->second.get());
 	}

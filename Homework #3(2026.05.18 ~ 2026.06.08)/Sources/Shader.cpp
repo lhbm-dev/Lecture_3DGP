@@ -38,29 +38,41 @@ std::expected<void, std::wstring> Shader::Compile(std::wstring_view vsEntry_, st
 #endif
 
 	Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
-	std::string vsEntry(vsEntry_.size(), '\0');
-	std::ranges::transform(vsEntry_, vsEntry.begin(), [](wchar_t character_)
+	std::string                      vsEntry(vsEntry_.size(), '\0');
+	std::ranges::transform(
+		vsEntry_,
+		vsEntry.begin(),
+		[](wchar_t character_)
 	{
 		return static_cast<char>(character_);
 	});
 
 	std::string psEntry(psEntry_.size(), '\0');
-	std::ranges::transform(psEntry_, psEntry.begin(), [](wchar_t character_)
+	std::ranges::transform(
+		psEntry_,
+		psEntry.begin(),
+		[](wchar_t character_)
 	{
 		return static_cast<char>(character_);
 	});
-	
+
 	// Vertex Shader
 	HRESULT hr = D3DCompileFromFile(
-		path.c_str(), nullptr, nullptr, 
-		vsEntry.c_str(), 
-		"vs_5_0", compileFlags, 0, &vsBlob, &errorBlob);
+		path.c_str(),
+		nullptr,
+		nullptr,
+		vsEntry.c_str(),
+		"vs_5_0",
+		compileFlags,
+		0,
+		&vsBlob,
+		&errorBlob);
 
 	if (FAILED(hr))
 	{
 		if (errorBlob)
 		{
-			const char* errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
+			const char*       errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
 			const std::string errorText(errorChars, errorBlob->GetBufferSize());
 			return std::unexpected<std::wstring>(std::wstring(errorText.begin(), errorText.end()));
 		}
@@ -69,15 +81,21 @@ std::expected<void, std::wstring> Shader::Compile(std::wstring_view vsEntry_, st
 
 	// Pixel Shader
 	hr = D3DCompileFromFile(
-		path.c_str(), nullptr, nullptr, 
-		psEntry.c_str(), 
-		"ps_5_0", compileFlags, 0, &psBlob, &errorBlob);
+		path.c_str(),
+		nullptr,
+		nullptr,
+		psEntry.c_str(),
+		"ps_5_0",
+		compileFlags,
+		0,
+		&psBlob,
+		&errorBlob);
 
 	if (FAILED(hr))
 	{
 		if (errorBlob)
 		{
-			const char* errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
+			const char*       errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
 			const std::string errorText(errorChars, errorBlob->GetBufferSize());
 			return std::unexpected<std::wstring>(std::wstring(errorText.begin(), errorText.end()));
 		}
@@ -88,10 +106,10 @@ std::expected<void, std::wstring> Shader::Compile(std::wstring_view vsEntry_, st
 }
 
 bool Shader::CreatePipelineState(
-	ID3D12Device* device_,
+	ID3D12Device*        device_,
 	ID3D12RootSignature* rootSignature_,
-	DXGI_FORMAT renderTargetFormat_,
-	DXGI_FORMAT depthStencilFormat_)
+	DXGI_FORMAT          renderTargetFormat_,
+	DXGI_FORMAT          depthStencilFormat_)
 {
 	if (pipelineState != nullptr)
 	{
@@ -113,8 +131,7 @@ bool Shader::CreatePipelineState(
 		}
 	}
 
-	const D3D12_INPUT_ELEMENT_DESC inputElements[]
-	{
+	const D3D12_INPUT_ELEMENT_DESC inputElements[]{
 		{
 			.SemanticName = "POSITION",
 			.SemanticIndex = 0,

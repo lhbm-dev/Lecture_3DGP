@@ -24,7 +24,7 @@ bool AnimationClip::Load()
 	}
 
 	animationName = ReadString(file);
-	
+
 	if (!ReadValue(file, duration) || !ReadValue(file, ticksPerSecond))
 	{
 		Logger::Critical(L"[Animation] Load failed: cannot read duration/ticks. path={}", path);
@@ -59,7 +59,10 @@ bool AnimationClip::Load()
 
 		if (!HasTag(file, "<Keyframes>:"))
 		{
-			Logger::Critical(L"[Animation] Load failed: <Keyframes>: tag not found. path={}, node={}", path, track.nodeName);
+			Logger::Critical(
+				L"[Animation] Load failed: <Keyframes>: tag not found. path={}, node={}",
+				path,
+				track.nodeName);
 			return false;
 		}
 
@@ -74,12 +77,13 @@ bool AnimationClip::Load()
 		for (uint32_t k{ 0 }; k < keyCount; ++k)
 		{
 			KeyframeData key{};
-			if (!ReadValue(file, key.time) || 
-				!ReadValue(file, key.position) || 
-				!ReadValue(file, key.rotation) || 
+			if (!ReadValue(file, key.time) || !ReadValue(file, key.position) || !ReadValue(file, key.rotation) ||
 				!ReadValue(file, key.scale))
 			{
-				Logger::Critical(L"[Animation] Load failed: cannot read keyframe data. path={}, node={}", path, track.nodeName);
+				Logger::Critical(
+					L"[Animation] Load failed: cannot read keyframe data. path={}, node={}",
+					path,
+					track.nodeName);
 				return false;
 			}
 			track.keyframes.emplace_back(key);
@@ -88,7 +92,12 @@ bool AnimationClip::Load()
 		tracks.emplace_back(std::move(track));
 	}
 
-	Logger::Trace(L"[Animation] Loaded. path={}, name={}, tracks={}, duration={}", path, animationName, tracks.size(), duration);
+	Logger::Trace(
+		L"[Animation] Loaded. path={}, name={}, tracks={}, duration={}",
+		path,
+		animationName,
+		tracks.size(),
+		duration);
 	return true;
 }
 

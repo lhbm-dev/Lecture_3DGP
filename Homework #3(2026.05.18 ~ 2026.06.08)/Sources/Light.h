@@ -6,7 +6,7 @@
 
 struct alignas(256) LightConstants final
 {
-	Vector4D lightDirection;
+	Vector4D  lightDirection;
 	ColorRGBA lightColor;
 };
 

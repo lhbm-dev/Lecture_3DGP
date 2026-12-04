@@ -128,9 +128,7 @@ bool Material::Load()
 			shader = ResourceSystem::GetInstance().GetResource<Shader>(shaderPath);
 			if (shader == nullptr)
 			{
-				Logger::Critical(
-					L"[Material] Load failed: shader not found. material={}, shader={}",
-					path, shaderPath);
+				Logger::Critical(L"[Material] Load failed: shader not found. material={}, shader={}", path, shaderPath);
 				return false;
 			}
 		}
@@ -138,7 +136,8 @@ bool Material::Load()
 		{
 			Logger::Warning(
 				L"[Material] Unknown tag found. material={}, tag={}",
-				path, std::wstring(tag.begin(), tag.end()));
+				path,
+				std::wstring(tag.begin(), tag.end()));
 			break;
 		}
 	}

@@ -35,5 +35,5 @@ private:
 
 	Scene* nextScene{ nullptr };
 	Scene* currentScene{ nullptr };
-	bool quitRequested{ false };
+	bool   quitRequested{ false };
 };

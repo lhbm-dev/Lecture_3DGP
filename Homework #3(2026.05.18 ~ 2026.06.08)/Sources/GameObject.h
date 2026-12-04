@@ -85,10 +85,10 @@ private:
 	bool isDestroyPending{ false };
 
 	Scene* scene{ nullptr };
-	
+
 	std::vector<std::unique_ptr<Component>> components;
 	std::vector<std::unique_ptr<Component>> addComponents;
-	std::vector<Component*> removeComponents;
+	std::vector<Component*>                 removeComponents;
 };
 
 template <class TComponent>
@@ -96,7 +96,7 @@ inline TComponent* GameObject::AddComponent()
 {
 	std::unique_ptr<TComponent> component{ std::make_unique<TComponent>() };
 	component->owner = this;
-	
+
 	TComponent* componentPtr{ component.get() };
 	addComponents.emplace_back(std::move(component));
 
@@ -240,7 +240,9 @@ inline bool GameObject::TryGetComponent(const TComponent** component_) const
 template <class TComponent>
 inline void GameObject::RemoveComponent()
 {
-	std::erase_if(addComponents, [](const std::unique_ptr<Component>& component)
+	std::erase_if(
+		addComponents,
+		[](const std::unique_ptr<Component>& component)
 	{
 		if (dynamic_cast<TComponent*>(component.get()) == nullptr)
 		{

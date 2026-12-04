@@ -19,18 +19,18 @@ struct ModelRendererData final
 	std::wstring meshName;
 	std::wstring materialName;
 
-	Mesh* mesh{ nullptr };
+	Mesh*     mesh{ nullptr };
 	Material* material{ nullptr };
 };
 
 struct ModelNodeData final
 {
 	std::wstring name;
-	int32_t parentIndex{ -1 };
+	int32_t      parentIndex{ -1 };
 
-	Vector3D localPosition{ Vector3D::GetZero() };
+	Vector3D   localPosition{ Vector3D::GetZero() };
 	Quaternion localRotation{ Quaternion::GetIdentity() };
-	Vector3D localScale{ Vector3D::GetOne() };
+	Vector3D   localScale{ Vector3D::GetOne() };
 
 	std::vector<ModelRendererData> renderers;
 };
@@ -52,6 +52,6 @@ private:
 	[[nodiscard]] std::wstring BuildMaterialPath(std::wstring_view materialName_) const;
 
 private:
-	std::wstring modelName;
+	std::wstring               modelName;
 	std::vector<ModelNodeData> nodes;
 };

@@ -20,16 +20,17 @@ public:
 	[[nodiscard]] bool IsIntersects(const SphereCollider* other_) const override;
 	[[nodiscard]] bool IsIntersects(const CubeCollider* other_) const override;
 
-	[[nodiscard]] bool IsIntersects(const Vector3D& rayOrigin_, const Vector3D& rayDir_, float& distance_) const override;
+	[[nodiscard]] bool IsIntersects(const Vector3D& rayOrigin_, const Vector3D& rayDir_, float& distance_)
+		const override;
 	[[nodiscard]] bool IsIntersects(const DirectX::BoundingFrustum& frustum_) const override;
 
 	[[nodiscard]] DirectX::BoundingBox GetBoundingVolume() const override;
 
 	void UpdateVolume() override;
 
-	private:
+private:
 	void OnUpdate() override;
 
-	DirectX::BoundingOrientedBox localBox{ {0.0f, 0.0f, 0.0f}, {0.5f, 0.5f, 0.5f}, {0.0f, 0.0f, 0.0f, 1.0f} };
-	DirectX::BoundingOrientedBox worldBox{ {0.0f, 0.0f, 0.0f}, {0.5f, 0.5f, 0.5f}, {0.0f, 0.0f, 0.0f, 1.0f} };
+	DirectX::BoundingOrientedBox localBox{ { 0.0f, 0.0f, 0.0f }, { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f, 1.0f } };
+	DirectX::BoundingOrientedBox worldBox{ { 0.0f, 0.0f, 0.0f }, { 0.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f, 1.0f } };
 };
