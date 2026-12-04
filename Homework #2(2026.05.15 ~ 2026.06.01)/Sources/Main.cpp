@@ -5,21 +5,21 @@
 #include "RenderSystem.h"
 #include "ResourceSystem.h"
 #include "Scene_Menu.h"
-#include "SceneSystem.h"
 #include "Scene_Stage1.h"
 #include "Scene_Stage2.h"
 #include "Scene_Title.h"
+#include "SceneSystem.h"
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{
-	case WM_DESTROY:
+		case WM_DESTROY:
 		{
 			PostQuitMessage(0);
 			return 0;
 		}
-	default:
+		default:
 		{
 			return DefWindowProcW(hWnd, message, wParam, lParam);
 		}
@@ -30,9 +30,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 constexpr LPCWSTR WindowClassName{ L"Homework #2 Class" };
 constexpr LPCWSTR WindowTitle{ L"Homework #2(2026.05.15 ~ 2026.06.01)" };
-constexpr int WindowWidth{ 800 };
-constexpr int WindowHeight{ 600 };
-constexpr DWORD WindowStyle{ WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX };
+constexpr int     WindowWidth{ 800 };
+constexpr int     WindowHeight{ 600 };
+constexpr DWORD   WindowStyle{ WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX };
 
 LARGE_INTEGER frequency;
 LARGE_INTEGER lastTime;
@@ -42,11 +42,8 @@ float fixedTime{ 0.0f };
 
 bool isRunning{ false };
 
-INT APIENTRY wWinMain(
-	_In_ HINSTANCE hInstance,
-	_In_opt_ HINSTANCE hPrevInstance,
-	_In_ PWSTR lpCmdLine,
-	_In_ INT nCmdShow)
+INT APIENTRY
+wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ PWSTR lpCmdLine, _In_ INT nCmdShow)
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
@@ -75,9 +72,18 @@ INT APIENTRY wWinMain(
 	const int windowPosY{ (screenHeight - WindowHeight) / 2 };
 
 	HWND mainWindow{ CreateWindowExW(
-		0, WindowClassName, WindowTitle, WindowStyle,
-		windowPosX, windowPosY, WindowWidth, WindowHeight,
-		nullptr, nullptr, hInstance, nullptr) };
+		0,
+		WindowClassName,
+		WindowTitle,
+		WindowStyle,
+		windowPosX,
+		windowPosY,
+		WindowWidth,
+		WindowHeight,
+		nullptr,
+		nullptr,
+		hInstance,
+		nullptr) };
 
 	if (mainWindow == nullptr)
 	{
@@ -94,7 +100,8 @@ INT APIENTRY wWinMain(
 	Logger::Info(L"[Init] ResourceSystem.Initialize success");
 
 	Logger::Trace(L"[Init] RenderSystem.Initialize begin");
-	if (std::expected<void, std::wstring> renderInitResult{ RenderSystem::GetInstance().Initialize(mainWindow) }; !renderInitResult.has_value())
+	if (std::expected<void, std::wstring> renderInitResult{ RenderSystem::GetInstance().Initialize(mainWindow) };
+		!renderInitResult.has_value())
 	{
 		Logger::Critical(L"[Init] RenderSystem.Initialize failed: {}", renderInitResult.error());
 		return -1;
@@ -114,7 +121,7 @@ INT APIENTRY wWinMain(
 	SceneSystem::GetInstance().AddScene(L"Stage 2", std::make_unique<Scene_Stage2>());
 	SceneSystem::GetInstance().LoadScene(L"Title Scene");
 	Logger::Info(L"[Init] SceneSystem.AddScene/LoadScene success");
-	
+
 	QueryPerformanceFrequency(&frequency);
 	QueryPerformanceCounter(&lastTime);
 
@@ -140,9 +147,13 @@ INT APIENTRY wWinMain(
 		{
 			LARGE_INTEGER nowTime{};
 			QueryPerformanceCounter(&nowTime);
-			float deltaTime{ static_cast<float>(nowTime.QuadPart - lastTime.QuadPart) / static_cast<float>(frequency.QuadPart) };
+			float deltaTime{ static_cast<float>(nowTime.QuadPart - lastTime.QuadPart) /
+							 static_cast<float>(frequency.QuadPart) };
 
-			if ((fixedTime += deltaTime) >= 2.0f) fixedTime = 2.0f;
+			if ((fixedTime += deltaTime) >= 2.0f)
+			{
+				fixedTime = 2.0f;
+			}
 
 			while (fixedTime >= fixedStep)
 			{

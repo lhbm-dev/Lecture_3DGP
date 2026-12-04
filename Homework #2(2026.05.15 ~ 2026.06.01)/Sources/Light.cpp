@@ -33,4 +33,3 @@ void Light::OnDisable()
 {
 	GetOwner()->GetScene()->RemoveLight(this);
 }
-

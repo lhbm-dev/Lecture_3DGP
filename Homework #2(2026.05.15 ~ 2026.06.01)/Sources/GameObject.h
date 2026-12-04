@@ -57,10 +57,10 @@ public:
 private:
 	std::wstring name{ L"New GameObject" };
 	std::wstring tag{ L"Untagged" };
-	bool isActive{ true };
-	bool isDestroyed{ false };
+	bool         isActive{ true };
+	bool         isDestroyed{ false };
 
-	Scene* scene{ nullptr };
+	Scene*                                  scene{ nullptr };
 	std::vector<std::unique_ptr<Component>> components;
 };
 
@@ -69,10 +69,10 @@ inline TComponent* GameObject::AddComponent(Args&&... args_)
 {
 	std::unique_ptr<TComponent> component{ std::make_unique<TComponent>(std::forward<Args>(args_)...) };
 	component->owner = this;
-	
+
 	TComponent* componentPtr{ component.get() };
 	components.emplace_back(std::move(component));
-	
+
 	componentPtr->Awake();
 	if (isActive)
 	{
@@ -111,7 +111,9 @@ inline const TComponent* GameObject::GetComponent() const
 template <class TComponent>
 inline void GameObject::RemoveComponent()
 {
-	std::erase_if(components, [](const std::unique_ptr<Component>& component)
+	std::erase_if(
+		components,
+		[](const std::unique_ptr<Component>& component)
 	{
 		return dynamic_cast<TComponent*>(component.get()) != nullptr;
 	});

@@ -13,7 +13,7 @@ class CameraController : public Component
 public:
 	CameraController() = default;
 	~CameraController() override = default;
-	
+
 	[[nodiscard]] Transform* GetTarget() const noexcept;
 	void SetTarget(Transform* target_) noexcept;
 
@@ -36,16 +36,16 @@ protected:
 private:
 	[[nodiscard]] Transform* ResolveTarget();
 
-	GameObject* crosshairObject{ nullptr };
+	GameObject*  crosshairObject{ nullptr };
 	std::wstring targetTag;
 	std::wstring targetName;
-	bool useTargetTag{ false };
+	bool         useTargetTag{ false };
 
 	Vector3D offset{ 0.0f, 5.0f, -10.0f };
 	Vector3D firstPersonOffset{ 0.0f, 1.6f, 0.0f };
 	Vector3D thirdPersonOffset{ 0.0f, 2.0f, -3.0f };
 	Vector3D followVelocity{ 0.0f, 0.0f, 0.0f };
-	bool isFirstPerson{ false };
+	bool     isFirstPerson{ false };
 
 	float followSmoothTime{ 0.1f };
 };

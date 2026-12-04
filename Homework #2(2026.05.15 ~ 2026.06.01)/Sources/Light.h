@@ -18,6 +18,6 @@ public:
 	void OnDisable() override;
 
 private:
-	float intensity{ 1.0f };
+	float     intensity{ 1.0f };
 	ColorRGBA color{ ColorRGBA::GetWhite() };
 };

@@ -72,7 +72,7 @@ void CameraController::SetTarget(Transform* target_) noexcept
 	targetName.assign(targetOwner->GetName());
 }
 
-const Vector3D& CameraController::GetOffset() const noexcept 
+const Vector3D& CameraController::GetOffset() const noexcept
 {
 	return offset;
 }
@@ -157,7 +157,7 @@ void CameraController::OnLateUpdate(float deltaTime_)
 	}
 
 	const Quaternion targetRotation{ target->GetWorldRotation() };
-	const Vector3D targetPosition{ target->GetWorldPosition() + (targetRotation * offset) };
+	const Vector3D   targetPosition{ target->GetWorldPosition() + (targetRotation * offset) };
 
 	if (isFirstPerson)
 	{

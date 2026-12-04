@@ -44,28 +44,56 @@ public:
 	void CollisionExit(Collider* other_);
 
 protected:
-	virtual void OnAwake() {}
-	virtual void OnEnable() {}
-	virtual void OnStart() {}
+	virtual void OnAwake()
+	{
+	}
+	virtual void OnEnable()
+	{
+	}
+	virtual void OnStart()
+	{
+	}
 
-	virtual void OnUpdate(float deltaTime_) {}
-	virtual void OnFixedUpdate(float fixedDeltaTime_) {}
-	virtual void OnLateUpdate(float deltaTime_) {}
+	virtual void OnUpdate(float deltaTime_)
+	{
+	}
+	virtual void OnFixedUpdate(float fixedDeltaTime_)
+	{
+	}
+	virtual void OnLateUpdate(float deltaTime_)
+	{
+	}
 
-	virtual void OnPreRender() {}
-	virtual void OnRender() {}
-	virtual void OnPostRender() {}
+	virtual void OnPreRender()
+	{
+	}
+	virtual void OnRender()
+	{
+	}
+	virtual void OnPostRender()
+	{
+	}
 
-	virtual void OnDisable() {}
-	virtual void OnDestroy() {}
+	virtual void OnDisable()
+	{
+	}
+	virtual void OnDestroy()
+	{
+	}
 
-	virtual void OnCollisionEnter(Collider* other_) {}
-	virtual void OnCollisionStay(Collider* other_) {}
-	virtual void OnCollisionExit(Collider* other_) {}
+	virtual void OnCollisionEnter(Collider* other_)
+	{
+	}
+	virtual void OnCollisionStay(Collider* other_)
+	{
+	}
+	virtual void OnCollisionExit(Collider* other_)
+	{
+	}
 
 private:
 	GameObject* owner{ nullptr };
-	bool isStarted{ false };
-	bool isEnabled{ true };
-	bool isDestroyed{ false };
+	bool        isStarted{ false };
+	bool        isEnabled{ true };
+	bool        isDestroyed{ false };
 };

@@ -1,10 +1,12 @@
 ﻿#pragma once
 
-#include <d3d12.h>
 #include <expected>
 #include <string>
 #include <string_view>
+
 #include <wrl.h>
+
+#include <d3d12.h>
 
 #include "Resource.h"
 
@@ -17,7 +19,9 @@ public:
 	bool Load() override;
 	void Unload() override;
 
-	std::expected<void, std::wstring> Compile(std::wstring_view vsEntry_ = L"VSMain", std::wstring_view psEntry_ = L"PSMain");
+	std::expected<void, std::wstring> Compile(
+		std::wstring_view vsEntry_ = L"VSMain",
+		std::wstring_view psEntry_ = L"PSMain");
 
 	[[nodiscard]] ID3DBlob* GetVSBlob() const noexcept;
 	[[nodiscard]] ID3DBlob* GetPSBlob() const noexcept;

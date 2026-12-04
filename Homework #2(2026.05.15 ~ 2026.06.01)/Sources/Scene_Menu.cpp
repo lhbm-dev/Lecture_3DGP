@@ -44,7 +44,7 @@ void Scene_Menu::OnLoad()
 	// Stage Day 버튼
 	{
 		Material* dayMat{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/Floor_Day.bin") };
-		Mesh* dayMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Day.bin") };
+		Mesh*     dayMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Day.bin") };
 
 		GameObject* dayObject{ Instantiate() };
 		dayObject->SetName(L"Day");
@@ -67,8 +67,9 @@ void Scene_Menu::OnLoad()
 
 	// Stage Night 버튼
 	{
-		Material* nightMat{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/Floor_Night.bin") };
-		Mesh* nightMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Night.bin") };
+		Material* nightMat{ ResourceSystem::GetInstance().GetResource<Material>(
+			L"Resources/Materials/Floor_Night.bin") };
+		Mesh*     nightMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Night.bin") };
 
 		GameObject* nightObject{ Instantiate() };
 		nightObject->SetName(L"Night");

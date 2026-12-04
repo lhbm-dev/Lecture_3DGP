@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include <DirectXMath.h>
 #include <iostream>
+
+#include <DirectXMath.h>
 
 #include "MathF.h"
 
@@ -79,14 +80,22 @@ public:
 
 	[[nodiscard]] static float Dot(const Quaternion& a_, const Quaternion& b_) noexcept;
 
-	[[nodiscard]] static bool IsApproximately(const Quaternion& lhs_, const Quaternion& rhs_, float epsilon_ = Mathf::Epsilon) noexcept;
+	[[nodiscard]] static bool IsApproximately(
+		const Quaternion& lhs_,
+		const Quaternion& rhs_,
+		float             epsilon_ = Mathf::Epsilon) noexcept;
 
 	[[nodiscard]] static Quaternion Lerp(const Quaternion& a_, const Quaternion& b_, float t_) noexcept;
 	[[nodiscard]] static Quaternion LerpUnclamped(const Quaternion& a_, const Quaternion& b_, float t_) noexcept;
 	[[nodiscard]] static Quaternion Slerp(const Quaternion& a_, const Quaternion& b_, float t_) noexcept;
 	[[nodiscard]] static Quaternion SlerpUnclamped(const Quaternion& a_, const Quaternion& b_, float t_) noexcept;
 
-	[[nodiscard]] static Quaternion FromToRotation(const Vector3D& fromDirection_, const Vector3D& toDirection_) noexcept;
+	[[nodiscard]] static Quaternion FromToRotation(
+		const Vector3D& fromDirection_,
+		const Vector3D& toDirection_) noexcept;
 	[[nodiscard]] static Quaternion LookRotation(const Vector3D& forward_, const Vector3D& up_) noexcept;
-	[[nodiscard]] static Quaternion RotateTowards(const Quaternion& from_, const Quaternion& to_, float maxDegreesDelta_) noexcept;
+	[[nodiscard]] static Quaternion RotateTowards(
+		const Quaternion& from_,
+		const Quaternion& to_,
+		float             maxDegreesDelta_) noexcept;
 };
