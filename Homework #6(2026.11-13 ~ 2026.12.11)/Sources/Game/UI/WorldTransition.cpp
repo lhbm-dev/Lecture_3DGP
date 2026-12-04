@@ -4,10 +4,10 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "Framework/Core.hpp"
-#include "Framework/Content.hpp"
 #include "WorldTransition.hpp"
+
+#include "Framework/Content.hpp"
+#include "Framework/Core.hpp"
 
 using namespace TUK;
 

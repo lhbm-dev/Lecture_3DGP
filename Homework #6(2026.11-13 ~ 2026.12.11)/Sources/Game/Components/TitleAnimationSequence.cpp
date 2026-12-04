@@ -4,10 +4,10 @@
  */
 
 #include "Precompiled.hpp"
+#include "TitleAnimationSequence.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"
-#include "TitleAnimationSequence.hpp"
 
 using namespace TUK;
 

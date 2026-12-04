@@ -8,10 +8,10 @@
 
 #include "../Core/BinaryReader.hpp"
 
+#include "AssetPath.hpp"
 #include "AssetSubsystem.hpp"
 #include "MaterialAsset.hpp"
 #include "MeshAsset.hpp"
-#include "AssetPath.hpp"
 
 namespace TUK
 {

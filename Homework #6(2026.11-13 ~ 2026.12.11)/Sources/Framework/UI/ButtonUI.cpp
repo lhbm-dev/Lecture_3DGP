@@ -4,17 +4,17 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "../Core/SystemContext.hpp"
 #include "ButtonUI.hpp"
 
 #include "../Core/App.hpp"
+#include "../Core/SystemContext.hpp"
+
+#include "../Graphics/Camera.hpp"
 
 #include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 #include "../Objects/World.hpp"
 
-#include "../Graphics/Camera.hpp"
 #ifdef _DEBUG
 	#include "../Graphics/GPUCommandBuffer.hpp"
 	#include "../Graphics/GPUConstants.hpp"

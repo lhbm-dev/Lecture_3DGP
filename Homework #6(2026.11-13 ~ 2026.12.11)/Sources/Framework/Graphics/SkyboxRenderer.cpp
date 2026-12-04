@@ -6,10 +6,10 @@
 #include "Precompiled.hpp"
 #include "SkyboxRenderer.hpp"
 
-#include "../Core/Common.hpp"
-
 #include "../Content/CubemapAsset.hpp"
 #include "../Content/MaterialAsset.hpp"
+
+#include "../Core/Common.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

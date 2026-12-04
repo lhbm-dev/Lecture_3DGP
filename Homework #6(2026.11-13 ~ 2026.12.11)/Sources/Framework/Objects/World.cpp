@@ -6,6 +6,8 @@
 #include "Precompiled.hpp"
 #include "World.hpp"
 
+#include "../Content/ModelAsset.hpp"
+
 #include "../Core/Common.hpp"
 
 #include "../Graphics/Camera.hpp"
@@ -14,8 +16,6 @@
 #include "../Graphics/GPUConstants.hpp"
 #include "../Graphics/GPUTarget.hpp"
 #include "../Graphics/MeshRenderer.hpp"
-
-#include "../Content/ModelAsset.hpp"
 
 #include "Entity.hpp"
 #include "Transform.hpp"

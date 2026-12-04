@@ -5,9 +5,13 @@
 
 #pragma once
 
+#include "Content/AnimationAsset.hpp"
+#include "Content/AnimationAssetImporter.hpp"
 #include "Content/Asset.hpp"
 #include "Content/AssetImporter.hpp"
 #include "Content/AssetSubsystem.hpp"
+#include "Content/BitmapFontAsset.hpp"
+#include "Content/BitmapFontAssetImporter.hpp"
 #include "Content/CubemapAsset.hpp"
 #include "Content/CubemapAssetImporter.hpp"
 #include "Content/MaterialAsset.hpp"
@@ -18,12 +22,7 @@
 #include "Content/ModelAssetImporter.hpp"
 #include "Content/ShaderAsset.hpp"
 #include "Content/ShaderAssetImporter.hpp"
-#include "Content/TextureAsset.hpp"
-#include "Content/TextureAssetImporter.hpp"
-
-#include "Content/BitmapFontAsset.hpp"
-#include "Content/BitmapFontAssetImporter.hpp"
-#include "Content/AnimationAsset.hpp"
-#include "Content/AnimationAssetImporter.hpp"
 #include "Content/TerrainAsset.hpp"
 #include "Content/TerrainAssetImporter.hpp"
+#include "Content/TextureAsset.hpp"
+#include "Content/TextureAssetImporter.hpp"

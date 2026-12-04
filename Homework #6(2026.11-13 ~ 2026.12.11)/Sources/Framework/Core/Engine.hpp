@@ -1,9 +1,8 @@
 ﻿#pragma once
 
 #include "Common.hpp"
-
-#include "System.hpp"
 #include "EngineSubsystem.hpp"
+#include "System.hpp"
 
 namespace TUK
 {

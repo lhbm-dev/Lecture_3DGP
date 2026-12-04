@@ -1,8 +1,7 @@
 ﻿#pragma once
 
-#include "Common.hpp"
-
 #include "AppSubsystem.hpp"
+#include "Common.hpp"
 #include "System.hpp"
 #include "SystemStatus.hpp"
 

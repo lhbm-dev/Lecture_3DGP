@@ -5,10 +5,10 @@
 
 #include "Precompiled.hpp"
 
-#include "Framework/Core.hpp"
-
 #include "Core/MyEngine.hpp"
 #include "Core/MyGame.hpp"
+
+#include "Framework/Core.hpp"
 
 using namespace TUK;
 

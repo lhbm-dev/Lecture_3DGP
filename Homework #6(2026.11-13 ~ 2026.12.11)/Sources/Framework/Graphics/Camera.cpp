@@ -8,12 +8,12 @@
 
 #include "../Core/Common.hpp"
 
+#include "../Math/Quaternion.hpp"
+#include "../Math/Vector3D.hpp"
+
 #include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 #include "../Objects/World.hpp"
-
-#include "../Math/Quaternion.hpp"
-#include "../Math/Vector3D.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUDevice.hpp"

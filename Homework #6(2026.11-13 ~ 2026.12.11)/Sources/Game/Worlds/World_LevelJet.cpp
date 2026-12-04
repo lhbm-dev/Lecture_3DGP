@@ -4,20 +4,20 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "../Core/MyGame.hpp"
 #include "World_LevelJet.hpp"
-
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Objects.hpp"
-#include "Framework/Platform.hpp"
-#include "Framework/Content.hpp"
-#include "Framework/UI.hpp"
 
 #include "../Components/EnemyJetController.hpp"
 #include "../Components/PlayerCameraController.hpp"
 #include "../Components/PlayerJetController.hpp"
+
+#include "../Core/MyGame.hpp"
+
+#include "Framework/Content.hpp"
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Platform.hpp"
+#include "Framework/UI.hpp"
 
 using namespace TUK;
 

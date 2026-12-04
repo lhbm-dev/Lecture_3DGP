@@ -4,10 +4,10 @@
  */
 
 #include "Precompiled.hpp"
+#include "Transition.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"
-#include "Transition.hpp"
 
 using namespace TUK;
 

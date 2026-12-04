@@ -8,11 +8,11 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/Entity.hpp"
-#include "../Objects/World.hpp"
-#include "../Objects/Transform.hpp"
-
 #include "../Math/Quaternion.hpp"
+
+#include "../Objects/Entity.hpp"
+#include "../Objects/Transform.hpp"
+#include "../Objects/World.hpp"
 
 namespace TUK
 {

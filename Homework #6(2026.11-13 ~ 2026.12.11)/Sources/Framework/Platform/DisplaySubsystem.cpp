@@ -4,12 +4,11 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "../Core/SystemContext.hpp"
 #include "DisplaySubsystem.hpp"
 
 #include "../Core/Common.hpp"
 #include "../Core/Engine.hpp"
+#include "../Core/SystemContext.hpp"
 
 #include "DisplayEvents.hpp"
 #include "EventSubsystem.hpp"

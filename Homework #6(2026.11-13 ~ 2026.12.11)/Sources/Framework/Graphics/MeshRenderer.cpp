@@ -6,16 +6,16 @@
 #include "Precompiled.hpp"
 #include "MeshRenderer.hpp"
 
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/MeshAsset.hpp"
+#include "../Content/TerrainAsset.hpp"
+#include "../Content/TextureAsset.hpp"
+
 #include "../Core/Common.hpp"
 
 #include "../Objects/Entity.hpp"
 #include "../Objects/Terrain.hpp"
 #include "../Objects/Transform.hpp"
-
-#include "../Content/MaterialAsset.hpp"
-#include "../Content/MeshAsset.hpp"
-#include "../Content/TerrainAsset.hpp"
-#include "../Content/TextureAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

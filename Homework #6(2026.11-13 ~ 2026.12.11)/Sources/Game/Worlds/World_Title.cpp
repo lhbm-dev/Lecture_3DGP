@@ -4,17 +4,17 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "../Core/MyGame.hpp"
 #include "World_Title.hpp"
 
+#include "../Components/TitleAnimationSequence.hpp"
+
+#include "../Core/MyGame.hpp"
+
+#include "Framework/Content.hpp"
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Content.hpp"
 #include "Framework/UI.hpp"
-
-#include "../Components/TitleAnimationSequence.hpp"
 
 using namespace TUK;
 

@@ -4,20 +4,19 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "../Core/SystemContext.hpp"
 #include "BillboardRenderer.hpp"
+
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
 #include "../Core/Common.hpp"
 #include "../Core/Engine.hpp"
+#include "../Core/SystemContext.hpp"
 
 #include "../Objects/Entity.hpp"
 #include "../Objects/Transform.hpp"
 
 #include "../Platform/TimeSubsystem.hpp"
-
-#include "../Content/MaterialAsset.hpp"
-#include "../Content/TextureAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

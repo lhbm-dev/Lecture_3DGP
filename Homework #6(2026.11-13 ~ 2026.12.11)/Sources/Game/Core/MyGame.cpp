@@ -6,17 +6,17 @@
 #include "Precompiled.hpp"
 #include "MyGame.hpp"
 
+#include "../Worlds/World_LevelClear.hpp"
+#include "../Worlds/World_LevelFail.hpp"
+#include "../Worlds/World_LevelJet.hpp"
+#include "../Worlds/World_LevelTank.hpp"
+#include "../Worlds/World_Title.hpp"
+
+#include "Framework/Content.hpp"
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
-#include "Framework/Content.hpp"
-
-#include "../Worlds/World_LevelJet.hpp"
-#include "../Worlds/World_LevelClear.hpp"
-#include "../Worlds/World_LevelFail.hpp"
-#include "../Worlds/World_LevelTank.hpp"
-#include "../Worlds/World_Title.hpp"
 
 #include "WorldManager.hpp"
 

@@ -4,9 +4,9 @@
  */
 
 #include "Precompiled.hpp"
+#include "Collider.hpp"
 
 #include "../Core/SystemContext.hpp"
-#include "Collider.hpp"
 
 #ifdef _DEBUG
 	#include "../Core/App.hpp"

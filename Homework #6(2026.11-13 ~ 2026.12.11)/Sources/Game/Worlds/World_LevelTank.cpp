@@ -4,20 +4,20 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "Framework/Platform.hpp"
-#include "../Core/MyGame.hpp"
 #include "World_LevelTank.hpp"
-
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Objects.hpp"
-#include "Framework/Content.hpp"
-#include "Framework/UI.hpp"
 
 #include "../Components/EnemyTankController.hpp"
 #include "../Components/PlayerCameraController.hpp"
 #include "../Components/PlayerTankController.hpp"
+
+#include "../Core/MyGame.hpp"
+
+#include "Framework/Content.hpp"
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Platform.hpp"
+#include "Framework/UI.hpp"
 
 using namespace TUK;
 

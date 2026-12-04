@@ -6,17 +6,17 @@
 #include "Precompiled.hpp"
 #include "TextView.hpp"
 
-#include "../Core/Common.hpp"
+#include "../Content/BitmapFontAsset.hpp"
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
-#include "../Objects/Entity.hpp"
-#include "../Objects/Transform.hpp"
+#include "../Core/Common.hpp"
 
 #include "../Graphics/GPUCommandBuffer.hpp"
 #include "../Graphics/GPUConstants.hpp"
 
-#include "../Content/BitmapFontAsset.hpp"
-#include "../Content/MaterialAsset.hpp"
-#include "../Content/TextureAsset.hpp"
+#include "../Objects/Entity.hpp"
+#include "../Objects/Transform.hpp"
 
 namespace TUK
 {

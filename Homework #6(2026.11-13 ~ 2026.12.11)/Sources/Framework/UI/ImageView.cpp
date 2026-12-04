@@ -6,19 +6,19 @@
 #include "Precompiled.hpp"
 #include "ImageView.hpp"
 
-#include "../Core/Common.hpp"
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/ShaderAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
-#include "../Objects/Entity.hpp"
-#include "../Objects/Transform.hpp"
+#include "../Core/Common.hpp"
 
 #include "../Graphics/GPUCommandBuffer.hpp"
 #include "../Graphics/GPUConstants.hpp"
 #include "../Graphics/GPUDevice.hpp"
 #include "../Graphics/GPUTarget.hpp"
 
-#include "../Content/MaterialAsset.hpp"
-#include "../Content/ShaderAsset.hpp"
-#include "../Content/TextureAsset.hpp"
+#include "../Objects/Entity.hpp"
+#include "../Objects/Transform.hpp"
 
 namespace TUK
 {

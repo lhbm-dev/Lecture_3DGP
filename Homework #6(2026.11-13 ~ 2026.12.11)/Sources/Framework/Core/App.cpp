@@ -4,13 +4,12 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "SystemContext.hpp"
 #include "App.hpp"
 
-#include "Engine.hpp"
-
 #include "../Platform/TimeSubsystem.hpp"
+
+#include "Engine.hpp"
+#include "SystemContext.hpp"
 
 namespace TUK
 {

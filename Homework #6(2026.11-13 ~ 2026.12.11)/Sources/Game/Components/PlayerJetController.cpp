@@ -4,15 +4,14 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "Framework/Core.hpp"
-#include "Framework/Platform.hpp"
 #include "PlayerJetController.hpp"
 
-#include "ProjectileController.hpp"
-
-#include "Framework/Graphics.hpp"
 #include "Framework/Content.hpp"
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Platform.hpp"
+
+#include "ProjectileController.hpp"
 
 using namespace TUK;
 

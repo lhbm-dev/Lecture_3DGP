@@ -6,9 +6,9 @@
 #include "Precompiled.hpp"
 #include "Terrain.hpp"
 
-#include "../Math/Matrix4x4.hpp"
-
 #include "../Content/TerrainAsset.hpp"
+
+#include "../Math/Matrix4x4.hpp"
 
 #include "Entity.hpp"
 #include "Transform.hpp"

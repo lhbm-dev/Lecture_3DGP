@@ -4,14 +4,13 @@
  */
 
 #include "Precompiled.hpp"
-
-#include "Framework/Core.hpp"
-#include "Framework/Platform.hpp"
 #include "PlayerCameraController.hpp"
 
+#include "Framework/Content.hpp"
+#include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Math.hpp"
-#include "Framework/Content.hpp"
+#include "Framework/Platform.hpp"
 
 using namespace TUK;
 
