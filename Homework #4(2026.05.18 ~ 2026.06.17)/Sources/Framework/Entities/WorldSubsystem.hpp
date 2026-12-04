@@ -1,9 +1,11 @@
-#pragma once
+﻿#pragma once
 
 #include <memory>
 #include <vector>
 
 #include "../Core/AppSubsystem.hpp"
+
+#include "../Core/Common.hpp"
 
 namespace TUK::Framework
 {
@@ -35,6 +37,6 @@ namespace TUK::Framework
 		WorldSubsystem() noexcept;
 
 		std::vector<std::unique_ptr<World>> worlds;
-		World* currentWorld = nullptr;
+		World*                              currentWorld = nullptr;
 	};
 }

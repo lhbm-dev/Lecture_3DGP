@@ -7,13 +7,13 @@
 
 #include "Framework/Entities/Entity.hpp"
 #include "Framework/Entities/Transform.hpp"
+#include "Framework/Entities/WorldSubsystem.hpp"
 
 #include "Framework/Graphics/Camera.hpp"
 #include "Framework/Graphics/MeshRenderer.hpp"
 
 #include "Input.hpp"
 #include "Time.hpp"
-#include "Framework/Entities/WorldSubsystem.hpp"
 
 namespace TUK::Game
 {
@@ -58,7 +58,8 @@ namespace TUK::Game
 	{
 		if (Input::IsKeyPressed(VK_ESCAPE))
 		{
-			Framework::WorldSubsystem* worldSubsystem = Framework::App::GetInstance()->GetSubsystem<Framework::WorldSubsystem>();
+			Framework::WorldSubsystem* worldSubsystem =
+				Framework::App::GetInstance()->GetSubsystem<Framework::WorldSubsystem>();
 			if (worldSubsystem)
 			{
 				worldSubsystem->ExitWorld();

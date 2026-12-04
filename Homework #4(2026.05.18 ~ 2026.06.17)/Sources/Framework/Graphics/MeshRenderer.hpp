@@ -22,7 +22,7 @@ namespace TUK::Framework
 		void OnRender(GPUCommandBuffer& commandBuffer) override;
 
 	private:
-		const ModelAsset* model = nullptr;
+		const ModelAsset*    model = nullptr;
 		const MaterialAsset* material = nullptr;
 	};
 

@@ -27,13 +27,13 @@ namespace TUK::Framework
 
 	private:
 		explicit GPURenderTarget(
-			const GPUTexture& texture,
+			const GPUTexture&           texture,
 			D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle,
-			DXGI_FORMAT format) noexcept;
+			DXGI_FORMAT                 format) noexcept;
 
-		const GPUTexture* texture;
+		const GPUTexture*           texture;
 		D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle;
-		DXGI_FORMAT format;
+		DXGI_FORMAT                 format;
 	};
 
 	inline const GPUTexture& GPURenderTarget::GetTexture() const noexcept
@@ -53,9 +53,9 @@ namespace TUK::Framework
 	}
 
 	inline GPURenderTarget::GPURenderTarget(
-		const GPUTexture& texture,
+		const GPUTexture&           texture,
 		D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle,
-		DXGI_FORMAT format) noexcept
+		DXGI_FORMAT                 format) noexcept
 		: texture(&texture)
 		, rtvHandle(rtvHandle)
 		, format(format)

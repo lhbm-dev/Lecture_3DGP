@@ -3,7 +3,7 @@
 #include <cstdint>
 
 #ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
+	#define WIN32_LEAN_AND_MEAN
 #endif
 
 #include <windows.h>
@@ -54,7 +54,7 @@ namespace TUK::Framework
 		double secondsPerCount = 0.0;
 
 		double deltaTime = 0.0;
-		float timeScale = 1.0f;
+		float  timeScale = 1.0f;
 
 		double fixedDeltaTime = 1.0 / 60.0;
 		double fixedAccumulator = 0.0;

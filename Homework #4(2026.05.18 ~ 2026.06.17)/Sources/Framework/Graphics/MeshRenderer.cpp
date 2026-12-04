@@ -1,12 +1,12 @@
-﻿#include "Precompiled.hpp"
+#include "Precompiled.hpp"
 #include "MeshRenderer.hpp"
 
 #include <iostream>
 
-#include "../Resources/ModelAsset.hpp"
-
 #include "../Entities/Entity.hpp"
 #include "../Entities/Transform.hpp"
+
+#include "../Resources/ModelAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 
@@ -18,7 +18,7 @@ namespace TUK::Framework
 		{
 			return;
 		}
-		const Transform* transform = GetOwner().GetComponent<Transform>();
+		const Transform*       transform = GetOwner().GetComponent<Transform>();
 		const Matrix4x4<float> worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<float>::GetIdentity();
 		for (const ModelPart& part : model->GetParts())
 		{

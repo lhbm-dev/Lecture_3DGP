@@ -97,7 +97,8 @@ namespace TUK::Framework
 		LARGE_INTEGER now{};
 		QueryPerformanceCounter(&now);
 
-		deltaTime = (frameCount == 0) ? 0.0 : static_cast<double>(now.QuadPart - previousTime.QuadPart) * secondsPerCount;
+		deltaTime =
+			(frameCount == 0) ? 0.0 : static_cast<double>(now.QuadPart - previousTime.QuadPart) * secondsPerCount;
 		totalTime = static_cast<double>(now.QuadPart - startTime.QuadPart) * secondsPerCount;
 		previousTime = now;
 

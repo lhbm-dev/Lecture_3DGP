@@ -9,12 +9,12 @@ namespace
 	{
 		switch (category)
 		{
-		case Category::Trace: return RGB(0, 255, 0);
-		case Category::Info: return RGB(255, 255, 255);
-		case Category::Warning: return RGB(255, 255, 0);
-		case Category::Error: return RGB(255, 0, 0);
-		case Category::Critical: return RGB(255, 0, 255);
-		default: std::unreachable();
+			case Category::Trace: return RGB(0, 255, 0);
+			case Category::Info: return RGB(255, 255, 255);
+			case Category::Warning: return RGB(255, 255, 0);
+			case Category::Error: return RGB(255, 0, 0);
+			case Category::Critical: return RGB(255, 0, 255);
+			default: std::unreachable();
 		}
 	}
 
@@ -22,12 +22,12 @@ namespace
 	{
 		switch (category)
 		{
-		case Category::Trace: return "TRACE";
-		case Category::Info: return "INFO";
-		case Category::Warning: return "WARNING";
-		case Category::Error: return "ERROR";
-		case Category::Critical: return "CRITICAL";
-		default: std::unreachable();
+			case Category::Trace: return "TRACE";
+			case Category::Info: return "INFO";
+			case Category::Warning: return "WARNING";
+			case Category::Error: return "ERROR";
+			case Category::Critical: return "CRITICAL";
+			default: std::unreachable();
 		}
 	}
 }
