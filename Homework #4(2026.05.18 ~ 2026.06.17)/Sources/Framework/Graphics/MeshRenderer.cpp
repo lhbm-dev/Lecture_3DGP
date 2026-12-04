@@ -18,7 +18,7 @@ namespace TUK::Framework
 		{
 			return;
 		}
-		const Transform* transform = GetOwner().GetComponent<Transform>();
+		const Transform*       transform = GetOwner().GetComponent<Transform>();
 		const Matrix4x4<float> worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<float>::GetIdentity();
 		for (const ModelPart& part : model->GetParts())
 		{

@@ -12,10 +12,10 @@ namespace TUK::Framework
 {
 	struct GPUMeshProperties final
 	{
-		GPUBuffer vertexBuffer;
+		GPUBuffer                vertexBuffer;
 		D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
-		GPUBuffer indexBuffer;
-		D3D12_INDEX_BUFFER_VIEW indexBufferView;
+		GPUBuffer                indexBuffer;
+		D3D12_INDEX_BUFFER_VIEW  indexBufferView;
 		D3D12_PRIMITIVE_TOPOLOGY topology;
 	};
 
@@ -38,14 +38,14 @@ namespace TUK::Framework
 		[[nodiscard]] const GPUBuffer& GetIndexBuffer() const noexcept;
 		[[nodiscard]] u32 GetIndexCount() const noexcept;
 		[[nodiscard]] D3D12_INDEX_BUFFER_VIEW GetD3DIndexBufferView() const noexcept;
-		
+
 		[[nodiscard]] D3D12_PRIMITIVE_TOPOLOGY GetD3DTopology() const noexcept;
 
 	private:
-		GPUBuffer vertexBuffer;
+		GPUBuffer                vertexBuffer;
 		D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
 
-		GPUBuffer indexBuffer;
+		GPUBuffer               indexBuffer;
 		D3D12_INDEX_BUFFER_VIEW indexBufferView;
 
 		D3D12_PRIMITIVE_TOPOLOGY topology;

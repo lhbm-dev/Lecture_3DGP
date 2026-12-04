@@ -15,8 +15,7 @@ namespace TUK::Framework
 	{
 	}
 
-	std::expected<std::unique_ptr<Asset>, std::string> ShaderAssetLoader::Load(
-		const std::filesystem::path& path) const
+	std::expected<std::unique_ptr<Asset>, std::string> ShaderAssetLoader::Load(const std::filesystem::path& path) const
 	{
 		if (path.extension() != ".hlsl")
 		{

@@ -33,7 +33,7 @@ namespace TUK::Framework
 
 	private:
 		ComPtr<ID3D12Fence> d3dFence;
-		u64 fenceValue;
+		u64                 fenceValue;
 	};
 
 	inline GPUFence::GPUFence(ComPtr<ID3D12Fence> d3dFence) noexcept

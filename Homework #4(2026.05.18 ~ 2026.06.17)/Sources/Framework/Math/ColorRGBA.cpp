@@ -7,7 +7,11 @@ namespace TUK::Framework
 {
 	template <ScalarType TScalar>
 	ColorRGBA<TScalar>::ColorRGBA() noexcept
-		: value(static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(std::same_as<TScalar, std::int32_t> ? 255 : 1))
+		: value(
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(std::same_as<TScalar, std::int32_t> ? 255 : 1))
 	{
 	}
 
@@ -25,7 +29,11 @@ namespace TUK::Framework
 
 	template <ScalarType TScalar>
 	ColorRGBA<TScalar>::ColorRGBA(const TScalar* values) noexcept
-		: value(static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(std::same_as<TScalar, std::int32_t> ? 255 : 1))
+		: value(
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(0),
+			  static_cast<TScalar>(std::same_as<TScalar, std::int32_t> ? 255 : 1))
 	{
 		assert(values);
 		value = decltype(value)(values);
@@ -102,7 +110,11 @@ namespace TUK::Framework
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return ColorRGBA<TScalar>(value.x + other.value.x, value.y + other.value.y, value.z + other.value.z, value.w + other.value.w);
+			return ColorRGBA<TScalar>(
+				value.x + other.value.x,
+				value.y + other.value.y,
+				value.z + other.value.z,
+				value.w + other.value.w);
 		}
 		else
 		{
@@ -124,7 +136,11 @@ namespace TUK::Framework
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return ColorRGBA<TScalar>(value.x - other.value.x, value.y - other.value.y, value.z - other.value.z, value.w - other.value.w);
+			return ColorRGBA<TScalar>(
+				value.x - other.value.x,
+				value.y - other.value.y,
+				value.z - other.value.z,
+				value.w - other.value.w);
 		}
 		else
 		{
@@ -146,7 +162,11 @@ namespace TUK::Framework
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return ColorRGBA<TScalar>(value.x * other.value.x, value.y * other.value.y, value.z * other.value.z, value.w * other.value.w);
+			return ColorRGBA<TScalar>(
+				value.x * other.value.x,
+				value.y * other.value.y,
+				value.z * other.value.z,
+				value.w * other.value.w);
 		}
 		else
 		{
@@ -214,14 +234,15 @@ namespace TUK::Framework
 	{
 		if constexpr (std::same_as<TScalar, std::int32_t>)
 		{
-			return value.x == other.value.x && value.y == other.value.y && value.z == other.value.z && value.w == other.value.w;
+			return value.x == other.value.x && value.y == other.value.y && value.z == other.value.z &&
+				   value.w == other.value.w;
 		}
 		else
 		{
 			return std::abs(value.x - other.value.x) < std::numeric_limits<float>::epsilon() &&
-			std::abs(value.y - other.value.y) < std::numeric_limits<float>::epsilon() &&
-			std::abs(value.z - other.value.z) < std::numeric_limits<float>::epsilon() &&
-			std::abs(value.w - other.value.w) < std::numeric_limits<float>::epsilon();
+				   std::abs(value.y - other.value.y) < std::numeric_limits<float>::epsilon() &&
+				   std::abs(value.z - other.value.z) < std::numeric_limits<float>::epsilon() &&
+				   std::abs(value.w - other.value.w) < std::numeric_limits<float>::epsilon();
 		}
 	}
 
@@ -445,18 +466,20 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	bool ColorRGBA<TScalar>::IsApproximately(const ColorRGBA<TScalar>& lhs, const ColorRGBA<TScalar>& rhs, float epsilon) noexcept
-		requires std::same_as<TScalar, f32>
+	bool ColorRGBA<TScalar>::IsApproximately(
+		const ColorRGBA<TScalar>& lhs,
+		const ColorRGBA<TScalar>& rhs,
+		float                     epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
-		return std::abs(lhs.value.x - rhs.value.x) <= epsilon &&
-		std::abs(lhs.value.y - rhs.value.y) <= epsilon &&
-		std::abs(lhs.value.z - rhs.value.z) <= epsilon &&
-		std::abs(lhs.value.w - rhs.value.w) <= epsilon;
+		return std::abs(lhs.value.x - rhs.value.x) <= epsilon && std::abs(lhs.value.y - rhs.value.y) <= epsilon &&
+			   std::abs(lhs.value.z - rhs.value.z) <= epsilon && std::abs(lhs.value.w - rhs.value.w) <= epsilon;
 	}
 
 	template <ScalarType TScalar>
-	ColorRGBA<TScalar> ColorRGBA<TScalar>::Lerp(const ColorRGBA<TScalar>& start, const ColorRGBA<TScalar>& end, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	ColorRGBA<TScalar> ColorRGBA<TScalar>::Lerp(
+		const ColorRGBA<TScalar>& start,
+		const ColorRGBA<TScalar>& end,
+		float                     t) noexcept requires std::same_as<TScalar, f32>
 	{
 		ColorRGBA<TScalar> result{};
 		Store(result, DirectX::XMVectorLerp(Load(start), Load(end), t));

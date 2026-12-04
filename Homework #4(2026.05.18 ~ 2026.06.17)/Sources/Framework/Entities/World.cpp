@@ -39,7 +39,7 @@ namespace TUK::Framework
 
 	Entity& World::CreateEntity(std::string_view name, std::string_view tag)
 	{
-		auto entity = std::make_unique<Entity>(name, tag, *this);
+		auto    entity = std::make_unique<Entity>(name, tag, *this);
 		Entity& result = *entity;
 		entities.push_back(std::move(entity));
 		return result;

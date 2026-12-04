@@ -21,7 +21,7 @@ namespace TUK::Framework
 		/** 복사 금지 */
 		World(const World&) = delete;
 		World& operator=(const World&) = delete;
-		
+
 		/** 이동 금지 */
 		World(World&&) = delete;
 		World& operator=(World&&) = delete;
@@ -55,8 +55,8 @@ namespace TUK::Framework
 		virtual void OnExit();
 
 	private:
-		std::vector<Camera*> cameras;
+		std::vector<Camera*>                 cameras;
 		std::vector<std::unique_ptr<Entity>> entities;
-		bool isEntered;
+		bool                                 isEntered;
 	};
 }

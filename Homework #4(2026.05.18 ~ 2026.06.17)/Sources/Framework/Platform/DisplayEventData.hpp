@@ -5,16 +5,13 @@
 namespace TUK::Framework
 {
 	struct DisplayCreateData final
-	{
-	};
+	{};
 
 	struct DisplayCloseData final
-	{
-	};
+	{};
 
 	struct DisplayDestroyData final
-	{
-	};
+	{};
 
 	struct DisplayFocusData final
 	{

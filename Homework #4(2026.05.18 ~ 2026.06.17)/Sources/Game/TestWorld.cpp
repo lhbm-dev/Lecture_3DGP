@@ -58,7 +58,8 @@ namespace TUK::Game
 	{
 		if (Input::IsKeyPressed(VK_ESCAPE))
 		{
-			Framework::WorldSubsystem* worldSubsystem = Framework::App::GetInstance()->GetSubsystem<Framework::WorldSubsystem>();
+			Framework::WorldSubsystem* worldSubsystem =
+				Framework::App::GetInstance()->GetSubsystem<Framework::WorldSubsystem>();
 			if (worldSubsystem)
 			{
 				worldSubsystem->ExitWorld();

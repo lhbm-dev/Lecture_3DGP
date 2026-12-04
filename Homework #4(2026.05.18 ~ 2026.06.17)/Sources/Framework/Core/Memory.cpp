@@ -6,8 +6,8 @@
 namespace
 {
 	// 영구 메모리 풀
-	void* persistentBuffer = nullptr;
-	std::pmr::monotonic_buffer_resource* persistentArena = nullptr;
+	void*                                 persistentBuffer = nullptr;
+	std::pmr::monotonic_buffer_resource*  persistentArena = nullptr;
 	std::pmr::synchronized_pool_resource* persistentPool = nullptr;
 }
 
@@ -24,8 +24,9 @@ namespace TUK::Framework
 			// 영구 메모리 확보
 			persistentBuffer = std::malloc(persistentBufferSize);
 			persistentArena = new std::pmr::monotonic_buffer_resource(
-				persistentBuffer, persistentBufferSize, std::pmr::null_memory_resource()
-			);
+				persistentBuffer,
+				persistentBufferSize,
+				std::pmr::null_memory_resource());
 			persistentPool = new std::pmr::synchronized_pool_resource(persistentArena);
 		}
 

@@ -5,11 +5,12 @@ namespace TUK::Framework
 {
 	void Entity::RemoveDestroyedComponents()
 	{
-		const auto destroyedCount = std::ranges::count_if(components,
+		const auto destroyedCount = std::ranges::count_if(
+			components,
 			[](const auto& component)
-			{
-				return component->isDestroyed;
-			});
+		{
+			return component->isDestroyed;
+		});
 		if (destroyedCount == 0)
 		{
 			return;
@@ -18,10 +19,12 @@ namespace TUK::Framework
 		// 삭제 콜백이 컴포넌트를 추가하더라도 원래 컨테이너의 순회에 영향을 주지 않는다.
 		std::vector<std::unique_ptr<Component>> destroyed;
 		destroyed.reserve(static_cast<usize>(destroyedCount));
-		std::erase_if(componentsByType, [](const auto& entry)
-			{
-				return entry.second->isDestroyed;
-			});
+		std::erase_if(
+			componentsByType,
+			[](const auto& entry)
+		{
+			return entry.second->isDestroyed;
+		});
 		usize remainingCount = 0;
 		for (usize index = 0; index < components.size(); ++index)
 		{

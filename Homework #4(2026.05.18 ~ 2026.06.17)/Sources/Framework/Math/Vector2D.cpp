@@ -83,10 +83,8 @@ namespace TUK::Framework
 		assert(index < 2);
 		switch (index)
 		{
-		case 0:
-			return value.x;
-		default:
-			return value.y;
+			case 0: return value.x;
+			default: return value.y;
 		}
 	}
 
@@ -96,10 +94,8 @@ namespace TUK::Framework
 		assert(index < 2);
 		switch (index)
 		{
-		case 0:
-			return value.x;
-		default:
-			return value.y;
+			case 0: return value.x;
+			default: return value.y;
 		}
 	}
 
@@ -258,36 +254,31 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	float Vector2D<TScalar>::GetMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector2D<TScalar>::GetMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMVector2Length(Load(*this)));
 	}
 
 	template <ScalarType TScalar>
-	float Vector2D<TScalar>::GetSqrMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector2D<TScalar>::GetSqrMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, *this);
 	}
 
 	template <ScalarType TScalar>
-	float Vector2D<TScalar>::GetLength() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector2D<TScalar>::GetLength() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetMagnitude();
 	}
 
 	template <ScalarType TScalar>
-	float Vector2D<TScalar>::GetLengthSquared() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector2D<TScalar>::GetLengthSquared() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetSqrMagnitude();
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::GetNormalized() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::GetNormalized() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Normalize(*this);
 	}
@@ -306,15 +297,13 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	void Vector2D<TScalar>::Normalize() noexcept
-		requires std::same_as<TScalar, f32>
+	void Vector2D<TScalar>::Normalize() noexcept requires std::same_as<TScalar, f32>
 	{
 		*this = GetNormalized();
 	}
 
 	template <ScalarType TScalar>
-	float Vector2D<TScalar>::Dot(const Vector2D& other) const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector2D<TScalar>::Dot(const Vector2D& other) const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, other);
 	}
@@ -356,24 +345,21 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::GetPositiveInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::GetPositiveInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const float infinity = std::numeric_limits<float>::infinity();
-			return Vector2D<TScalar>(infinity, infinity);
+		return Vector2D<TScalar>(infinity, infinity);
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::GetNegativeInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::GetNegativeInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const float negativeInfinity = -std::numeric_limits<float>::infinity();
-			return Vector2D<TScalar>(negativeInfinity, negativeInfinity);
+		return Vector2D<TScalar>(negativeInfinity, negativeInfinity);
 	}
 
 	template <ScalarType TScalar>
-	DirectX::XMVECTOR Vector2D<TScalar>::Load(const Vector2D& vector) noexcept
-		requires std::same_as<TScalar, f32>
+	DirectX::XMVECTOR Vector2D<TScalar>::Load(const Vector2D& vector) noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMLoadFloat2(&vector.value);
 	}
@@ -386,8 +372,10 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	bool Vector2D<TScalar>::IsApproximately(const Vector2D<TScalar>& lhs, const Vector2D<TScalar>& rhs, float epsilon) noexcept
-		requires std::same_as<TScalar, f32>
+	bool Vector2D<TScalar>::IsApproximately(
+		const Vector2D<TScalar>& lhs,
+		const Vector2D<TScalar>& rhs,
+		float                    epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon;
 	}
@@ -407,13 +395,14 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::Clamp(const Vector2D<TScalar>& value, const Vector2D<TScalar>& min, const Vector2D<TScalar>& max) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::Clamp(
+		const Vector2D<TScalar>& value,
+		const Vector2D<TScalar>& min,
+		const Vector2D<TScalar>& max) noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector2D<TScalar>(
-				std::clamp(value.GetX(), min.GetX(), max.GetX()),
-				std::clamp(value.GetY(), min.GetY(), max.GetY())
-			);
+			std::clamp(value.GetX(), min.GetX(), max.GetX()),
+			std::clamp(value.GetY(), min.GetY(), max.GetY()));
 	}
 
 	template <ScalarType TScalar>
@@ -421,13 +410,13 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const float sqrMagnitude = vector.GetSqrMagnitude();
-			const float maxSqr = maxLength * maxLength;
-			if (sqrMagnitude <= maxSqr)
-			{
-				return vector;
-			}
-		
-			return Normalize(vector) * maxLength;
+		const float maxSqr = maxLength * maxLength;
+		if (sqrMagnitude <= maxSqr)
+		{
+			return vector;
+		}
+
+		return Normalize(vector) * maxLength;
 	}
 
 	template <ScalarType TScalar>
@@ -442,8 +431,8 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		Vector2D<TScalar> result{};
-			Store(result, DirectX::XMVector2Normalize(Load(value)));
-			return result;
+		Store(result, DirectX::XMVector2Normalize(Load(value)));
+		return result;
 	}
 
 	template <ScalarType TScalar>
@@ -458,7 +447,7 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const float z = a.GetX() * b.GetY() - a.GetY() * b.GetX();
-			return Vector2D<TScalar>(0.0f, z);
+		return Vector2D<TScalar>(0.0f, z);
 	}
 
 	template <ScalarType TScalar>
@@ -480,9 +469,9 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const Vector2D<TScalar> from = Normalize(a);
-			const Vector2D<TScalar> to = Normalize(b);
-			const float dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
-			return std::acos(dot);
+		const Vector2D<TScalar> to = Normalize(b);
+		const float             dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		return std::acos(dot);
 	}
 
 	template <ScalarType TScalar>
@@ -490,17 +479,18 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const float angle = Angle(from, to);
-			const float det = from.GetX() * to.GetY() - from.GetY() * to.GetX();
-			return (det >= 0.0f) ? angle : -angle;
+		const float det = from.GetX() * to.GetY() - from.GetY() * to.GetX();
+		return (det >= 0.0f) ? angle : -angle;
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::Reflect(const Vector2D<TScalar>& vector, const Vector2D<TScalar>& normal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::Reflect(
+		const Vector2D<TScalar>& vector,
+		const Vector2D<TScalar>& normal) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector2D<TScalar> result{};
-			Store(result, DirectX::XMVector2Reflect(Load(vector), Load(normal)));
-			return result;
+		Store(result, DirectX::XMVector2Reflect(Load(vector), Load(normal)));
+		return result;
 	}
 
 	template <ScalarType TScalar>
@@ -508,17 +498,19 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		Vector2D<TScalar> result{};
-			Store(result, DirectX::XMVectorLerp(Load(a), Load(b), std::clamp(t, 0.0f, 1.0f)));
-			return result;
+		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), std::clamp(t, 0.0f, 1.0f)));
+		return result;
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::LerpUnclamped(const Vector2D<TScalar>& a, const Vector2D<TScalar>& b, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::LerpUnclamped(
+		const Vector2D<TScalar>& a,
+		const Vector2D<TScalar>& b,
+		float                    t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector2D<TScalar> result{};
-			Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
-			return result;
+		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
+		return result;
 	}
 
 	template <ScalarType TScalar>
@@ -529,85 +521,88 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::SlerpUnclamped(const Vector2D<TScalar>& a, const Vector2D<TScalar>& b, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::SlerpUnclamped(
+		const Vector2D<TScalar>& a,
+		const Vector2D<TScalar>& b,
+		float                    t) noexcept requires std::same_as<TScalar, f32>
 	{
 		const float aMag = a.GetMagnitude();
-			const float bMag = b.GetMagnitude();
-		
-			if (aMag <= std::numeric_limits<float>::epsilon() || bMag <= std::numeric_limits<float>::epsilon())
-			{
-				return LerpUnclamped(a, b, t);
-			}
-		
-			const Vector2D<TScalar> from = a / aMag;
-			const Vector2D<TScalar> to = b / bMag;
-		
-			float dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
-			const float theta = std::acos(dot) * t;
-		
-			Vector2D<TScalar> relative = to - from * dot;
-			const float relativeMag = relative.GetMagnitude();
-			if (relativeMag <= std::numeric_limits<float>::epsilon())
-			{
-				return LerpUnclamped(a, b, t);
-			}
-		
-			relative /= relativeMag;
-			const Vector2D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
-			const float magnitude = Mathf::Lerp(aMag, bMag, t);
-		
-			return direction * magnitude;
+		const float bMag = b.GetMagnitude();
+
+		if (aMag <= std::numeric_limits<float>::epsilon() || bMag <= std::numeric_limits<float>::epsilon())
+		{
+			return LerpUnclamped(a, b, t);
+		}
+
+		const Vector2D<TScalar> from = a / aMag;
+		const Vector2D<TScalar> to = b / bMag;
+
+		float       dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		const float theta = std::acos(dot) * t;
+
+		Vector2D<TScalar> relative = to - from * dot;
+		const float       relativeMag = relative.GetMagnitude();
+		if (relativeMag <= std::numeric_limits<float>::epsilon())
+		{
+			return LerpUnclamped(a, b, t);
+		}
+
+		relative /= relativeMag;
+		const Vector2D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
+		const float             magnitude = Mathf::Lerp(aMag, bMag, t);
+
+		return direction * magnitude;
 	}
 
 	template <ScalarType TScalar>
-	Vector2D<TScalar> Vector2D<TScalar>::MoveTowards(const Vector2D<TScalar>& current, const Vector2D<TScalar>& target, float maxDistanceDelta) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector2D<TScalar> Vector2D<TScalar>::MoveTowards(
+		const Vector2D<TScalar>& current,
+		const Vector2D<TScalar>& target,
+		float                    maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector2D<TScalar> delta = target - current;
-			const float distance = delta.GetMagnitude();
-		
-			if (distance <= maxDistanceDelta || distance <= std::numeric_limits<float>::epsilon())
-			{
-				return target;
-			}
-		
-			return current + (delta / distance) * maxDistanceDelta;
+		const float             distance = delta.GetMagnitude();
+
+		if (distance <= maxDistanceDelta || distance <= std::numeric_limits<float>::epsilon())
+		{
+			return target;
+		}
+
+		return current + (delta / distance) * maxDistanceDelta;
 	}
 
 	template <ScalarType TScalar>
 	Vector2D<TScalar> Vector2D<TScalar>::SmoothDamp(
-	const Vector2D<TScalar>& current,
-	const Vector2D<TScalar>& target,
-	Vector2D<TScalar>& currentVelocity,
-	float smoothTime,
-	float maxSpeed,
-	float deltaTime) noexcept
-		requires std::same_as<TScalar, f32>
+		const Vector2D<TScalar>& current,
+		const Vector2D<TScalar>& target,
+		Vector2D<TScalar>&       currentVelocity,
+		float                    smoothTime,
+		float                    maxSpeed,
+		float                    deltaTime) noexcept requires std::same_as<TScalar, f32>
 	{
 		smoothTime = std::max(0.0001f, smoothTime);
-			const float omega = 2.0f / smoothTime;
-			const float x = omega * deltaTime;
-			const float exp = 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x);
-		
-			Vector2D<TScalar> change = current - target;
-			const Vector2D<TScalar> originalTarget = target;
-		
-			const float maxChange = maxSpeed * smoothTime;
-			change = ClampMagnitude(change, maxChange);
-			const Vector2D<TScalar> adjustedTarget = current - change;
-		
-			const Vector2D<TScalar> temp = (currentVelocity + change * omega) * deltaTime;
-			currentVelocity = (currentVelocity - temp * omega) * exp;
-			Vector2D<TScalar> output = adjustedTarget + (change + temp) * exp;
-		
-			if (Dot(originalTarget - current, output - originalTarget) > 0.0f)
-			{
-				output = originalTarget;
-				currentVelocity = Vector2D<TScalar>(0.0f, 0.0f);
-			}
-		
-			return output;
+		const float omega = 2.0f / smoothTime;
+		const float x = omega * deltaTime;
+		const float exp = 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x);
+
+		Vector2D<TScalar>       change = current - target;
+		const Vector2D<TScalar> originalTarget = target;
+
+		const float maxChange = maxSpeed * smoothTime;
+		change = ClampMagnitude(change, maxChange);
+		const Vector2D<TScalar> adjustedTarget = current - change;
+
+		const Vector2D<TScalar> temp = (currentVelocity + change * omega) * deltaTime;
+		currentVelocity = (currentVelocity - temp * omega) * exp;
+		Vector2D<TScalar> output = adjustedTarget + (change + temp) * exp;
+
+		if (Dot(originalTarget - current, output - originalTarget) > 0.0f)
+		{
+			output = originalTarget;
+			currentVelocity = Vector2D<TScalar>(0.0f, 0.0f);
+		}
+
+		return output;
 	}
 
 	template class Vector2D<std::int32_t>;

@@ -14,9 +14,12 @@
 namespace TUK::Framework
 {
 	std::expected<MaterialAsset, std::string> MaterialAsset::Create(
-		const GPUDevice& device,
-		const ShaderAsset& vertexShader, const ShaderAsset& pixelShader,
-		DXGI_FORMAT targetFormat, D3D12_CULL_MODE cullMode, D3D12_FILL_MODE fillMode)
+		const GPUDevice&   device,
+		const ShaderAsset& vertexShader,
+		const ShaderAsset& pixelShader,
+		DXGI_FORMAT        targetFormat,
+		D3D12_CULL_MODE    cullMode,
+		D3D12_FILL_MODE    fillMode)
 	{
 		D3D12_GRAPHICS_PIPELINE_STATE_DESC pipelineInfo{};
 		pipelineInfo.VS = vertexShader.GetShader().GetD3DBytecode();

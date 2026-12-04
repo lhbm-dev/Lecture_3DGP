@@ -50,7 +50,7 @@ namespace TUK::Framework
 
 		KeyState currentkeys{};
 		KeyState previousKeys{};
-	
+
 		u32 currentButtons = 0;
 		u32 previousButtons = 0;
 

@@ -24,7 +24,7 @@ namespace TUK::Framework
 	public:
 		explicit Entity(std::string_view name, std::string_view tag, World& world) noexcept;
 		virtual ~Entity() noexcept = default;
-		
+
 		Entity(const Entity&) = delete;
 		Entity& operator=(const Entity&) = delete;
 
@@ -64,7 +64,7 @@ namespace TUK::Framework
 		std::string name;
 		std::string tag;
 
-		std::vector<std::unique_ptr<Component>> components;
+		std::vector<std::unique_ptr<Component>>         components;
 		std::unordered_map<std::type_index, Component*> componentsByType;
 
 		World& world;

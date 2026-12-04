@@ -15,7 +15,7 @@ namespace TUK::Framework
 	struct GPUBufferProperties final
 	{
 		ComPtr<ID3D12Resource> d3dResource;
-		D3D12_HEAP_TYPE heapType;
+		D3D12_HEAP_TYPE        heapType;
 	};
 
 	class GPUBuffer
@@ -40,7 +40,7 @@ namespace TUK::Framework
 
 	private:
 		ComPtr<ID3D12Resource> d3dResource;
-		D3D12_HEAP_TYPE heapType;
+		D3D12_HEAP_TYPE        heapType;
 	};
 
 	inline GPUBuffer::GPUBuffer(const GPUBufferProperties& properties) noexcept

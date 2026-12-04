@@ -28,7 +28,7 @@ namespace TUK::Framework
 		{
 			return std::max(min, std::min(max, value));
 		}
-		
+
 		/** 선형 보간 */
 		[[nodiscard]] constexpr f32 Lerp(f32 start, f32 end, f32 t) noexcept
 		{

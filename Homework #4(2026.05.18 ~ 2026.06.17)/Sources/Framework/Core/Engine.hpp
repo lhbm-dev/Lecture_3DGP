@@ -78,7 +78,7 @@ namespace TUK::Framework
 	{
 		return System::GetSubsystems<EngineSubsystem>();
 	}
-	
+
 	inline Engine& Engine::GetInstance()
 	{
 		return *instance;

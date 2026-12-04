@@ -18,8 +18,9 @@ namespace TUK::Framework
 		using AssetType = MaterialAsset;
 
 		MaterialAssetLoader(
-			const GPUDevice& device, AssetSubsystem& assets,
-			DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) noexcept;
+			const GPUDevice& device,
+			AssetSubsystem&  assets,
+			DXGI_FORMAT      targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) noexcept;
 		~MaterialAssetLoader() noexcept override = default;
 
 		[[nodiscard]] std::expected<std::unique_ptr<Asset>, std::string> Load(
@@ -27,7 +28,7 @@ namespace TUK::Framework
 
 	private:
 		const GPUDevice& device;
-		AssetSubsystem& assets;
-		DXGI_FORMAT targetFormat;
+		AssetSubsystem&  assets;
+		DXGI_FORMAT      targetFormat;
 	};
 }

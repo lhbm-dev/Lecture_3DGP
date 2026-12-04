@@ -55,10 +55,10 @@ namespace TUK::Framework
 		ComPtr<IGameInput> gameInput;
 
 		const Display* activeDisplay;
-		
+
 		std::unordered_map<const Display*, InputProvider> providers;
 
-		bool hasMouseHistory;
+		bool          hasMouseHistory;
 		Vector2D<i32> lastMousePosition;
 		Vector2D<i32> lastMouseWheel;
 	};

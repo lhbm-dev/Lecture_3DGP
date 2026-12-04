@@ -47,24 +47,24 @@ namespace TUK::Framework
 		void AddListener(std::function<void(const TEvent&)> callback);
 
 		template <std::derived_from<Event> TEvent, class TInstance, class TArg>
-			requires std::invocable<void (TInstance::*)(TArg), TInstance*, const TEvent&>
-		void AddListener(TInstance* instance, void (TInstance::* callback)(TArg));
+		requires std::invocable<void (TInstance::*)(TArg), TInstance*, const TEvent&>
+		void AddListener(TInstance* instance, void (TInstance::*callback)(TArg));
 
 		template <std::derived_from<Event> TEvent, class TInstance, class TArg>
-			requires std::invocable<void (TInstance::*)(TArg) const, const TInstance*, const TEvent&>
-		void AddListener(const TInstance* instance, void (TInstance::* callback)(TArg) const);
+		requires std::invocable<void (TInstance::*)(TArg) const, const TInstance*, const TEvent&>
+		void AddListener(const TInstance* instance, void (TInstance::*callback)(TArg) const);
 
 	private:
 		using EventDeleter = void (*)(const Event*) noexcept;
 
 		struct QueuedEvent
 		{
-			std::type_index type;
+			std::type_index                            type;
 			std::unique_ptr<const Event, EventDeleter> event;
 		};
 
-		std::pmr::vector<QueuedEvent> writeBuffer;
-		std::pmr::vector<QueuedEvent> readBuffer;
+		std::pmr::vector<QueuedEvent>                                        writeBuffer;
+		std::pmr::vector<QueuedEvent>                                        readBuffer;
 		std::pmr::unordered_map<std::type_index, std::vector<EventCallback>> listeners;
 	};
 
@@ -80,9 +80,9 @@ namespace TUK::Framework
 		std::unique_ptr<const Event, EventDeleter> storedEvent(
 			new const EventType(std::forward<TEvent>(event)),
 			[](const Event* value) noexcept
-			{
-				delete static_cast<const EventType*>(value);
-			});
+		{
+			delete static_cast<const EventType*>(value);
+		});
 		writeBuffer.push_back(QueuedEvent{ std::type_index(typeid(EventType)), std::move(storedEvent) });
 	}
 
@@ -92,9 +92,9 @@ namespace TUK::Framework
 		std::unique_ptr<const Event, EventDeleter> storedEvent(
 			new const TEvent(std::forward<TArgs>(args)...),
 			[](const Event* value) noexcept
-			{
-				delete static_cast<const TEvent*>(value);
-			});
+		{
+			delete static_cast<const TEvent*>(value);
+		});
 		writeBuffer.push_back(QueuedEvent{ std::type_index(typeid(TEvent)), std::move(storedEvent) });
 	}
 
@@ -136,34 +136,31 @@ namespace TUK::Framework
 	void EventSubsystem::AddListener(std::function<void(const TEvent&)> callback)
 	{
 		assert(callback);
-		listeners[std::type_index(typeid(TEvent))].push_back(
-			[cb = std::move(callback)](const Event& event)
-			{
-				cb(static_cast<const TEvent&>(event));
-			});
+		listeners[std::type_index(typeid(TEvent))].push_back([cb = std::move(callback)](const Event& event)
+		{
+			cb(static_cast<const TEvent&>(event));
+		});
 	}
 
 	template <std::derived_from<Event> TEvent, class TInstance, class TArg>
-		requires std::invocable<void (TInstance::*)(TArg), TInstance*, const TEvent&>
-	void EventSubsystem::AddListener(TInstance* instance, void (TInstance::* callback)(TArg))
+	requires std::invocable<void (TInstance::*)(TArg), TInstance*, const TEvent&>
+	void EventSubsystem::AddListener(TInstance* instance, void (TInstance::*callback)(TArg))
 	{
 		assert(instance && callback);
-		AddListener<TEvent>(
-			[instance, callback](const TEvent& event)
-			{
-				(instance->*callback)(event);
-			});
+		AddListener<TEvent>([instance, callback](const TEvent& event)
+		{
+			(instance->*callback)(event);
+		});
 	}
 
 	template <std::derived_from<Event> TEvent, class TInstance, class TArg>
-		requires std::invocable<void (TInstance::*)(TArg) const, const TInstance*, const TEvent&>
-	void EventSubsystem::AddListener(const TInstance* instance, void (TInstance::* callback)(TArg) const)
+	requires std::invocable<void (TInstance::*)(TArg) const, const TInstance*, const TEvent&>
+	void EventSubsystem::AddListener(const TInstance* instance, void (TInstance::*callback)(TArg) const)
 	{
 		assert(instance && callback);
-		AddListener<TEvent>(
-			[instance, callback](const TEvent& event)
-			{
-				(instance->*callback)(event);
-			});
+		AddListener<TEvent>([instance, callback](const TEvent& event)
+		{
+			(instance->*callback)(event);
+		});
 	}
 }

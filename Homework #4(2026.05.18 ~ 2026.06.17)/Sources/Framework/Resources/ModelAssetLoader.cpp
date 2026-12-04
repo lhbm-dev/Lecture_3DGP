@@ -65,7 +65,9 @@ namespace TUK::Framework
 		}
 
 		[[nodiscard]] std::filesystem::path BuildResourcePath(
-			const std::filesystem::path& modelPath, std::string_view directory, const std::string& name)
+			const std::filesystem::path& modelPath,
+			std::string_view             directory,
+			const std::string&           name)
 		{
 			std::filesystem::path resource(std::u8string(name.begin(), name.end()));
 			if (!resource.has_parent_path())
@@ -80,18 +82,20 @@ namespace TUK::Framework
 		}
 
 		[[nodiscard]] std::expected<void, std::string> ReadMesh(
-			const std::filesystem::path& path, std::vector<DirectX::VertexPositionNormalColor>& vertices, std::vector<u32>& indices)
+			const std::filesystem::path&                     path,
+			std::vector<DirectX::VertexPositionNormalColor>& vertices,
+			std::vector<u32>&                                indices)
 		{
 			std::ifstream file(path, std::ios::binary);
-			u32 sourceVertexCount = 0;
-			std::string meshName;
-			if (!file || !ReadTag(file, "<Mesh>:") || !ReadCount(file, sourceVertexCount)
-				|| !ReadString(file, meshName))
+			u32           sourceVertexCount = 0;
+			std::string   meshName;
+			if (!file || !ReadTag(file, "<Mesh>:") || !ReadCount(file, sourceVertexCount) ||
+				!ReadString(file, meshName))
 			{
 				return std::unexpected("메쉬 바이너리 헤더를 읽지 못했습니다: " + path.generic_string());
 			}
 
-			bool hasEndTag = false;
+			bool        hasEndTag = false;
 			std::string tag;
 			while (ReadString(file, tag))
 			{
@@ -118,15 +122,16 @@ namespace TUK::Framework
 				}
 				if (tag == "<Positions>:")
 				{
-					if (count == 0 || count != sourceVertexCount
-						|| count > std::numeric_limits<u32>::max() / sizeof(DirectX::VertexPositionNormalColor))
+					if (count == 0 || count != sourceVertexCount ||
+						count > std::numeric_limits<u32>::max() / sizeof(DirectX::VertexPositionNormalColor))
 					{
 						return std::unexpected("메쉬 정점 수가 유효하지 않습니다.");
 					}
-					vertices.assign(count, DirectX::VertexPositionNormalColor{
-						DirectX::XMFLOAT3{ 0.0f, 0.0f, 0.0f },
-						DirectX::XMFLOAT3{ 0.0f, 0.0f, 1.0f },
-						DirectX::XMFLOAT4{ 1.0f, 1.0f, 1.0f, 1.0f } });
+					vertices.assign(
+						count,
+						DirectX::VertexPositionNormalColor{ DirectX::XMFLOAT3{ 0.0f, 0.0f, 0.0f },
+															DirectX::XMFLOAT3{ 0.0f, 0.0f, 1.0f },
+															DirectX::XMFLOAT4{ 1.0f, 1.0f, 1.0f, 1.0f } });
 					for (DirectX::VertexPositionNormalColor& vertex : vertices)
 					{
 						if (!ReadVector3(file, vertex.position))
@@ -212,33 +217,32 @@ namespace TUK::Framework
 			return std::unexpected("ModelAssetLoader requires a .bin model file.");
 		}
 		std::ifstream file(path, std::ios::binary);
-		std::string modelName;
-		u32 nodeCount = 0;
-		if (!file || !ReadTag(file, "<Model>:") || !ReadString(file, modelName)
-			|| !ReadTag(file, "<Nodes>:") || !ReadCount(file, nodeCount) || nodeCount == 0)
+		std::string   modelName;
+		u32           nodeCount = 0;
+		if (!file || !ReadTag(file, "<Model>:") || !ReadString(file, modelName) || !ReadTag(file, "<Nodes>:") ||
+			!ReadCount(file, nodeCount) || nodeCount == 0)
 		{
 			return std::unexpected("모델 바이너리 헤더를 읽지 못했습니다.");
 		}
 
 		std::vector<Matrix4x4<f32>> nodeMatrices;
-		std::vector<ModelPart> parts;
+		std::vector<ModelPart>      parts;
 		nodeMatrices.reserve(nodeCount);
 		for (u32 index = 0; index < nodeCount; ++index)
 		{
-			i32 nodeIndex = -1;
-			i32 parentIndex = -1;
-			std::string nodeName;
-			Vector3D<f32> position;
+			i32             nodeIndex = -1;
+			i32             parentIndex = -1;
+			std::string     nodeName;
+			Vector3D<f32>   position;
 			Quaternion<f32> rotation;
-			Vector3D<f32> scale;
-			u32 partCount = 0;
-			if (!ReadTag(file, "<Node>:") || !ReadValue(file, nodeIndex) || !ReadValue(file, parentIndex)
-				|| nodeIndex != static_cast<i32>(index) || parentIndex < -1 || parentIndex >= nodeIndex
-				|| !ReadString(file, nodeName) || !ReadTag(file, "<LocalPosition>:") || !ReadVector3(file, position)
-				|| !ReadTag(file, "<LocalRotation>:") || !ReadValue(file, rotation[0]) || !ReadValue(file, rotation[1])
-				|| !ReadValue(file, rotation[2]) || !ReadValue(file, rotation[3])
-				|| !ReadTag(file, "<LocalScale>:") || !ReadVector3(file, scale)
-				|| !ReadTag(file, "<Renderers>:") || !ReadCount(file, partCount))
+			Vector3D<f32>   scale;
+			u32             partCount = 0;
+			if (!ReadTag(file, "<Node>:") || !ReadValue(file, nodeIndex) || !ReadValue(file, parentIndex) ||
+				nodeIndex != static_cast<i32>(index) || parentIndex < -1 || parentIndex >= nodeIndex ||
+				!ReadString(file, nodeName) || !ReadTag(file, "<LocalPosition>:") || !ReadVector3(file, position) ||
+				!ReadTag(file, "<LocalRotation>:") || !ReadValue(file, rotation[0]) || !ReadValue(file, rotation[1]) ||
+				!ReadValue(file, rotation[2]) || !ReadValue(file, rotation[3]) || !ReadTag(file, "<LocalScale>:") ||
+				!ReadVector3(file, scale) || !ReadTag(file, "<Renderers>:") || !ReadCount(file, partCount))
 			{
 				return std::unexpected("모델 노드의 계층 또는 변환 정보를 읽지 못했습니다.");
 			}
@@ -253,13 +257,13 @@ namespace TUK::Framework
 			{
 				std::string meshName;
 				std::string materialName;
-				if (!ReadTag(file, "<Renderer>:") || !ReadString(file, meshName) || meshName.empty()
-					|| !ReadString(file, materialName) || materialName.empty())
+				if (!ReadTag(file, "<Renderer>:") || !ReadString(file, meshName) || meshName.empty() ||
+					!ReadString(file, materialName) || materialName.empty())
 				{
 					return std::unexpected("모델의 메쉬 또는 머터리얼 참조를 읽지 못했습니다.");
 				}
 				std::vector<DirectX::VertexPositionNormalColor> vertices;
-				std::vector<u32> indices;
+				std::vector<u32>                                indices;
 				if (auto result = ReadMesh(BuildResourcePath(path, "Meshes", meshName), vertices, indices); !result)
 				{
 					return std::unexpected(result.error());
@@ -269,7 +273,8 @@ namespace TUK::Framework
 				{
 					return std::unexpected(mesh.error());
 				}
-				const MaterialAsset* material = assets.LoadAsset<MaterialAsset>(BuildResourcePath(path, "Materials", materialName));
+				const MaterialAsset* material =
+					assets.LoadAsset<MaterialAsset>(BuildResourcePath(path, "Materials", materialName));
 				if (!material)
 				{
 					return std::unexpected("모델 머터리얼 로딩에 실패했습니다: " + materialName);
@@ -284,18 +289,18 @@ namespace TUK::Framework
 		return std::make_unique<ModelAsset>(std::move(modelName), std::move(parts));
 	}
 
-	std::expected<GPUBuffer, std::string> ModelAssetLoader::CreateUploadBuffer(
-		std::span<const std::byte> bytes) const
+	std::expected<GPUBuffer, std::string> ModelAssetLoader::CreateUploadBuffer(std::span<const std::byte> bytes) const
 	{
 		const CD3DX12_HEAP_PROPERTIES heapProperties(D3D12_HEAP_TYPE_UPLOAD);
-		const auto description = CD3DX12_RESOURCE_DESC::Buffer(bytes.size());
+		const auto                    description = CD3DX12_RESOURCE_DESC::Buffer(bytes.size());
 
 		auto buffer = device.CreateGPUBuffer(heapProperties, description, D3D12_RESOURCE_STATE_GENERIC_READ);
 		if (!buffer)
 		{
 			return std::unexpected(buffer.error());
 		}
-		if (auto result = buffer->Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size())); !result)
+		if (auto result = buffer->Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size()));
+			!result)
 		{
 			return std::unexpected(result.error());
 		}
@@ -304,7 +309,7 @@ namespace TUK::Framework
 
 	std::expected<GPUMesh, std::string> ModelAssetLoader::CreateMesh(
 		std::span<const DirectX::VertexPositionNormalColor> vertices,
-		std::span<const u32> indices) const
+		std::span<const u32>                                indices) const
 	{
 		auto vertexBuffer = CreateUploadBuffer(std::as_bytes(vertices));
 		if (!vertexBuffer)
@@ -317,9 +322,10 @@ namespace TUK::Framework
 			return std::unexpected(indexBuffer.error());
 		}
 		return device.CreateGPUMesh(
-			std::move(*vertexBuffer), 
+			std::move(*vertexBuffer),
 			sizeof(DirectX::VertexPositionNormalColor),
-			std::move(*indexBuffer), 
-			DXGI_FORMAT_R32_UINT, D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+			std::move(*indexBuffer),
+			DXGI_FORMAT_R32_UINT,
+			D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	}
 }

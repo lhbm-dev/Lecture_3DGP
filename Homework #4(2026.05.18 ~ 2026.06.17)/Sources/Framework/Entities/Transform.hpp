@@ -51,18 +51,18 @@ namespace TUK::Framework
 
 		[[nodiscard]] std::span<Transform* const> GetChildren() noexcept;
 		[[nodiscard]] std::span<const Transform* const> GetChildren() const noexcept;
-		
+
 	protected:
 		void OnDestroy() override;
 
 	private:
 		void UpdateMatrices() noexcept;
 
-		Vector3D<f32> localPosition;
+		Vector3D<f32>   localPosition;
 		Quaternion<f32> localRotation;
-		Vector3D<f32> localScale;
+		Vector3D<f32>   localScale;
 
-		Transform* parent;
+		Transform*              parent;
 		std::vector<Transform*> children;
 
 		Matrix4x4<f32> cachedWorldMatrix{};

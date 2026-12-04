@@ -20,9 +20,9 @@ namespace TUK::Framework
 
 	struct ModelPart final
 	{
-		GPUMesh mesh;
+		GPUMesh              mesh;
 		const MaterialAsset* material;
-		Matrix4x4<f32> localToModel;
+		Matrix4x4<f32>       localToModel;
 	};
 
 	class ModelAsset : public Asset
@@ -40,7 +40,7 @@ namespace TUK::Framework
 		[[nodiscard]] std::span<const ModelPart> GetParts() const noexcept;
 
 	private:
-		std::string name;
+		std::string            name;
 		std::vector<ModelPart> parts;
 	};
 

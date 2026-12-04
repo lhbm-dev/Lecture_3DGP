@@ -37,6 +37,6 @@ namespace TUK::Framework
 		WorldSubsystem() noexcept;
 
 		std::vector<std::unique_ptr<World>> worlds;
-		World* currentWorld = nullptr;
+		World*                              currentWorld = nullptr;
 	};
 }

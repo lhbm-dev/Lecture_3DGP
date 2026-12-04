@@ -35,7 +35,8 @@ namespace TUK::Game
 		options.position = Framework::Vector2D(100, 100);
 		options.size = Framework::Vector2D(1280, 960);
 
-		Framework::DisplaySubsystem* windowSubsystem = MyEngine::GetInstance()->GetSubsystem<Framework::DisplaySubsystem>();
+		Framework::DisplaySubsystem* windowSubsystem =
+			MyEngine::GetInstance()->GetSubsystem<Framework::DisplaySubsystem>();
 		assert(windowSubsystem);
 
 		auto created = windowSubsystem->CreateDisplay(options);
@@ -45,7 +46,8 @@ namespace TUK::Game
 		}
 		window = &(created.value().get());
 
-		Framework::RenderSubsystem* renderSubsystem = MyEngine::GetInstance()->GetSubsystem<Framework::RenderSubsystem>();
+		Framework::RenderSubsystem* renderSubsystem =
+			MyEngine::GetInstance()->GetSubsystem<Framework::RenderSubsystem>();
 		assert(renderSubsystem);
 		const Framework::GPUDevice* device = renderSubsystem->GetGPUDevice();
 		if (!device)
@@ -67,15 +69,21 @@ namespace TUK::Game
 		Framework::InputSubsystem* inputSubsystem = AddSubsystem<Framework::InputSubsystem>();
 
 		Framework::EventSubsystem* eventSubsystem = MyEngine::GetInstance()->GetSubsystem<Framework::EventSubsystem>();
-		eventSubsystem->AddListener<Framework::DisplayCreateData>([inputSubsystem](const Framework::Display& display, const Framework::DisplayCreateData& event) {
+		eventSubsystem->AddListener<Framework::DisplayCreateData>(
+			[inputSubsystem](const Framework::Display& display, const Framework::DisplayCreateData& event)
+		{
 			inputSubsystem->AddProvider(display);
 			Input::Startup(inputSubsystem->GetProvider(display));
 		});
-		eventSubsystem->AddListener<Framework::DisplayDestroyData>([inputSubsystem](const Framework::Display& display, const Framework::DisplayDestroyData& event) {
+		eventSubsystem->AddListener<Framework::DisplayDestroyData>(
+			[inputSubsystem](const Framework::Display& display, const Framework::DisplayDestroyData& event)
+		{
 			Input::Shutdown();
 			inputSubsystem->RemoveProvider(display);
 		});
-		eventSubsystem->AddListener<Framework::KeyInteractData>([inputSubsystem](const Framework::Display& display, const Framework::KeyInteractData& event) {
+		eventSubsystem->AddListener<Framework::KeyInteractData>(
+			[inputSubsystem](const Framework::Display& display, const Framework::KeyInteractData& event)
+		{
 			if (event.action == WM_KEYDOWN)
 			{
 				inputSubsystem->GetProvider(display).OnKeyPressed(event.key);

@@ -21,8 +21,8 @@ namespace TUK::Framework
 {
 	struct GPUDeviceProperties final
 	{
-		ComPtr<ID3D12Device> d3dDevice;
-		ComPtr<ID3D12CommandQueue> d3dCommandQueue;
+		ComPtr<ID3D12Device>        d3dDevice;
+		ComPtr<ID3D12CommandQueue>  d3dCommandQueue;
 		ComPtr<ID3D12RootSignature> d3dRootSignature;
 	};
 
@@ -38,17 +38,23 @@ namespace TUK::Framework
 		GPUDevice(GPUDevice&&) = default;
 		GPUDevice& operator=(GPUDevice&&) = default;
 
-		[[nodiscard]] std::expected<GPUGraphicsPipelineState, std::string> CreateGPUGraphicsPipelineState(const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const;
+		[[nodiscard]] std::expected<GPUGraphicsPipelineState, std::string> CreateGPUGraphicsPipelineState(
+			const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const;
 		[[nodiscard]] std::expected<GPUCommandBuffer, std::string> CreateGPUCommandBuffer() const;
 		[[nodiscard]] std::expected<GPUBuffer, std::string> CreateGPUBuffer(
-			const D3D12_HEAP_PROPERTIES& heapProperties, const D3D12_RESOURCE_DESC& description,
-			D3D12_RESOURCE_STATES initialState) const;
+			const D3D12_HEAP_PROPERTIES& heapProperties,
+			const D3D12_RESOURCE_DESC&   description,
+			D3D12_RESOURCE_STATES        initialState) const;
 		[[nodiscard]] std::expected<GPUMesh, std::string> CreateGPUMesh(
-			GPUBuffer vertexBuffer, u32 vertexStride, GPUBuffer indexBuffer,
-			DXGI_FORMAT indexFormat, D3D12_PRIMITIVE_TOPOLOGY topology) const;
+			GPUBuffer                vertexBuffer,
+			u32                      vertexStride,
+			GPUBuffer                indexBuffer,
+			DXGI_FORMAT              indexFormat,
+			D3D12_PRIMITIVE_TOPOLOGY topology) const;
 		[[nodiscard]] std::expected<GPUShader, std::string> CreateGPUShader(
-			const std::filesystem::path& path, LPCTSTR target,
-			LPCTSTR entryPoint) const;
+			const std::filesystem::path& path,
+			LPCTSTR                      target,
+			LPCTSTR                      entryPoint) const;
 		[[nodiscard]] std::expected<GPUFence, std::string> CreateGPUFence() const;
 
 		[[nodiscard]] ID3D12RootSignature& GetD3DRootSignature() const noexcept;
@@ -56,8 +62,8 @@ namespace TUK::Framework
 		[[nodiscard]] ID3D12CommandQueue& GetD3DCommandQueue() const noexcept;
 
 	private:
-		ComPtr<ID3D12Device> d3dDevice;
-		ComPtr<ID3D12CommandQueue> d3dCommandQueue;
+		ComPtr<ID3D12Device>        d3dDevice;
+		ComPtr<ID3D12CommandQueue>  d3dCommandQueue;
 		ComPtr<ID3D12RootSignature> d3dRootSignature;
 	};
 

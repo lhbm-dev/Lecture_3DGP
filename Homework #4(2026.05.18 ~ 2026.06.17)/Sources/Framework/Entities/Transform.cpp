@@ -106,14 +106,14 @@ namespace TUK::Framework
 				std::abort();
 			}
 		}
-		if (std::abs(matrix[3]) > TOLERANCE || std::abs(matrix[7]) > TOLERANCE
-			|| std::abs(matrix[11]) > TOLERANCE || std::abs(matrix[15] - 1.0f) > TOLERANCE)
+		if (std::abs(matrix[3]) > TOLERANCE || std::abs(matrix[7]) > TOLERANCE || std::abs(matrix[11]) > TOLERANCE ||
+			std::abs(matrix[15] - 1.0f) > TOLERANCE)
 		{
 			std::abort();
 		}
-		Vector3D<f32> position{};
+		Vector3D<f32>   position{};
 		Quaternion<f32> rotation{};
-		Vector3D<f32> scale{};
+		Vector3D<f32>   scale{};
 		if (!matrix.TryDecompose(position, rotation, scale))
 		{
 			std::abort();
@@ -121,8 +121,8 @@ namespace TUK::Framework
 		const Matrix4x4<f32> recomposed = Matrix4x4<f32>::TRS(position, rotation, scale);
 		for (usize index = 0; index < 16; ++index)
 		{
-			if (!std::isfinite(recomposed[index])
-				|| std::abs(recomposed[index] - matrix[index]) > TOLERANCE * std::max(1.0f, std::abs(matrix[index])))
+			if (!std::isfinite(recomposed[index]) ||
+				std::abs(recomposed[index] - matrix[index]) > TOLERANCE * std::max(1.0f, std::abs(matrix[index])))
 			{
 				std::abort();
 			}
@@ -180,7 +180,9 @@ namespace TUK::Framework
 			return localScale;
 		}
 		const Vector3D<f32> parentScale = parent->GetWorldScale();
-		return Vector3D<f32>(localScale.GetX() * parentScale.GetX(), localScale.GetY() * parentScale.GetY(),
+		return Vector3D<f32>(
+			localScale.GetX() * parentScale.GetX(),
+			localScale.GetY() * parentScale.GetY(),
 			localScale.GetZ() * parentScale.GetZ());
 	}
 
@@ -189,12 +191,16 @@ namespace TUK::Framework
 		if (parent)
 		{
 			const Vector3D<f32> parentScale = parent->GetWorldScale();
-			if (!parentScale.IsFinite() || parentScale.GetX() == 0.0f || parentScale.GetY() == 0.0f || parentScale.GetZ() == 0.0f)
+			if (!parentScale.IsFinite() || parentScale.GetX() == 0.0f || parentScale.GetY() == 0.0f ||
+				parentScale.GetZ() == 0.0f)
 			{
 				std::abort();
 			}
-			SetLocalScale(Vector3D<f32>(scale.GetX() / parentScale.GetX(), scale.GetY() / parentScale.GetY(),
-				scale.GetZ() / parentScale.GetZ()));
+			SetLocalScale(
+				Vector3D<f32>(
+					scale.GetX() / parentScale.GetX(),
+					scale.GetY() / parentScale.GetY(),
+					scale.GetZ() / parentScale.GetZ()));
 		}
 		else
 		{

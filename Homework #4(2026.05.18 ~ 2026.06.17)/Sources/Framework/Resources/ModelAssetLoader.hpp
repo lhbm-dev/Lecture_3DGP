@@ -37,9 +37,9 @@ namespace TUK::Framework
 		[[nodiscard]] std::expected<GPUBuffer, std::string> CreateUploadBuffer(std::span<const std::byte> bytes) const;
 		[[nodiscard]] std::expected<GPUMesh, std::string> CreateMesh(
 			std::span<const DirectX::VertexPositionNormalColor> vertices,
-			std::span<const u32> indices) const;
+			std::span<const u32>                                indices) const;
 
 		const GPUDevice& device;
-		AssetSubsystem& assets;
+		AssetSubsystem&  assets;
 	};
 }

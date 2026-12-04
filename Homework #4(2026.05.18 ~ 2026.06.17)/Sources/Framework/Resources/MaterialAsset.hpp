@@ -32,11 +32,12 @@ namespace TUK::Framework
 		MaterialAsset& operator=(MaterialAsset&&) noexcept = default;
 
 		[[nodiscard]] static std::expected<MaterialAsset, std::string> Create(
-			const GPUDevice& device,
-			const ShaderAsset& vertexShader, const ShaderAsset& pixelShader,
-			DXGI_FORMAT targetFormat,
-			D3D12_CULL_MODE cullMode = D3D12_CULL_MODE_BACK,
-			D3D12_FILL_MODE fillMode = D3D12_FILL_MODE_SOLID);
+			const GPUDevice&   device,
+			const ShaderAsset& vertexShader,
+			const ShaderAsset& pixelShader,
+			DXGI_FORMAT        targetFormat,
+			D3D12_CULL_MODE    cullMode = D3D12_CULL_MODE_BACK,
+			D3D12_FILL_MODE    fillMode = D3D12_FILL_MODE_SOLID);
 
 		[[nodiscard]] D3D12_CULL_MODE GetCullMode() const noexcept;
 		[[nodiscard]] D3D12_FILL_MODE GetFillMode() const noexcept;
@@ -55,18 +56,18 @@ namespace TUK::Framework
 	private:
 		explicit MaterialAsset(
 			GPUGraphicsPipelineState graphicsPipelineState,
-			DXGI_FORMAT targetFormat,
-			D3D12_CULL_MODE cullMode, 
-			D3D12_FILL_MODE fillMode) noexcept;
+			DXGI_FORMAT              targetFormat,
+			D3D12_CULL_MODE          cullMode,
+			D3D12_FILL_MODE          fillMode) noexcept;
 
-		D3D12_CULL_MODE cullMode;
-		D3D12_FILL_MODE fillMode;
+		D3D12_CULL_MODE          cullMode;
+		D3D12_FILL_MODE          fillMode;
 		GPUGraphicsPipelineState graphicsPipelineState;
-		DXGI_FORMAT targetFormat;
-		ColorRGBA<f32> baseColor{ 1.0f, 1.0f, 1.0f, 1.0f };
-		ColorRGBA<f32> emissiveColor{ 0.0f, 0.0f, 0.0f, 1.0f };
-		f32 metallic = 0.0f;
-		f32 roughness = 0.5f;
+		DXGI_FORMAT              targetFormat;
+		ColorRGBA<f32>           baseColor{ 1.0f, 1.0f, 1.0f, 1.0f };
+		ColorRGBA<f32>           emissiveColor{ 0.0f, 0.0f, 0.0f, 1.0f };
+		f32                      metallic = 0.0f;
+		f32                      roughness = 0.5f;
 	};
 
 	inline D3D12_CULL_MODE MaterialAsset::GetCullMode() const noexcept
@@ -130,8 +131,10 @@ namespace TUK::Framework
 	}
 
 	inline MaterialAsset::MaterialAsset(
-		GPUGraphicsPipelineState graphicsPipelineState, DXGI_FORMAT targetFormat,
-		D3D12_CULL_MODE cullMode, D3D12_FILL_MODE fillMode) noexcept
+		GPUGraphicsPipelineState graphicsPipelineState,
+		DXGI_FORMAT              targetFormat,
+		D3D12_CULL_MODE          cullMode,
+		D3D12_FILL_MODE          fillMode) noexcept
 		: cullMode(cullMode)
 		, fillMode(fillMode)
 		, graphicsPipelineState(std::move(graphicsPipelineState))

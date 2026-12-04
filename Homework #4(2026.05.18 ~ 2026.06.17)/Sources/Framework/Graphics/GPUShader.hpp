@@ -19,7 +19,7 @@ namespace TUK::Framework
 	class GPUShader
 	{
 		friend class GPUDevice;
-		
+
 	public:
 		~GPUShader() noexcept = default;
 

@@ -15,7 +15,10 @@ namespace TUK::Game
 
 	float Time::GetDeltaTime()
 	{
-		if (!time) time = MyEngine::GetInstance()->GetSubsystem<Framework::TimeSubsystem>();
+		if (!time)
+		{
+			time = MyEngine::GetInstance()->GetSubsystem<Framework::TimeSubsystem>();
+		}
 		return time->GetDeltaTime();
 	}
 }

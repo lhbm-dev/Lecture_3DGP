@@ -46,7 +46,7 @@ namespace TUK::Framework
 		[[nodiscard]] const auto GetSubsystems() const;
 
 	private:
-		std::pmr::vector<std::unique_ptr<Subsystem>> subsystems;
+		std::pmr::vector<std::unique_ptr<Subsystem>>                                subsystems;
 		std::pmr::unordered_map<std::type_index, std::reference_wrapper<Subsystem>> subsystemsByType;
 	};
 
@@ -59,7 +59,7 @@ namespace TUK::Framework
 			return dynamic_cast<TSubsystem*>(&result->second.get());
 		}
 
-		auto subsystem = std::unique_ptr<TSubsystem>(new TSubsystem());
+		auto  subsystem = std::unique_ptr<TSubsystem>(new TSubsystem());
 		auto* pointer = subsystem.get();
 		subsystems.push_back(std::move(subsystem));
 		subsystemsByType.emplace(std::type_index(typeid(TSubsystem)), std::ref(*pointer));
@@ -93,22 +93,32 @@ namespace TUK::Framework
 	template <std::derived_from<Subsystem> TSubsystem>
 	auto System::GetSubsystems()
 	{
-		return subsystems | std::views::filter([](const auto& subsystem) {
-				return dynamic_cast<TSubsystem*>(subsystem.get()) != nullptr;
-			})
-			| std::views::transform([](const auto& subsystem) -> TSubsystem& {
-				return static_cast<TSubsystem&>(*subsystem);
-			});
+		return subsystems |
+			   std::views::filter(
+				   [](const auto& subsystem)
+		{
+			return dynamic_cast<TSubsystem*>(subsystem.get()) != nullptr;
+		}) |
+			   std::views::transform(
+				   [](const auto& subsystem) -> TSubsystem&
+		{
+			return static_cast<TSubsystem&>(*subsystem);
+		});
 	}
 
 	template <std::derived_from<Subsystem> TSubsystem>
 	const auto System::GetSubsystems() const
 	{
-		return subsystems | std::views::filter([](const auto& subsystem) {
-				return dynamic_cast<TSubsystem*>(subsystem.get()) != nullptr;
-			})
-			| std::views::transform([](const auto& subsystem) -> const TSubsystem& {
-				return static_cast<const TSubsystem&>(*subsystem);
-			});
+		return subsystems |
+			   std::views::filter(
+				   [](const auto& subsystem)
+		{
+			return dynamic_cast<TSubsystem*>(subsystem.get()) != nullptr;
+		}) |
+			   std::views::transform(
+				   [](const auto& subsystem) -> const TSubsystem&
+		{
+			return static_cast<const TSubsystem&>(*subsystem);
+		});
 	}
 }

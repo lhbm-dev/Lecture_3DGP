@@ -39,9 +39,9 @@ namespace TUK::Framework
 		{
 			DirectX::XMFLOAT4 baseColor;
 			DirectX::XMFLOAT4 emissiveColor;
-			float metallic;
-			float roughness;
-			float padding[2]{};
+			float             metallic;
+			float             roughness;
+			float             padding[2]{};
 		};
 
 		enum class GPUConstantBufferSlot : std::uint32_t
@@ -125,9 +125,12 @@ namespace TUK::Framework
 		}
 		const ColorRGBA<float>& baseColor = material.GetBaseColor();
 		const ColorRGBA<float>& emissiveColor = material.GetEmissiveColor();
-		MaterialConstants constants{};
+		MaterialConstants       constants{};
 		constants.baseColor = { baseColor.GetR(), baseColor.GetG(), baseColor.GetB(), baseColor.GetA() };
-		constants.emissiveColor = { emissiveColor.GetR(), emissiveColor.GetG(), emissiveColor.GetB(), emissiveColor.GetA() };
+		constants.emissiveColor = { emissiveColor.GetR(),
+									emissiveColor.GetG(),
+									emissiveColor.GetB(),
+									emissiveColor.GetA() };
 		constants.metallic = material.GetMetallic();
 		constants.roughness = material.GetRoughness();
 		auto allocation = UploadConstants(std::as_bytes(std::span(&constants, 1)));
@@ -159,7 +162,7 @@ namespace TUK::Framework
 	}
 
 	void GPUCommandBuffer::TransitionTexture(
-		const GPUTexture& texture,
+		const GPUTexture&     texture,
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
@@ -173,7 +176,7 @@ namespace TUK::Framework
 	}
 
 	void GPUCommandBuffer::TransitionBuffer(
-		const GPUBuffer& buffer,
+		const GPUBuffer&      buffer,
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
@@ -190,10 +193,10 @@ namespace TUK::Framework
 
 	void GPUCommandBuffer::CopyGPUBuffer(
 		const GPUBuffer& destination,
-		std::uint64_t destinationOffset,
+		std::uint64_t    destinationOffset,
 		const GPUBuffer& source,
-		std::uint64_t sourceOffset,
-		std::uint64_t sizeInBytes)
+		std::uint64_t    sourceOffset,
+		std::uint64_t    sizeInBytes)
 	{
 		assert(&destination.GetD3DResource() != &source.GetD3DResource());
 		assert(destination.GetD3DHeapType() != D3D12_HEAP_TYPE_UPLOAD);
@@ -209,8 +212,11 @@ namespace TUK::Framework
 		}
 
 		d3dCommandList->CopyBufferRegion(
-			&destination.GetD3DResource(), destinationOffset,
-			&source.GetD3DResource(), sourceOffset, sizeInBytes);
+			&destination.GetD3DResource(),
+			destinationOffset,
+			&source.GetD3DResource(),
+			sourceOffset,
+			sizeInBytes);
 	}
 
 	void GPUCommandBuffer::SetGPUGraphicsPipelineState(const GPUGraphicsPipelineState& pipelineState) noexcept
@@ -249,7 +255,7 @@ namespace TUK::Framework
 	void GPUCommandBuffer::SetGPUMesh(const GPUMesh& mesh) noexcept
 	{
 		const D3D12_VERTEX_BUFFER_VIEW vertexView = mesh.GetD3DVertexBufferView();
-		const D3D12_INDEX_BUFFER_VIEW indexView = mesh.GetD3DIndexBufferView();
+		const D3D12_INDEX_BUFFER_VIEW  indexView = mesh.GetD3DIndexBufferView();
 
 		d3dCommandList->IASetPrimitiveTopology(mesh.GetD3DTopology());
 		d3dCommandList->IASetVertexBuffers(0, 1, &vertexView);
@@ -268,13 +274,7 @@ namespace TUK::Framework
 
 	void GPUCommandBuffer::ClearGPUTarget(const GPUTarget& target, const ColorRGBA<float>& clearColor)
 	{
-		const FLOAT color[] =
-		{
-			clearColor.GetR(),
-			clearColor.GetG(),
-			clearColor.GetB(),
-			clearColor.GetA()
-		};
+		const FLOAT color[] = { clearColor.GetR(), clearColor.GetG(), clearColor.GetB(), clearColor.GetA() };
 
 		d3dCommandList->ClearRenderTargetView(target.GetD3DRTVHandle(), color, 0, nullptr);
 	}
@@ -322,7 +322,7 @@ namespace TUK::Framework
 		if (constantBufferPageIndex == constantBufferPages.size())
 		{
 			const CD3DX12_HEAP_PROPERTIES heapProperties(D3D12_HEAP_TYPE_UPLOAD);
-			const auto description = CD3DX12_RESOURCE_DESC::Buffer(CONSTANT_BUFFER_PAGE_SIZE);
+			const auto                    description = CD3DX12_RESOURCE_DESC::Buffer(CONSTANT_BUFFER_PAGE_SIZE);
 			auto page = device->CreateGPUBuffer(heapProperties, description, D3D12_RESOURCE_STATE_GENERIC_READ);
 			if (!page)
 			{
@@ -332,14 +332,15 @@ namespace TUK::Framework
 		}
 
 		const std::uint64_t offset = constantBufferOffset;
-		GPUBuffer& page = constantBufferPages[constantBufferPageIndex];
-		if (auto result = page.Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size()), offset); !result)
+		GPUBuffer&          page = constantBufferPages[constantBufferPageIndex];
+		if (auto result =
+				page.Write(std::span<const u8>(reinterpret_cast<const u8*>(bytes.data()), bytes.size()), offset);
+			!result)
 		{
 			return std::unexpected(result.error());
 		}
 		constantBufferOffset += alignedSize;
 		return std::pair<const GPUBuffer*, std::uint64_t>{ &page, offset };
 	}
-
 
 }

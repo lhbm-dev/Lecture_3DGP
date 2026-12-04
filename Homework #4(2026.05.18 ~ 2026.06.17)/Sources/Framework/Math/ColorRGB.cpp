@@ -136,28 +136,19 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	ColorRGB<TScalar> ColorRGB<TScalar>::GetGamma() const noexcept
-		requires std::same_as<TScalar, f32>
+	ColorRGB<TScalar> ColorRGB<TScalar>::GetGamma() const noexcept requires std::same_as<TScalar, f32>
 	{
-		return ColorRGB<TScalar>(
-			LinearToGammaSpace(value.x),
-			LinearToGammaSpace(value.y),
-			LinearToGammaSpace(value.z));
+		return ColorRGB<TScalar>(LinearToGammaSpace(value.x), LinearToGammaSpace(value.y), LinearToGammaSpace(value.z));
 	}
 
 	template <ScalarType TScalar>
-	ColorRGB<TScalar> ColorRGB<TScalar>::GetLinear() const noexcept
-		requires std::same_as<TScalar, f32>
+	ColorRGB<TScalar> ColorRGB<TScalar>::GetLinear() const noexcept requires std::same_as<TScalar, f32>
 	{
-		return ColorRGB<TScalar>(
-			GammaToLinearSpace(value.x),
-			GammaToLinearSpace(value.y),
-			GammaToLinearSpace(value.z));
+		return ColorRGB<TScalar>(GammaToLinearSpace(value.x), GammaToLinearSpace(value.y), GammaToLinearSpace(value.z));
 	}
 
 	template <ScalarType TScalar>
-	float ColorRGB<TScalar>::GetGrayscale() const noexcept
-		requires std::same_as<TScalar, f32>
+	float ColorRGB<TScalar>::GetGrayscale() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return 0.299f * value.x + 0.587f * value.y + 0.114f * value.z;
 	}
@@ -337,24 +328,23 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	bool ColorRGB<TScalar>::IsApproximately(const ColorRGB<TScalar>& lhs, const ColorRGB<TScalar>& rhs, float epsilon) noexcept
-		requires std::same_as<TScalar, f32>
+	bool ColorRGB<TScalar>::IsApproximately(
+		const ColorRGB<TScalar>& lhs,
+		const ColorRGB<TScalar>& rhs,
+		float                    epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
-		return std::abs(lhs.value.x - rhs.value.x) <= epsilon
-		&& std::abs(lhs.value.y - rhs.value.y) <= epsilon
-		&& std::abs(lhs.value.z - rhs.value.z) <= epsilon;
+		return std::abs(lhs.value.x - rhs.value.x) <= epsilon && std::abs(lhs.value.y - rhs.value.y) <= epsilon &&
+			   std::abs(lhs.value.z - rhs.value.z) <= epsilon;
 	}
 
 	template <ScalarType TScalar>
-	float ColorRGB<TScalar>::LinearToGammaSpace(float value) noexcept
-		requires std::same_as<TScalar, f32>
+	float ColorRGB<TScalar>::LinearToGammaSpace(float value) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::pow(std::max(0.0f, value), 1.0f / 2.2f);
 	}
 
 	template <ScalarType TScalar>
-	float ColorRGB<TScalar>::GammaToLinearSpace(float value) noexcept
-		requires std::same_as<TScalar, f32>
+	float ColorRGB<TScalar>::GammaToLinearSpace(float value) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::pow(std::max(0.0f, value), 2.2f);
 	}
@@ -383,7 +373,7 @@ namespace TUK::Framework
 		}
 
 		const float scaledH = h * 6.0f;
-		const int sector = static_cast<int>(std::floor(scaledH));
+		const int   sector = static_cast<int>(std::floor(scaledH));
 		const float f = scaledH - static_cast<float>(sector);
 		const float p = v * (1.0f - s);
 		const float q = v * (1.0f - s * f);
@@ -391,12 +381,12 @@ namespace TUK::Framework
 
 		switch (sector % 6)
 		{
-		case 0: return ColorRGB<TScalar>(v, t, p);
-		case 1: return ColorRGB<TScalar>(q, v, p);
-		case 2: return ColorRGB<TScalar>(p, v, t);
-		case 3: return ColorRGB<TScalar>(p, q, v);
-		case 4: return ColorRGB<TScalar>(t, p, v);
-		default: return ColorRGB<TScalar>(v, p, q);
+			case 0: return ColorRGB<TScalar>(v, t, p);
+			case 1: return ColorRGB<TScalar>(q, v, p);
+			case 2: return ColorRGB<TScalar>(p, v, t);
+			case 3: return ColorRGB<TScalar>(p, q, v);
+			case 4: return ColorRGB<TScalar>(t, p, v);
+			default: return ColorRGB<TScalar>(v, p, q);
 		}
 	}
 
@@ -451,8 +441,10 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	ColorRGB<TScalar> ColorRGB<TScalar>::LerpUnclamped(const ColorRGB<TScalar>& a, const ColorRGB<TScalar>& b, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	ColorRGB<TScalar> ColorRGB<TScalar>::LerpUnclamped(
+		const ColorRGB<TScalar>& a,
+		const ColorRGB<TScalar>& b,
+		float                    t) noexcept requires std::same_as<TScalar, f32>
 	{
 		return ColorRGB<TScalar>(
 			Mathf::Lerp(a.value.x, b.value.x, t),

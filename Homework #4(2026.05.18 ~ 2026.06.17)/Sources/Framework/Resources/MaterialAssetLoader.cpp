@@ -46,7 +46,8 @@ namespace TUK::Framework
 			f32 green = 0.0f;
 			f32 blue = 0.0f;
 			f32 alpha = 0.0f;
-			if (!ReadValue(stream, red) || !ReadValue(stream, green) || !ReadValue(stream, blue) || !ReadValue(stream, alpha))
+			if (!ReadValue(stream, red) || !ReadValue(stream, green) || !ReadValue(stream, blue) ||
+				!ReadValue(stream, alpha))
 			{
 				return false;
 			}
@@ -54,7 +55,9 @@ namespace TUK::Framework
 			return true;
 		}
 
-		[[nodiscard]] std::filesystem::path BuildShaderPath(const std::filesystem::path& materialPath, const std::string& name)
+		[[nodiscard]] std::filesystem::path BuildShaderPath(
+			const std::filesystem::path& materialPath,
+			const std::string&           name)
 		{
 			std::filesystem::path shader(std::u8string(name.begin(), name.end()));
 			if (shader.is_absolute())
@@ -63,45 +66,50 @@ namespace TUK::Framework
 			}
 			if (!shader.empty() && *shader.begin() == "Resources")
 			{
-				return (materialPath.parent_path().parent_path() / shader.lexically_relative("Resources")).lexically_normal();
+				return (materialPath.parent_path().parent_path() / shader.lexically_relative("Resources"))
+					.lexically_normal();
 			}
 			return (materialPath.parent_path() / shader).lexically_normal();
 		}
 	}
 
-	MaterialAssetLoader::MaterialAssetLoader(const GPUDevice& device, AssetSubsystem& assets, DXGI_FORMAT targetFormat) noexcept
+	MaterialAssetLoader::MaterialAssetLoader(
+		const GPUDevice& device,
+		AssetSubsystem&  assets,
+		DXGI_FORMAT      targetFormat) noexcept
 		: device(device)
 		, assets(assets)
 		, targetFormat(targetFormat)
 	{
 	}
 
-	std::expected<std::unique_ptr<Asset>, std::string> MaterialAssetLoader::Load(const std::filesystem::path& path) const
+	std::expected<std::unique_ptr<Asset>, std::string> MaterialAssetLoader::Load(
+		const std::filesystem::path& path) const
 	{
 		if (path.extension() != ".bin")
 		{
 			return std::unexpected("MaterialAssetLoader requires a .bin file.");
 		}
 		std::ifstream file(path, std::ios::binary);
-		auto header = ReadString(file);
+		auto          header = ReadString(file);
 		if (!header || *header != "<Material>:")
 		{
 			return std::unexpected("머터리얼 파일을 열 수 없거나 <Material>: 태그가 없습니다.");
 		}
 
-		std::string vertexShaderName;
-		std::string pixelShaderName;
-		std::string legacyShaderName;
-		ColorRGBA<f32> baseColor(1.0f, 1.0f, 1.0f, 1.0f);
-		ColorRGBA<f32> emissiveColor(0.0f, 0.0f, 0.0f, 1.0f);
-		D3D12_CULL_MODE cullMode = D3D12_CULL_MODE_BACK;
-		D3D12_FILL_MODE fillMode = D3D12_FILL_MODE_SOLID;
-		f32 metallic = 0.0f;
-		f32 roughness = 0.5f;
-		bool hasRoughness = false;
+		std::string        vertexShaderName;
+		std::string        pixelShaderName;
+		std::string        legacyShaderName;
+		ColorRGBA<f32>     baseColor(1.0f, 1.0f, 1.0f, 1.0f);
+		ColorRGBA<f32>     emissiveColor(0.0f, 0.0f, 0.0f, 1.0f);
+		D3D12_CULL_MODE    cullMode = D3D12_CULL_MODE_BACK;
+		D3D12_FILL_MODE    fillMode = D3D12_FILL_MODE_SOLID;
+		f32                metallic = 0.0f;
+		f32                roughness = 0.5f;
+		bool               hasRoughness = false;
 		std::optional<f32> smoothness;
 		std::optional<f32> glossiness;
-		bool hasEndTag = false;
+		bool               hasEndTag = false;
 		while (file.peek() != std::char_traits<char>::eof())
 		{
 			auto tag = ReadString(file);
@@ -195,8 +203,9 @@ namespace TUK::Framework
 					fillMode = static_cast<D3D12_FILL_MODE>(value);
 				}
 			}
-			else if (*tag == "<Metallic>:" || *tag == "<Roughness>:" || *tag == "<Smoothness>:"
-				|| *tag == "<Glossiness>:" || *tag == "<SpecularHighlight>:" || *tag == "<GlossyReflection>:")
+			else if (
+				*tag == "<Metallic>:" || *tag == "<Roughness>:" || *tag == "<Smoothness>:" || *tag == "<Glossiness>:" ||
+				*tag == "<SpecularHighlight>:" || *tag == "<GlossyReflection>:")
 			{
 				f32 value = 0.0f;
 				if (!ReadValue(file, value))
@@ -250,8 +259,8 @@ namespace TUK::Framework
 			vertexPath = BuildShaderPath(path, vertexShaderName);
 			pixelPath = BuildShaderPath(path, pixelShaderName);
 		}
-		if (vertexPath.extension() != ".hlsl" || vertexPath.stem().extension() != ".vert"
-			|| pixelPath.extension() != ".hlsl" || pixelPath.stem().extension() != ".frag")
+		if (vertexPath.extension() != ".hlsl" || vertexPath.stem().extension() != ".vert" ||
+			pixelPath.extension() != ".hlsl" || pixelPath.stem().extension() != ".frag")
 		{
 			return std::unexpected("셰이더 단계 확장자가 유효하지 않습니다.");
 		}
@@ -269,7 +278,9 @@ namespace TUK::Framework
 		material->SetBaseColor(baseColor);
 		material->SetEmissiveColor(emissiveColor);
 		material->SetMetallic(metallic);
-		material->SetRoughness(smoothness ? 1.0f - *smoothness : (hasRoughness ? roughness : (glossiness ? 1.0f - *glossiness : roughness)));
+		material->SetRoughness(
+			smoothness ? 1.0f - *smoothness
+					   : (hasRoughness ? roughness : (glossiness ? 1.0f - *glossiness : roughness)));
 		return std::make_unique<MaterialAsset>(std::move(*material));
 	}
 }

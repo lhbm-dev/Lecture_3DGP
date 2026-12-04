@@ -19,10 +19,10 @@ namespace TUK::Framework
 {
 	struct GPUSwapChainProperties final
 	{
-		ComPtr<IDXGISwapChain4> dxgiSwapChain;
+		ComPtr<IDXGISwapChain4>      dxgiSwapChain;
 		ComPtr<ID3D12DescriptorHeap> d3dDescriptorHeap;
 		std::pmr::vector<GPUTexture> backBuffers;
-		u32 rtvDescriptorSize;
+		u32                          rtvDescriptorSize;
 	};
 
 	class GPUSwapChain
@@ -48,7 +48,7 @@ namespace TUK::Framework
 		std::pmr::vector<GPUTexture> backBuffers;
 
 		ComPtr<ID3D12DescriptorHeap> rtvHeap;
-		u32 rtvDescriptorSize;
+		u32                          rtvDescriptorSize;
 	};
 
 	inline GPUSwapChain::GPUSwapChain(GPUSwapChainProperties&& properties) noexcept

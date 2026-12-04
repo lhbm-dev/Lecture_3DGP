@@ -36,10 +36,10 @@ namespace TUK::Framework
 		void OnShutdown() override;
 
 		template <class TListener>
-		void AddListener(TListener* listener, void (TListener::* callback)(GPUCommandBuffer&));
+		void AddListener(TListener* listener, void (TListener::*callback)(GPUCommandBuffer&));
 
 		template <class TListener>
-		void AddListener(const TListener* listener, void (TListener::* callback)(GPUCommandBuffer&) const);
+		void AddListener(const TListener* listener, void (TListener::*callback)(GPUCommandBuffer&) const);
 
 		void OnDisplayCreated(const DisplayCreateEvent& event);
 		void OnDisplayClosed(const DisplayCloseEvent& event);
@@ -51,14 +51,16 @@ namespace TUK::Framework
 		void AddListener(RenderCallback callback);
 
 		std::expected<GPUDevice, std::string> CreateGPUDevice();
-		std::expected<GPUSwapChain, std::string> CreateGPUSwapChain(const Display& display, const DXGI_SWAP_CHAIN_DESC1& description);
+		std::expected<GPUSwapChain, std::string> CreateGPUSwapChain(
+			const Display&               display,
+			const DXGI_SWAP_CHAIN_DESC1& description);
 
 		ComPtr<IDXGIFactory6> dxgiFactory;
 
-		std::optional<GPUDevice> device;
-		std::optional<GPUCommandBuffer> commandBuffer;
+		std::optional<GPUDevice>                           device;
+		std::optional<GPUCommandBuffer>                    commandBuffer;
 		std::pmr::unordered_map<Display::ID, GPUSwapChain> swapChains;
-		std::optional<GPUFence> fence;
+		std::optional<GPUFence>                            fence;
 
 		std::vector<RenderCallback> listeners;
 	};
@@ -79,22 +81,20 @@ namespace TUK::Framework
 	}
 
 	template <class TInstance>
-	void RenderSubsystem::AddListener(TInstance* listener, void (TInstance::* callback)(GPUCommandBuffer&))
+	void RenderSubsystem::AddListener(TInstance* listener, void (TInstance::*callback)(GPUCommandBuffer&))
 	{
-		AddListener(
-			[listener, callback](GPUCommandBuffer& commandBuffer)
-			{
-				(listener->*callback)(commandBuffer);
-			});
+		AddListener([listener, callback](GPUCommandBuffer& commandBuffer)
+		{
+			(listener->*callback)(commandBuffer);
+		});
 	}
 
 	template <class TInstance>
-	void RenderSubsystem::AddListener(const TInstance* listener, void (TInstance::* callback)(GPUCommandBuffer&) const)
+	void RenderSubsystem::AddListener(const TInstance* listener, void (TInstance::*callback)(GPUCommandBuffer&) const)
 	{
-		AddListener(
-			[listener, callback](GPUCommandBuffer& commandBuffer)
-			{
-				(listener->*callback)(commandBuffer);
-			});
+		AddListener([listener, callback](GPUCommandBuffer& commandBuffer)
+		{
+			(listener->*callback)(commandBuffer);
+		});
 	}
 }

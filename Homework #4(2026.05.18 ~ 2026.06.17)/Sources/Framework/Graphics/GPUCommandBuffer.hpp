@@ -31,7 +31,7 @@ namespace TUK::Framework
 	struct GPUCommandBufferProperties final
 	{
 		const ComPtr<ID3D12GraphicsCommandList10> d3dCommandList;
-		const ComPtr<ID3D12CommandAllocator> d3dCommandAllocator;
+		const ComPtr<ID3D12CommandAllocator>      d3dCommandAllocator;
 	};
 
 	class GPUCommandBuffer
@@ -57,21 +57,21 @@ namespace TUK::Framework
 		[[nodiscard]] std::expected<void, std::string> SetObjectTransform(const Matrix4x4<float>& worldMatrix) noexcept;
 
 		void TransitionTexture(
-			const GPUTexture& texture,
+			const GPUTexture&     texture,
 			D3D12_RESOURCE_STATES stateBefore,
 			D3D12_RESOURCE_STATES stateAfter);
 
 		void TransitionBuffer(
-			const GPUBuffer& buffer,
+			const GPUBuffer&      buffer,
 			D3D12_RESOURCE_STATES stateBefore,
 			D3D12_RESOURCE_STATES stateAfter);
 
 		void CopyGPUBuffer(
 			const GPUBuffer& destination,
-			std::uint64_t destinationOffset,
+			std::uint64_t    destinationOffset,
 			const GPUBuffer& source,
-			std::uint64_t sourceOffset,
-			std::uint64_t sizeInBytes);
+			std::uint64_t    sourceOffset,
+			std::uint64_t    sizeInBytes);
 
 		void SetGPUGraphicsPipelineState(const GPUGraphicsPipelineState& pipelineState) noexcept;
 
@@ -96,13 +96,13 @@ namespace TUK::Framework
 		[[nodiscard]] std::expected<std::pair<const GPUBuffer*, std::uint64_t>, std::string> UploadConstants(
 			std::span<const std::byte> bytes);
 
-		const GPUDevice* device;
+		const GPUDevice*                                    device;
 		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList10> d3dCommandList;
-		Microsoft::WRL::ComPtr<ID3D12CommandAllocator> d3dCommandAllocator;
-		std::vector<GPUBuffer> constantBufferPages;
-		std::size_t constantBufferPageIndex = 0;
-		std::uint64_t constantBufferOffset = 0;
-		DXGI_FORMAT activeTargetFormat = DXGI_FORMAT_UNKNOWN;
-		bool cameraPrepared = false;
+		Microsoft::WRL::ComPtr<ID3D12CommandAllocator>      d3dCommandAllocator;
+		std::vector<GPUBuffer>                              constantBufferPages;
+		std::size_t                                         constantBufferPageIndex = 0;
+		std::uint64_t                                       constantBufferOffset = 0;
+		DXGI_FORMAT                                         activeTargetFormat = DXGI_FORMAT_UNKNOWN;
+		bool                                                cameraPrepared = false;
 	};
 }

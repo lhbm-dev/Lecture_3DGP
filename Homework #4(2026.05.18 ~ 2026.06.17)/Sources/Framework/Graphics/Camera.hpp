@@ -51,7 +51,7 @@ namespace TUK::Framework
 		void OnDisable() override;
 
 	private:
-		CameraClearFlags clearFlags;
+		CameraClearFlags     clearFlags;
 		CameraProjectionType projectionType;
 
 		float fieldOfView;
@@ -60,7 +60,7 @@ namespace TUK::Framework
 		float farPlane;
 
 		CD3DX12_VIEWPORT viewport;
-		CD3DX12_RECT scissorRect;
+		CD3DX12_RECT     scissorRect;
 
 		float orthoSize;
 	};

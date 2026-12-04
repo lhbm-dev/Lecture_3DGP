@@ -83,14 +83,10 @@ namespace TUK::Framework
 		assert(index < 4);
 		switch (index)
 		{
-		case 0:
-			return value.x;
-		case 1:
-			return value.y;
-		case 2:
-			return value.z;
-		default:
-			return value.w;
+			case 0: return value.x;
+			case 1: return value.y;
+			case 2: return value.z;
+			default: return value.w;
 		}
 	}
 
@@ -100,14 +96,10 @@ namespace TUK::Framework
 		assert(index < 4);
 		switch (index)
 		{
-		case 0:
-			return value.x;
-		case 1:
-			return value.y;
-		case 2:
-			return value.z;
-		default:
-			return value.w;
+			case 0: return value.x;
+			case 1: return value.y;
+			case 2: return value.z;
+			default: return value.w;
 		}
 	}
 
@@ -300,36 +292,31 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	float Vector4D<TScalar>::GetMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector4D<TScalar>::GetMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMVector4Length(Load(*this)));
 	}
 
 	template <ScalarType TScalar>
-	float Vector4D<TScalar>::GetSqrMagnitude() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector4D<TScalar>::GetSqrMagnitude() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, *this);
 	}
 
 	template <ScalarType TScalar>
-	float Vector4D<TScalar>::GetLength() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector4D<TScalar>::GetLength() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetMagnitude();
 	}
 
 	template <ScalarType TScalar>
-	float Vector4D<TScalar>::GetLengthSquared() const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector4D<TScalar>::GetLengthSquared() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetSqrMagnitude();
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::GetNormalized() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::GetNormalized() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Normalize(*this);
 	}
@@ -338,25 +325,25 @@ namespace TUK::Framework
 	bool Vector4D<TScalar>::IsZero(float epsilon) const noexcept
 	{
 		assert(epsilon >= 0.0f);
-		return std::abs(static_cast<double>(GetX())) <= epsilon && std::abs(static_cast<double>(GetY())) <= epsilon && std::abs(static_cast<double>(GetZ())) <= epsilon && std::abs(static_cast<double>(GetW())) <= epsilon;
+		return std::abs(static_cast<double>(GetX())) <= epsilon && std::abs(static_cast<double>(GetY())) <= epsilon &&
+			   std::abs(static_cast<double>(GetZ())) <= epsilon && std::abs(static_cast<double>(GetW())) <= epsilon;
 	}
 
 	template <ScalarType TScalar>
 	bool Vector4D<TScalar>::IsFinite() const noexcept
 	{
-		return std::isfinite(static_cast<double>(GetX())) && std::isfinite(static_cast<double>(GetY())) && std::isfinite(static_cast<double>(GetZ())) && std::isfinite(static_cast<double>(GetW()));
+		return std::isfinite(static_cast<double>(GetX())) && std::isfinite(static_cast<double>(GetY())) &&
+			   std::isfinite(static_cast<double>(GetZ())) && std::isfinite(static_cast<double>(GetW()));
 	}
 
 	template <ScalarType TScalar>
-	void Vector4D<TScalar>::Normalize() noexcept
-		requires std::same_as<TScalar, f32>
+	void Vector4D<TScalar>::Normalize() noexcept requires std::same_as<TScalar, f32>
 	{
 		*this = GetNormalized();
 	}
 
 	template <ScalarType TScalar>
-	float Vector4D<TScalar>::Dot(const Vector4D& other) const noexcept
-		requires std::same_as<TScalar, f32>
+	float Vector4D<TScalar>::Dot(const Vector4D& other) const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Dot(*this, other);
 	}
@@ -364,34 +351,39 @@ namespace TUK::Framework
 	template <ScalarType TScalar>
 	Vector4D<TScalar> Vector4D<TScalar>::GetZero() noexcept
 	{
-		return Vector4D<TScalar>(static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(0), static_cast<TScalar>(0));
+		return Vector4D<TScalar>(
+			static_cast<TScalar>(0),
+			static_cast<TScalar>(0),
+			static_cast<TScalar>(0),
+			static_cast<TScalar>(0));
 	}
 
 	template <ScalarType TScalar>
 	Vector4D<TScalar> Vector4D<TScalar>::GetOne() noexcept
 	{
-		return Vector4D<TScalar>(static_cast<TScalar>(1), static_cast<TScalar>(1), static_cast<TScalar>(1), static_cast<TScalar>(1));
+		return Vector4D<TScalar>(
+			static_cast<TScalar>(1),
+			static_cast<TScalar>(1),
+			static_cast<TScalar>(1),
+			static_cast<TScalar>(1));
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::GetPositiveInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::GetPositiveInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const float infinity = std::numeric_limits<float>::infinity();
-		    return Vector4D<TScalar>(infinity, infinity, infinity, infinity);
+		return Vector4D<TScalar>(infinity, infinity, infinity, infinity);
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::GetNegativeInfinity() noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::GetNegativeInfinity() noexcept requires std::same_as<TScalar, f32>
 	{
 		const float negativeInfinity = -std::numeric_limits<float>::infinity();
-		    return Vector4D<TScalar>(negativeInfinity, negativeInfinity, negativeInfinity, negativeInfinity);
+		return Vector4D<TScalar>(negativeInfinity, negativeInfinity, negativeInfinity, negativeInfinity);
 	}
 
 	template <ScalarType TScalar>
-	DirectX::XMVECTOR Vector4D<TScalar>::Load(const Vector4D& vector) noexcept
-		requires std::same_as<TScalar, f32>
+	DirectX::XMVECTOR Vector4D<TScalar>::Load(const Vector4D& vector) noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMLoadFloat4(&vector.value);
 	}
@@ -404,39 +396,48 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	bool Vector4D<TScalar>::IsApproximately(const Vector4D<TScalar>& lhs, const Vector4D<TScalar>& rhs, float epsilon) noexcept
-		requires std::same_as<TScalar, f32>
+	bool Vector4D<TScalar>::IsApproximately(
+		const Vector4D<TScalar>& lhs,
+		const Vector4D<TScalar>& rhs,
+		float                    epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
-		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon
-		        && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon
-		        && std::abs(lhs.GetZ() - rhs.GetZ()) <= epsilon
-		        && std::abs(lhs.GetW() - rhs.GetW()) <= epsilon;
+		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon &&
+			   std::abs(lhs.GetZ() - rhs.GetZ()) <= epsilon && std::abs(lhs.GetW() - rhs.GetW()) <= epsilon;
 	}
 
 	template <ScalarType TScalar>
 	Vector4D<TScalar> Vector4D<TScalar>::Max(const Vector4D<TScalar>& a, const Vector4D<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector4D<TScalar>(std::max(a.GetX(), b.GetX()), std::max(a.GetY(), b.GetY()), std::max(a.GetZ(), b.GetZ()), std::max(a.GetW(), b.GetW()));
+		return Vector4D<TScalar>(
+			std::max(a.GetX(), b.GetX()),
+			std::max(a.GetY(), b.GetY()),
+			std::max(a.GetZ(), b.GetZ()),
+			std::max(a.GetW(), b.GetW()));
 	}
 
 	template <ScalarType TScalar>
 	Vector4D<TScalar> Vector4D<TScalar>::Min(const Vector4D<TScalar>& a, const Vector4D<TScalar>& b) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector4D<TScalar>(std::min(a.GetX(), b.GetX()), std::min(a.GetY(), b.GetY()), std::min(a.GetZ(), b.GetZ()), std::min(a.GetW(), b.GetW()));
+		return Vector4D<TScalar>(
+			std::min(a.GetX(), b.GetX()),
+			std::min(a.GetY(), b.GetY()),
+			std::min(a.GetZ(), b.GetZ()),
+			std::min(a.GetW(), b.GetW()));
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::Clamp(const Vector4D<TScalar>& value, const Vector4D<TScalar>& min, const Vector4D<TScalar>& max) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::Clamp(
+		const Vector4D<TScalar>& value,
+		const Vector4D<TScalar>& min,
+		const Vector4D<TScalar>& max) noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector4D<TScalar>(
-		        std::clamp(value.GetX(), min.GetX(), max.GetX()),
-		        std::clamp(value.GetY(), min.GetY(), max.GetY()),
-		        std::clamp(value.GetZ(), min.GetZ(), max.GetZ()),
-		        std::clamp(value.GetW(), min.GetW(), max.GetW())
-		    );
+			std::clamp(value.GetX(), min.GetX(), max.GetX()),
+			std::clamp(value.GetY(), min.GetY(), max.GetY()),
+			std::clamp(value.GetZ(), min.GetZ(), max.GetZ()),
+			std::clamp(value.GetW(), min.GetW(), max.GetW()));
 	}
 
 	template <ScalarType TScalar>
@@ -444,20 +445,24 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const float sqrMagnitude = vector.GetSqrMagnitude();
-		    const float maxSqr = maxLength * maxLength;
-		    if (sqrMagnitude <= maxSqr)
-		    {
-		        return vector;
-		    }
-		
-		    return Normalize(vector) * maxLength;
+		const float maxSqr = maxLength * maxLength;
+		if (sqrMagnitude <= maxSqr)
+		{
+			return vector;
+		}
+
+		return Normalize(vector) * maxLength;
 	}
 
 	template <ScalarType TScalar>
 	Vector4D<TScalar> Vector4D<TScalar>::Scale(const Vector4D<TScalar>& vector, const Vector4D<TScalar>& scale) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Vector4D<TScalar>(vector.GetX() * scale.GetX(), vector.GetY() * scale.GetY(), vector.GetZ() * scale.GetZ(), vector.GetW() * scale.GetW());
+		return Vector4D<TScalar>(
+			vector.GetX() * scale.GetX(),
+			vector.GetY() * scale.GetY(),
+			vector.GetZ() * scale.GetZ(),
+			vector.GetW() * scale.GetW());
 	}
 
 	template <ScalarType TScalar>
@@ -465,8 +470,8 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		Vector4D<TScalar> result{};
-		    Store(result, DirectX::XMVector4Normalize(Load(value)));
-		    return result;
+		Store(result, DirectX::XMVector4Normalize(Load(value)));
+		return result;
 	}
 
 	template <ScalarType TScalar>
@@ -488,28 +493,30 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		const Vector4D<TScalar> from = Normalize(a);
-		    const Vector4D<TScalar> to = Normalize(b);
-		    const float dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
-		    return std::acos(dot);
+		const Vector4D<TScalar> to = Normalize(b);
+		const float             dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		return std::acos(dot);
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::Project(const Vector4D<TScalar>& vector, const Vector4D<TScalar>& onNormal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::Project(
+		const Vector4D<TScalar>& vector,
+		const Vector4D<TScalar>& onNormal) noexcept requires std::same_as<TScalar, f32>
 	{
 		const float denominator = Dot(onNormal, onNormal);
-		    if (denominator <= std::numeric_limits<float>::epsilon())
-		    {
-		        return GetZero();
-		    }
-		
-		    const float scale = Dot(vector, onNormal) / denominator;
-		    return onNormal * scale;
+		if (denominator <= std::numeric_limits<float>::epsilon())
+		{
+			return GetZero();
+		}
+
+		const float scale = Dot(vector, onNormal) / denominator;
+		return onNormal * scale;
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::Reflect(const Vector4D<TScalar>& vector, const Vector4D<TScalar>& normal) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::Reflect(
+		const Vector4D<TScalar>& vector,
+		const Vector4D<TScalar>& normal) noexcept requires std::same_as<TScalar, f32>
 	{
 		return vector - normal * (2.0f * Dot(vector, normal));
 	}
@@ -519,17 +526,19 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		Vector4D<TScalar> result{};
-		    Store(result, DirectX::XMVectorLerp(Load(a), Load(b), std::clamp(t, 0.0f, 1.0f)));
-		    return result;
+		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), std::clamp(t, 0.0f, 1.0f)));
+		return result;
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::LerpUnclamped(const Vector4D<TScalar>& a, const Vector4D<TScalar>& b, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::LerpUnclamped(
+		const Vector4D<TScalar>& a,
+		const Vector4D<TScalar>& b,
+		float                    t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector4D<TScalar> result{};
-		    Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
-		    return result;
+		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
+		return result;
 	}
 
 	template <ScalarType TScalar>
@@ -540,50 +549,54 @@ namespace TUK::Framework
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::SlerpUnclamped(const Vector4D<TScalar>& a, const Vector4D<TScalar>& b, float t) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::SlerpUnclamped(
+		const Vector4D<TScalar>& a,
+		const Vector4D<TScalar>& b,
+		float                    t) noexcept requires std::same_as<TScalar, f32>
 	{
 		const float aMag = a.GetMagnitude();
-		    const float bMag = b.GetMagnitude();
-		
-		    if (aMag <= std::numeric_limits<float>::epsilon() || bMag <= std::numeric_limits<float>::epsilon())
-		    {
-		        return LerpUnclamped(a, b, t);
-		    }
-		
-		    const Vector4D<TScalar> from = a / aMag;
-		    const Vector4D<TScalar> to = b / bMag;
-		
-		    float dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
-		    const float theta = std::acos(dot) * t;
-		
-		    Vector4D<TScalar> relative = to - from * dot;
-		    const float relativeMag = relative.GetMagnitude();
-		    if (relativeMag <= std::numeric_limits<float>::epsilon())
-		    {
-		        return LerpUnclamped(a, b, t);
-		    }
-		
-		    relative /= relativeMag;
-		    const Vector4D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
-		    const float magnitude = Mathf::Lerp(aMag, bMag, t);
-		
-		    return direction * magnitude;
+		const float bMag = b.GetMagnitude();
+
+		if (aMag <= std::numeric_limits<float>::epsilon() || bMag <= std::numeric_limits<float>::epsilon())
+		{
+			return LerpUnclamped(a, b, t);
+		}
+
+		const Vector4D<TScalar> from = a / aMag;
+		const Vector4D<TScalar> to = b / bMag;
+
+		float       dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		const float theta = std::acos(dot) * t;
+
+		Vector4D<TScalar> relative = to - from * dot;
+		const float       relativeMag = relative.GetMagnitude();
+		if (relativeMag <= std::numeric_limits<float>::epsilon())
+		{
+			return LerpUnclamped(a, b, t);
+		}
+
+		relative /= relativeMag;
+		const Vector4D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
+		const float             magnitude = Mathf::Lerp(aMag, bMag, t);
+
+		return direction * magnitude;
 	}
 
 	template <ScalarType TScalar>
-	Vector4D<TScalar> Vector4D<TScalar>::MoveTowards(const Vector4D<TScalar>& current, const Vector4D<TScalar>& target, float maxDistanceDelta) noexcept
-		requires std::same_as<TScalar, f32>
+	Vector4D<TScalar> Vector4D<TScalar>::MoveTowards(
+		const Vector4D<TScalar>& current,
+		const Vector4D<TScalar>& target,
+		float                    maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector4D<TScalar> delta = target - current;
-		    const float distance = delta.GetMagnitude();
-		
-		    if (distance <= maxDistanceDelta || distance <= std::numeric_limits<float>::epsilon())
-		    {
-		        return target;
-		    }
-		
-		    return current + (delta / distance) * maxDistanceDelta;
+		const float             distance = delta.GetMagnitude();
+
+		if (distance <= maxDistanceDelta || distance <= std::numeric_limits<float>::epsilon())
+		{
+			return target;
+		}
+
+		return current + (delta / distance) * maxDistanceDelta;
 	}
 
 	template class Vector4D<std::int32_t>;

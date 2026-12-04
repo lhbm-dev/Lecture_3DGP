@@ -76,7 +76,7 @@ namespace TUK::Framework
 			return;
 		}
 
-		auto loader = std::make_unique<TAssetLoader>(std::forward<TArgs>(args)...);
+		auto         loader = std::make_unique<TAssetLoader>(std::forward<TArgs>(args)...);
 		AssetLoader* pointer = loader.get();
 		assetLoaders.emplace_back(std::move(loader));
 		assetLoadersByType.emplace(assetType, pointer);
@@ -110,7 +110,7 @@ namespace TUK::Framework
 	template <std::derived_from<Asset> TAsset, class... TArgs>
 	TAsset* AssetSubsystem::CreateAsset(TArgs&&... args)
 	{
-		auto asset = std::make_unique<TAsset>(std::forward<TArgs>(args)...);
+		auto    asset = std::make_unique<TAsset>(std::forward<TArgs>(args)...);
 		TAsset* result = asset.get();
 		assets.emplace_back(std::move(asset));
 		return result;

@@ -21,7 +21,7 @@ namespace TUK::Framework
 			return {};
 		}
 
-		void* mappedData = nullptr;
+		void*               mappedData = nullptr;
 		const CD3DX12_RANGE readRange{ 0, 0 };
 		if (FAILED(d3dResource->Map(0, &readRange, &mappedData)))
 		{
@@ -54,9 +54,9 @@ namespace TUK::Framework
 			return {};
 		}
 
-		const auto begin = static_cast<usize>(offset);
+		const auto          begin = static_cast<usize>(offset);
 		const CD3DX12_RANGE readRange{ begin, begin + data.size() };
-		void* mappedData = nullptr;
+		void*               mappedData = nullptr;
 		if (FAILED(d3dResource->Map(0, &readRange, &mappedData)))
 		{
 			return std::unexpected("GPUBuffer Read Map에 실패했습니다.");

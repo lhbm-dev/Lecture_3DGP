@@ -70,9 +70,12 @@ namespace TUK::Framework
 		// 각 스왑 체인을 돌면서 명령을 기록.
 		for (auto& [display, swapChain] : swapChains)
 		{
-			const GPUTarget target = swapChain.GetCurrentBackBufferTarget();
+			const GPUTarget   target = swapChain.GetCurrentBackBufferTarget();
 			const GPUTexture& backBuffer = target.GetTexture();
-			commandBuffer->TransitionTexture(backBuffer, D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
+			commandBuffer->TransitionTexture(
+				backBuffer,
+				D3D12_RESOURCE_STATE_PRESENT,
+				D3D12_RESOURCE_STATE_RENDER_TARGET);
 			commandBuffer->ClearGPUTarget(target, ColorRGBA<float>::GetBlack());
 			commandBuffer->SetGPUTarget(target);
 
@@ -81,7 +84,10 @@ namespace TUK::Framework
 				listener(*commandBuffer);
 			}
 
-			commandBuffer->TransitionTexture(backBuffer, D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
+			commandBuffer->TransitionTexture(
+				backBuffer,
+				D3D12_RESOURCE_STATE_RENDER_TARGET,
+				D3D12_RESOURCE_STATE_PRESENT);
 		}
 
 		if (auto result = commandBuffer->Submit(); !result)
@@ -172,7 +178,7 @@ namespace TUK::Framework
 
 		ComPtr<ID3D12CommandQueue> d3dCommandQueue;
 
-		for (UINT adapterIndex = 0; ; ++adapterIndex)
+		for (UINT adapterIndex = 0;; ++adapterIndex)
 		{
 			ComPtr<IDXGIAdapter1> adapter;
 			if (FAILED(dxgiFactory->EnumAdapters1(adapterIndex, adapter.GetAddressOf())))
@@ -188,7 +194,8 @@ namespace TUK::Framework
 			}
 
 			ComPtr<ID3D12Device> d3dDevice;
-			if (SUCCEEDED(D3D12CreateDevice(adapter.Get(), D3D_FEATURE_LEVEL_12_0, IID_PPV_ARGS(d3dDevice.GetAddressOf()))))
+			if (SUCCEEDED(
+					D3D12CreateDevice(adapter.Get(), D3D_FEATURE_LEVEL_12_0, IID_PPV_ARGS(d3dDevice.GetAddressOf()))))
 			{
 				D3D12_COMMAND_QUEUE_DESC queueDesc{};
 				queueDesc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
@@ -203,7 +210,7 @@ namespace TUK::Framework
 
 				ComPtr<ID3D12RootSignature> d3dRootSignature;
 
-				constexpr std::uint32_t CONSTANT_BUFFER_SLOT_COUNT = 3;
+				constexpr std::uint32_t                                      CONSTANT_BUFFER_SLOT_COUNT = 3;
 				std::array<D3D12_ROOT_PARAMETER, CONSTANT_BUFFER_SLOT_COUNT> parameters{};
 				for (std::uint32_t index = 0; index < CONSTANT_BUFFER_SLOT_COUNT; ++index)
 				{
@@ -211,13 +218,18 @@ namespace TUK::Framework
 				}
 
 				const CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC description(
-					CONSTANT_BUFFER_SLOT_COUNT, parameters.data(), 0, nullptr,
+					CONSTANT_BUFFER_SLOT_COUNT,
+					parameters.data(),
+					0,
+					nullptr,
 					D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT);
 
 				ComPtr<ID3DBlob> serializedBlob;
 				ComPtr<ID3DBlob> errorBlob;
-				const HRESULT serializeResult = D3D12SerializeVersionedRootSignature(
-					&description, serializedBlob.GetAddressOf(), errorBlob.GetAddressOf());
+				const HRESULT    serializeResult = D3D12SerializeVersionedRootSignature(
+					&description,
+					serializedBlob.GetAddressOf(),
+					errorBlob.GetAddressOf());
 				if (FAILED(serializeResult))
 				{
 					std::string message = std::format(
@@ -245,28 +257,25 @@ namespace TUK::Framework
 					IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
 				if (FAILED(createResult))
 				{
-					return std::unexpected(std::format(
-						"공통 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
-						static_cast<std::uint32_t>(createResult)));
+					return std::unexpected(
+						std::format(
+							"공통 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
+							static_cast<std::uint32_t>(createResult)));
 				}
 
-				GPUDeviceProperties properties
-				{
-					.d3dDevice = d3dDevice,
-					.d3dCommandQueue = d3dCommandQueue,
-					.d3dRootSignature = d3dRootSignature
-				};
+				GPUDeviceProperties properties{ .d3dDevice = d3dDevice,
+												.d3dCommandQueue = d3dCommandQueue,
+												.d3dRootSignature = d3dRootSignature };
 
 				return GPUDevice(properties);
 			}
-
 		}
 
 		return std::unexpected("GPU 장치 생성 실패!");
 	}
 
 	std::expected<GPUSwapChain, std::string> RenderSubsystem::CreateGPUSwapChain(
-		const Display& display,
+		const Display&               display,
 		const DXGI_SWAP_CHAIN_DESC1& description)
 	{
 		if (!device)
@@ -279,17 +288,17 @@ namespace TUK::Framework
 			return std::unexpected("DXGI Factory가 초기화되지 않았습니다.");
 		}
 
-		ID3D12Device& d3dDevice = device->GetD3DDevice();
+		ID3D12Device&       d3dDevice = device->GetD3DDevice();
 		ID3D12CommandQueue& d3dCommandQueue = device->GetD3DCommandQueue();
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain1> swapChain1;
 		if (FAILED(dxgiFactory->CreateSwapChainForHwnd(
-			&d3dCommandQueue,
-			display.GetHWND(),
-			&description,
-			nullptr,
-			nullptr,
-			swapChain1.GetAddressOf())))
+				&d3dCommandQueue,
+				display.GetHWND(),
+				&description,
+				nullptr,
+				nullptr,
+				swapChain1.GetAddressOf())))
 		{
 			return std::unexpected("DXGI Swap Chain 생성 실패!");
 		}
