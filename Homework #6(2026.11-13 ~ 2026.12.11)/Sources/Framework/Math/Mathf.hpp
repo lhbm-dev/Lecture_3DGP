@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 스칼라 수학 연산에 공통으로 사용하는 함수와 상수를 제공합니다.
+ */
+
+#pragma once
 
 #include "../Core/Common.hpp"
 

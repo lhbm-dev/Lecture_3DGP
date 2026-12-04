@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 회전한 경계 상자의 생성, 꼭짓점 변환 및 교차 판정을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BoundingOrientedBox.hpp"
 
 #include "../Core/Common.hpp"

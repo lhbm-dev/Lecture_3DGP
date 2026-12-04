@@ -9,6 +9,10 @@
 
 namespace TUK
 {
+	/**
+	 * @struct GPUSwapChainCreateInfo
+	 * @brief 스왑 체인의 백 버퍼, 깊이 버퍼 및 디스크립터 관련 생성 정보를 정의합니다.
+	 */
 	struct GPUSwapChainCreateInfo final
 	{
 		Microsoft::WRL::ComPtr<IDXGISwapChain4>      dxgiSwapChain;
@@ -19,6 +23,10 @@ namespace TUK
 		u32                                          rtvDescriptorSize = 0;
 	};
 
+	/**
+	 * @class GPUSwapChain
+	 * @brief 출력 창의 백 버퍼 및 깊이 버퍼를 관리하고 프레임 표시를 제공합니다.
+	 */
 	class GPUSwapChain
 	{
 	public:

@@ -9,6 +9,10 @@ namespace TUK
 	class CubemapAsset;
 	class MaterialAsset;
 
+	/**
+	 * @class SkyboxRenderer
+	 * @brief 카메라를 둘러싼 배경에 큐브맵을 샘플링해 그립니다.
+	 */
 	class SkyboxRenderer final : public Component
 	{
 	public:

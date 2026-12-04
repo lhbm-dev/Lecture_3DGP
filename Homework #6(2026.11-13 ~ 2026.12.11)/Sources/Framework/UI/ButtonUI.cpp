@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 커서 좌표를 버튼 로컬 좌표로 변환해 포커스와 클릭을 판정합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/SystemContext.hpp"
 #include "ButtonUI.hpp"

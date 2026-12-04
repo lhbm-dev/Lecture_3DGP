@@ -6,6 +6,10 @@
 
 #include "Transition.hpp"
 
+/**
+ * @class WorldTransition
+ * @brief 화면 전환 효과의 재생과 실제 월드 교체 시점을 연결합니다.
+ */
 class WorldTransition : public Transition
 {
 public:

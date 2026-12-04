@@ -12,6 +12,10 @@ namespace TUK
 	class MaterialAsset;
 	class MeshAsset;
 
+	/**
+	 * @struct Submodel
+	 * @brief 모델 계층의 로컬 변환과 메시 및 머티리얼 참조를 정의합니다.
+	 */
 	struct Submodel final
 	{
 		i32         parentIndex = -1;
@@ -25,6 +29,10 @@ namespace TUK
 		const MaterialAsset* material = nullptr;
 	};
 
+	/**
+	 * @class ModelAsset
+	 * @brief 여러 서브모델을 포함한 모델의 계층과 시각적 구성을 제공합니다.
+	 */
 	class ModelAsset final : public Asset
 	{
 	public:

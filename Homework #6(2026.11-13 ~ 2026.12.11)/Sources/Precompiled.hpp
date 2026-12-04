@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief Win32, DirectX 및 표준 라이브러리의 공통 컴파일 의존성을 모읍니다.
+ */
+
+#pragma once
 
 #if defined(_M_IX86)
 	#error "This project is designed for x64 architecture. Please build for x64 instead of x86!"

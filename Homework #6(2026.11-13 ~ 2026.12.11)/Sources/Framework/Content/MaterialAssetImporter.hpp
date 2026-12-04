@@ -12,6 +12,10 @@ namespace TUK
 	class AssetSubsystem;
 	class GPUDevice;
 
+	/**
+	 * @class MaterialAssetImporter
+	 * @brief 머티리얼의 셰이더와 텍스처 참조를 해석하고 그래픽 파이프라인을 준비합니다.
+	 */
 	class MaterialAssetImporter final : public AssetImporter<MaterialAsset>
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 캐시에서 에셋을 해제하고 월드 종료와 서브시스템 종료에 맞춰 정리합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "AssetSubsystem.hpp"
 
 namespace TUK

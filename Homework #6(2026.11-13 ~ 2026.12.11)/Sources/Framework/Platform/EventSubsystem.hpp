@@ -12,6 +12,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class EventSubsystem
+	 * @brief 플랫폼 메시지와 지연 이벤트를 타입별 리스너에 전달합니다.
+	 */
 	class EventSubsystem : public EngineSubsystem
 	{
 	public:
@@ -25,12 +29,22 @@ namespace TUK
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
 		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
+		/**
+		 * @brief 이벤트 값을 지연 큐에 복사합니다. 전달 중 추가된 이벤트는 다음 틱에서 처리합니다.
+		 * @tparam TEvent 큐가 지원하는 이벤트 구조체 타입
+		 * @param[in] event 복사할 이벤트 페이로드
+		 */
 		template <EventType TEvent>
 		void PushEvent(const TEvent& event);
 
 		template <EventType TEvent, class... TArgs>
 		requires std::constructible_from<TEvent, TArgs...> void PushEvent(TArgs&&... args);
 
+		/**
+		 * @brief 이벤트를 큐에 넣지 않고 해당 타입의 리스너를 동기 호출합니다.
+		 * @tparam TEvent 디스패치할 이벤트 구조체 타입
+		 * @param[in] event 즉시 전달할 이벤트 페이로드
+		 */
 		template <EventType TEvent>
 		void DispatchEvent(const TEvent& event);
 
@@ -43,6 +57,11 @@ namespace TUK
 		template <EventType TEvent, class TObject>
 		ListenerId AddListener(TObject* object, void (TObject::*method)(const TEvent&));
 
+		/**
+		 * @brief 해당 이벤트 타입에 등록된 ID의 연결을 해제합니다.
+		 * @tparam TEvent 등록 시 사용한 이벤트 타입
+		 * @param[in] id 해제할 리스너 식별자
+		 */
 		template <EventType TEvent>
 		void RemoveListener(ListenerId id) noexcept;
 

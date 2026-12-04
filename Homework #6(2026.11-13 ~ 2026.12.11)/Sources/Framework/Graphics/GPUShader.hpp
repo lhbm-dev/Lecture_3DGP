@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class GPUShader
+	 * @brief 파이프라인 생성에 필요한 컴파일된 D3D12 셰이더 바이트코드를 보관합니다.
+	 */
 	class GPUShader
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 타이틀 카메라와 메뉴 버튼을 구성하고 월드 이동을 요청합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/MyGame.hpp"
 #include "World_Title.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 창 프로시저에서 Win32 메시지를 이벤트로 바꾸고 창 생성과 정리를 처리합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/SystemContext.hpp"
 #include "DisplaySubsystem.hpp"
@@ -16,6 +21,10 @@ namespace TUK
 	{
 		constexpr int CONTEXT_OFFSET = 0;
 
+		/**
+		 * @struct WindowCreateParams
+		 * @brief Win32 창 생성 동안 디스플레이와 실행 컨텍스트를 창 프로시저에 전달합니다.
+		 */
 		struct WindowCreateParams
 		{
 			Display*       display;

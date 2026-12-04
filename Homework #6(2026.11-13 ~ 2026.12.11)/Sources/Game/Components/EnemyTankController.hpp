@@ -4,6 +4,10 @@
 #include "Framework/Objects.hpp"
 #include "Framework/Content.hpp"
 
+/**
+ * @class EnemyTankController
+ * @brief 적 전차의 지형 이동, 조준 및 발사 타이밍을 제어합니다.
+ */
 class EnemyTankController : public TUK::Component
 {
 public:

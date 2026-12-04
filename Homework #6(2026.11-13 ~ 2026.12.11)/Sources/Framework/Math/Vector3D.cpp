@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 3차원 벡터의 산술, 법선 및 방향 변환을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Vector3D.hpp"
 
 #include "../Core/Common.hpp"

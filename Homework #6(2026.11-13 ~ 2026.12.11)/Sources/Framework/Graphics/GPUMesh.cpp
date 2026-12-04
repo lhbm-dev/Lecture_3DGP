@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 정점 버퍼와 인덱스 버퍼에 대응하는 D3D12 뷰 구성을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUMesh.hpp"
 
 namespace TUK

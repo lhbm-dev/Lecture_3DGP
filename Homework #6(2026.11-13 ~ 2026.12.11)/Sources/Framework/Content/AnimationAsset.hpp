@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @struct AnimationFrame
+	 * @brief 키 프레임의 시각과 위치, 회전 및 크기 값을 정의합니다.
+	 */
 	struct AnimationFrame final
 	{
 		f32                time = 0.0f;
@@ -14,12 +18,20 @@ namespace TUK
 		std::array<f32, 3> scale{};
 	};
 
+	/**
+	 * @struct AnimationTransform
+	 * @brief 대상 노드 경로와 해당 노드의 키 프레임 목록을 정의합니다.
+	 */
 	struct AnimationTransform final
 	{
 		std::string                 path;
 		std::vector<AnimationFrame> frames;
 	};
 
+	/**
+	 * @class AnimationAsset
+	 * @brief 프레임과 변환 트랙을 보관하고 재생에 필요한 타이밍을 제공합니다.
+	 */
 	class AnimationAsset final : public Asset
 	{
 	public:

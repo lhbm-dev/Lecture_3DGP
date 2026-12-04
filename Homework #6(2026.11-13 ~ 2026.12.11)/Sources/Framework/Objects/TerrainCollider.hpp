@@ -6,6 +6,10 @@ namespace TUK
 {
 	class TerrainAsset;
 
+	/**
+	 * @class TerrainCollider
+	 * @brief 지형 표면의 삼각형을 이용해 충돌 범위를 질의합니다.
+	 */
 	class TerrainCollider final : public Collider
 	{
 	public:

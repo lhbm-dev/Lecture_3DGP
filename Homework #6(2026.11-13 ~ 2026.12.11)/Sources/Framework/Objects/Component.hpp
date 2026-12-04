@@ -9,6 +9,10 @@ namespace TUK
 	class Entity;
 	class GPUCommandBuffer;
 
+	/**
+	 * @class Component
+	 * @brief 엔티티에 부착되는 동작의 생명주기와 렌더링 콜백을 정의합니다.
+	 */
 	class Component
 	{
 	public:
@@ -21,23 +25,63 @@ namespace TUK
 		Component(Component&&) noexcept = default;
 		Component& operator=(Component&&) noexcept = default;
 
+		/**
+		 * @brief 엔티티에 부착된 직후 컴포넌트 초기화를 수행하는 콜백입니다.
+		 */
 		virtual void OnAwake(SystemContext&);
+		/**
+		 * @brief 활성 컴포넌트가 처음 갱신되기 직전에 호출됩니다.
+		 */
 		virtual void OnStart(SystemContext&);
 
+		/**
+		 * @brief 컴포넌트가 활성 상태로 바뀔 때 호출됩니다.
+		 */
 		virtual void OnEnable(SystemContext&);
+		/**
+		 * @brief 컴포넌트가 비활성화되거나 활성 상태에서 제거되기 직전에 호출됩니다.
+		 */
 		virtual void OnDisable(SystemContext&);
 
+		/**
+		 * @brief 고정 시간 간격의 갱신 단계에서 호출됩니다.
+		 */
 		virtual void OnFixedUpdate(SystemContext&);
+		/**
+		 * @brief 프레임의 일반 갱신 단계에서 호출됩니다.
+		 */
 		virtual void OnUpdate(SystemContext&);
+		/**
+		 * @brief 일반 갱신이 끝난 뒤 프레임을 마무리하는 단계에서 호출됩니다.
+		 */
 		virtual void OnLateUpdate(SystemContext&);
 
+		/**
+		 * @brief 월드의 카메라별 그리기 단계 전에 렌더링 준비 명령을 기록합니다.
+		 * @param[in,out] commandBuffer 현재 프레임에 GPU 명령을 기록할 버퍼
+		 */
 		virtual void OnPreRender(SystemContext&, GPUCommandBuffer& commandBuffer);
+		/**
+		 * @brief 활성 카메라의 타깃에 그리기 명령을 기록합니다.
+		 * @param[in,out] commandBuffer 현재 프레임에 GPU 명령을 기록할 버퍼
+		 */
 		virtual void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer);
+		/**
+		 * @brief 카메라별 월드 그리기 이후 화면 오버레이 등에 필요한 명령을 기록합니다.
+		 * @param[in,out] commandBuffer 현재 프레임에 GPU 명령을 기록할 버퍼
+		 */
 		virtual void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer);
 #ifdef _DEBUG
+		/**
+		 * @brief 디버그 구성에서 시각적 점검용 그리기 명령을 기록합니다.
+		 * @param[in,out] commandBuffer 현재 프레임에 GPU 명령을 기록할 버퍼
+		 */
 		virtual void OnDrawGizmos(SystemContext&, GPUCommandBuffer& commandBuffer);
 #endif
 
+		/**
+		 * @brief 엔티티가 컴포넌트를 제거할 때 해제 작업을 수행하는 콜백입니다.
+		 */
 		virtual void OnDestroy(SystemContext&);
 
 		[[nodiscard]] const Entity* GetOwner() const noexcept;

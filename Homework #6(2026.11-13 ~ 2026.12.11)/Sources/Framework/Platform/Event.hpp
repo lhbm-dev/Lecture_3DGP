@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 이벤트 서브시스템에서 지원하는 페이로드와 타입 제약을 정의합니다.
+ */
+
+#pragma once
 
 #include <concepts>
 #include <variant>

@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 지형 높이와 법선을 캐릭터의 위치 및 회전에 반영하는 함수들을 정의합니다.
+ */
+
+#pragma once
 
 #include <string_view>
 

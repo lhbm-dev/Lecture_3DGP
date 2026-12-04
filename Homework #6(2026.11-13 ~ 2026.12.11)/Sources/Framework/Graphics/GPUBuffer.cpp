@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 업로드 및 리드백 버퍼의 CPU 매핑과 바이트 범위 검사를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUBuffer.hpp"
 
 namespace TUK

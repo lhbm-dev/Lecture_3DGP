@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 큐브맵의 면과 밉 데이터를 D3D12 텍스처 서브리소스로 업로드합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "CubemapAssetImporter.hpp"
 
 #include "../Core/Common.hpp"

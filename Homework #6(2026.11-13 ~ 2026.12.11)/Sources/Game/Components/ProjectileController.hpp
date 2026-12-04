@@ -5,6 +5,10 @@
 
 #include "Framework/Objects.hpp"
 
+/**
+ * @class ProjectileController
+ * @brief 발사체 이동과 명중 판정을 처리하고 피격 효과와 대상 파괴를 연결합니다.
+ */
 class ProjectileController final : public TUK::Component
 {
 public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 현재 월드의 갱신과 전환 사이에서 유지해야 할 엔티티의 이동을 처리합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "WorldSubsystem.hpp"
 
 #include "../Core/Common.hpp"

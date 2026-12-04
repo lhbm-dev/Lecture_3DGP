@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 창 생성, 게임 에셋 임포터 등록과 월드·이벤트 연결을 수행합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "MyGame.hpp"
 
 #include "Framework/Core.hpp"

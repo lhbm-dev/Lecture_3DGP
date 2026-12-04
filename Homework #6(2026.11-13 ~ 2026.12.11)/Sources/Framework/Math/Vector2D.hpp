@@ -10,6 +10,10 @@ namespace TUK
 	template <Scalarable TScalar>
 	class Vector4D;
 
+	/**
+	 * @class Vector2D
+	 * @brief 두 성분 값의 산술과 길이·방향 연산을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class Vector2D
 	{

@@ -13,6 +13,10 @@ namespace TUK
 	class TextureAsset;
 	class ShaderAsset;
 
+	/**
+	 * @enum MaterialTextureSlot
+	 * @brief 머티리얼 텍스처가 셰이더에서 맡는 용도를 정의합니다.
+	 */
 	enum class MaterialTextureSlot : u32
 	{
 		BASE_COLOR,
@@ -28,6 +32,10 @@ namespace TUK
 
 	using MaterialTextures = std::array<const TextureAsset*, static_cast<usize>(MaterialTextureSlot::COUNT)>;
 
+	/**
+	 * @class MaterialAsset
+	 * @brief 렌더링 파이프라인, 셰이더, 텍스처와 표면 속성을 하나의 에셋으로 제공합니다.
+	 */
 	class MaterialAsset final : public Asset
 	{
 	public:

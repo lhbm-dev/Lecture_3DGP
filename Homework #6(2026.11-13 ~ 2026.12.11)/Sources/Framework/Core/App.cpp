@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 앱 갱신 단계 순서와 시간 서브시스템에 따른 고정 스텝 반복을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "SystemContext.hpp"
 #include "App.hpp"

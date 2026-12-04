@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 컴포넌트의 갱신, 렌더링과 파괴 콜백 순서를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Entity.hpp"
 
 #include "../Core/Common.hpp"

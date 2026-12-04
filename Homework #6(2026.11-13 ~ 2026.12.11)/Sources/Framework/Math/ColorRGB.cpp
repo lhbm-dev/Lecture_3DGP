@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief RGB 채널 연산과 정수·실수 색상 표현 사이의 변환을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "ColorRGB.hpp"
 
 #include "ColorRGBA.hpp"

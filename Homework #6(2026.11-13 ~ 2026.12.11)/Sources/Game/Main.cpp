@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief Win32 진입점에서 게임과 엔진을 생성하고 실행 결과를 반환합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 

@@ -5,6 +5,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class EngineSubsystem
+	 * @brief 게임 프레임 전후에 실행되는 엔진 서브시스템의 콜백을 정의합니다.
+	 */
 	class EngineSubsystem : public Subsystem
 	{
 	public:

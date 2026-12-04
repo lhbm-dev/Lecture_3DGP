@@ -11,6 +11,10 @@ namespace TUK
 	template <Scalarable TScalar>
 	class ColorRGBA;
 
+	/**
+	 * @class ColorRGB
+	 * @brief 알파 채널이 없는 색상 값의 산술과 표현 변환을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class ColorRGB
 	{

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 2차원 벡터의 산술, 거리 및 방향 연산을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Vector2D.hpp"
 
 #include "../Core/Common.hpp"

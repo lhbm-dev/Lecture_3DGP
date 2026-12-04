@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 충돌 범위 조회에 필요한 변환과 충돌체 디버그 표시를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/SystemContext.hpp"
 #include "Collider.hpp"
@@ -56,6 +61,10 @@ namespace TUK
 
 	void Collider::DrawDebugLines(GPUCommandBuffer& commandBuffer, std::span<const Vector3D<f32>> vertices) const
 	{
+		/**
+		 * @struct DebugLineConstants
+		 * @brief 충돌 디버그 렌더링에서 사용하는 선 색상 데이터를 정의합니다.
+		 */
 		struct alignas(16) DebugLineConstants final
 		{
 			ColorRGBA<f32>                     color{};

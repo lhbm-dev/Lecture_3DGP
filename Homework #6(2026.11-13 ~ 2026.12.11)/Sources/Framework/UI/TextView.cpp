@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 문자를 글리프로 매핑하고 정렬 및 아틀라스 UV를 적용해 텍스트를 그립니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TextView.hpp"
 
 #include "../Core/Common.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 플레이어의 비행 이동, 회전 및 발사 명령을 처리합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"

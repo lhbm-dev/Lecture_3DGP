@@ -8,6 +8,10 @@ namespace TUK
 	class AssetSubsystem;
 	class GPUDevice;
 
+	/**
+	 * @class CubemapAssetImporter
+	 * @brief 큐브맵 이미지를 읽고 각 면과 밉 레벨을 GPU로 올립니다.
+	 */
 	class CubemapAssetImporter final : public AssetImporter<CubemapAsset>
 	{
 	public:

@@ -4,6 +4,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class SphereCollider
+	 * @brief 엔티티의 변환을 반영한 구형 충돌 범위와 디버그 표시를 제공합니다.
+	 */
 	class SphereCollider final : public Collider
 	{
 	public:

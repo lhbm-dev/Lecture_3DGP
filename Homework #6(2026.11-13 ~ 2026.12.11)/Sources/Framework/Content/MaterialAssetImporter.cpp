@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 머티리얼 파일의 참조를 해석해 셰이더, 텍스처와 그래픽 파이프라인을 연결합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "MaterialAssetImporter.hpp"
 
 #include "../Core/BinaryReader.hpp"

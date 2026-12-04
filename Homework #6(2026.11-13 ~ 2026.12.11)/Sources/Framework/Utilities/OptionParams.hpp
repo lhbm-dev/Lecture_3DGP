@@ -16,9 +16,17 @@
 
 namespace TUK
 {
+	/**
+	 * @class OptionParams
+	 * @brief 문자열 키로 옵션과 저장 타입을 관리합니다.
+	 */
 	class OptionParams final
 	{
 	public:
+		/**
+		 * @class Value
+		 * @brief 지원되는 옵션 값 중 하나를 소유하고 타입이 맞는 경우에만 조회를 허용합니다.
+		 */
 		class Value final
 		{
 		private:
@@ -68,6 +76,12 @@ namespace TUK
 			template <class T>
 			Value& operator=(T&& input) requires CAN_STORE<T>;
 
+			/**
+			 * @brief 현재 저장된 타입과 요청 타입이 같을 때만 값에 접근합니다.
+			 * @tparam T 조회할 저장 타입
+			 * @return 옵션이 보관 중인 값의 읽기 전용 포인터
+			 * @retval nullptr 값이 없거나 저장 타입이 다른 경우
+			 */
 			template <class T>
 			[[nodiscard]] const T* GetIf() const noexcept requires IS_STORED_TYPE<T>;
 
@@ -78,6 +92,12 @@ namespace TUK
 		[[nodiscard]] Value&       operator[](std::string_view key);
 		[[nodiscard]] const Value& operator[](std::string_view key) const noexcept;
 
+		/**
+		 * @brief 누락된 키를 추가하지 않고 등록 여부를 확인합니다.
+		 * @param[in] key 조회할 옵션 키
+		 * @return 옵션 맵에 보관된 값의 읽기 전용 포인터
+		 * @retval nullptr 키가 등록되지 않은 경우
+		 */
 		[[nodiscard]] const Value* FindValueByKey(std::string_view key) const noexcept;
 
 	private:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 창 이벤트에 따라 스왑 체인을 관리하고 프레임의 명령 기록을 호출합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "RenderSubsystem.hpp"
 
 #include "../Core/Common.hpp"

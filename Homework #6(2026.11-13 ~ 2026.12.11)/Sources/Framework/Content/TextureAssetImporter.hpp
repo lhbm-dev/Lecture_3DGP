@@ -8,6 +8,10 @@ namespace TUK
 	class AssetSubsystem;
 	class GPUDevice;
 
+	/**
+	 * @class TextureAssetImporter
+	 * @brief 이미지 파일의 서브리소스를 읽고 2D GPU 텍스처를 생성합니다.
+	 */
 	class TextureAssetImporter final : public AssetImporter<TextureAsset>
 	{
 	public:

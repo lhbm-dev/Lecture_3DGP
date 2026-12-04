@@ -15,6 +15,10 @@ namespace TUK
 	class GPUMesh;
 	class GPUSwapChain;
 
+	/**
+	 * @struct GPUDeviceCreateInfo
+	 * @brief 디바이스 래퍼에서 사용하는 D3D12 객체와 공용 실행 상태를 정의합니다.
+	 */
 	struct GPUDeviceCreateInfo final
 	{
 		Microsoft::WRL::ComPtr<IDXGIFactory6>       dxgiFactory;
@@ -23,6 +27,10 @@ namespace TUK
 		Microsoft::WRL::ComPtr<ID3D12RootSignature> d3dRootSignature;
 	};
 
+	/**
+	 * @class GPUDevice
+	 * @brief D3D12의 버퍼, 명령 버퍼, 스왑 체인 및 파이프라인 생성을 제공합니다.
+	 */
 	class GPUDevice
 	{
 	public:

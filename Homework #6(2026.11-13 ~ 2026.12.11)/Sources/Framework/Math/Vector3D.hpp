@@ -10,6 +10,10 @@ namespace TUK
 	template <Scalarable TScalar>
 	class Vector4D;
 
+	/**
+	 * @class Vector3D
+	 * @brief 세 성분 값의 산술, 내적 및 외적 연산을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class Vector3D
 	{

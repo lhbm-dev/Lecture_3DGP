@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 메시의 정점과 인덱스 데이터를 읽어 GPU 버퍼를 준비합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "MeshAssetImporter.hpp"
 
 #include "../Core/BinaryReader.hpp"

@@ -5,6 +5,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class SystemContext
+	 * @brief 한 번의 실행에 속한 엔진과 앱의 서브시스템에 접근할 수 있게 합니다.
+	 */
 	class SystemContext final
 	{
 	public:

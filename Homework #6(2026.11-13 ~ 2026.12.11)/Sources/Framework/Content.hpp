@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 에셋 타입, 임포터와 캐시 서브시스템의 공개 헤더를 모읍니다.
+ */
+
+#pragma once
 
 #include "Content/Asset.hpp"
 #include "Content/AssetImporter.hpp"

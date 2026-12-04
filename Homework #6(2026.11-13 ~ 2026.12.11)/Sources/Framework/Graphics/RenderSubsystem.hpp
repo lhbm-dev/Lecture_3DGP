@@ -15,6 +15,10 @@ namespace TUK
 	struct DisplayCreateEvent;
 	struct DisplayCloseEvent;
 
+	/**
+	 * @class RenderSubsystem
+	 * @brief 창별 스왑 체인을 관리하고 프레임의 렌더 명령 기록을 배치합니다.
+	 */
 	class RenderSubsystem : public EngineSubsystem
 	{
 	public:
@@ -26,6 +30,10 @@ namespace TUK
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
 		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
+		/**
+		 * @brief 렌더링 명령을 기록하는 프레임 콜백을 등록할 수 있게 합니다.
+		 * @return 현재 실행 컨텍스트와 명령 버퍼를 전달하는 델리게이트
+		 */
 		[[nodiscard]] Delegate<SystemContext&, GPUCommandBuffer&>& OnRender() noexcept;
 
 		void OnDisplayCreate(const DisplayCreateEvent& event);

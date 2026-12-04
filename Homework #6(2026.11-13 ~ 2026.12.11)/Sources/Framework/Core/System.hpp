@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class System
+	 * @brief 서브시스템을 타입별로 소유하고 우선순위에 따라 생명주기를 처리합니다.
+	 */
 	template <std::derived_from<Subsystem> TSubsystem>
 	class System
 	{

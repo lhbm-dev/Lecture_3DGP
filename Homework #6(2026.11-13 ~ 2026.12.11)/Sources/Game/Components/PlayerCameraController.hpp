@@ -3,6 +3,10 @@
 #include "Framework/Objects.hpp"
 #include "Framework/Content.hpp"
 
+/**
+ * @class PlayerCameraController
+ * @brief 플레이어 시점과 조준 UI를 입력에 따라 갱신합니다.
+ */
 class PlayerCameraController final : public TUK::Component
 {
 public:

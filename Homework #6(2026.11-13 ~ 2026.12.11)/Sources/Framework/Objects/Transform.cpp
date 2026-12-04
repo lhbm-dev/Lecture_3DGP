@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 계층 관계와 로컬 변환을 이용해 월드 변환을 계산합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Transform.hpp"
 
 namespace TUK

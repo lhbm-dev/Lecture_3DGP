@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 쿼터니언 변환과 보간, 회전 계산을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Quaternion.hpp"
 
 #include "../Core/Common.hpp"

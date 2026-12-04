@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 셰이더 바이트코드 및 메타데이터를 읽어 그래픽 파이프라인 입력으로 변환합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "ShaderAssetImporter.hpp"
 
 #include "../Graphics/GPUShader.hpp"

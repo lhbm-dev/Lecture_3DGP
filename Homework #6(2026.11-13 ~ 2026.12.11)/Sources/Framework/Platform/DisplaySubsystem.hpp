@@ -10,6 +10,10 @@ namespace TUK
 {
 	LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
+	/**
+	 * @class DisplaySubsystem
+	 * @brief Win32 창 클래스 등록, 창 생성 및 정리를 담당합니다.
+	 */
 	class DisplaySubsystem : public EngineSubsystem
 	{
 	public:
@@ -37,6 +41,12 @@ namespace TUK
 		[[nodiscard]] Display*       FindDisplayByHWND(HWND hWnd) noexcept;
 		[[nodiscard]] const Display* FindDisplayByHWND(HWND hWnd) const noexcept;
 
+		/**
+		 * @brief 창 클래스 내부가 관리하는 ID로 디스플레이를 조회합니다.
+		 * @param[in] id 조회할 디스플레이 식별자
+		 * @return 관리 중인 디스플레이의 비소유 포인터
+		 * @retval nullptr 일치하는 디스플레이가 없는 경우
+		 */
 		[[nodiscard]] Display*       FindDisplayByID(Display::ID id) noexcept;
 		[[nodiscard]] const Display* FindDisplayByID(Display::ID id) const noexcept;
 

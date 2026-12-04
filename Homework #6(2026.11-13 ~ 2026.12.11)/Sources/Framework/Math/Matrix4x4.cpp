@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 행렬의 산술, 분해와 월드·뷰·투영 변환 구성을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Matrix4x4.hpp"
 
 #include "../Core/Common.hpp"

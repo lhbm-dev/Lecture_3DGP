@@ -8,6 +8,10 @@
 
 namespace TUK
 {
+	/**
+	 * @struct MeshVertex
+	 * @brief 메시 입력 레이아웃에서 사용하는 정점 속성을 정의합니다.
+	 */
 	struct MeshVertex final
 	{
 		Vector3D<f32>  position{};

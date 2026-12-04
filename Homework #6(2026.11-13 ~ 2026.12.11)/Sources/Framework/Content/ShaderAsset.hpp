@@ -9,6 +9,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class ShaderAsset
+	 * @brief 컴파일된 셰이더와 파이프라인을 구성하는 데 필요한 메타데이터를 제공합니다.
+	 */
 	class ShaderAsset final : public Asset
 	{
 	public:

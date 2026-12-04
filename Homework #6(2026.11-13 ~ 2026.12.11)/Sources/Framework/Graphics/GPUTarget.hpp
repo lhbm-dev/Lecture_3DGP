@@ -6,6 +6,10 @@ namespace TUK
 {
 	class GPUTexture2D;
 
+	/**
+	 * @struct GPUTargetCreateInfo
+	 * @brief 렌더 타깃에 연결되는 텍스처와 디스크립터 핸들 및 포맷을 정의합니다.
+	 */
 	struct GPUTargetCreateInfo final
 	{
 		const GPUTexture2D*         texture = nullptr;
@@ -14,6 +18,10 @@ namespace TUK
 		DXGI_FORMAT                 format = DXGI_FORMAT_UNKNOWN;
 	};
 
+	/**
+	 * @class GPUTarget
+	 * @brief 명령 버퍼가 바인딩할 렌더 타깃 및 깊이 뷰를 제공합니다.
+	 */
 	class GPUTarget
 	{
 	public:

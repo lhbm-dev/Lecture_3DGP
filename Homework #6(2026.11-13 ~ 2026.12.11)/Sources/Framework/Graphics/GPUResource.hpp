@@ -9,6 +9,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class GPUResource
+	 * @brief 버퍼와 텍스처가 사용하는 D3D12 리소스의 수명을 관리합니다.
+	 */
 	class GPUResource
 	{
 	public:

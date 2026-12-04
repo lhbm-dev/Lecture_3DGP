@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 펜스가 목표 값에 도달할 때까지 CPU에서 대기하는 경로를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUFence.hpp"
 
 #include "GPUDevice.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 점과 다른 경계 볼륨으로부터 경계 구를 만들고 교차 여부를 판정합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BoundingSphere.hpp"
 
 #include "../Core/Common.hpp"

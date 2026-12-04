@@ -8,6 +8,10 @@ namespace TUK
 {
 	class World;
 
+	/**
+	 * @class Entity
+	 * @brief 월드 안에서 컴포넌트를 소유하고 갱신과 제거를 조정합니다.
+	 */
 	class Entity
 	{
 	public:
@@ -52,6 +56,11 @@ namespace TUK
 		[[nodiscard]] bool IsDestroyed() const noexcept;
 		void               Destroy() noexcept;
 
+		/**
+		 * @brief 컴포넌트를 엔티티에 부착한 뒤 초기화 콜백을 즉시 실행합니다.
+		 * @tparam TComponent 생성할 컴포넌트 타입
+		 * @return 엔티티가 소유하는 컴포넌트의 비소유 포인터
+		 */
 		template <std::derived_from<Component> TComponent>
 		TComponent* AddComponent();
 

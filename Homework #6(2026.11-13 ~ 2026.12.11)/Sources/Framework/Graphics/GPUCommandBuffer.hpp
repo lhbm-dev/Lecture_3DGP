@@ -13,6 +13,10 @@ namespace TUK
 	class GPUTarget;
 	class GPUTexture2D;
 
+	/**
+	 * @struct GPUCommandBufferCreateInfo
+	 * @brief 명령 기록에 필요한 디바이스, 할당자와 D3D12 명령 리스트를 정의합니다.
+	 */
 	struct GPUCommandBufferCreateInfo final
 	{
 		const GPUDevice*                                    device = nullptr;
@@ -20,6 +24,10 @@ namespace TUK
 		Microsoft::WRL::ComPtr<ID3D12CommandAllocator>      d3dCommandAllocator;
 	};
 
+	/**
+	 * @class GPUCommandBuffer
+	 * @brief GPU 명령 기록, 리소스 바인딩과 명령 제출을 제공합니다.
+	 */
 	class GPUCommandBuffer
 	{
 	public:

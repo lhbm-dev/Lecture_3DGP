@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class BinaryReader
+	 * @brief 바이너리 파일의 남은 범위를 추적하며 문자열과 요소 수를 읽습니다.
+	 */
 	class BinaryReader final
 	{
 	public:
@@ -36,6 +40,12 @@ namespace TUK
 		template <class T, class... TRest>
 		[[nodiscard]] bool Read(T& first, TRest&... rest);
 
+		/**
+		 * @brief 파일에 남은 바이트 수를 기준으로 요소 개수가 유효한지 검사합니다.
+		 * @param[out] count 검증할 요소 개수를 받을 위치
+		 * @param[in] elementSize 요소 하나의 최소 바이트 크기
+		 * @return 읽기와 범위 검증을 모두 통과했는지 여부
+		 */
 		[[nodiscard]] bool ReadCount(i32& count, usize elementSize);
 
 		[[nodiscard]] bool IsAtEnd() const noexcept;

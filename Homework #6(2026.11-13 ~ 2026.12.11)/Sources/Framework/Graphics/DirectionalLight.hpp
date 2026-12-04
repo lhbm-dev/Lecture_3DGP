@@ -14,6 +14,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class DirectionalLight
+	 * @brief 월드 렌더링에서 사용할 방향광과 주변광 속성을 제공합니다.
+	 */
 	class DirectionalLight final : public Component
 	{
 	public:

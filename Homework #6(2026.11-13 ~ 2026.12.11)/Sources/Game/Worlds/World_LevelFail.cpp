@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 실패 결과 화면과 타이틀 복귀 동작을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/MyGame.hpp"
 #include "World_LevelFail.hpp"

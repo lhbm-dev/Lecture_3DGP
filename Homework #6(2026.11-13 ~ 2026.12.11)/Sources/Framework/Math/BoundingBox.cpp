@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 축 정렬 경계 상자의 생성, 변환과 충돌 판정을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BoundingBox.hpp"
 
 #include "../Core/Common.hpp"

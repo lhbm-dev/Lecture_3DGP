@@ -9,6 +9,10 @@ namespace TUK
 {
 	class App;
 
+	/**
+	 * @class Engine
+	 * @brief 앱 실행을 시작하고 엔진 프레임과 종료 순서를 제어합니다.
+	 */
 	class Engine : public System<EngineSubsystem>
 	{
 	public:
@@ -42,6 +46,11 @@ namespace TUK
 			TObject* object,
 			void (TObject::*method)(TSubsystem*));
 
+		/**
+		 * @brief 엔진과 앱을 시작하고 종료 조건에 도달할 때까지 프레임을 실행합니다.
+		 * @param[in] target 실행할 앱
+		 * @return 생명주기에서 반환된 종료 코드
+		 */
 		[[nodiscard]] i32 Run(App* target);
 
 	private:

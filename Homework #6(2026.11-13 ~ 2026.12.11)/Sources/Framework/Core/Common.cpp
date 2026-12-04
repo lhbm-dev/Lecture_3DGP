@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 난수 값 생성과 호출 위치를 포함한 로그 출력을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Common.hpp"
 
 namespace TUK

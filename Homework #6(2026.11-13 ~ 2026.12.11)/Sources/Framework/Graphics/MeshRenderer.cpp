@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 메시와 머티리얼을 셰이더에 바인딩해 그리기 명령을 기록합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "MeshRenderer.hpp"
 
 #include "../Core/Common.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 현재 백 버퍼의 렌더 타깃 조회와 화면 표시를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUSwapChain.hpp"
 
 #include "../Core/Common.hpp"

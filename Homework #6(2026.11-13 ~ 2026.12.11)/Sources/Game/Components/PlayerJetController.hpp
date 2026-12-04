@@ -4,6 +4,10 @@
 #include "Framework/Platform.hpp"
 #include "Framework/Content.hpp"
 
+/**
+ * @class PlayerJetController
+ * @brief 입력 상태를 비행체 회전, 이동과 발사 동작으로 변환합니다.
+ */
 class PlayerJetController final : public TUK::Component
 {
 public:

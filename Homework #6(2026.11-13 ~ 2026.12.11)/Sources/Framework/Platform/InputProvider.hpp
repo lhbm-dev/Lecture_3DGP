@@ -10,6 +10,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class InputProvider
+	 * @brief 키와 마우스의 현재 프레임 상태 및 이전 상태를 제공합니다.
+	 */
 	class InputProvider
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 높이 맵을 샘플링해 지형 정점 및 인덱스를 생성합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TerrainAssetImporter.hpp"
 
 #include "../Core/BinaryReader.hpp"
@@ -11,6 +16,10 @@ namespace TUK
 {
 	namespace
 	{
+		/**
+		 * @struct TerrainImportSettings
+		 * @brief 높이 데이터를 지형 좌표와 텍스처 좌표로 변환할 때 쓰는 설정을 정의합니다.
+		 */
 		struct TerrainImportSettings final
 		{
 			u32           width = 0;

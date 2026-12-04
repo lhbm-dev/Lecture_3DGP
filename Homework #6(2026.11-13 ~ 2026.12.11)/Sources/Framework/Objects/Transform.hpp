@@ -12,6 +12,10 @@ namespace TUK
 {
 	class Entity;
 
+	/**
+	 * @class Transform
+	 * @brief 부모·자식 계층을 따라 로컬 위치, 회전과 크기를 월드 변환으로 합성합니다.
+	 */
 	class Transform : public Component
 	{
 	public:

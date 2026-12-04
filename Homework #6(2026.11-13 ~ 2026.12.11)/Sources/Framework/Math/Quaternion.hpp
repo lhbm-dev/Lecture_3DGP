@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class Quaternion
+	 * @brief 회전의 합성, 보간 및 벡터 변환을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class Quaternion
 	{

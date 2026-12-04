@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 광원의 활성 상태를 월드에 반영하고 조명에 사용할 방향을 계산합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "DirectionalLight.hpp"
 
 #include "../Core/Common.hpp"

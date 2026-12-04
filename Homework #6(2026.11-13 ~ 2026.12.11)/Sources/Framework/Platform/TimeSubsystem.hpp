@@ -10,6 +10,10 @@ namespace TUK
 {
 	class App;
 
+	/**
+	 * @class TimeSubsystem
+	 * @brief 프레임 시간, 시간 배율 및 고정 스텝 누적 시간을 제공합니다.
+	 */
 	class TimeSubsystem : public EngineSubsystem
 	{
 		friend class App;
@@ -40,6 +44,10 @@ namespace TUK
 		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) noexcept override;
 
 	private:
+		/**
+		 * @brief 고정 갱신이 가능하면 누적 시간에서 한 스텝을 소비합니다.
+		 * @return 고정 갱신을 한 번 더 실행할 수 있는지 여부
+		 */
 		[[nodiscard]] bool ShouldFixedStep() noexcept;
 
 		LARGE_INTEGER startTime{};

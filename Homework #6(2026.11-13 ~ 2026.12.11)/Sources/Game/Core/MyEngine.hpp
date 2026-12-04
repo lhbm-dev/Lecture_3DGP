@@ -4,6 +4,10 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
 
+/**
+ * @class MyEngine
+ * @brief 6차 과제 실행에 필요한 플랫폼 및 렌더링 서브시스템을 구성합니다.
+ */
 class MyEngine : public TUK::Engine
 {
 public:

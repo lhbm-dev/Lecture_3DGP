@@ -8,6 +8,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class App
+	 * @brief 게임 측 서브시스템과 프레임 갱신 순서를 관리합니다.
+	 */
 	class App : public System<AppSubsystem>
 	{
 	public:

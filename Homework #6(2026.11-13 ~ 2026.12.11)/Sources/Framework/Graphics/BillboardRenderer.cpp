@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 빌보드 애니메이션 시간을 갱신하고 셰이더에 프레임 인덱스를 전달합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/SystemContext.hpp"
 #include "BillboardRenderer.hpp"

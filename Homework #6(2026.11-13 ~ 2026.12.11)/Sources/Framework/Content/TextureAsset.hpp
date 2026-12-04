@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class TextureAsset
+	 * @brief 셰이더에서 샘플링할 2D GPU 텍스처를 보관합니다.
+	 */
 	class TextureAsset final : public Asset
 	{
 	public:

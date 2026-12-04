@@ -11,6 +11,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class TerrainAsset
+	 * @brief 높이 샘플과 수평 간격을 기준으로 지형의 크기와 표면 데이터를 제공합니다.
+	 */
 	class TerrainAsset final : public Asset
 	{
 	public:

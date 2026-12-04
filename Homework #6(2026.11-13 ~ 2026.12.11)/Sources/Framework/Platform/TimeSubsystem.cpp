@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 프레임의 경과 시간을 측정하고 고정 스텝 누적 시간을 갱신합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TimeSubsystem.hpp"
 
 namespace TUK

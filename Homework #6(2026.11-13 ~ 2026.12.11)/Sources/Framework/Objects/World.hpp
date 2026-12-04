@@ -17,6 +17,10 @@ namespace TUK
 	class Transform;
 	class SystemContext;
 
+	/**
+	 * @class World
+	 * @brief 엔티티, 활성 카메라와 광원을 보관하며 월드의 갱신 및 렌더링 순서를 관리합니다.
+	 */
 	class World
 	{
 	public:

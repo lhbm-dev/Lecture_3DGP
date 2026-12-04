@@ -11,6 +11,10 @@ namespace TUK
 	class TextureAsset;
 	class MaterialAsset;
 
+	/**
+	 * @class ImageView
+	 * @brief UI 이미지의 텍스처와 색상을 화면에 그립니다.
+	 */
 	class ImageView final : public Component
 	{
 	public:

@@ -18,6 +18,10 @@ namespace TUK
 	class MaterialAsset;
 #endif
 
+	/**
+	 * @class Collider
+	 * @brief 엔티티 충돌 범위 질의와 디버그 표시를 위한 공통 계약을 제공합니다.
+	 */
 	class Collider : public Component
 	{
 	public:

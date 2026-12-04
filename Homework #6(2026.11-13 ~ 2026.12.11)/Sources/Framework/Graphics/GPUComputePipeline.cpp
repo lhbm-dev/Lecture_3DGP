@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 컴퓨트 PSO의 소유권 인수와 네이티브 객체 접근을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUComputePipeline.hpp"
 
 namespace TUK

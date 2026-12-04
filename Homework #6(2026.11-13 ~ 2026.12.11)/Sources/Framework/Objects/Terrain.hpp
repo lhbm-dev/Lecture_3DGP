@@ -14,6 +14,10 @@ namespace TUK
 
 	class TerrainAsset;
 
+	/**
+	 * @class Terrain
+	 * @brief 지형 에셋과 월드 좌표를 연결해 표면 높이 및 법선을 조회할 수 있게 합니다.
+	 */
 	class Terrain final : public Component
 	{
 	public:

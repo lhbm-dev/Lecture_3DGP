@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 등록된 이름을 월드로 해석하고 전환 객체를 통해 교체를 요청합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "WorldManager.hpp"
 
 using namespace TUK;

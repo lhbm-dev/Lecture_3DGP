@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 비행 레벨의 시작 상태, HUD 갱신 및 승패 전환을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "../Core/MyGame.hpp"
 #include "World_LevelJet.hpp"

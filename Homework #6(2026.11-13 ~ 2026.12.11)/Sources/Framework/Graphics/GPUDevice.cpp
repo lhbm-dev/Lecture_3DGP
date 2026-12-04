@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief Direct3D 12 디바이스를 사용해 엔진이 소유하는 GPU 객체를 생성합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUDevice.hpp"
 
 #include "../Platform/Display.hpp"

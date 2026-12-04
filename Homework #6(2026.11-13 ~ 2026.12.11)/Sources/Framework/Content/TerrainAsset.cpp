@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 정규화된 높이 샘플을 보관하고 지형 메시와 표면 조회에 제공합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TerrainAsset.hpp"
 
 namespace TUK

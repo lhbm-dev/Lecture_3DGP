@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 월드 좌표에서 지형 높이, 표면 법선과 경계 정보를 조회합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Terrain.hpp"
 
 #include "../Math/Matrix4x4.hpp"

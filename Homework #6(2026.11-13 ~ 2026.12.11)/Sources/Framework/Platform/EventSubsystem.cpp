@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief Win32 메시지를 처리하고 두 버퍼를 교대해 지연 이벤트를 전달합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "EventSubsystem.hpp"
 
 namespace TUK

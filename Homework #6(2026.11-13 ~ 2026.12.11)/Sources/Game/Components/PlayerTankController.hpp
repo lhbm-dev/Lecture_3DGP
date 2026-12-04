@@ -5,6 +5,10 @@
 #include "Framework/Platform.hpp"
 #include "Framework/Content.hpp"
 
+/**
+ * @class PlayerTankController
+ * @brief 입력 상태를 전차 이동, 조준 및 발사 동작으로 변환합니다.
+ */
 class PlayerTankController : public TUK::Component
 {
 public:

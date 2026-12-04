@@ -9,6 +9,10 @@ namespace TUK
 {
 	class GPUDevice;
 
+	/**
+	 * @class ShaderAssetImporter
+	 * @brief 컴파일된 셰이더를 읽고 입력 레이아웃 및 렌더링 상태 메타데이터를 복원합니다.
+	 */
 	class ShaderAssetImporter final : public AssetImporter<ShaderAsset>
 	{
 	public:

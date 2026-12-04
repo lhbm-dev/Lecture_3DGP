@@ -10,6 +10,10 @@ namespace TUK
 {
 	using namespace GameInput::v3;
 
+	/**
+	 * @enum KeyCode
+	 * @brief 키보드 입력을 식별하는 코드 값을 정의합니다.
+	 */
 	enum class KeyCode : u8
 	{
 		NONE = 0x00,
@@ -117,6 +121,10 @@ namespace TUK
 		RIGHT_ALT = VK_RMENU
 	};
 
+	/**
+	 * @enum ButtonCode
+	 * @brief 마우스 버튼 입력을 식별하는 코드 값을 정의합니다.
+	 */
 	enum class ButtonCode : u32
 	{
 		NONE = GameInputMouseNone,

@@ -8,6 +8,10 @@
 
 #include "WorldManager.hpp"
 
+/**
+ * @class MyGame
+ * @brief 입력, 에셋 및 월드 서브시스템과 게임 전환을 구성합니다.
+ */
 class MyGame : public TUK::App
 {
 public:

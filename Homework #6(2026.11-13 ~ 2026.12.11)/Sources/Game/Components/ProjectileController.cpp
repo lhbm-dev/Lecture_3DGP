@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 이전 위치와 현재 위치 사이의 피격을 검사하고 충돌 결과를 적용합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 카메라 등록과 갱신, 뷰 행렬 및 투영 계산을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Camera.hpp"
 
 #include "../Core/Common.hpp"

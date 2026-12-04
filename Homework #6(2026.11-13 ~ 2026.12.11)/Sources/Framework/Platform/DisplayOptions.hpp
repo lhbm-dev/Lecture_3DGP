@@ -10,6 +10,10 @@
 
 namespace TUK
 {
+	/**
+	 * @struct DisplayOptions
+	 * @brief 초기 창의 제목, 위치, 크기, 스타일 및 표시 상태를 정의합니다.
+	 */
 	struct DisplayOptions final
 	{
 		LPCTSTR       caption;

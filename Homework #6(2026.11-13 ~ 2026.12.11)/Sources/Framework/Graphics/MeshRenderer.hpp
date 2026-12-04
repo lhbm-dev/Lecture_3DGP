@@ -9,6 +9,10 @@ namespace TUK
 	class MaterialAsset;
 	class MeshAsset;
 
+	/**
+	 * @class MeshRenderer
+	 * @brief 월드 변환과 머티리얼을 사용해 메시의 그리기 명령을 기록합니다.
+	 */
 	class MeshRenderer final : public Component
 	{
 	public:

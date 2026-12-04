@@ -4,6 +4,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class Asset
+	 * @brief 로드된 에셋의 원본 경로와 이름을 보관합니다.
+	 */
 	class Asset
 	{
 	public:

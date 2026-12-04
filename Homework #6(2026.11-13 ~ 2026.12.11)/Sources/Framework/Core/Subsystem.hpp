@@ -7,6 +7,10 @@ namespace TUK
 {
 	class SystemContext;
 
+	/**
+	 * @class Subsystem
+	 * @brief 서브시스템의 시작·종료 계약과 실행 우선순위를 제공합니다.
+	 */
 	class Subsystem
 	{
 	public:

@@ -8,6 +8,10 @@ namespace TUK
 {
 	class GPUDevice;
 
+	/**
+	 * @class GPUFence
+	 * @brief GPU 제출 완료를 기다리는 데 필요한 D3D12 펜스 상태를 관리합니다.
+	 */
 	class GPUFence
 	{
 	public:

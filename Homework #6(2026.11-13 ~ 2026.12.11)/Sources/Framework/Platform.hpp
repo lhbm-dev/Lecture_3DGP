@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 창, 이벤트, 입력과 시간 서브시스템의 공개 헤더를 모읍니다.
+ */
+
+#pragma once
 
 #include "Platform/Display.hpp"
 #include "Platform/DisplayEvents.hpp"

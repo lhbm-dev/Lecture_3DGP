@@ -9,6 +9,10 @@
 
 namespace TUK
 {
+	/**
+	 * @enum InputPhase
+	 * @brief 입력 액션의 시작, 수행 및 해제 단계를 구분합니다.
+	 */
 	enum class InputPhase : u8
 	{
 		STARTED,
@@ -16,12 +20,20 @@ namespace TUK
 		CANCELED
 	};
 
+	/**
+	 * @struct InputActionContext
+	 * @brief 입력 액션 평가 결과를 리스너에 전달하는 데이터를 정의합니다.
+	 */
 	struct InputActionContext final
 	{
 		InputPhase    phase = InputPhase::STARTED;
 		Vector2D<f32> value{};
 	};
 
+	/**
+	 * @class InputAction
+	 * @brief 키와 버튼 바인딩을 평가해 게임이 소비하는 입력 상태와 콜백을 제공합니다.
+	 */
 	class InputAction final
 	{
 	public:
@@ -54,6 +66,10 @@ namespace TUK
 		[[nodiscard]] ActionCallback& OnCanceled() noexcept;
 
 	private:
+		/**
+		 * @enum BindingKind
+		 * @brief 입력 바인딩을 버튼 또는 축 입력 등으로 구분합니다.
+		 */
 		enum class BindingKind : u8
 		{
 			KEY_BUTTON,
@@ -62,6 +78,10 @@ namespace TUK
 			VECTOR_2D
 		};
 
+		/**
+		 * @struct Binding
+		 * @brief 입력 값을 조합하는 데 쓰는 키 및 버튼 바인딩을 정의합니다.
+		 */
 		struct Binding final
 		{
 			BindingKind kind = BindingKind::KEY_BUTTON;

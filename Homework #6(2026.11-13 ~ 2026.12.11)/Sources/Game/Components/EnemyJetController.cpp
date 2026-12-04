@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 적 비행체의 순항, 추적과 발사 동작을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"

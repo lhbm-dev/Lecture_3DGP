@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 카메라별 그리기, 엔티티 갱신과 월드 객체 수명 관리를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "World.hpp"
 
 #include "../Core/Common.hpp"

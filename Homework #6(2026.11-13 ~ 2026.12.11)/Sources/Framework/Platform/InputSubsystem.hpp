@@ -16,6 +16,10 @@ namespace TUK
 {
 	class Display;
 
+	/**
+	 * @class InputSubsystem
+	 * @brief 플랫폼 입력을 수집하고 포커스, 입력 액션 및 커서 상태를 관리합니다.
+	 */
 	class InputSubsystem : public AppSubsystem
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 그래픽 또는 컴퓨트 파이프라인 바인딩, 리소스 전환과 GPU 명령 기록을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "GPUCommandBuffer.hpp"
 
 #include "../Core/Common.hpp"

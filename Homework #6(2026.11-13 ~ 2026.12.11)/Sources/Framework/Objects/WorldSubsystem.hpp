@@ -8,6 +8,10 @@ namespace TUK
 	class GPUCommandBuffer;
 	class World;
 
+	/**
+	 * @class WorldSubsystem
+	 * @brief 월드 등록과 전환을 관리하고 현재 월드의 프레임을 진행합니다.
+	 */
 	class WorldSubsystem : public AppSubsystem
 	{
 	public:
@@ -17,6 +21,11 @@ namespace TUK
 		World* AddWorld(std::unique_ptr<World> world);
 		void   ExitWorld();
 
+		/**
+		 * @brief 등록된 대상 월드로의 교체를 다음 갱신 단계에 예약합니다.
+		 * @param[in] targetWorld 전환할 등록 월드의 비소유 포인터
+		 * @return 전환 요청이 등록됐는지 여부
+		 */
 		[[nodiscard]] bool RequestWorldChange(World* targetWorld) noexcept;
 
 		[[nodiscard]] Delegate<World*>& OnEnterWorld() noexcept;

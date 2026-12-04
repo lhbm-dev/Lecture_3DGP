@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 2D 텍스처의 서브리소스를 준비해 GPU 텍스처에 업로드합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TextureAssetImporter.hpp"
 
 #include "../Core/Common.hpp"

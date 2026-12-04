@@ -4,6 +4,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class GPUTexture2D
+	 * @brief 2D 텍스처를 GPU 리소스로 보관합니다.
+	 */
 	class GPUTexture2D : public GPUResource
 	{
 	public:

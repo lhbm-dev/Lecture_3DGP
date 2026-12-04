@@ -10,11 +10,19 @@
 
 namespace TUK
 {
+	/**
+	 * @class Display
+	 * @brief Win32 창 핸들과 창의 표시 크기, 위치 및 스타일을 관리합니다.
+	 */
 	class Display
 	{
 		friend LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 	public:
+		/**
+		 * @enum ID
+		 * @brief 디스플레이를 구분하는 정수 식별자를 정의합니다.
+		 */
 		enum class ID : u32
 		{
 		};

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 전환 화면을 그리며 월드 변경 요청이 실행되는 시점을 제어합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Content.hpp"

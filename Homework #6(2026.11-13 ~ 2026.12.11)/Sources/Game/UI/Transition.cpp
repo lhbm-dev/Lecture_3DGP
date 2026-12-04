@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 시간을 기준으로 전환 진행률을 갱신하고 완료 이벤트를 전달합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "Framework/Core.hpp"
 #include "Framework/Platform.hpp"

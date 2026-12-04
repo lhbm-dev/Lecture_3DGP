@@ -13,6 +13,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class MeshAsset
+	 * @brief 그리기에 사용하는 GPU 메시를 에셋의 수명에 맞춰 보관합니다.
+	 */
 	class MeshAsset final : public Asset
 	{
 	public:

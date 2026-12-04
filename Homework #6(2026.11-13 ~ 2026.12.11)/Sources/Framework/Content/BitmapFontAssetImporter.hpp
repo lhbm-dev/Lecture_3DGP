@@ -5,6 +5,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class BitmapFontAssetImporter
+	 * @brief 파일에 저장된 비트맵 글꼴 메트릭과 글리프를 읽습니다.
+	 */
 	class BitmapFontAssetImporter final : public AssetImporter<BitmapFontAsset>
 	{
 	public:

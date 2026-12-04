@@ -4,6 +4,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class BoxCollider
+	 * @brief 엔티티의 변환을 반영한 상자 충돌 범위와 디버그 표시를 제공합니다.
+	 */
 	class BoxCollider final : public Collider
 	{
 	public:

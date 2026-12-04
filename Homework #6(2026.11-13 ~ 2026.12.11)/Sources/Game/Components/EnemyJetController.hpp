@@ -3,6 +3,10 @@
 #include "Framework/Objects.hpp"
 #include "Framework/Content.hpp"
 
+/**
+ * @class EnemyJetController
+ * @brief 적 비행체의 이동, 공격 대상 선택과 발사 타이밍을 제어합니다.
+ */
 class EnemyJetController final : public TUK::Component
 {
 public:

@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class GPUGraphicsPipeline
+	 * @brief 그래픽 파이프라인의 D3D12 PSO 소유권을 관리합니다.
+	 */
 	class GPUGraphicsPipeline
 	{
 	public:

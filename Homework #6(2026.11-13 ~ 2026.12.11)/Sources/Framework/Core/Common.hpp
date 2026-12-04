@@ -34,6 +34,10 @@ namespace TUK
 	template <class... TArgs>
 	using Predicate = std::function<bool(TArgs...)>;
 
+	/**
+	 * @class Delegate
+	 * @brief 리스너 ID를 이용해 콜백을 등록하고 호출 도중의 해제를 안전하게 반영합니다.
+	 */
 	template <class... TArgs>
 	class Delegate
 	{
@@ -55,11 +59,19 @@ namespace TUK
 		ListenerId AddListener(Listener callback);
 		void       RemoveListener(ListenerId id) noexcept;
 
+		/**
+		 * @brief 현재 등록된 리스너 목록을 복사해 호출 중 추가 및 해제가 진행 중인 순회를 무효화하지 않도록 합니다.
+		 * @param[in] args 리스너에 전달할 인자
+		 */
 		void Broadcast(TArgs... args) const;
 
 		void Clear() noexcept;
 
 	private:
+		/**
+		 * @struct Subscription
+		 * @brief 리스너 ID, 콜백과 연결 상태를 함께 보관합니다.
+		 */
 		struct Subscription final
 		{
 			ListenerId id;
@@ -128,6 +140,10 @@ namespace TUK
 
 	namespace Logger
 	{
+		/**
+		 * @enum Category
+		 * @brief 로그 메시지의 심각도 구분을 정의합니다.
+		 */
 		enum class Category
 		{
 			TRACE,
@@ -137,6 +153,10 @@ namespace TUK
 			CRITICAL
 		};
 
+		/**
+		 * @struct Format
+		 * @brief 검사된 로그 형식 문자열과 호출 위치를 함께 전달합니다.
+		 */
 		template <class TChar, class... TArgs>
 		struct Format final
 		{

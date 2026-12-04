@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 과제에서 사용할 시간, 창, 이벤트와 렌더링 서브시스템을 엔진에 추가합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "MyEngine.hpp"
 
 #include "Framework/Core.hpp"

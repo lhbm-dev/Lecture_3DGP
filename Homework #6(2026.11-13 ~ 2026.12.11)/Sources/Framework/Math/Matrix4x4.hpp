@@ -10,6 +10,10 @@ namespace TUK
 	template <Scalarable TScalar>
 	class Quaternion;
 
+	/**
+	 * @class Matrix4x4
+	 * @brief 월드·뷰·투영 변환에 사용하는 4행 4열 행렬 연산을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class Matrix4x4
 	{

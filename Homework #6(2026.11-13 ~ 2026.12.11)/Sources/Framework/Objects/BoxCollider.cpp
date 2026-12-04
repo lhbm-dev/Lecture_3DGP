@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 상자 충돌체의 월드 경계와 디버그 표시를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BoxCollider.hpp"
 
 namespace TUK

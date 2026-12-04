@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief GPU 래퍼와 월드 렌더링 컴포넌트의 공개 헤더를 모읍니다.
+ */
+
+#pragma once
 
 #include "Graphics/BillboardRenderer.hpp"
 #include "Graphics/Camera.hpp"

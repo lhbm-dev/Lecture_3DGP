@@ -13,6 +13,10 @@ namespace TUK
 	class BoundingBox;
 	class BoundingSphere;
 
+	/**
+	 * @class BoundingOrientedBox
+	 * @brief 방향을 가진 경계 상자의 변환과 충돌 질의를 제공합니다.
+	 */
 	class BoundingOrientedBox
 	{
 	public:

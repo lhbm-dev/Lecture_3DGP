@@ -3,6 +3,10 @@
 #include "Framework/Core.hpp"
 #include "Framework/Objects.hpp"
 
+/**
+ * @enum TransitionState
+ * @brief 화면 전환의 열기와 닫기 진행 상태를 구분합니다.
+ */
 enum class TransitionState : TUK::u8
 {
 	IDLE,
@@ -12,6 +16,10 @@ enum class TransitionState : TUK::u8
 	CLOSE_COMPLETE
 };
 
+/**
+ * @class BaseTransition
+ * @brief 화면 전환의 재생 상태와 진행률을 제어하는 공통 생명주기를 제공합니다.
+ */
 class BaseTransition : public TUK::Component
 {
 public:

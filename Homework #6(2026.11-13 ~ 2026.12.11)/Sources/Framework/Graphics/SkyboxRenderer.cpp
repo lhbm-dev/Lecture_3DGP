@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 큐브맵 및 머티리얼을 바인딩해 스카이박스 그리기를 기록합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "SkyboxRenderer.hpp"
 
 #include "../Core/Common.hpp"

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 전환을 열고 닫는 동안의 재생 상태와 진행률 변경을 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BaseTransition.hpp"
 
 using namespace TUK;

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 모델 파일의 계층을 읽고 상대 경로의 메시와 머티리얼을 연결합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "ModelAssetImporter.hpp"
 
 #include "../Core/BinaryReader.hpp"
@@ -37,6 +42,10 @@ namespace TUK
 			return std::unexpected(root.error());
 		}
 
+		/**
+		 * @struct PendingChildren
+		 * @brief 모델을 읽는 동안 부모 노드의 인덱스와 아직 처리하지 않은 자식의 개수를 기록합니다.
+		 */
 		struct PendingChildren final
 		{
 			i32 parentIndex;

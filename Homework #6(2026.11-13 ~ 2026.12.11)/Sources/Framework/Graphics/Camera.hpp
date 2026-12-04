@@ -9,12 +9,20 @@
 
 namespace TUK
 {
+	/**
+	 * @enum CameraProjectionType
+	 * @brief 카메라에서 사용할 원근 투영 또는 직교 투영을 구분합니다.
+	 */
 	enum class CameraProjectionType : u8
 	{
 		Perspective,
 		Orthographic
 	};
 
+	/**
+	 * @class Camera
+	 * @brief 월드 렌더링에 필요한 뷰·투영 행렬과 화면 영역을 제공합니다.
+	 */
 	class Camera : public Component
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 엔진과 앱의 시작·프레임 실행·종료 순서를 구현합니다.
+ */
+
+#include "Precompiled.hpp"
 
 #include "SystemContext.hpp"
 #include "Engine.hpp"

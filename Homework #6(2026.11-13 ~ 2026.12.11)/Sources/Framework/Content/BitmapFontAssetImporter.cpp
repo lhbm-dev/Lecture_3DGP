@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 폰트 아틀라스와 글리프 메트릭을 읽어 텍스트 렌더링용 데이터로 변환합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "BitmapFontAssetImporter.hpp"
 
 #include "../Core/BinaryReader.hpp"

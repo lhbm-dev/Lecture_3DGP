@@ -8,6 +8,10 @@
 
 namespace TUK
 {
+	/**
+	 * @enum ContainmentType
+	 * @brief 경계 볼륨 사이의 분리, 교차 및 포함 관계를 정의합니다.
+	 */
 	enum class ContainmentType : u8
 	{
 		DISJOINT = DirectX::ContainmentType::DISJOINT,
@@ -15,6 +19,10 @@ namespace TUK
 		CONTAINS = DirectX::ContainmentType::CONTAINS
 	};
 
+	/**
+	 * @enum PlaneIntersectionType
+	 * @brief 경계 볼륨이 평면의 어느 쪽에 있는지 또는 평면과 교차하는지 구분합니다.
+	 */
 	enum class PlaneIntersectionType : u8
 	{
 		FRONT = DirectX::PlaneIntersectionType::FRONT,

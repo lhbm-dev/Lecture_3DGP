@@ -10,6 +10,10 @@ namespace TUK
 	class AssetSubsystem;
 	class GPUDevice;
 
+	/**
+	 * @class MeshAssetImporter
+	 * @brief 메시 파일의 정점과 인덱스를 읽어 GPU 메시를 생성합니다.
+	 */
 	class MeshAssetImporter final : public AssetImporter<MeshAsset>
 	{
 	public:

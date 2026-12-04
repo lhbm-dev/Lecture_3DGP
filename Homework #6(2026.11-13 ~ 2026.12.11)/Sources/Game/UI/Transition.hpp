@@ -2,6 +2,10 @@
 
 #include "BaseTransition.hpp"
 
+/**
+ * @class Transition
+ * @brief 경과 시간으로 화면 전환 진행률을 계산하고 구간별 이벤트를 보냅니다.
+ */
 class Transition : public BaseTransition
 {
 public:

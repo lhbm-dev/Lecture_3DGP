@@ -1,4 +1,9 @@
-﻿#pragma once
+﻿/**
+ * @file
+ * @brief 경계 볼륨, 벡터, 행렬과 색상 연산의 공개 헤더를 모읍니다.
+ */
+
+#pragma once
 
 #include "Math/BoundingBox.hpp"
 #include "Math/BoundingOrientedBox.hpp"

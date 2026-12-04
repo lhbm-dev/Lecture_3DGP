@@ -11,6 +11,10 @@ namespace TUK
 	class MaterialAsset;
 	class World;
 
+	/**
+	 * @class AssetSubsystem
+	 * @brief 타입별 임포터와 경로별 로드 캐시를 관리합니다.
+	 */
 	class AssetSubsystem : public AppSubsystem
 	{
 	public:
@@ -19,9 +23,21 @@ namespace TUK
 		template <std::derived_from<AssetImporter<>> TAssetImporter, class... TArgs>
 		void AddImporter(TArgs&&... args);
 
+		/**
+		 * @brief 정규화한 경로로 로드된 에셋을 재사용하거나 타입에 맞는 임포터로 읽습니다.
+		 * @param[in] path 조회하거나 로드할 파일 경로
+		 * @tparam TAsset 요청하는 에셋 타입
+		 * @return 캐시에 보관된 에셋을 가리키는 비소유 포인터
+		 * @retval nullptr 타입이 일치하지 않거나 로드할 수 없는 경우
+		 */
 		template <std::derived_from<Asset> TAsset>
 		[[nodiscard]] const TAsset* LoadAsset(const std::filesystem::path& path);
 
+		/**
+		 * @brief 경로에 대응하는 에셋을 캐시에서 제거합니다.
+		 * @param[in] path 해제할 에셋 경로
+		 * @warning 캐시에서 반환했던 해당 에셋 포인터는 해제 뒤 사용할 수 없습니다.
+		 */
 		void UnloadAsset(const std::filesystem::path& path);
 		void UnloadAllAsset() noexcept;
 

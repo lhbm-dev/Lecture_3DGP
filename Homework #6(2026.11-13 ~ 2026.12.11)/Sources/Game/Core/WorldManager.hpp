@@ -4,6 +4,10 @@
 
 #include "../UI/WorldTransition.hpp"
 
+/**
+ * @class WorldManager
+ * @brief 등록된 이름으로 월드를 찾고 전환 효과와 월드 교체를 연결합니다.
+ */
 class WorldManager final
 {
 public:

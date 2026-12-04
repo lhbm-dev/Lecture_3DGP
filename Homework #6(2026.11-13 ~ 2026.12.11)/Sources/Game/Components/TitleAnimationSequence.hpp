@@ -3,6 +3,10 @@
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 
+/**
+ * @class TitleAnimationSequence
+ * @brief 타이틀 화면의 카메라와 배경 연출을 시간에 따라 진행합니다.
+ */
 class TitleAnimationSequence final : public TUK::Component
 {
 public:

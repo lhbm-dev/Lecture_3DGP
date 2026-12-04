@@ -13,6 +13,10 @@ namespace TUK
 	class TextureAsset;
 	struct FontCharacterData;
 
+	/**
+	 * @enum TextHorizontalAlignment
+	 * @brief 텍스트 배치의 가로 정렬 방식을 정의합니다.
+	 */
 	enum class TextHorizontalAlignment : u8
 	{
 		LEFT,
@@ -20,6 +24,10 @@ namespace TUK
 		RIGHT
 	};
 
+	/**
+	 * @class TextView
+	 * @brief 비트맵 글꼴 아틀라스를 사용해 글리프를 배치하고 그립니다.
+	 */
 	class TextView final : public Component
 	{
 	public:

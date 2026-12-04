@@ -10,6 +10,10 @@ namespace TUK
 	class MaterialAsset;
 	class TextureAsset;
 
+	/**
+	 * @class BillboardRenderer
+	 * @brief 카메라를 향하는 사각형에 텍스처 또는 스프라이트 시트의 프레임을 그립니다.
+	 */
 	class BillboardRenderer final : public Component
 	{
 	public:

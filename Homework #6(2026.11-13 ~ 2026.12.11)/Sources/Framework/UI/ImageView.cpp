@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 이미지 UI의 텍스처, 상수 및 화면 사각형 그리기를 기록합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "ImageView.hpp"
 
 #include "../Core/Common.hpp"

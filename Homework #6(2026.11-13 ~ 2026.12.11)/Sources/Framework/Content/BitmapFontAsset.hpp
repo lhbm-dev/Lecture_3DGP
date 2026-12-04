@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @struct FontAtlasData
+	 * @brief 글꼴 아틀라스의 인덱스, 텍스처 경로 및 크기를 정의합니다.
+	 */
 	struct FontAtlasData final
 	{
 		i32         index = 0;
@@ -14,6 +18,10 @@ namespace TUK
 		i32         height = 0;
 	};
 
+	/**
+	 * @struct FontCharacterData
+	 * @brief 한 글리프를 배치하고 샘플링하는 데 필요한 정보를 정의합니다.
+	 */
 	struct FontCharacterData final
 	{
 		u32                unicode = 0;
@@ -32,6 +40,10 @@ namespace TUK
 		f32                advance = 0.0f;
 	};
 
+	/**
+	 * @class BitmapFontAsset
+	 * @brief 텍스트 배치에 필요한 글리프 정보와 비트맵 글꼴 메트릭을 제공합니다.
+	 */
 	class BitmapFontAsset final : public Asset
 	{
 	public:

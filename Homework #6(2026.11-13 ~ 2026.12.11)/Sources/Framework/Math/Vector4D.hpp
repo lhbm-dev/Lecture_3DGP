@@ -10,6 +10,10 @@ namespace TUK
 	template <Scalarable TScalar>
 	class Vector3D;
 
+	/**
+	 * @class Vector4D
+	 * @brief 네 성분 값의 산술과 변환을 제공합니다.
+	 */
 	template <Scalarable TScalar>
 	class Vector4D
 	{

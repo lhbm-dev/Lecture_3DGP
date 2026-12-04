@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief Win32 API를 이용해 개별 창의 수명과 크기, 위치 및 스타일을 관리합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "Display.hpp"
 
 #include "../Core/Common.hpp"

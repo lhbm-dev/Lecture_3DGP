@@ -6,6 +6,10 @@
 
 namespace TUK
 {
+	/**
+	 * @class CubemapAsset
+	 * @brief 스카이박스에서 샘플링할 큐브맵 텍스처를 보관합니다.
+	 */
 	class CubemapAsset final : public Asset
 	{
 	public:

@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 플랫폼 입력을 읽어 액션을 평가하고 포커스와 커서 제한을 처리합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "InputSubsystem.hpp"
 
 #include "../Core/Common.hpp"

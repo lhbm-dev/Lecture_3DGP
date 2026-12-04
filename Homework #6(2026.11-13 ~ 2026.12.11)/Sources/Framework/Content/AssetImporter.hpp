@@ -11,6 +11,10 @@ namespace TUK
 	template <std::derived_from<Asset> TAsset = Asset>
 	class AssetImporter;
 
+	/**
+	 * @class AssetImporter<Asset>
+	 * @brief 임포터가 자신의 에셋 서브시스템에 접근할 수 있게 합니다.
+	 */
 	template <>
 	class AssetImporter<Asset>
 	{
@@ -30,6 +34,10 @@ namespace TUK
 		AssetSubsystem* owner = nullptr;
 	};
 
+	/**
+	 * @class AssetImporter
+	 * @brief 에셋 타입별 파일 읽기 계약과 소유 서브시스템 접근을 제공합니다.
+	 */
 	template <std::derived_from<Asset> TAsset>
 	class AssetImporter : public AssetImporter<>
 	{

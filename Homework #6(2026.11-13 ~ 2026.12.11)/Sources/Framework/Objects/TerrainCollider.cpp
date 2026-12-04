@@ -1,4 +1,9 @@
-﻿#include "Precompiled.hpp"
+﻿/**
+ * @file
+ * @brief 질의 범위와 겹치는 지형 셀을 검사해 충돌 여부를 판단합니다.
+ */
+
+#include "Precompiled.hpp"
 #include "TerrainCollider.hpp"
 
 #ifdef _DEBUG
