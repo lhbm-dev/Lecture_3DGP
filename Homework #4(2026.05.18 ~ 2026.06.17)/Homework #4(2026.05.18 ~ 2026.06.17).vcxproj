@@ -251,7 +251,7 @@
     <ClInclude Include="Sources\Framework\Utilities\BinaryUtility.hpp" />
     <ClInclude Include="Sources\Game\MyEngine.hpp" />
     <ClInclude Include="Sources\Game\MyGame.hpp" />
-.hpp" />
+    <ClInclude Include="Sources\Game\Worlds\World_Stage.hpp" />
     <ClInclude Include="Sources\Framework\Resources\Asset.hpp" />
     <ClInclude Include="Sources\Framework\Resources\AssetLoader.hpp" />
     <ClInclude Include="Sources\Framework\Resources\AssetSubsystem.hpp" />
@@ -306,7 +306,7 @@
     <ClCompile Include="Sources\Game\Main.cpp" />
     <ClCompile Include="Sources\Game\MyEngine.cpp" />
     <ClCompile Include="Sources\Game\MyGame.cpp" />
-.cpp" />
+    <ClCompile Include="Sources\Game\Worlds\World_Stage.cpp" />
     <ClCompile Include="Sources\Precompiled.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

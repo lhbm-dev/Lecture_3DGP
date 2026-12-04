@@ -192,6 +192,9 @@
     <ClInclude Include="Sources\Game\MyGame.hpp">
       <Filter>Sources\Game</Filter>
     </ClInclude>
+    <ClInclude Include="Sources\Game\Worlds\World_Stage.hpp">
+      <Filter>Sources\Game\Worlds</Filter>
+    </ClInclude>
     <ClInclude Include="Sources\Game\MyEngine.hpp">
       <Filter>Sources\Game</Filter>
     </ClInclude>
@@ -340,6 +343,9 @@
     </ClCompile>
     <ClCompile Include="Sources\Framework\Platform\InputSubsystem.cpp">
       <Filter>Sources\Framework\Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Sources\Game\Worlds\World_Stage.cpp">
+      <Filter>Sources\Game\Worlds</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Game\MyGame.cpp">
       <Filter>Sources\Game</Filter>

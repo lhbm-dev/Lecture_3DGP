@@ -1,6 +1,7 @@
 ﻿#include "Precompiled.hpp"
 #include "MyGame.hpp"
 
+#include "Worlds/World_Stage.hpp"
 
 #include "Resource.h"
 
@@ -42,7 +43,10 @@ namespace TUK::Game
 		renderSubsystem->AddListener(worldSubsystem, &WorldSubsystem::Render);
 		renderSubsystem->AddListener(worldSubsystem, &WorldSubsystem::PostRender);
 
-		worldSubsystem->AddWorld(std::make_unique<World>());
+		for (const Stage stage : { Stage::Title, Stage::Menu })
+		{
+			worldSubsystem->AddWorld(std::make_unique<World_Stage>(stage));
+		}
 
 		EventSubsystem* eventSubsystem = Engine::GetInstance().GetSubsystem<EventSubsystem>();
 		if (!eventSubsystem)
