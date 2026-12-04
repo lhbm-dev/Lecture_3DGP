@@ -123,6 +123,7 @@ namespace TUK::Game
 		int                                   playerHealth = 5;
 		bool                                  autoFire = true;
 		bool                                  shield = false;
+		bool                                  firstPerson = false;
 		bool                                  won = false;
 	};
 }

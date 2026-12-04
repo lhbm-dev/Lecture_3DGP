@@ -107,6 +107,7 @@ namespace TUK::Game
 		choice("TutorialText", -2.4f, 2.0f, Stage::Tutorial);
 		choice("Level1Text", 2.4f, 2.0f, Stage::Level1);
 		choice("Level2Text", -2.4f, 0.2f, Stage::Level2);
+		choice("Level3Text", 2.4f, 0.2f, Stage::Level3);
 		choice("StartText", -2.4f, -1.6f, Stage::Level1);
 		choice("EndText", 2.4f, -1.6f, Stage::Menu, true);
 	}
@@ -114,7 +115,7 @@ namespace TUK::Game
 	void World_Stage::EnterLevel()
 	{
 		const bool tankLevel = IsTankLevel();
-		const int  level = tankLevel ? 2 : 1;
+		const int  level = tankLevel ? 2 : (stage == Stage::Level3 ? 3 : 1);
 		(void)SpawnModel(std::format("Terrain{}", level), Point(), Point(1.0f, 1.0f, 1.0f));
 		player = SpawnModel(
 			tankLevel ? "M26" : "SuperCobra",
@@ -279,6 +280,15 @@ namespace TUK::Game
 		{
 			shield = !shield;
 			UpdateShield();
+		}
+		if (stage == Stage::Level3 && provider.IsKeyPressed(KeyCode::V))
+		{
+			firstPerson = !firstPerson;
+			// Retain the player entity and disable only the rendering component.
+			if (playerRenderer)
+			{
+				playerRenderer->SetEnabled(!firstPerson);
+			}
 		}
 
 		if (provider.IsMouseButtonHeld(ButtonCode::LEFT))
@@ -465,6 +475,12 @@ namespace TUK::Game
 		const Transform* actor = player->GetComponent<Transform>();
 		const Point      position = actor->GetWorldPosition();
 		const Point      forward = actor->GetWorldRotation() * Point::GetForward();
+		if (firstPerson)
+		{
+			camera->SetWorldPosition(position + Point(0.0f, 1.2f, 0.0f) + forward * 1.1f);
+			camera->SetWorldRotation(actor->GetWorldRotation());
+			return;
+		}
 
 		const Point eye = position - forward * (IsTankLevel() ? 13.0f : 17.0f) + Point(0.0f, 7.0f, 0.0f);
 		camera->SetWorldPosition(eye);
@@ -608,7 +624,7 @@ namespace TUK::Game
 
 	float World_Stage::GroundAt(float x, float z) const noexcept
 	{
-		const float level = IsTankLevel() ? 2.0f : 1.0f;
+		const float level = IsTankLevel() ? 2.0f : (stage == Stage::Level3 ? 3.0f : 1.0f);
 		return (1.5f + level * 0.4f) * std::sin(x * 0.075f + level) * std::sin(z * 0.068f);
 	}
 
@@ -654,6 +670,7 @@ namespace TUK::Game
 		playerHealth = 5;
 		autoFire = true;
 		shield = false;
+		firstPerson = false;
 		won = false;
 	}
 }
