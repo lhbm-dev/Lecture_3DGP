@@ -26,17 +26,17 @@ namespace TUK.Editor
             string meshDirectory = modelName;
             if (string.IsNullOrEmpty(meshDirectory))
             {
-                string contentPath = AssetDatabase.GetContentPath(mesh).Replace('\\', '/');
-                int meshesIndex = contentPath.LastIndexOf("/Meshes/", StringComparison.OrdinalIgnoreCase);
+                string assetPath = AssetDatabase.GetAssetPath(mesh).Replace('\\', '/');
+                int meshesIndex = assetPath.LastIndexOf("/Meshes/", StringComparison.OrdinalIgnoreCase);
                 if (meshesIndex >= 0)
                 {
-                    string meshPath = contentPath.Substring(meshesIndex + "/Meshes/".Length);
+                    string meshPath = assetPath.Substring(meshesIndex + "/Meshes/".Length);
                     meshDirectory = Path.GetDirectoryName(meshPath)?.Replace('\\', '/') ?? "";
                 }
 
                 if (string.IsNullOrEmpty(meshDirectory))
                 {
-                    meshDirectory = Path.GetFileNameWithoutExtension(contentPath);
+                    meshDirectory = Path.GetFileNameWithoutExtension(assetPath);
                 }
                 if (string.IsNullOrEmpty(meshDirectory))
                 {

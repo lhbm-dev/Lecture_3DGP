@@ -19,9 +19,9 @@ void PlayerJetController::OnStart(SystemContext& systemContext)
 			moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
 	}
 
-	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>(
+	projectileMesh = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MeshAsset>(
 		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+	projectileMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 		"Content/Materials/Bullets_M.tukmat");
 }
 

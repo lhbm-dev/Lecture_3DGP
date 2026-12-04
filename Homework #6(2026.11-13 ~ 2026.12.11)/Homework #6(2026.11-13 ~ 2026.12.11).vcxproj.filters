@@ -402,70 +402,70 @@
     <ClInclude Include="Sources\Framework\Content.hpp">
       <Filter>Sources\Framework</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\AnimationContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\AnimationAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\AnimationContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\AnimationAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\Content.hpp">
+    <ClInclude Include="Sources\Framework\Content\Asset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\AssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ContentSubsystem.hpp">
+    <ClInclude Include="Sources\Framework\Content\AssetSubsystem.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\BitmapFontContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\BitmapFontAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\BitmapFontContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\BitmapFontAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\CubemapContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\CubemapAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\CubemapContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\CubemapAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\MaterialContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\MaterialAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\MaterialContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\MaterialAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\MeshContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\MeshAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\MeshContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\MeshAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ModelContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\ModelAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ModelContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\ModelAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ContentPath.hpp">
+    <ClInclude Include="Sources\Framework\Content\AssetPath.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ShaderContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\ShaderAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\ShaderContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\ShaderAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\TerrainContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\TerrainAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\TerrainContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\TerrainAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\TextureContent.hpp">
+    <ClInclude Include="Sources\Framework\Content\TextureAsset.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
-    <ClInclude Include="Sources\Framework\Content\TextureContentImporter.hpp">
+    <ClInclude Include="Sources\Framework\Content\TextureAssetImporter.hpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClInclude>
     <ClInclude Include="Sources\Framework\UI.hpp">
@@ -665,52 +665,52 @@
     <ClCompile Include="Sources\Framework\Platform\TimeSubsystem.cpp">
       <Filter>Sources\Framework\Platform</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\AnimationContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\AnimationAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\ContentSubsystem.cpp">
+    <ClCompile Include="Sources\Framework\Content\AssetSubsystem.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\BitmapFontContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\BitmapFontAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\CubemapContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\CubemapAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\MaterialContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\MaterialAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\MaterialContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\MaterialAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\MeshContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\MeshAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\MeshContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\MeshAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\ModelContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\ModelAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\ModelContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\ModelAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\ShaderContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\ShaderAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\ShaderContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\ShaderAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\TerrainContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\TerrainAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\TerrainContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\TerrainAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\TextureContent.cpp">
+    <ClCompile Include="Sources\Framework\Content\TextureAsset.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
-    <ClCompile Include="Sources\Framework\Content\TextureContentImporter.cpp">
+    <ClCompile Include="Sources\Framework\Content\TextureAssetImporter.cpp">
       <Filter>Sources\Framework\Content</Filter>
     </ClCompile>
     <ClCompile Include="Sources\Framework\UI\ButtonUI.cpp">
@@ -4299,6 +4299,9 @@
     </None>
     <None Include="Sources\Framework\Content\Editor\TUKModelExporterWindow.cs">
       <Filter>Sources\Framework\Content\Editor</Filter>
+    </None>
+    <None Include="Content\Materials\Billboard.tukmat">
+      <Filter>Content\Materials</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

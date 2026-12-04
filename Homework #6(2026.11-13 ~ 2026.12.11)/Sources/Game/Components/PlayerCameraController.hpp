@@ -49,8 +49,8 @@ private:
 	bool isFirstPerson = false;
 	bool isFirstFrame = true;
 
-	const TUK::TextureContent* crosshairTexture = nullptr;
-	const TUK::MaterialContent* crosshairMaterial = nullptr;
+	const TUK::TextureAsset* crosshairTexture = nullptr;
+	const TUK::MaterialAsset* crosshairMaterial = nullptr;
 };
 
 inline const TUK::Transform* PlayerCameraController::GetTarget() const noexcept

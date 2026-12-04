@@ -38,9 +38,9 @@ namespace
 		transform->SetLocalPosition(position);
 
 		BillboardRenderer* billboard = explosion->AddComponent<BillboardRenderer>();
-		billboard->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		billboard->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 			"Content/Materials/Billboard.tukmat"));
-		billboard->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+		billboard->SetTexture(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 			"Content/Textures/Fire_Explosion.dds"));
 		billboard->SetSize(Vector2D<f32>(size, size));
 		billboard->Play(EXPLOSION_DURATION, EXPLOSION_COLUMNS, EXPLOSION_ROWS, false, true);

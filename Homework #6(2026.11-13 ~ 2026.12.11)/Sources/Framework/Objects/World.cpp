@@ -10,7 +10,7 @@
 #include "../Graphics/GPUTarget.hpp"
 #include "../Graphics/MeshRenderer.hpp"
 
-#include "../Content/ModelContent.hpp"
+#include "../Content/ModelAsset.hpp"
 
 #include "Entity.hpp"
 #include "Transform.hpp"
@@ -324,20 +324,20 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* World::Instantiate(const ModelContent* model)
+	Entity* World::Instantiate(const ModelAsset* model)
 	{
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
 	Entity* World::Instantiate(
-		const ModelContent* model,
+		const ModelAsset* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation)
 	{
 		return Instantiate(model, position, rotation, nullptr);
 	}
 
-	Entity* World::Instantiate(const ModelContent* model, const Vector3D<f32>& position)
+	Entity* World::Instantiate(const ModelAsset* model, const Vector3D<f32>& position)
 	{
 		Entity* entity = Instantiate(model);
 		if (entity)
@@ -347,7 +347,7 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* World::Instantiate(const ModelContent* model, const Quaternion<f32>& rotation)
+	Entity* World::Instantiate(const ModelAsset* model, const Quaternion<f32>& rotation)
 	{
 		Entity* entity = Instantiate(model);
 		if (entity)
@@ -357,11 +357,11 @@ namespace TUK
 		return entity;
 	}
 
-	Entity* World::Instantiate(const ModelContent* modelContent, Transform* parent)
+	Entity* World::Instantiate(const ModelAsset* modelAsset, Transform* parent)
 	{
-		ASSERT_FMT(modelContent, "인스턴스화할 모델이 nullptr입니다.");
+		ASSERT_FMT(modelAsset, "인스턴스화할 모델이 nullptr입니다.");
 
-		const ModelContent& model = *modelContent;
+		const ModelAsset& model = *modelAsset;
 
 		const std::span<const Submodel> submodels = model.GetSubmodels();
 		if (submodels.empty())
@@ -416,7 +416,7 @@ namespace TUK
 	}
 
 	Entity* World::Instantiate(
-		const ModelContent* model,
+		const ModelAsset* model,
 		const Vector3D<f32>& position,
 		const Quaternion<f32>& rotation,
 		Transform* parent)

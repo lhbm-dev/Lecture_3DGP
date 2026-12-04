@@ -37,11 +37,11 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 		terrainTransform->SetLocalScale(Vector3D<f32>::GetOne());
 
 		terrain = terrainEntity->AddComponent<Terrain>();
-		terrain->SetTerrain(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TerrainContent>(
+		terrain->SetTerrain(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TerrainAsset>(
 			"Content/Terrains/Terrain_LevelJet.tukterrain"));
 
 		MeshRenderer* terrainRenderer = terrainEntity->AddComponent<MeshRenderer>();
-		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		terrainRenderer->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 			"Content/Materials/RockyTerrain.tukmat"));
 
 		terrainEntity->AddComponent<TerrainCollider>();
@@ -87,9 +87,9 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 		skybox->SetTag("Skybox");
 
 		SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<CubemapContent>(
+		skyboxRenderer->SetCubemap(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<CubemapAsset>(
 			"Content/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
-		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		skyboxRenderer->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 			"Content/Materials/Skybox.tukmat"));
 	}
 
@@ -110,7 +110,7 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 
 	{
 		Entity* playerObject =
-			Instantiate(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
+			Instantiate(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<ModelAsset>(
 				"Content/Models/StarSparrow1.tukmodel"));
 		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
 
@@ -140,7 +140,7 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 		const f32 columnWidth = spawnWidth / static_cast<f32>(COLUMN_COUNT);
 		const f32 rowDepth = spawnDepth / static_cast<f32>(ROW_COUNT);
 
-		const ModelContent* enemyModel = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<ModelContent>(
+		const ModelAsset* enemyModel = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<ModelAsset>(
 			"Content/Models/StarSparrow40.tukmodel");
 
 		for (i32 index = 0; index < ENEMY_COUNT; ++index)
@@ -201,11 +201,11 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 
 			TextView* textView = hudEntity->AddComponent<TextView>();
 			textView->SetHorizontalAlignment(TextHorizontalAlignment::LEFT);
-			textView->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+			textView->SetTexture(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 				"Content/Fonts/BMDOHYEON_ttf_0.dds"));
-			textView->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+			textView->SetFont(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<BitmapFontAsset>(
 				"Content/Fonts/BMDOHYEON_ttf.tukfont"));
-			textView->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+			textView->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 				"Content/Materials/TextUI.tukmat"));
 			textView->SetFontSize(28.0f);
 			textView->SetColor(ColorRGBA<f32>::GetWhite());

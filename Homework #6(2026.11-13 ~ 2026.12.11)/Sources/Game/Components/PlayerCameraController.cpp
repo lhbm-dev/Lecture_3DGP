@@ -12,9 +12,9 @@ using namespace TUK;
 
 void PlayerCameraController::OnStart(SystemContext& systemContext)
 {
-	crosshairTexture = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+	crosshairTexture = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 		"Content/Textures/Crosshairs/Outline/crosshair-010.dds");
-	crosshairMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+	crosshairMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 		"Content/Materials/ImageUI.tukmat");
 }
 

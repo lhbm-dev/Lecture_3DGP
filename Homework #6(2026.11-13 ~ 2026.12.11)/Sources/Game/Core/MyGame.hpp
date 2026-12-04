@@ -31,14 +31,14 @@ private:
 	void OnInputSubsystemRemoved(TUK::InputSubsystem* subsystem);
 	void OnWorldSubsystemAdded(TUK::WorldSubsystem* subsystem);
 	void OnWorldSubsystemRemoved(TUK::WorldSubsystem* subsystem);
-	void OnContentSubsystemAdded(TUK::ContentSubsystem* subsystem);
+	void OnAssetSubsystemAdded(TUK::AssetSubsystem* subsystem);
 
 	TUK::EventSubsystem* eventSubsystem = nullptr;
 	TUK::DisplaySubsystem* displaySubsystem = nullptr;
 	TUK::RenderSubsystem* renderSubsystem = nullptr;
 	TUK::WorldSubsystem* worldSubsystem = nullptr;
 	TUK::InputSubsystem* inputSubsystem = nullptr;
-	TUK::ContentSubsystem* contentSubsystem = nullptr;
+	TUK::AssetSubsystem* assetSubsystem = nullptr;
 };
 
 inline WorldManager& MyGame::GetWorldManager() noexcept

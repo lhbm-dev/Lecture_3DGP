@@ -5,7 +5,7 @@
 	#include "../Graphics/GPUCommandBuffer.hpp"
 #endif
 
-#include "../Content/TerrainContent.hpp"
+#include "../Content/TerrainAsset.hpp"
 
 #include "Entity.hpp"
 #include "Terrain.hpp"
@@ -16,7 +16,7 @@ namespace TUK
 	{
 		template <class TCallback>
 		bool VisitTerrainTriangles(
-			const TerrainContent* content,
+			const TerrainAsset* asset,
 			const Matrix4x4<f32>& world,
 			const BoundingBox& worldRegion,
 			TCallback&& callback) noexcept
@@ -31,14 +31,14 @@ namespace TUK
 			const auto min = region.GetMin();
 			const auto max = region.GetMax();
 
-			const f32 halfWidth = content->GetLocalWidth() * 0.5f;
-			const f32 halfDepth = content->GetLocalDepth() * 0.5f;
+			const f32 halfWidth = asset->GetLocalWidth() * 0.5f;
+			const f32 halfDepth = asset->GetLocalDepth() * 0.5f;
 			if (max.GetX() < -halfWidth || min.GetX() > halfWidth || max.GetZ() < -halfDepth || min.GetZ() > halfDepth)
 			{
 				return false;
 			}
 
-			const f32 cellSize = content->GetCellSize();
+			const f32 cellSize = asset->GetCellSize();
 			const auto cellIndex = [](f32 coordinate, f32 halfSize, f32 spacing, u32 maxCell, bool lower) -> u32
 			{
 				const f32 grid = (coordinate + halfSize) / spacing;
@@ -46,16 +46,16 @@ namespace TUK
 				return static_cast<u32>(std::clamp(index, 0.0f, static_cast<f32>(maxCell)));
 			};
 
-			const u32 minX = cellIndex(min.GetX(), halfWidth, cellSize, content->GetWidth() - 2, true);
-			const u32 maxX = cellIndex(max.GetX(), halfWidth, cellSize, content->GetWidth() - 2, false);
-			const u32 minZ = cellIndex(min.GetZ(), halfDepth, cellSize, content->GetHeight() - 2, true);
-			const u32 maxZ = cellIndex(max.GetZ(), halfDepth, cellSize, content->GetHeight() - 2, false);
+			const u32 minX = cellIndex(min.GetX(), halfWidth, cellSize, asset->GetWidth() - 2, true);
+			const u32 maxX = cellIndex(max.GetX(), halfWidth, cellSize, asset->GetWidth() - 2, false);
+			const u32 minZ = cellIndex(min.GetZ(), halfDepth, cellSize, asset->GetHeight() - 2, true);
+			const u32 maxZ = cellIndex(max.GetZ(), halfDepth, cellSize, asset->GetHeight() - 2, false);
 
 			const auto vertex = [&](u32 x, u32 z) -> Vector3D<f32>
 			{
 				return world.MultiplyPoint3x4(
 					Vector3D<f32>{ static_cast<f32>(x) * cellSize - halfWidth,
-						content->GetNormalizedHeightAt(x, z) * content->GetHeightScale(),
+						asset->GetNormalizedHeightAt(x, z) * asset->GetHeightScale(),
 						static_cast<f32>(z) * cellSize - halfDepth });
 			};
 
@@ -105,11 +105,11 @@ namespace TUK
 	}
 #endif
 
-	const TerrainContent* TerrainCollider::GetTerrain() const noexcept
+	const TerrainAsset* TerrainCollider::GetTerrain() const noexcept
 	{
-		if (content)
+		if (asset)
 		{
-			return content;
+			return asset;
 		}
 
 		const Entity* owner = GetOwner();
@@ -117,14 +117,14 @@ namespace TUK
 		return terrain ? terrain->GetTerrain() : nullptr;
 	}
 
-	void TerrainCollider::SetTerrain(const TerrainContent* value) noexcept
+	void TerrainCollider::SetTerrain(const TerrainAsset* value) noexcept
 	{
-		content = value;
+		asset = value;
 	}
 
 	bool TerrainCollider::IsValid() const noexcept
 	{
-		const TerrainContent* terrain = GetTerrain();
+		const TerrainAsset* terrain = GetTerrain();
 		return terrain && terrain->GetWidth() >= 2 && terrain->GetHeight() >= 2 &&
 			   std::isfinite(terrain->GetCellSize()) && terrain->GetCellSize() > 0.0f &&
 			   std::isfinite(terrain->GetHeightScale()) &&
@@ -137,7 +137,7 @@ namespace TUK
 	{
 		ASSERT_FMT(IsValid(), "지형 콜라이더에는 유효한 하이트필드와 Transform이 필요합니다.");
 
-		const TerrainContent* terrain = GetTerrain();
+		const TerrainAsset* terrain = GetTerrain();
 		const f32 halfWidth = terrain->GetLocalWidth() * 0.5f;
 		const f32 halfDepth = terrain->GetLocalDepth() * 0.5f;
 		const f32 heightScale = terrain->GetHeightScale();

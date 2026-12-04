@@ -80,8 +80,8 @@ namespace TUK.Editor
                 return default;
             }
 
-            string sourcePath = AssetDatabase.GetContentPath(current);
-            GameObject model = AssetDatabase.LoadContentAtPath<GameObject>(sourcePath);
+            string sourcePath = AssetDatabase.GetAssetPath(current);
+            GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(sourcePath);
 
             return GetMetaData(current, model ? model.transform : null);
         }

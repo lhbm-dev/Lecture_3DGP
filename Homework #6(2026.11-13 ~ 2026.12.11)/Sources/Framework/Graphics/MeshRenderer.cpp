@@ -7,10 +7,10 @@
 #include "../Objects/Terrain.hpp"
 #include "../Objects/Transform.hpp"
 
-#include "../Content/MaterialContent.hpp"
-#include "../Content/MeshContent.hpp"
-#include "../Content/TerrainContent.hpp"
-#include "../Content/TextureContent.hpp"
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/MeshAsset.hpp"
+#include "../Content/TerrainAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"
@@ -23,7 +23,7 @@ namespace TUK
 		void DrawMesh(
 			GPUCommandBuffer& commandBuffer,
 			const GPUMesh& gpuMesh,
-			const MaterialContent& material,
+			const MaterialAsset& material,
 			const ColorRGBA<f32>& color,
 			const Matrix4x4<f32>& worldMatrix)
 		{
@@ -44,7 +44,7 @@ namespace TUK
 			const MaterialTextures& materialTextures = material.GetTextures();
 			for (u32 index = 0; index < textures.size(); ++index)
 			{
-				if (const TextureContent* texture = materialTextures[index])
+				if (const TextureAsset* texture = materialTextures[index])
 				{
 					textures[index] = &texture->GetTexture();
 					constants.textureMask |= 1u << index;

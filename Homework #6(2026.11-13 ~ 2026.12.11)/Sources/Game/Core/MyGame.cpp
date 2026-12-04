@@ -60,10 +60,10 @@ SystemStatus MyGame::Startup(SystemContext& systemContext)
 		return SystemStatus::FAILURE;
 	}
 
-	OnSubsystemAdded<ContentSubsystem>(this, &MyGame::OnContentSubsystemAdded);
+	OnSubsystemAdded<AssetSubsystem>(this, &MyGame::OnAssetSubsystemAdded);
 
-	contentSubsystem = AddSubsystem<ContentSubsystem>();
-	if (!contentSubsystem)
+	assetSubsystem = AddSubsystem<AssetSubsystem>();
+	if (!assetSubsystem)
 	{
 		LOG_ERROR("에셋 서브시스템을 가져오지 못했습니다.");
 		return SystemStatus::FAILURE;
@@ -169,22 +169,22 @@ void MyGame::OnWorldSubsystemRemoved([[maybe_unused]] WorldSubsystem* subsystem)
 	worldManager.Release();
 }
 
-void MyGame::OnContentSubsystemAdded(ContentSubsystem* subsystem)
+void MyGame::OnAssetSubsystemAdded(AssetSubsystem* subsystem)
 {
 	ASSERT_FMT(worldSubsystem, "월드 서브시스템이 nullptr입니다.");
 	ASSERT_FMT(renderSubsystem, "렌더 서브시스템이 nullptr입니다.");
 
-	worldSubsystem->OnEnterWorld() += std::bind_front(&ContentSubsystem::OnWorldEntered, subsystem);
-	worldSubsystem->OnExitWorld() += std::bind_front(&ContentSubsystem::OnWorldExited, subsystem);
+	worldSubsystem->OnEnterWorld() += std::bind_front(&AssetSubsystem::OnWorldEntered, subsystem);
+	worldSubsystem->OnExitWorld() += std::bind_front(&AssetSubsystem::OnWorldExited, subsystem);
 
 	const GPUDevice& device = renderSubsystem->GetDevice();
-	subsystem->AddImporter<ModelContentImporter>();
-	subsystem->AddImporter<MeshContentImporter>(device);
-	subsystem->AddImporter<TextureContentImporter>(device);
-	subsystem->AddImporter<CubemapContentImporter>(device);
-	subsystem->AddImporter<MaterialContentImporter>(device);
-	subsystem->AddImporter<ShaderContentImporter>();
-	subsystem->AddImporter<BitmapFontContentImporter>();
-	subsystem->AddImporter<AnimationContentImporter>();
-	subsystem->AddImporter<TerrainContentImporter>(device);
+	subsystem->AddImporter<ModelAssetImporter>();
+	subsystem->AddImporter<MeshAssetImporter>(device);
+	subsystem->AddImporter<TextureAssetImporter>(device);
+	subsystem->AddImporter<CubemapAssetImporter>(device);
+	subsystem->AddImporter<MaterialAssetImporter>(device);
+	subsystem->AddImporter<ShaderAssetImporter>();
+	subsystem->AddImporter<BitmapFontAssetImporter>();
+	subsystem->AddImporter<AnimationAssetImporter>();
+	subsystem->AddImporter<TerrainAssetImporter>(device);
 }

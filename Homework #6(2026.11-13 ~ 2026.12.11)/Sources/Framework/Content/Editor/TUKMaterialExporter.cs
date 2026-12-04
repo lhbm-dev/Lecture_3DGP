@@ -119,29 +119,29 @@ namespace TUK.Editor
                     continue;
                 }
 
-                string contentPath = AssetDatabase.GetContentPath(texture);
-                if (!(texture is Texture2D) || string.IsNullOrEmpty(contentPath))
+                string assetPath = AssetDatabase.GetAssetPath(texture);
+                if (!(texture is Texture2D) || string.IsNullOrEmpty(assetPath))
                 {
                     throw new InvalidOperationException($"{material.name}: {property} 속성에는 외부 이미지 Texture2D가 필요합니다.");
                 }
 
-                var package = PackageInfo.FindForContentPath(contentPath);
-                string source = package == null ? Path.GetFullPath(contentPath) :
-                Path.Combine(package.resolvedPath, contentPath.Substring(package.contentPath.Length).TrimStart('/'));
+                var package = PackageInfo.FindForAssetPath(assetPath);
+                string source = package == null ? Path.GetFullPath(assetPath) :
+                Path.Combine(package.resolvedPath, assetPath.Substring(package.assetPath.Length).TrimStart('/'));
 
                 string extension = Path.GetExtension(source).ToLowerInvariant();
                 if (!AvailableExtensions.Contains(extension) || !File.Exists(source))
                 {
-                    throw new InvalidOperationException($"원본 텍스처 이미지가 필요합니다: {contentPath}");
+                    throw new InvalidOperationException($"원본 텍스처 이미지가 필요합니다: {assetPath}");
                 }
 
-                string normalizedContentPath = contentPath.Replace('\\', '/');
-                int texturesIndex = normalizedContentPath.LastIndexOf("/Textures/", StringComparison.OrdinalIgnoreCase);
+                string normalizedAssetPath = assetPath.Replace('\\', '/');
+                int texturesIndex = normalizedAssetPath.LastIndexOf("/Textures/", StringComparison.OrdinalIgnoreCase);
                 string textureDirectory = "";
 
                 if (texturesIndex >= 0)
                 {
-                    string texturePath = normalizedContentPath.Substring(texturesIndex + "/Textures/".Length);
+                    string texturePath = normalizedAssetPath.Substring(texturesIndex + "/Textures/".Length);
                     textureDirectory = Path.GetDirectoryName(texturePath)?.Replace('\\', '/') ?? "";
                 }
 

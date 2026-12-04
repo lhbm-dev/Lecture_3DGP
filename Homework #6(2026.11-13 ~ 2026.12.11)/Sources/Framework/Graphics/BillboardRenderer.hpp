@@ -7,8 +7,8 @@
 
 namespace TUK
 {
-	class MaterialContent;
-	class TextureContent;
+	class MaterialAsset;
+	class TextureAsset;
 
 	class BillboardRenderer final : public Component
 	{
@@ -26,11 +26,11 @@ namespace TUK
 			bool isAutoDestroyOnFinish = true) noexcept;
 		void Stop() noexcept;
 
-		[[nodiscard]] const TextureContent* GetTexture() const noexcept;
-		void SetTexture(const TextureContent* value) noexcept;
+		[[nodiscard]] const TextureAsset* GetTexture() const noexcept;
+		void SetTexture(const TextureAsset* value) noexcept;
 
-		[[nodiscard]] const MaterialContent* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialContent* value) noexcept;
+		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
 		void SetColor(const ColorRGBA<f32>& value) noexcept;
@@ -70,26 +70,26 @@ namespace TUK
 		bool isLooping = false;
 		bool isAutoDestroyOnFinish = false;
 
-		const TextureContent* texture = nullptr;
-		const MaterialContent* material = nullptr;
+		const TextureAsset* texture = nullptr;
+		const MaterialAsset* material = nullptr;
 	};
 
-	inline const TextureContent* BillboardRenderer::GetTexture() const noexcept
+	inline const TextureAsset* BillboardRenderer::GetTexture() const noexcept
 	{
 		return texture;
 	}
 
-	inline void BillboardRenderer::SetTexture(const TextureContent* value) noexcept
+	inline void BillboardRenderer::SetTexture(const TextureAsset* value) noexcept
 	{
 		texture = value;
 	}
 
-	inline const MaterialContent* BillboardRenderer::GetMaterial() const noexcept
+	inline const MaterialAsset* BillboardRenderer::GetMaterial() const noexcept
 	{
 		return material;
 	}
 
-	inline void BillboardRenderer::SetMaterial(const MaterialContent* value) noexcept
+	inline void BillboardRenderer::SetMaterial(const MaterialAsset* value) noexcept
 	{
 		material = value;
 	}

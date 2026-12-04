@@ -23,7 +23,7 @@ void WorldTransition::OnAwake(SystemContext& systemContext)
 
 	if (!material && !materialPath.empty())
 	{
-		material = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(materialPath);
+		material = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(materialPath);
 	}
 }
 
@@ -37,7 +37,7 @@ void WorldTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffe
 
 	if (!material && !materialPath.empty())
 	{
-		material = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(materialPath);
+		material = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(materialPath);
 	}
 
 	if (!material)

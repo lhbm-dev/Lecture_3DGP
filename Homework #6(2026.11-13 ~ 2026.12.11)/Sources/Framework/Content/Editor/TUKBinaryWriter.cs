@@ -28,9 +28,9 @@ namespace TUK.Editor
             Debug.Log($"[TUK] 파일 기록 종료: {_Stream.Name}");
         }
 
-        internal static string GetName(Object content)
+        internal static string GetName(Object asset)
         {
-            return string.Join("_", content.name.Split(Path.GetInvalidFileNameChars())).Trim().TrimEnd('.');
+            return string.Join("_", asset.name.Split(Path.GetInvalidFileNameChars())).Trim().TrimEnd('.');
         }
 
         internal static string GetOutputRoot(string filePath)

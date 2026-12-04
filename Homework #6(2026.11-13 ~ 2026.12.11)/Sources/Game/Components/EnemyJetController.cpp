@@ -14,9 +14,9 @@ using namespace TUK;
 void EnemyJetController::OnStart(SystemContext& systemContext)
 {
 	SelectRandomDirection();
-	projectileMesh = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MeshContent>(
+	projectileMesh = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MeshAsset>(
 		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+	projectileMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 		"Content/Materials/Bullets_M.tukmat");
 }
 

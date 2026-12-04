@@ -12,15 +12,15 @@ namespace TUK
 	template <Scalarable TScalar>
 	class Matrix4x4;
 
-	class TerrainContent;
+	class TerrainAsset;
 
 	class Terrain final : public Component
 	{
 	public:
 		using Component::Component;
 
-		[[nodiscard]] const TerrainContent* GetTerrain() const noexcept;
-		void SetTerrain(const TerrainContent* value) noexcept;
+		[[nodiscard]] const TerrainAsset* GetTerrain() const noexcept;
+		void SetTerrain(const TerrainAsset* value) noexcept;
 
 		[[nodiscard]] f32 GetCellSize() const noexcept;
 		[[nodiscard]] f32 GetHeightScale() const noexcept;
@@ -44,16 +44,16 @@ namespace TUK
 			Matrix4x4<f32>& outWorld,
 			Matrix4x4<f32>& outInverseWorld) const noexcept;
 
-		const TerrainContent* content = nullptr;
+		const TerrainAsset* asset = nullptr;
 	};
 
-	inline const TerrainContent* Terrain::GetTerrain() const noexcept
+	inline const TerrainAsset* Terrain::GetTerrain() const noexcept
 	{
-		return content;
+		return asset;
 	}
 
-	inline void Terrain::SetTerrain(const TerrainContent* value) noexcept
+	inline void Terrain::SetTerrain(const TerrainAsset* value) noexcept
 	{
-		content = value;
+		asset = value;
 	}
 }

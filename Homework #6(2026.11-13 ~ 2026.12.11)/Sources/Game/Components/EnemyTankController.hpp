@@ -102,8 +102,8 @@ private:
 	TUK::Vector3D<TUK::f32> smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
 	TUK::Entity* target = nullptr;
 
-	const TUK::MeshContent* projectileMesh = nullptr;
-	const TUK::MaterialContent* projectileMaterial = nullptr;
+	const TUK::MeshAsset* projectileMesh = nullptr;
+	const TUK::MaterialAsset* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 EnemyTankController::GetMoveSpeed() const noexcept

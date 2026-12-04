@@ -9,9 +9,9 @@
 #include "../Graphics/GPUCommandBuffer.hpp"
 #include "../Graphics/GPUConstants.hpp"
 
-#include "../Content/BitmapFontContent.hpp"
-#include "../Content/MaterialContent.hpp"
-#include "../Content/TextureContent.hpp"
+#include "../Content/BitmapFontAsset.hpp"
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
 namespace TUK
 {
@@ -58,7 +58,7 @@ namespace TUK
 		}
 	}
 
-	void TextView::SetFont(const BitmapFontContent* value) noexcept
+	void TextView::SetFont(const BitmapFontAsset* value) noexcept
 	{
 		font = value;
 		characterMap.clear();

@@ -47,11 +47,11 @@ void World_LevelFail::OnEnter(SystemContext& systemContext)
 
 		TextView* titleText = titleEntity->AddComponent<TextView>();
 		titleText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		titleText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+		titleText->SetTexture(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		titleText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+		titleText->SetFont(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<BitmapFontAsset>(
 			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		titleText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		titleText->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 			"Content/Materials/TextUI.tukmat"));
 		titleText->SetText("GAME OVER");
 		titleText->SetFontSize(60.0f);
@@ -69,11 +69,11 @@ void World_LevelFail::OnEnter(SystemContext& systemContext)
 
 		TextView* returnText = returnEntity->AddComponent<TextView>();
 		returnText->SetHorizontalAlignment(TextHorizontalAlignment::CENTER);
-		returnText->SetTexture(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<TextureContent>(
+		returnText->SetTexture(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 			"Content/Fonts/BMDOHYEON_ttf_0.dds"));
-		returnText->SetFont(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<BitmapFontContent>(
+		returnText->SetFont(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<BitmapFontAsset>(
 			"Content/Fonts/BMDOHYEON_ttf.tukfont"));
-		returnText->SetMaterial(systemContext.GetAppSubsystem<ContentSubsystem>()->LoadContent<MaterialContent>(
+		returnText->SetMaterial(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
 			"Content/Materials/TextUI.tukmat"));
 		returnText->SetText("RETURN TO TITLE");
 		returnText->SetFontSize(36.0f);

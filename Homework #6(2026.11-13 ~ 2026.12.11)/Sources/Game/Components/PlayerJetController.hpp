@@ -63,8 +63,8 @@ private:
 
 	TUK::InputAction::ActionCallback::ListenerId moveListenerId = -1;
 
-	const TUK::MeshContent* projectileMesh = nullptr;
-	const TUK::MaterialContent* projectileMaterial = nullptr;
+	const TUK::MeshAsset* projectileMesh = nullptr;
+	const TUK::MaterialAsset* projectileMaterial = nullptr;
 };
 
 inline TUK::f32 PlayerJetController::GetMoveSpeed() const noexcept

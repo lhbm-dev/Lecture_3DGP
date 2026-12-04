@@ -9,8 +9,8 @@
 	#include "../Graphics/GPUCommandBuffer.hpp"
 	#include "../Graphics/GPUConstants.hpp"
 
-	#include "../Content/ContentSubsystem.hpp"
-	#include "../Content/MaterialContent.hpp"
+	#include "../Content/AssetSubsystem.hpp"
+	#include "../Content/MaterialAsset.hpp"
 #endif
 
 #include "BoxCollider.hpp"
@@ -28,9 +28,9 @@ namespace TUK
 
 	void Collider::LoadDebugMaterial(SystemContext& systemContext, const std::filesystem::path& path)
 	{
-		if (ContentSubsystem* content = systemContext.GetAppSubsystem<ContentSubsystem>())
+		if (AssetSubsystem* assetSubsystem = systemContext.GetAppSubsystem<AssetSubsystem>())
 		{
-			debugMaterial = content->LoadContent<MaterialContent>(path);
+			debugMaterial = assetSubsystem->LoadAsset<MaterialAsset>(path);
 		}
 	}
 

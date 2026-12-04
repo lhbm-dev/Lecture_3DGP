@@ -8,8 +8,8 @@
 
 namespace TUK
 {
-	class TextureContent;
-	class MaterialContent;
+	class TextureAsset;
+	class MaterialAsset;
 
 	class ImageView final : public Component
 	{
@@ -18,37 +18,37 @@ namespace TUK
 
 		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
-		[[nodiscard]] const TextureContent* GetImage() const noexcept;
-		void SetImage(const TextureContent* value) noexcept;
+		[[nodiscard]] const TextureAsset* GetImage() const noexcept;
+		void SetImage(const TextureAsset* value) noexcept;
 
-		[[nodiscard]] const MaterialContent* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialContent* value) noexcept;
+		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
 		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 	private:
 		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
-		const TextureContent* texture = nullptr;
-		const MaterialContent* material = nullptr;
+		const TextureAsset* texture = nullptr;
+		const MaterialAsset* material = nullptr;
 	};
 
-	inline const TextureContent* ImageView::GetImage() const noexcept
+	inline const TextureAsset* ImageView::GetImage() const noexcept
 	{
 		return texture;
 	}
 
-	inline void ImageView::SetImage(const TextureContent* value) noexcept
+	inline void ImageView::SetImage(const TextureAsset* value) noexcept
 	{
 		texture = value;
 	}
 
-	inline const MaterialContent* ImageView::GetMaterial() const noexcept
+	inline const MaterialAsset* ImageView::GetMaterial() const noexcept
 	{
 		return material;
 	}
 
-	inline void ImageView::SetMaterial(const MaterialContent* value) noexcept
+	inline void ImageView::SetMaterial(const MaterialAsset* value) noexcept
 	{
 		material = value;
 	}

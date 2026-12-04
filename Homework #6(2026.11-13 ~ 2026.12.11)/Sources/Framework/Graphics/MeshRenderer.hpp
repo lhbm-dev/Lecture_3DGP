@@ -6,8 +6,8 @@
 
 namespace TUK
 {
-	class MaterialContent;
-	class MeshContent;
+	class MaterialAsset;
+	class MeshAsset;
 
 	class MeshRenderer final : public Component
 	{
@@ -16,37 +16,37 @@ namespace TUK
 
 		void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
-		[[nodiscard]] const MeshContent* GetMesh() const noexcept;
-		void SetMesh(const MeshContent* value) noexcept;
+		[[nodiscard]] const MeshAsset* GetMesh() const noexcept;
+		void SetMesh(const MeshAsset* value) noexcept;
 
-		[[nodiscard]] const MaterialContent* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialContent* value) noexcept;
+		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
 		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 	private:
 		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
-		const MeshContent* mesh = nullptr;
-		const MaterialContent* material = nullptr;
+		const MeshAsset* mesh = nullptr;
+		const MaterialAsset* material = nullptr;
 	};
 
-	inline const MeshContent* MeshRenderer::GetMesh() const noexcept
+	inline const MeshAsset* MeshRenderer::GetMesh() const noexcept
 	{
 		return mesh;
 	}
 
-	inline void MeshRenderer::SetMesh(const MeshContent* value) noexcept
+	inline void MeshRenderer::SetMesh(const MeshAsset* value) noexcept
 	{
 		mesh = value;
 	}
 
-	inline const MaterialContent* MeshRenderer::GetMaterial() const noexcept
+	inline const MaterialAsset* MeshRenderer::GetMaterial() const noexcept
 	{
 		return material;
 	}
 
-	inline void MeshRenderer::SetMaterial(const MaterialContent* value) noexcept
+	inline void MeshRenderer::SetMaterial(const MaterialAsset* value) noexcept
 	{
 		material = value;
 	}

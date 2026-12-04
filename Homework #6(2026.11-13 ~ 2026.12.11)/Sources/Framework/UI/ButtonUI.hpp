@@ -7,7 +7,7 @@
 namespace TUK
 {
 #ifdef _DEBUG
-	class MaterialContent;
+	class MaterialAsset;
 #endif
 
 	class ButtonUI final : public Component
@@ -20,8 +20,8 @@ namespace TUK
 #ifdef _DEBUG
 		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
-		[[nodiscard]] const MaterialContent* GetDebugMaterial() const noexcept;
-		void SetDebugMaterial(const MaterialContent* value) noexcept;
+		[[nodiscard]] const MaterialAsset* GetDebugMaterial() const noexcept;
+		void SetDebugMaterial(const MaterialAsset* value) noexcept;
 #endif
 
 		[[nodiscard]] bool IsHovered() const noexcept;
@@ -43,17 +43,17 @@ namespace TUK
 		bool isHovered = false;
 		bool isPressed = false;
 #ifdef _DEBUG
-		const MaterialContent* debugMaterial = nullptr;
+		const MaterialAsset* debugMaterial = nullptr;
 #endif
 	};
 
 #ifdef _DEBUG
-	inline const MaterialContent* ButtonUI::GetDebugMaterial() const noexcept
+	inline const MaterialAsset* ButtonUI::GetDebugMaterial() const noexcept
 	{
 		return debugMaterial;
 	}
 
-	inline void ButtonUI::SetDebugMaterial(const MaterialContent* value) noexcept
+	inline void ButtonUI::SetDebugMaterial(const MaterialAsset* value) noexcept
 	{
 		debugMaterial = value;
 	}

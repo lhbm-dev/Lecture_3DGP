@@ -11,8 +11,8 @@
 
 #include "../Platform/TimeSubsystem.hpp"
 
-#include "../Content/MaterialContent.hpp"
-#include "../Content/TextureContent.hpp"
+#include "../Content/MaterialAsset.hpp"
+#include "../Content/TextureAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUConstants.hpp"

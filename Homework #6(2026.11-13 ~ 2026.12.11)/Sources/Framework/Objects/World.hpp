@@ -13,7 +13,7 @@ namespace TUK
 	class DirectionalLight;
 	class Entity;
 	class GPUCommandBuffer;
-	class ModelContent;
+	class ModelAsset;
 	class Transform;
 	class SystemContext;
 
@@ -46,16 +46,16 @@ namespace TUK
 		Entity* Instantiate(Transform* parent);
 		Entity* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
-		Entity* Instantiate(const ModelContent* model);
+		Entity* Instantiate(const ModelAsset* model);
 		Entity* Instantiate(
-			const ModelContent* model,
+			const ModelAsset* model,
 			const Vector3D<f32>& position,
 			const Quaternion<f32>& rotation);
-		Entity* Instantiate(const ModelContent* model, const Vector3D<f32>& position);
-		Entity* Instantiate(const ModelContent* model, const Quaternion<f32>& rotation);
-		Entity* Instantiate(const ModelContent* model, Transform* parent);
+		Entity* Instantiate(const ModelAsset* model, const Vector3D<f32>& position);
+		Entity* Instantiate(const ModelAsset* model, const Quaternion<f32>& rotation);
+		Entity* Instantiate(const ModelAsset* model, Transform* parent);
 		Entity* Instantiate(
-			const ModelContent* model,
+			const ModelAsset* model,
 			const Vector3D<f32>& position,
 			const Quaternion<f32>& rotation,
 			Transform* parent);

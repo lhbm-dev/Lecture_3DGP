@@ -204,10 +204,10 @@
   </Target>
   <ItemGroup>
     <ClInclude Include="Sources\Framework\Core\BinaryReader.hpp" />
-    <ClInclude Include="Sources\Framework\Content\BitmapFontContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\BitmapFontContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\AnimationContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\AnimationContentImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\BitmapFontAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\BitmapFontAssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\AnimationAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\AnimationAssetImporter.hpp" />
     <ClInclude Include="Sources\Framework\Graphics\GPUComputePipeline.hpp" />
     <ClInclude Include="Sources\Framework\Objects.hpp" />
     <ClInclude Include="Sources\Framework\Objects\Component.hpp" />
@@ -215,7 +215,7 @@
     <ClInclude Include="Sources\Framework\Objects\Transform.hpp" />
     <ClInclude Include="Sources\Framework\Objects\World.hpp" />
     <ClInclude Include="Sources\Framework\Objects\WorldSubsystem.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ContentPath.hpp" />
+    <ClInclude Include="Sources\Framework\Content\AssetPath.hpp" />
     <ClInclude Include="Sources\Framework\Content.hpp" />
     <ClInclude Include="Sources\Framework\Core.hpp" />
     <ClInclude Include="Sources\Framework\Utilities\OptionParams.hpp" />
@@ -273,10 +273,10 @@
     <ClInclude Include="Sources\Framework\Platform\InputProvider.hpp" />
     <ClInclude Include="Sources\Framework\Platform\InputSubsystem.hpp" />
     <ClInclude Include="Sources\Framework\Platform\TimeSubsystem.hpp" />
-    <ClInclude Include="Sources\Framework\Content\CubemapContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\CubemapContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\TextureContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\TextureContentImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\CubemapAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\CubemapAssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\TextureAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\TextureAssetImporter.hpp" />
     <ClInclude Include="Sources\Framework\UI.hpp" />
     <ClInclude Include="Sources\Framework\UI\ButtonUI.hpp" />
     <ClInclude Include="Sources\Framework\UI\ImageView.hpp" />
@@ -299,17 +299,17 @@
     <ClInclude Include="Sources\Game\UI\Transition.hpp" />
     <ClInclude Include="Sources\Game\UI\WorldTransition.hpp" />
     <ClInclude Include="Sources\Game\Worlds\World_LevelTank.hpp" />
-    <ClInclude Include="Sources\Framework\Content\Content.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ContentSubsystem.hpp" />
-    <ClInclude Include="Sources\Framework\Content\MaterialContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\MaterialContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\MeshContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\MeshContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ModelContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ModelContentImporter.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ShaderContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\ShaderContentImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\Asset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\AssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\AssetSubsystem.hpp" />
+    <ClInclude Include="Sources\Framework\Content\MaterialAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\MaterialAssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\MeshAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\MeshAssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\ModelAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\ModelAssetImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\ShaderAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\ShaderAssetImporter.hpp" />
     <ClInclude Include="Sources\Game\Worlds\World_Title.hpp" />
     <ClInclude Include="Sources\Resources.hpp" />
     <ClInclude Include="Sources\Precompiled.hpp" />
@@ -318,21 +318,21 @@
     <ClInclude Include="Sources\Framework\Objects\BoxCollider.hpp" />
     <ClInclude Include="Sources\Framework\Objects\SphereCollider.hpp" />
     <ClInclude Include="Sources\Framework\Objects\TerrainCollider.hpp" />
-    <ClInclude Include="Sources\Framework\Content\TerrainContent.hpp" />
-    <ClInclude Include="Sources\Framework\Content\TerrainContentImporter.hpp" />
+    <ClInclude Include="Sources\Framework\Content\TerrainAsset.hpp" />
+    <ClInclude Include="Sources\Framework\Content\TerrainAssetImporter.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Sources\Framework\Content\BitmapFontContentImporter.cpp" />
-    <ClCompile Include="Sources\Framework\Content\AnimationContentImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\BitmapFontAssetImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\AnimationAssetImporter.cpp" />
     <ClCompile Include="Sources\Framework\Core\App.cpp" />
     <ClCompile Include="Sources\Framework\Graphics\GPUComputePipeline.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Entity.cpp" />
     <ClCompile Include="Sources\Framework\Objects\Transform.cpp" />
     <ClCompile Include="Sources\Framework\Objects\World.cpp" />
     <ClCompile Include="Sources\Framework\Objects\WorldSubsystem.cpp" />
-    <ClCompile Include="Sources\Framework\Content\TextureContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\TextureContentImporter.cpp" />
-    <ClCompile Include="Sources\Framework\Content\CubemapContentImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\TextureAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\TextureAssetImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\CubemapAssetImporter.cpp" />
     <ClCompile Include="Sources\Framework\Core\Common.cpp" />
     <ClCompile Include="Sources\Framework\Core\Engine.cpp" />
     <ClCompile Include="Sources\Framework\Graphics\BillboardRenderer.cpp" />
@@ -362,15 +362,15 @@
     <ClCompile Include="Sources\Framework\Platform\EventSubsystem.cpp" />
     <ClCompile Include="Sources\Framework\Platform\InputSubsystem.cpp" />
     <ClCompile Include="Sources\Framework\Platform\TimeSubsystem.cpp" />
-    <ClCompile Include="Sources\Framework\Content\ContentSubsystem.cpp" />
-    <ClCompile Include="Sources\Framework\Content\MaterialContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\MaterialContentImporter.cpp" />
-    <ClCompile Include="Sources\Framework\Content\MeshContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\MeshContentImporter.cpp" />
-    <ClCompile Include="Sources\Framework\Content\ModelContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\ModelContentImporter.cpp" />
-    <ClCompile Include="Sources\Framework\Content\ShaderContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\ShaderContentImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\AssetSubsystem.cpp" />
+    <ClCompile Include="Sources\Framework\Content\MaterialAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\MaterialAssetImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\MeshAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\MeshAssetImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\ModelAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\ModelAssetImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\ShaderAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\ShaderAssetImporter.cpp" />
     <ClCompile Include="Sources\Framework\UI\ButtonUI.cpp" />
     <ClCompile Include="Sources\Framework\UI\ImageView.cpp" />
     <ClCompile Include="Sources\Framework\UI\TextView.cpp" />
@@ -404,8 +404,8 @@
     <ClCompile Include="Sources\Framework\Objects\BoxCollider.cpp" />
     <ClCompile Include="Sources\Framework\Objects\SphereCollider.cpp" />
     <ClCompile Include="Sources\Framework\Objects\TerrainCollider.cpp" />
-    <ClCompile Include="Sources\Framework\Content\TerrainContent.cpp" />
-    <ClCompile Include="Sources\Framework\Content\TerrainContentImporter.cpp" />
+    <ClCompile Include="Sources\Framework\Content\TerrainAsset.cpp" />
+    <ClCompile Include="Sources\Framework\Content\TerrainAssetImporter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Content\Homework #6(2026.11-13 ~ 2026.12.11).rc" />
@@ -421,10 +421,10 @@
     <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <RuntimeContent Include="Content\Models\**\*.tukmodel;Content\Meshes\**\*.tukmesh;Content\Materials\**\*.tukmat;Content\Textures\**\*.dds;Content\Fonts\**\*.tukfont;Content\Fonts\**\*.dds;Content\Animations\**\*.tukanim;Content\Cubemaps\**\*.dds;Content\Terrains\**\*.tukterrain" />
+    <RuntimeAsset Include="Content\Models\**\*.tukmodel;Content\Meshes\**\*.tukmesh;Content\Materials\**\*.tukmat;Content\Textures\**\*.dds;Content\Fonts\**\*.tukfont;Content\Fonts\**\*.dds;Content\Animations\**\*.tukanim;Content\Cubemaps\**\*.dds;Content\Terrains\**\*.tukterrain" />
   </ItemGroup>
-  <Target Name="CopyRuntimeContent" AfterTargets="Build">
-    <Copy SourceFiles="@(RuntimeContent)" DestinationFiles="@(RuntimeContent->'$(OutDir)%(Identity)')" SkipUnchangedFiles="true" />
+  <Target Name="CopyRuntimeAsset" AfterTargets="Build">
+    <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset->'$(OutDir)%(Identity)')" SkipUnchangedFiles="true" />
   </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
