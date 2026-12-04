@@ -36,7 +36,7 @@ private:
 	static constexpr std::size_t MAX_KEYS = 256;
 	static constexpr std::size_t MAX_MOUSE_BUTTONS = 5;
 
-	static std::array<InputState, MAX_KEYS> keyStates;
+	static std::array<InputState, MAX_KEYS>          keyStates;
 	static std::array<InputState, MAX_MOUSE_BUTTONS> buttonStates;
 
 	static Vector2D lastMousePosition;

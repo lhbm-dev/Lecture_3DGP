@@ -25,12 +25,24 @@ public:
 	void Detach();
 
 protected:
-	virtual void OnAttach() {}
-	virtual void OnDetach() {}
-	virtual void OnUpdate() {}
-	virtual void OnLateUpdate() {}
-	virtual void OnPreRender() {}
-	virtual void OnRender() {}
+	virtual void OnAttach()
+	{
+	}
+	virtual void OnDetach()
+	{
+	}
+	virtual void OnUpdate()
+	{
+	}
+	virtual void OnLateUpdate()
+	{
+	}
+	virtual void OnPreRender()
+	{
+	}
+	virtual void OnRender()
+	{
+	}
 
 private:
 	bool isEnabled{ true };

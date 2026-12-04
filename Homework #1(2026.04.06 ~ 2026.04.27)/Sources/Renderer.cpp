@@ -33,7 +33,9 @@ void Renderer::Resize(int width_, int height_)
 	options.height = std::max(height_, 1);
 
 	colorBuffer.resize(static_cast<std::size_t>(options.width) * static_cast<std::size_t>(options.height));
-	zBuffer.assign(static_cast<std::size_t>(options.width) * static_cast<std::size_t>(options.height), std::numeric_limits<float>::infinity());
+	zBuffer.assign(
+		static_cast<std::size_t>(options.width) * static_cast<std::size_t>(options.height),
+		std::numeric_limits<float>::infinity());
 
 	RecreateBackBuffer();
 }
@@ -169,10 +171,8 @@ unsigned int Renderer::ToPackedColor(const ColorRGBA& color_)
 	const auto b = static_cast<unsigned char>(std::clamp(color_.z, 0.0f, 1.0f) * 255.0f);
 	const auto a = static_cast<unsigned char>(std::clamp(color_.w, 0.0f, 1.0f) * 255.0f);
 
-	return (static_cast<unsigned int>(a) << 24)
-		| (static_cast<unsigned int>(r) << 16)
-		| (static_cast<unsigned int>(g) << 8)
-		| (static_cast<unsigned int>(b));
+	return (static_cast<unsigned int>(a) << 24) | (static_cast<unsigned int>(r) << 16) |
+		   (static_cast<unsigned int>(g) << 8) | (static_cast<unsigned int>(b));
 }
 
 float Renderer::EdgeFunction(float ax_, float ay_, float bx_, float by_, float px_, float py_)
@@ -187,9 +187,8 @@ void Renderer::DrawTrianglesByArrays(const std::vector<RasterVertex>& vertices_)
 		const RasterVertex& v0 = vertices_[index + 0];
 		const RasterVertex& v1 = vertices_[index + 1];
 		const RasterVertex& v2 = vertices_[index + 2];
-		if (v0.z < CLIP_Z_NEAR || v0.z > CLIP_Z_FAR ||
-			v1.z < CLIP_Z_NEAR || v1.z > CLIP_Z_FAR ||
-			v2.z < CLIP_Z_NEAR || v2.z > CLIP_Z_FAR)
+		if (v0.z < CLIP_Z_NEAR || v0.z > CLIP_Z_FAR || v1.z < CLIP_Z_NEAR || v1.z > CLIP_Z_FAR || v2.z < CLIP_Z_NEAR ||
+			v2.z > CLIP_Z_FAR)
 		{
 			continue;
 		}
@@ -214,7 +213,9 @@ void Renderer::DrawTrianglesByArrays(const std::vector<RasterVertex>& vertices_)
 	}
 }
 
-void Renderer::DrawTrianglesByElements(const std::vector<RasterVertex>& vertices_, const std::vector<std::uint32_t>& indices_)
+void Renderer::DrawTrianglesByElements(
+	const std::vector<RasterVertex>&  vertices_,
+	const std::vector<std::uint32_t>& indices_)
 {
 	for (std::size_t index = 0; index + 2 < indices_.size(); index += 3)
 	{
@@ -229,9 +230,8 @@ void Renderer::DrawTrianglesByElements(const std::vector<RasterVertex>& vertices
 		const RasterVertex& v0 = vertices_[i0];
 		const RasterVertex& v1 = vertices_[i1];
 		const RasterVertex& v2 = vertices_[i2];
-		if (v0.z < CLIP_Z_NEAR || v0.z > CLIP_Z_FAR ||
-			v1.z < CLIP_Z_NEAR || v1.z > CLIP_Z_FAR ||
-			v2.z < CLIP_Z_NEAR || v2.z > CLIP_Z_FAR)
+		if (v0.z < CLIP_Z_NEAR || v0.z > CLIP_Z_FAR || v1.z < CLIP_Z_NEAR || v1.z > CLIP_Z_FAR || v2.z < CLIP_Z_NEAR ||
+			v2.z > CLIP_Z_FAR)
 		{
 			continue;
 		}
@@ -278,14 +278,26 @@ void Renderer::Present()
 	bitmapInfo.bmiHeader.biBitCount = 32;
 	bitmapInfo.bmiHeader.biCompression = BI_RGB;
 
-	if (SetDIBitsToDevice(backBufferDC, 0, 0, options.width, options.height, 0, 0, 0, options.height, colorBuffer.data(), &bitmapInfo, DIB_RGB_COLORS) == 0)
+	if (SetDIBitsToDevice(
+			backBufferDC,
+			0,
+			0,
+			options.width,
+			options.height,
+			0,
+			0,
+			0,
+			options.height,
+			colorBuffer.data(),
+			&bitmapInfo,
+			DIB_RGB_COLORS) == 0)
 	{
 		Logger::Error("화면에 비트맵을 출력하는 데 실패했습니다! 오류 코드: %d", GetLastError());
 	}
 
 	for (const TextCommand& textCommand : textCommands)
 	{
-		HGDIOBJ previousFont = textCommand.font ? SelectObject(backBufferDC, textCommand.font) : nullptr;
+		HGDIOBJ   previousFont = textCommand.font ? SelectObject(backBufferDC, textCommand.font) : nullptr;
 		const int previousBkMode = SetBkMode(backBufferDC, TRANSPARENT);
 
 		if (textCommand.drawShadow)
@@ -365,9 +377,9 @@ void Renderer::RasterizeMeshCommand(const MeshCommand& meshCommand_)
 		return;
 	}
 
-	const int screenWidth = std::max(options.width, 1);
-	const int screenHeight = std::max(options.height, 1);
-	const float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
+	const int       screenWidth = std::max(options.width, 1);
+	const int       screenHeight = std::max(options.height, 1);
+	const float     aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 	const Matrix4x4 worldMatrix = transform->GetWorldMatrix();
 	const Matrix4x4 viewProjectionMatrix = meshCommand_.camera->GetViewProjectionMatrix(aspectRatio);
 
@@ -386,14 +398,10 @@ void Renderer::RasterizeMeshCommand(const MeshCommand& meshCommand_)
 			vertex.color.z * meshCommand_.color.z,
 			meshCommand_.color.w);
 
-		const bool isClipValid =
-			std::isfinite(clipPosition.x) &&
-			std::isfinite(clipPosition.y) &&
-			std::isfinite(clipPosition.z) &&
-			std::abs(clipPosition.x) <= 10000.0f &&
-			std::abs(clipPosition.y) <= 10000.0f &&
-			clipPosition.z >= CLIP_Z_NEAR &&
-			clipPosition.z <= CLIP_Z_FAR;
+		const bool isClipValid = std::isfinite(clipPosition.x) && std::isfinite(clipPosition.y) &&
+								 std::isfinite(clipPosition.z) && std::abs(clipPosition.x) <= 10000.0f &&
+								 std::abs(clipPosition.y) <= 10000.0f && clipPosition.z >= CLIP_Z_NEAR &&
+								 clipPosition.z <= CLIP_Z_FAR;
 
 		if (!isClipValid)
 		{
@@ -404,7 +412,8 @@ void Renderer::RasterizeMeshCommand(const MeshCommand& meshCommand_)
 		else
 		{
 			rasterVertex.x = static_cast<int>((clipPosition.x * 0.5f + 0.5f) * static_cast<float>(screenWidth - 1));
-			rasterVertex.y = static_cast<int>((1.0f - (clipPosition.y * 0.5f + 0.5f)) * static_cast<float>(screenHeight - 1));
+			rasterVertex.y =
+				static_cast<int>((1.0f - (clipPosition.y * 0.5f + 0.5f)) * static_cast<float>(screenHeight - 1));
 			rasterVertex.z = clipPosition.z;
 		}
 
@@ -437,8 +446,8 @@ void Renderer::DrawLineScreen(int x0_, int y0_, float z0_, int x1_, int y1_, flo
 	for (int index = 0; index <= steps; ++index)
 	{
 		const float t = static_cast<float>(index) / static_cast<float>(steps);
-		const int x = static_cast<int>(std::round(static_cast<float>(x0_) + static_cast<float>(deltaX) * t));
-		const int y = static_cast<int>(std::round(static_cast<float>(y0_) + static_cast<float>(deltaY) * t));
+		const int   x = static_cast<int>(std::round(static_cast<float>(x0_) + static_cast<float>(deltaX) * t));
+		const int   y = static_cast<int>(std::round(static_cast<float>(y0_) + static_cast<float>(deltaY) * t));
 		const float z = z0_ + (z1_ - z0_) * t;
 
 		DrawPixelScreen(x, y, z, color_);
@@ -446,9 +455,15 @@ void Renderer::DrawLineScreen(int x0_, int y0_, float z0_, int x1_, int y1_, flo
 }
 
 void Renderer::DrawTriangleFilledScreen(
-	int x0_, int y0_, float z0_,
-	int x1_, int y1_, float z1_,
-	int x2_, int y2_, float z2_,
+	int          x0_,
+	int          y0_,
+	float        z0_,
+	int          x1_,
+	int          y1_,
+	float        z1_,
+	int          x2_,
+	int          y2_,
+	float        z2_,
 	unsigned int color_)
 {
 	const int minX = std::max(0, std::min({ x0_, x1_, x2_ }));
@@ -457,9 +472,12 @@ void Renderer::DrawTriangleFilledScreen(
 	const int maxY = std::min(options.height - 1, std::max({ y0_, y1_, y2_ }));
 
 	const float area = EdgeFunction(
-		static_cast<float>(x0_), static_cast<float>(y0_),
-		static_cast<float>(x1_), static_cast<float>(y1_),
-		static_cast<float>(x2_), static_cast<float>(y2_));
+		static_cast<float>(x0_),
+		static_cast<float>(y0_),
+		static_cast<float>(x1_),
+		static_cast<float>(y1_),
+		static_cast<float>(x2_),
+		static_cast<float>(y2_));
 	if (std::abs(area) <= Mathf::EPSILON)
 	{
 		return;
@@ -473,17 +491,26 @@ void Renderer::DrawTriangleFilledScreen(
 			const float sampleY = static_cast<float>(y) + 0.5f;
 
 			const float w0 = EdgeFunction(
-				static_cast<float>(x1_), static_cast<float>(y1_),
-				static_cast<float>(x2_), static_cast<float>(y2_),
-				sampleX, sampleY);
+				static_cast<float>(x1_),
+				static_cast<float>(y1_),
+				static_cast<float>(x2_),
+				static_cast<float>(y2_),
+				sampleX,
+				sampleY);
 			const float w1 = EdgeFunction(
-				static_cast<float>(x2_), static_cast<float>(y2_),
-				static_cast<float>(x0_), static_cast<float>(y0_),
-				sampleX, sampleY);
+				static_cast<float>(x2_),
+				static_cast<float>(y2_),
+				static_cast<float>(x0_),
+				static_cast<float>(y0_),
+				sampleX,
+				sampleY);
 			const float w2 = EdgeFunction(
-				static_cast<float>(x0_), static_cast<float>(y0_),
-				static_cast<float>(x1_), static_cast<float>(y1_),
-				sampleX, sampleY);
+				static_cast<float>(x0_),
+				static_cast<float>(y0_),
+				static_cast<float>(x1_),
+				static_cast<float>(y1_),
+				sampleX,
+				sampleY);
 
 			const bool isInsideCCW = (w0 >= 0.0f && w1 >= 0.0f && w2 >= 0.0f);
 			const bool isInsideCW = (w0 <= 0.0f && w1 <= 0.0f && w2 <= 0.0f);
@@ -515,7 +542,8 @@ void Renderer::DrawPixelScreen(int x_, int y_, float z_, unsigned int color_)
 		return;
 	}
 
-	const std::size_t index = static_cast<std::size_t>(y_) * static_cast<std::size_t>(options.width) + static_cast<std::size_t>(x_);
+	const std::size_t index =
+		static_cast<std::size_t>(y_) * static_cast<std::size_t>(options.width) + static_cast<std::size_t>(x_);
 	if (index >= zBuffer.size() || index >= colorBuffer.size())
 	{
 		return;
@@ -537,12 +565,12 @@ Renderer::PolygonMode Renderer::polygonMode{ PolygonMode::Wire };
 Camera* Renderer::camera{ nullptr };
 Object* Renderer::object{ nullptr };
 
-HDC Renderer::windowDC{ nullptr };
-HDC Renderer::backBufferDC{ nullptr };
+HDC     Renderer::windowDC{ nullptr };
+HDC     Renderer::backBufferDC{ nullptr };
 HBITMAP Renderer::backBufferBitmap{ nullptr };
 HGDIOBJ Renderer::previousBackBufferBitmap{ nullptr };
 
-std::vector<unsigned int> Renderer::colorBuffer{};
-std::vector<float> Renderer::zBuffer{};
+std::vector<unsigned int>          Renderer::colorBuffer{};
+std::vector<float>                 Renderer::zBuffer{};
 std::vector<Renderer::MeshCommand> Renderer::meshCommands{};
 std::vector<Renderer::TextCommand> Renderer::textCommands{};

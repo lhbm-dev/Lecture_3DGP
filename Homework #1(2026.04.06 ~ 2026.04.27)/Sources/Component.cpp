@@ -30,7 +30,7 @@ void Component::Destroy()
 
 Object* Component::GetOwner() const
 {
-    return owner;
+	return owner;
 }
 
 Transform* Component::GetTransform() const

@@ -13,4 +13,3 @@ public:
 private:
 	float fieldOfViewDegrees{ 60.0f };
 };
-

@@ -1,10 +1,10 @@
 ﻿#include "Precompiled.hpp"
 #include "ObstacleSpawner.hpp"
 
-#include "Mesh.hpp"
-#include "MeshRenderer.hpp"
 #include "CollisionBox.hpp"
 #include "CollisionSphere.hpp"
+#include "Mesh.hpp"
+#include "MeshRenderer.hpp"
 #include "Object.hpp"
 #include "Quaternion.hpp"
 #include "RotatingObstacle.hpp"
@@ -42,7 +42,7 @@ void ObstacleSpawner::OnUpdate()
 
 void ObstacleSpawner::SpawnObstacles(int count_)
 {
-	Object* owner = GetOwner();
+	Object*    owner = GetOwner();
 	Transform* ownerTransform = GetTransform();
 	if (!owner || !ownerTransform || count_ <= 0)
 	{
@@ -70,7 +70,7 @@ void ObstacleSpawner::SpawnObstacles(int count_)
 	std::uniform_real_distribution<float> angleDistribution(0.0f, 360.0f);
 	std::uniform_real_distribution<float> radiusDistribution(minSpawnRadius, maxSpawnRadius);
 	std::uniform_real_distribution<float> heightDistribution(-5.0f, 5.0f);
-	std::uniform_int_distribution<int> scaleDistribution(
+	std::uniform_int_distribution<int>    scaleDistribution(
 		static_cast<int>(std::round(minObstacleScale)),
 		static_cast<int>(std::round(maxObstacleScale)));
 	std::uniform_real_distribution<float> rotationSpeedDistribution(minRotationSpeed, maxRotationSpeed);
@@ -85,12 +85,13 @@ void ObstacleSpawner::SpawnObstacles(int count_)
 		const float angleDegree = angleDistribution(randomEngine);
 		const float angleRadian = angleDegree * Mathf::DEG2RAD;
 		const float radius = radiusDistribution(randomEngine);
-		const int obstacleSize = scaleDistribution(randomEngine);
+		const int   obstacleSize = scaleDistribution(randomEngine);
 		const float scale = static_cast<float>(obstacleSize);
 		const float rotationSpeed = rotationSpeedDistribution(randomEngine);
 		const float movementSpeed = movementSpeedDistribution(randomEngine);
 		const float directionChangeMinInterval = directionChangeMinDistribution(randomEngine);
-		const float directionChangeMaxInterval = std::max(directionChangeMaxDistribution(randomEngine), directionChangeMinInterval + 0.25f);
+		const float directionChangeMaxInterval =
+			std::max(directionChangeMaxDistribution(randomEngine), directionChangeMinInterval + 0.25f);
 
 		Object* obstacleObject = scene->AddObject();
 		if (!obstacleObject)

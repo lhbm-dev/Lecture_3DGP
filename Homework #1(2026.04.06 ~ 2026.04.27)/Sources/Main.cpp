@@ -1,18 +1,14 @@
 ﻿#include "Precompiled.hpp"
 
-#include "Renderer.hpp"
-#include "Logger.hpp"
-#include "Window.hpp"
-#include "Timer.hpp"
 #include "Input.hpp"
-
+#include "Logger.hpp"
+#include "Renderer.hpp"
 #include "Scene_Game.hpp"
+#include "Timer.hpp"
+#include "Window.hpp"
 
-INT APIENTRY WinMain(
-	_In_ HINSTANCE hInstance,
-	_In_opt_ HINSTANCE hPrevInstance,
-	_In_ LPSTR lpCmdLine,
-	_In_ INT nCmdShow)
+INT APIENTRY
+WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ INT nCmdShow)
 {
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
@@ -32,20 +28,17 @@ INT APIENTRY WinMain(
 	// 윈도우 초기화.
 	Logger::Trace("윈도우 초기화가 진행 중입니다...");
 	{
-		Window::Options options
-		{
-			.hInstance = hInstance,
-			.className = L"Homework #1 Class",
-			.title = L"Homework #1",
-			.x = CW_USEDEFAULT,
-			.y = CW_USEDEFAULT,
-			.width = 1280,
-			.height = 720,
-			.isFullscreen = false,
-			.isResizable = false,
-			.isBorderless = false,
-			.isVSync = false
-		};
+		Window::Options options{ .hInstance = hInstance,
+								 .className = L"Homework #1 Class",
+								 .title = L"Homework #1",
+								 .x = CW_USEDEFAULT,
+								 .y = CW_USEDEFAULT,
+								 .width = 1280,
+								 .height = 720,
+								 .isFullscreen = false,
+								 .isResizable = false,
+								 .isBorderless = false,
+								 .isVSync = false };
 
 		if (!Window::Initialize(options))
 		{
@@ -59,13 +52,10 @@ INT APIENTRY WinMain(
 	// 렌더러 초기화.
 	Logger::Trace("렌더러 초기화가 진행 중입니다...");
 	{
-		Renderer::Options options
-		{
-			.hWnd = Window::GetHWND(),
-			.width = 1280,
-			.height = 720,
-			.clearColor = ColorRGBA::GetBlack()
-		};
+		Renderer::Options options{ .hWnd = Window::GetHWND(),
+								   .width = 1280,
+								   .height = 720,
+								   .clearColor = ColorRGBA::GetBlack() };
 
 		if (!Renderer::Initialize(options))
 		{

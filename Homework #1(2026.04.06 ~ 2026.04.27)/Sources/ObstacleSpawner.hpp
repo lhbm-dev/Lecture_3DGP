@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include "Component.hpp"
 #include <random>
+
+#include "Component.hpp"
 
 class Mesh;
 
@@ -23,7 +24,7 @@ private:
 	[[nodiscard]] int GetDesiredObstacleCount() const;
 	Mesh* GetOrCreateObstacleMesh();
 
-	int maxObstacleCount{ 50 };
+	int   maxObstacleCount{ 50 };
 	float minSpawnRadius{ 30.0f };
 	float maxSpawnRadius{ 120.0f };
 	float minObstacleScale{ 1.0f };
@@ -31,7 +32,7 @@ private:
 	float minRotationSpeed{ 30.0f };
 	float maxRotationSpeed{ 180.0f };
 
-	int spawnSerial{ 0 };
-	Mesh* obstacleMesh{ nullptr };
+	int          spawnSerial{ 0 };
+	Mesh*        obstacleMesh{ nullptr };
 	std::mt19937 randomEngine{ std::random_device{}() };
 };

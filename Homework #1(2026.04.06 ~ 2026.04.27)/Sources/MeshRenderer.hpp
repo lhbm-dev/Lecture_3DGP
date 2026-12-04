@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "Component.hpp"
 #include "ColorRGBA.hpp"
+#include "Component.hpp"
 
 class Mesh;
 
@@ -20,7 +20,6 @@ protected:
 	virtual void OnRender() override;
 
 private:
-	Mesh* mesh{ nullptr };
+	Mesh*     mesh{ nullptr };
 	ColorRGBA color{ ColorRGBA::GetWhite() };
 };
-

@@ -7,16 +7,16 @@ public:
 	struct Options final
 	{
 		HINSTANCE hInstance;
-		LPCWSTR className;
-		LPCWSTR title;
-		float x;
-		float y;
-		float width;
-		float height;
-		bool isFullscreen;
-		bool isResizable;
-		bool isBorderless;
-		bool isVSync;
+		LPCWSTR   className;
+		LPCWSTR   title;
+		float     x;
+		float     y;
+		float     width;
+		float     height;
+		bool      isFullscreen;
+		bool      isResizable;
+		bool      isBorderless;
+		bool      isVSync;
 	};
 
 	[[nodiscard]] static HWND GetHWND();
@@ -28,7 +28,7 @@ public:
 	static void SetTitle(LPCWSTR title_);
 
 	[[nodiscard]] static DWORD GetWindowStyle();
-	[[nodiscard]] static DWORD GetWindowExStyle();	
+	[[nodiscard]] static DWORD GetWindowExStyle();
 
 	static bool Initialize(const Options& options_);
 	static void PollEvent();
@@ -38,6 +38,6 @@ private:
 	static LRESULT CALLBACK WndProc(HWND hWnd_, UINT uMsg_, WPARAM wParam_, LPARAM lParam_);
 
 	static Options options;
-	static HWND hWnd;
-	static bool shouldClose;
+	static HWND    hWnd;
+	static bool    shouldClose;
 };

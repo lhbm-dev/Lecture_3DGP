@@ -118,8 +118,19 @@ void TextView::RecreateFont()
 	}
 
 	font = CreateFontW(
-		fontSize, 0, 0, 0, fontWeight, FALSE, FALSE, FALSE,
-		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-		CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Segoe UI");
+		fontSize,
+		0,
+		0,
+		0,
+		fontWeight,
+		FALSE,
+		FALSE,
+		FALSE,
+		DEFAULT_CHARSET,
+		OUT_DEFAULT_PRECIS,
+		CLIP_DEFAULT_PRECIS,
+		CLEARTYPE_QUALITY,
+		DEFAULT_PITCH | FF_DONTCARE,
+		L"Segoe UI");
 	isFontDirty = false;
 }
