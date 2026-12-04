@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "TerrainRenderer.h"
 
 #include "Camera.h"

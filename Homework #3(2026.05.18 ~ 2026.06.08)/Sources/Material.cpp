@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "Material.h"
 
 #include "Logger.h"

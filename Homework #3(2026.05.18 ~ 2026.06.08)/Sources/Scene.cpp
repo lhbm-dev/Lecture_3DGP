@@ -2,8 +2,9 @@
 #include "Scene.h"
 
 #include <cstdint>
-#include <unordered_map>
 #include <format>
+#include <unordered_map>
+
 #include "Camera.h"
 #include "Light.h"
 #include "Logger.h"

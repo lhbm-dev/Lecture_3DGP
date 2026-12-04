@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "Terrain.h"
 
 #include "Logger.h"

@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include <DirectXCollision.h>
+
 #include "Collider.h"
 
 class Vector3D;
