@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <cstddef>
+#include <optional>
 #include <string_view>
 #include <vector>
 
@@ -48,14 +49,19 @@ namespace TUK::Game
 	private:
 		using Point = Framework::Vector3D<float>;
 
+		enum class MenuAction
+		{
+			Select,
+			Start,
+			Exit
+		};
+
 		struct MenuChoice
 		{
-			float left;
-			float right;
-			float bottom;
-			float top;
-			Stage destination;
-			bool  exits;
+			Framework::Entity* entity;
+			Point              halfExtents;
+			MenuAction         action;
+			Stage              destination;
 		};
 
 		struct Enemy
@@ -77,7 +83,7 @@ namespace TUK::Game
 		void EnterMenu();
 		void EnterLevel();
 		void UpdateTitle(const Framework::InputProvider* input, float seconds);
-		void UpdateMenu(const Framework::InputProvider& input);
+		void UpdateMenu(const Framework::InputProvider* input, float seconds);
 		void UpdateLevel(const Framework::InputProvider& input, float seconds);
 		void UpdateProjectiles(float seconds);
 		void UpdateEffects(float seconds);
@@ -89,6 +95,7 @@ namespace TUK::Game
 		void RequestStage(Stage destination);
 		void RequestExit();
 		[[nodiscard]] Framework::Entity* SpawnModel(std::string_view asset, const Point& position, const Point& scale);
+		[[nodiscard]] std::optional<std::size_t> PickMenuChoice(const Framework::InputProvider& input) const;
 		[[nodiscard]] std::size_t PickEnemy(const Framework::InputProvider& input) const;
 		[[nodiscard]] float GroundAt(float x, float z) const noexcept;
 		[[nodiscard]] bool IsGroundBlocked(const Point& point) const noexcept;
@@ -110,12 +117,14 @@ namespace TUK::Game
 		std::vector<MovingObject> projectiles;
 		std::vector<MovingObject> effects;
 
+		std::optional<std::size_t>            selectedChoice;
 		std::chrono::steady_clock::time_point lastUpdate{};
 		std::size_t                           selectedEnemy = static_cast<std::size_t>(-1);
 		float       viewWidth = 1280.0f;
 		float       viewHeight = 960.0f;
 		float                                 time = 0.0f;
 		float                                 explosionTime = -1.0f;
+		float                                 menuRotation = 0.0f;
 		float                                 yaw = 0.0f;
 		float                                 altitude = 7.0f;
 		float                                 fireCooldown = 0.0f;

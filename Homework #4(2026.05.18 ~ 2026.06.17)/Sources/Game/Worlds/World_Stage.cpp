@@ -6,6 +6,7 @@
 #include <cmath>
 #include <format>
 #include <iostream>
+#include <limits>
 #include <numbers>
 
 #include "Framework/Core/App.hpp"
@@ -39,6 +40,7 @@ namespace TUK::Game
 		constexpr float       NAME_Y = -0.75f;
 		constexpr float       NAME_HIT_HALF_WIDTH = 3.5f;
 		constexpr float       MENU_SCALE = 0.51f;
+		constexpr float       MENU_ROTATION_SPEED = 180.0f;
 		constexpr float       HALF_FOV_TANGENT = 0.577350269f;
 		constexpr std::size_t NO_ENEMY = static_cast<std::size_t>(-1);
 
@@ -102,25 +104,27 @@ namespace TUK::Game
 
 	void World_Stage::EnterMenu()
 	{
-		const auto choice =
-			[this](std::string_view asset, float x, float y, float meshHalfWidth, Stage destination, bool exits = false)
+		const auto addChoice =
+			[this](std::string_view asset, float x, float y, float meshHalfWidth, MenuAction action,
+				Stage destination = Stage::Menu)
 		{
-			if (!SpawnModel(asset, Point(x, y, 0.0f), Point(MENU_SCALE, MENU_SCALE, MENU_SCALE)))
+			Entity* label = SpawnModel(asset, Point(x, y, 0.0f), Point(MENU_SCALE, MENU_SCALE, MENU_SCALE));
+			if (!label)
 			{
 				return;
 			}
-			const float halfWidth = meshHalfWidth * MENU_SCALE + 0.23f;
-			constexpr float HALF_HEIGHT = MENU_SCALE * 0.5f + 0.18f;
-			choices.push_back({ x - halfWidth, x + halfWidth, y - HALF_HEIGHT, y + HALF_HEIGHT, destination, exits });
+			const Point halfExtents(meshHalfWidth * MENU_SCALE + 0.16f, MENU_SCALE * 0.5f + 0.12f,
+				MENU_SCALE * 0.09f + 0.06f);
+			choices.push_back({ label, halfExtents, action, destination });
 		};
 
 		// Half widths come from the original HW3 meshes; the importer preserves their scale.
-		choice("TutorialText", -2.4f, 2.0f, 3.67f, Stage::Tutorial);
-		choice("Level1Text", 2.4f, 2.0f, 2.85f, Stage::Level1);
-		choice("Level2Text", -2.4f, 0.2f, 2.84f, Stage::Level2);
-		choice("Level3Text", 2.4f, 0.2f, 2.84f, Stage::Level3);
-		choice("StartText", -2.4f, -1.6f, 2.27f, Stage::Level1);
-		choice("EndText", 2.4f, -1.6f, 1.46f, Stage::Menu, true);
+		addChoice("TutorialText", -2.4f, 2.0f, 3.67f, MenuAction::Select, Stage::Tutorial);
+		addChoice("Level1Text", 2.4f, 2.0f, 2.85f, MenuAction::Select, Stage::Level1);
+		addChoice("Level2Text", -2.4f, 0.2f, 2.84f, MenuAction::Select, Stage::Level2);
+		addChoice("Level3Text", 2.4f, 0.2f, 2.84f, MenuAction::Select, Stage::Level3);
+		addChoice("StartText", -2.4f, -1.6f, 2.27f, MenuAction::Start);
+		addChoice("EndText", 2.4f, -1.6f, 1.46f, MenuAction::Exit);
 	}
 
 	void World_Stage::EnterLevel()
@@ -186,9 +190,9 @@ namespace TUK::Game
 		{
 			UpdateTitle(provider, seconds);
 		}
-		else if (provider && stage == Stage::Menu)
+		else if (stage == Stage::Menu)
 		{
-			UpdateMenu(*provider);
+			UpdateMenu(provider, seconds);
 		}
 		else if (provider)
 		{
@@ -232,30 +236,89 @@ namespace TUK::Game
 		}
 	}
 
-	void World_Stage::UpdateMenu(const InputProvider& provider)
+	void World_Stage::UpdateMenu(const InputProvider* provider, float seconds)
 	{
-		if (!provider.IsMouseButtonPressed(ButtonCode::LEFT))
+		if (selectedChoice)
+		{
+			menuRotation = std::fmod(menuRotation + MENU_ROTATION_SPEED * seconds, 360.0f);
+			choices[*selectedChoice].entity->GetComponent<Transform>()->SetLocalRotation(
+				Quaternion<float>::Euler(0.0f, menuRotation, 0.0f));
+		}
+		if (!provider || !provider->IsMouseButtonPressed(ButtonCode::LEFT))
 		{
 			return;
+		}
+		const auto hit = PickMenuChoice(*provider);
+		if (!hit)
+		{
+			return;
+		}
+
+		const MenuChoice& choice = choices[*hit];
+		switch (choice.action)
+		{
+			case MenuAction::Select:
+				if (selectedChoice && selectedChoice != hit)
+				{
+					choices[*selectedChoice].entity->GetComponent<Transform>()->SetLocalRotation(
+						Quaternion<float>::Euler(0.0f, 0.0f, 0.0f));
+				}
+				if (selectedChoice != hit)
+				{
+					selectedChoice = hit;
+					menuRotation = 0.0f;
+				}
+				break;
+			case MenuAction::Start:
+				if (selectedChoice)
+				{
+					RequestStage(choices[*selectedChoice].destination);
+				}
+				break;
+			case MenuAction::Exit:
+				RequestExit();
+				break;
+		}
+	}
+
+	std::optional<std::size_t> World_Stage::PickMenuChoice(const InputProvider& provider) const
+	{
+		if (!camera)
+		{
+			return std::nullopt;
 		}
 		const auto pointer = GetOrthographicPointer(provider, viewWidth, viewHeight);
-		for (const auto& choice : choices)
+		const Quaternion<float> rotation = camera->GetWorldRotation();
+		const Point origin = camera->GetWorldPosition() + rotation * Point(pointer.GetX(), pointer.GetY(), 0.0f);
+		const Point forward = rotation * Point::GetForward();
+		if (!forward.IsFinite() || forward.IsZero())
 		{
-			if (pointer.GetX() < choice.left || pointer.GetX() > choice.right || pointer.GetY() < choice.bottom ||
-				pointer.GetY() > choice.top)
-			{
-				continue;
-			}
-			if (choice.exits)
-			{
-				RequestExit();
-			}
-			else
-			{
-				RequestStage(choice.destination);
-			}
-			return;
+			return std::nullopt;
 		}
+		const Point direction = forward.GetNormalized();
+		const auto rayOrigin = DirectX::XMVectorSet(origin.GetX(), origin.GetY(), origin.GetZ(), 0.0f);
+		const auto rayDirection = DirectX::XMVectorSet(direction.GetX(), direction.GetY(), direction.GetZ(), 0.0f);
+
+		std::optional<std::size_t> nearest;
+		float nearestDistance = std::numeric_limits<float>::max();
+		for (std::size_t i = 0; i < choices.size(); ++i)
+		{
+			const MenuChoice& choice = choices[i];
+			const Transform& transform = *choice.entity->GetComponent<Transform>();
+			const Point center = transform.GetWorldPosition();
+			const Quaternion<float> orientation = transform.GetWorldRotation();
+			const DirectX::BoundingOrientedBox bounds(
+				{ center.GetX(), center.GetY(), center.GetZ() },
+				{ choice.halfExtents.GetX(), choice.halfExtents.GetY(), choice.halfExtents.GetZ() },
+				{ orientation.GetX(), orientation.GetY(), orientation.GetZ(), orientation.GetW() });
+			float distance = 0.0f;
+			if (bounds.Intersects(rayOrigin, rayDirection, distance) && distance >= 0.0f && distance < nearestDistance)
+			{
+				nearest = i;
+				nearestDistance = distance;
+			}
+		}
+		return nearest;
 	}
 
 	void World_Stage::UpdateLevel(const InputProvider& provider, float seconds)
@@ -651,6 +714,8 @@ namespace TUK::Game
 	void World_Stage::OnExit()
 	{
 		choices.clear();
+		selectedChoice.reset();
+		menuRotation = 0.0f;
 		enemies.clear();
 		obstacles.clear();
 		projectiles.clear();
