@@ -56,7 +56,7 @@ private:
 	bool isDestroyed{ false };
 
 	std::unordered_map<std::type_index, std::unique_ptr<Component>> components;
-	Transform* transform{ nullptr };
+	Transform*                                                      transform{ nullptr };
 
 	Scene* currentScene{ nullptr };
 };
@@ -64,28 +64,27 @@ private:
 template <std::derived_from<Component> TComponent>
 TComponent* Object::AddComponent()
 {
-    auto [iterator, inserted] =
-        components.try_emplace(typeid(TComponent), std::make_unique<TComponent>());
+	auto [iterator, inserted] = components.try_emplace(typeid(TComponent), std::make_unique<TComponent>());
 
-    auto* component = static_cast<TComponent*>(iterator->second.get());
-    if (inserted)
-    {
-        component->Attach(this);
+	auto* component = static_cast<TComponent*>(iterator->second.get());
+	if (inserted)
+	{
+		component->Attach(this);
 
-        if constexpr (std::derived_from<TComponent, Transform>)
-        {
-            transform = component;
-        }
-    }
+		if constexpr (std::derived_from<TComponent, Transform>)
+		{
+			transform = component;
+		}
+	}
 
-    return component;
+	return component;
 }
 
 template <std::derived_from<Component> TComponent>
 TComponent* Object::GetComponent() const
 {
 	const std::type_index typeIndex = typeid(TComponent);
-	const auto iterator = components.find(typeIndex);
+	const auto            iterator = components.find(typeIndex);
 	return iterator != components.end() ? static_cast<TComponent*>(iterator->second.get()) : nullptr;
 }
 
@@ -95,11 +94,11 @@ bool Object::HasComponent() const
 	return components.contains(typeid(TComponent));
 }
 
-template<std::derived_from<Component> TComponent>
+template <std::derived_from<Component> TComponent>
 inline bool Object::RemoveComponent()
 {
 	const std::type_index typeIndex = typeid(TComponent);
-	const auto iterator = components.find(typeIndex);
+	const auto            iterator = components.find(typeIndex);
 	if (iterator == components.end())
 	{
 		return false;

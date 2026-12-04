@@ -1,8 +1,8 @@
 ﻿#include "Precompiled.hpp"
 #include "Camera.hpp"
 
-#include "Renderer.hpp"
 #include "Object.hpp"
+#include "Renderer.hpp"
 #include "Scene.hpp"
 #include "Transform.hpp"
 
@@ -57,7 +57,7 @@ Matrix4x4 Camera::GetViewMatrix() const
 	}
 
 	const Matrix4x4 worldMatrix = transform->GetWorldMatrix();
-	Matrix4x4 viewMatrix;
+	Matrix4x4       viewMatrix;
 	if (worldMatrix.TryGetInverse(viewMatrix))
 	{
 		return viewMatrix;

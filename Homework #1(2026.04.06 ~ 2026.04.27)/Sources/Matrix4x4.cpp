@@ -12,33 +12,49 @@ Matrix4x4::Matrix4x4()
 }
 
 Matrix4x4::Matrix4x4(float value_)
-	: XMFLOAT4X4(
-		value_, 0.0f, 0.0f, 0.0f,
-		0.0f, value_, 0.0f, 0.0f,
-		0.0f, 0.0f, value_, 0.0f,
-		0.0f, 0.0f, 0.0f, value_)
+	: XMFLOAT4X4(value_, 0.0f, 0.0f, 0.0f, 0.0f, value_, 0.0f, 0.0f, 0.0f, 0.0f, value_, 0.0f, 0.0f, 0.0f, 0.0f, value_)
 {
 }
 
 Matrix4x4::Matrix4x4(const float values_[16])
 	: XMFLOAT4X4(
-		values_[0], values_[1], values_[2], values_[3],
-		values_[4], values_[5], values_[6], values_[7],
-		values_[8], values_[9], values_[10], values_[11],
-		values_[12], values_[13], values_[14], values_[15])
+		  values_[0],
+		  values_[1],
+		  values_[2],
+		  values_[3],
+		  values_[4],
+		  values_[5],
+		  values_[6],
+		  values_[7],
+		  values_[8],
+		  values_[9],
+		  values_[10],
+		  values_[11],
+		  values_[12],
+		  values_[13],
+		  values_[14],
+		  values_[15])
 {
 }
 
 Matrix4x4::Matrix4x4(
-	float m00_, float m01_, float m02_, float m03_,
-	float m10_, float m11_, float m12_, float m13_,
-	float m20_, float m21_, float m22_, float m23_,
-	float m30_, float m31_, float m32_, float m33_)
-	: XMFLOAT4X4(
-		m00_, m01_, m02_, m03_,
-		m10_, m11_, m12_, m13_,
-		m20_, m21_, m22_, m23_,
-		m30_, m31_, m32_, m33_)
+	float m00_,
+	float m01_,
+	float m02_,
+	float m03_,
+	float m10_,
+	float m11_,
+	float m12_,
+	float m13_,
+	float m20_,
+	float m21_,
+	float m22_,
+	float m23_,
+	float m30_,
+	float m31_,
+	float m32_,
+	float m33_)
+	: XMFLOAT4X4(m00_, m01_, m02_, m03_, m10_, m11_, m12_, m13_, m20_, m21_, m22_, m23_, m30_, m31_, m32_, m33_)
 {
 }
 
@@ -71,7 +87,7 @@ Matrix4x4& Matrix4x4::operator*=(const Matrix4x4& other_)
 Matrix4x4& Matrix4x4::operator=(const Matrix4x4& other_)
 {
 	const float* source{ &other_._11 };
-	float* destination{ &_11 };
+	float*       destination{ &_11 };
 	for (size_t index{ 0 }; index < 16; ++index)
 	{
 		destination[index] = source[index];
@@ -137,7 +153,7 @@ Matrix4x4 Matrix4x4::GetInverse() const
 
 bool Matrix4x4::TryGetInverse(Matrix4x4& result_) const
 {
-	Vector determinant;
+	Vector       determinant;
 	const Matrix inverse{ DirectX::XMMatrixInverse(&determinant, Load(*this)) };
 	if (DirectX::XMVector4Equal(determinant, DirectX::XMVectorZero()))
 	{
@@ -202,10 +218,10 @@ Vector4D Matrix4x4::GetColumn(std::size_t index_) const
 {
 	switch (index_)
 	{
-	case 0: return Vector4D(_11, _21, _31, _41);
-	case 1: return Vector4D(_12, _22, _32, _42);
-	case 2: return Vector4D(_13, _23, _33, _43);
-	default: return Vector4D(_14, _24, _34, _44);
+		case 0: return Vector4D(_11, _21, _31, _41);
+		case 1: return Vector4D(_12, _22, _32, _42);
+		case 2: return Vector4D(_13, _23, _33, _43);
+		default: return Vector4D(_14, _24, _34, _44);
 	}
 }
 
@@ -222,10 +238,30 @@ void Matrix4x4::SetColumn(std::size_t index_, const Vector4D& column_)
 {
 	switch (index_)
 	{
-	case 0: _11 = column_.x; _21 = column_.y; _31 = column_.z; _41 = column_.w; return;
-	case 1: _12 = column_.x; _22 = column_.y; _32 = column_.z; _42 = column_.w; return;
-	case 2: _13 = column_.x; _23 = column_.y; _33 = column_.z; _43 = column_.w; return;
-	default: _14 = column_.x; _24 = column_.y; _34 = column_.z; _44 = column_.w; return;
+		case 0:
+			_11 = column_.x;
+			_21 = column_.y;
+			_31 = column_.z;
+			_41 = column_.w;
+			return;
+		case 1:
+			_12 = column_.x;
+			_22 = column_.y;
+			_32 = column_.z;
+			_42 = column_.w;
+			return;
+		case 2:
+			_13 = column_.x;
+			_23 = column_.y;
+			_33 = column_.z;
+			_43 = column_.w;
+			return;
+		default:
+			_14 = column_.x;
+			_24 = column_.y;
+			_34 = column_.z;
+			_44 = column_.w;
+			return;
 	}
 }
 
@@ -251,10 +287,8 @@ Quaternion Matrix4x4::GetRotation() const
 bool Matrix4x4::IsValidTRS() const
 {
 	// Minimal TRS validity check: affine last row and finite components.
-	const bool affine = std::abs(_14) <= Mathf::EPSILON
-		&& std::abs(_24) <= Mathf::EPSILON
-		&& std::abs(_34) <= Mathf::EPSILON
-		&& std::abs(_44 - 1.0f) <= Mathf::EPSILON;
+	const bool affine = std::abs(_14) <= Mathf::EPSILON && std::abs(_24) <= Mathf::EPSILON &&
+						std::abs(_34) <= Mathf::EPSILON && std::abs(_44 - 1.0f) <= Mathf::EPSILON;
 
 	const float* m{ &_11 };
 	for (std::size_t i{ 0 }; i < 16; ++i)
@@ -349,7 +383,7 @@ Matrix4x4 Matrix4x4::Frustum(float left_, float right_, float bottom_, float top
 
 bool Matrix4x4::TryInverse3DAffine(const Matrix4x4& input_, Matrix4x4& result_)
 {
-	Vector determinant;
+	Vector       determinant;
 	const Matrix inverse{ DirectX::XMMatrixInverse(&determinant, Load(input_)) };
 	if (DirectX::XMVector4Equal(determinant, DirectX::XMVectorZero()))
 	{

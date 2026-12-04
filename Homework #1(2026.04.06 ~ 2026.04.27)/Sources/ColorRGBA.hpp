@@ -8,18 +8,18 @@ struct ColorRGB;
 
 struct ColorRGBA : public DirectX::XMFLOAT4
 {
-    ColorRGBA();
-    explicit ColorRGBA(float value_);
-    explicit ColorRGBA(float r_, float g_, float b_);
-    explicit ColorRGBA(float r_, float g_, float b_, float a_);
-    explicit ColorRGBA(const ColorRGB& rgb_, float a_ = 1.0f);
+	ColorRGBA();
+	explicit ColorRGBA(float value_);
+	explicit ColorRGBA(float r_, float g_, float b_);
+	explicit ColorRGBA(float r_, float g_, float b_, float a_);
+	explicit ColorRGBA(const ColorRGB& rgb_, float a_ = 1.0f);
 	explicit ColorRGBA(const Vector3D& vector_, float alpha_ = 1.0f);
 	explicit ColorRGBA(const Vector4D& vector_);
-    ColorRGBA(const ColorRGBA& color_);
+	ColorRGBA(const ColorRGBA& color_);
 	ColorRGBA(ColorRGBA&& color_) noexcept;
 
 	ColorRGBA& operator=(const ColorRGBA& other_);
-    ColorRGBA& operator=(ColorRGBA&& other_) noexcept;
+	ColorRGBA& operator=(ColorRGBA&& other_) noexcept;
 	operator COLORREF() const;
 
 	static ColorRGBA GetClear();
@@ -49,8 +49,8 @@ struct ColorRGBA : public DirectX::XMFLOAT4
 
 	static bool IsApproximately(const ColorRGBA& lhs_, const ColorRGBA& rhs_, float epsilon_ = Mathf::EPSILON);
 
-    bool operator==(const ColorRGBA& other_) const;
-    bool operator!=(const ColorRGBA& other_) const;
+	bool operator==(const ColorRGBA& other_) const;
+	bool operator!=(const ColorRGBA& other_) const;
 
 	bool IsFinite() const;
 	bool IsHDR() const;

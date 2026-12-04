@@ -21,7 +21,7 @@ private:
 	void UpdateBounds() override;
 
 	Vector3D localCenter{ Vector3D::GetZero() };
-	float localRadius{ 0.5f };
+	float    localRadius{ 0.5f };
 
 	DirectX::BoundingSphere bounds{};
 };

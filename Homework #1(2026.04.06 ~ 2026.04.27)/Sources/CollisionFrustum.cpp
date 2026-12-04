@@ -18,13 +18,17 @@ DirectX::BoundingBox CollisionFrustum::GetWorldAABB() const
 	bounds.GetCorners(corners);
 
 	DirectX::BoundingBox aabb{};
-	DirectX::BoundingBox::CreateFromPoints(aabb, DirectX::BoundingFrustum::CORNER_COUNT, corners, sizeof(DirectX::XMFLOAT3));
+	DirectX::BoundingBox::CreateFromPoints(
+		aabb,
+		DirectX::BoundingFrustum::CORNER_COUNT,
+		corners,
+		sizeof(DirectX::XMFLOAT3));
 	return aabb;
 }
 
 void CollisionFrustum::UpdateBounds()
 {
-	Object* owner = GetOwner();
+	Object*    owner = GetOwner();
 	Transform* transform = GetTransform();
 	if (!owner || !transform)
 	{
@@ -44,7 +48,7 @@ void CollisionFrustum::UpdateBounds()
 	}
 
 	const Camera::Viewport viewport = camera->GetViewport();
-	const float aspectRatio = std::max(viewport.width, Mathf::EPSILON) / std::max(viewport.height, Mathf::EPSILON);
+	const float     aspectRatio = std::max(viewport.width, Mathf::EPSILON) / std::max(viewport.height, Mathf::EPSILON);
 	const Matrix4x4 projectionMatrix = camera->GetProjectionMatrix(aspectRatio);
 
 	DirectX::BoundingFrustum localFrustum{};

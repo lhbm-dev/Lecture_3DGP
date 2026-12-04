@@ -2,18 +2,17 @@
 #include "MeshRenderer.hpp"
 
 #include "Camera.hpp"
+#include "Collider.hpp"
 #include "CollisionBox.hpp"
 #include "CollisionFrustum.hpp"
 #include "CollisionSphere.hpp"
-#include "Collider.hpp"
 #include "Mesh.hpp"
 #include "Object.hpp"
 #include "Renderer.hpp"
 #include "Transform.hpp"
 
 namespace
-{
-}
+{}
 
 Mesh* MeshRenderer::GetMesh() const
 {
@@ -42,7 +41,7 @@ void MeshRenderer::OnRender()
 		return;
 	}
 
-	const Camera* camera = Renderer::GetCamera();
+	const Camera*    camera = Renderer::GetCamera();
 	const Transform* transform = GetTransform();
 	if (!camera || !transform)
 	{

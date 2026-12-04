@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include "Vector2D.hpp"
 #include <chrono>
+
+#include "Vector2D.hpp"
 
 class Timer final
 {
@@ -34,11 +35,11 @@ private:
 
 	static float timeScale;
 
-	static int frameCount;
-	static int frameCounterInCurrentSecond;
+	static int   frameCount;
+	static int   frameCounterInCurrentSecond;
 	static float fps;
 	static float fpsElapsedTime;
 
 	static std::chrono::steady_clock::time_point lastTime;
-	static bool isInitialized;
+	static bool                                  isInitialized;
 };

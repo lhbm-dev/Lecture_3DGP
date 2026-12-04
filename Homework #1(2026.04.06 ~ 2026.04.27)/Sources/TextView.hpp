@@ -36,17 +36,17 @@ private:
 	void RecreateFont();
 
 	std::wstring text{ L"" };
-	RECT rect{ 0, 0, 0, 0 };
+	RECT         rect{ 0, 0, 0, 0 };
 
 	ColorRGBA textColor{ ColorRGBA::GetWhite() };
 	ColorRGBA shadowColor{ ColorRGBA::GetBlack() };
-	bool shadowEnabled{ true };
-	POINT shadowOffset{ 2, 2 };
+	bool      shadowEnabled{ true };
+	POINT     shadowOffset{ 2, 2 };
 
-	int fontSize{ 32 };
-	int fontWeight{ FW_BOLD };
+	int  fontSize{ 32 };
+	int  fontWeight{ FW_BOLD };
 	UINT format{ DT_TOP | DT_LEFT | DT_SINGLELINE };
 
 	HFONT font{ nullptr };
-	bool isFontDirty{ true };
+	bool  isFontDirty{ true };
 };

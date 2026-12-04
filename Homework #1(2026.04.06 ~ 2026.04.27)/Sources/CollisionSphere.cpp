@@ -48,8 +48,8 @@ void CollisionSphere::UpdateBounds()
 	}
 
 	const Matrix4x4 worldMatrix = transform->GetWorldMatrix();
-	const Vector3D worldCenter = worldMatrix.MultiplyPoint(localCenter);
-	const Vector3D worldScale = transform->GetWorldScale();
+	const Vector3D  worldCenter = worldMatrix.MultiplyPoint(localCenter);
+	const Vector3D  worldScale = transform->GetWorldScale();
 	const float maxScale = std::max({ std::abs(worldScale.x), std::abs(worldScale.y), std::abs(worldScale.z), 1.0f });
 
 	bounds.Center = DirectX::XMFLOAT3(worldCenter.x, worldCenter.y, worldCenter.z);

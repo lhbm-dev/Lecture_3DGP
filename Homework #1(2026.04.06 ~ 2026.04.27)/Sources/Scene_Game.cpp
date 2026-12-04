@@ -6,8 +6,8 @@
 #include "Input.hpp"
 #include "Mesh.hpp"
 #include "MeshRenderer.hpp"
-#include "ObstacleSpawner.hpp"
 #include "Object.hpp"
+#include "ObstacleSpawner.hpp"
 #include "OrthographicsCamera.hpp"
 #include "PerspectiveCamera.hpp"
 #include "PlayerMovement.hpp"
@@ -39,7 +39,7 @@ void Scene_Game::OnLoad()
 	playerObject->SetName("Player");
 	playerObject->SetTag("Player");
 
-	[[maybe_unused]] PlayerMovement* playerMovement = playerObject->AddComponent<PlayerMovement>();
+	[[maybe_unused]] PlayerMovement*  playerMovement = playerObject->AddComponent<PlayerMovement>();
 	[[maybe_unused]] ObstacleSpawner* obstacleSpawner = playerObject->AddComponent<ObstacleSpawner>();
 
 	MeshRenderer* meshRenderer = playerObject->AddComponent<MeshRenderer>();
@@ -52,7 +52,7 @@ void Scene_Game::OnLoad()
 
 	Camera* camera = cameraObject->AddComponent<PerspectiveCamera>();
 	ApplyCameraSettings(camera);
-	
+
 	[[maybe_unused]] CollisionFrustum* cameraFrustum = cameraObject->AddComponent<CollisionFrustum>();
 
 	CameraController* cameraController = cameraObject->AddComponent<CameraController>();
@@ -66,13 +66,7 @@ void Scene_Game::OnLoad()
 	scoreTextView = scoreUIObject->AddComponent<TextView>();
 	if (scoreTextView)
 	{
-		RECT scoreRect
-		{
-			0,
-			16,
-			Renderer::GetWidth() - 20,
-			64
-		};
+		RECT scoreRect{ 0, 16, Renderer::GetWidth() - 20, 64 };
 		scoreTextView->SetRect(scoreRect);
 		scoreTextView->SetFontSize(32);
 		scoreTextView->SetFormat(DT_TOP | DT_RIGHT | DT_SINGLELINE);

@@ -44,11 +44,15 @@ Object* Scene::AddObject()
 
 void Scene::RemoveObject(Object* object_)
 {
-	objects.erase(std::remove_if(objects.begin(), objects.end(),
-		[object_](const std::unique_ptr<Object>& object)
-		{
-			return object.get() == object_;
-		}), objects.end());
+	objects.erase(
+		std::remove_if(
+			objects.begin(),
+			objects.end(),
+			[object_](const std::unique_ptr<Object>& object)
+	{
+		return object.get() == object_;
+	}),
+		objects.end());
 }
 
 void Scene::Load()
