@@ -47,14 +47,14 @@ private:
 	bool ReadTag(std::ifstream& file_, const std::string& expectedTag_);
 	void ReadVector3(std::ifstream& file_, Vector3D& vector_);
 
-	std::vector<Vertex> vertices;
+	std::vector<Vertex>   vertices;
 	std::vector<uint32_t> indices;
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexBuffer;
-	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};
+	D3D12_VERTEX_BUFFER_VIEW               vertexBufferView{};
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer;
-	D3D12_INDEX_BUFFER_VIEW indexBufferView{};
+	D3D12_INDEX_BUFFER_VIEW                indexBufferView{};
 
 	Vector3D boundsMin;
 	Vector3D boundsMax;

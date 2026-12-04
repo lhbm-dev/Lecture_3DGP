@@ -64,4 +64,3 @@ int StageSceneController::CountAliveEnemies() const
 	}
 	return count;
 }
-

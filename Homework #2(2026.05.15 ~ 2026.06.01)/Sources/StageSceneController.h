@@ -15,7 +15,6 @@ protected:
 private:
 	[[nodiscard]] int CountAliveEnemies() const;
 
-	int initialEnemyCount{ 0 };
+	int  initialEnemyCount{ 0 };
 	bool clearTriggered{ false };
 };
-

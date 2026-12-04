@@ -25,7 +25,7 @@ public:
 	void SetLocalScale(const Vector3D& scale_);
 
 	[[nodiscard]] Matrix4x4 GetLocalMatrix() const noexcept;
-	
+
 	[[nodiscard]] Vector3D GetWorldPosition() const noexcept;
 	void SetWorldPosition(const Vector3D& position_);
 
@@ -48,11 +48,11 @@ private:
 	void UpdateMatrices();
 
 private:
-	Vector3D position{ Vector3D::GetZero() };
+	Vector3D   position{ Vector3D::GetZero() };
 	Quaternion rotation{ Quaternion::GetIdentity() };
-	Vector3D scale{ Vector3D::GetOne() };
+	Vector3D   scale{ Vector3D::GetOne() };
 
-	Transform* parent{ nullptr };
+	Transform*              parent{ nullptr };
 	std::vector<Transform*> children;
 
 	Matrix4x4 cachedWorldMatrix{ Matrix4x4::GetIdentity() };

@@ -27,19 +27,19 @@ void Scene_Stage1::OnLoad()
 	GameObject* const cameraObject{ Instantiate() };
 	cameraObject->SetName(L"Main Camera");
 	cameraObject->SetTag(L"MainCamera");
-	
+
 	Transform* const camTr{ cameraObject->GetComponent<Transform>() };
 	camTr->SetWorldPosition(Vector3D{ 0.0f, 30.0f, -60.0f });
 	camTr->SetLocalRotation(Quaternion::Euler(25.0f, 0.0f, 0.0f));
-	
+
 	Camera* const camera{ cameraObject->AddComponent<Camera>() };
 	camera->SetClearMode(Camera::ClearType::SolidColor);
 	camera->SetClearColor(ColorRGBA{ 1.0f, 0.9f, 0.05f, 1.0f });
-	
+
 	GameObject* const lightObject{ Instantiate() };
 	lightObject->SetName(L"Main Light");
 	lightObject->GetComponent<Transform>()->SetLocalRotation(Quaternion::Euler(45.0f, -45.0f, 0.0f));
-	
+
 	Light* const light{ lightObject->AddComponent<Light>() };
 	light->SetIntensity(1.5f);
 	light->SetColor(ColorRGBA::GetWhite());
@@ -58,9 +58,10 @@ void Scene_Stage1::OnLoad()
 	crosshairObject->SetName(L"Crosshair");
 	crosshairObject->SetTag(L"UI");
 
-	Mesh* const crosshairMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Crosshair.bin") };
-	Material* const crosshairMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/Crosshair.bin") };
-	Shader* const uiShader{ ResourceSystem::GetInstance().GetResource<Shader>(L"Resources/Shaders/UIObject.hlsl") };
+	Mesh* const     crosshairMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Crosshair.bin") };
+	Material* const crosshairMaterial{ ResourceSystem::GetInstance().GetResource<Material>(
+		L"Resources/Materials/Crosshair.bin") };
+	Shader* const   uiShader{ ResourceSystem::GetInstance().GetResource<Shader>(L"Resources/Shaders/UIObject.hlsl") };
 	if (crosshairMaterial != nullptr && uiShader != nullptr)
 	{
 		crosshairMaterial->SetShader(uiShader);
@@ -104,7 +105,7 @@ void Scene_Stage1::BuildSceneObjects(std::wstring_view mapPath_)
 		return;
 	}
 
-	Mesh* const defaultMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Cube.bin") };
+	Mesh* const     defaultMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Cube.bin") };
 	Material* const defaultMat{ ResourceSystem::GetInstance().GetResource<Material>(L"DefaultMaterial") };
 	if (defaultMat != nullptr)
 	{
@@ -119,7 +120,7 @@ void Scene_Stage1::BuildSceneObjects(std::wstring_view mapPath_)
 		}
 
 		const std::wstring name{ ReadString(file) };
-		
+
 		Matrix4x4 worldMatrix{};
 		if (static_cast<bool>(file.read(reinterpret_cast<char*>(&worldMatrix), sizeof(float) * 16)) == false)
 		{
@@ -165,7 +166,7 @@ void Scene_Stage1::BuildSceneObjects(std::wstring_view mapPath_)
 			matPath = L"Resources/Materials/Floor_Day.bin";
 		}
 
-		Mesh* const mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(meshPath) };
+		Mesh* const     mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(meshPath) };
 		Material* const mat{ ResourceSystem::GetInstance().GetResource<Material>(matPath) };
 
 		MeshRenderer* const renderer{ gameObject->AddComponent<MeshRenderer>() };
@@ -176,17 +177,17 @@ void Scene_Stage1::BuildSceneObjects(std::wstring_view mapPath_)
 		{
 			const Vector3D& min{ mesh->GetBoundsMin() };
 			const Vector3D& max{ mesh->GetBoundsMax() };
-			const Vector3D center{ (min + max) * 0.5f };
-			const Vector3D size{ max - min };
+			const Vector3D  center{ (min + max) * 0.5f };
+			const Vector3D  size{ max - min };
 
 			if (name.find(L"Stair") != std::wstring::npos)
 			{
 				GameObject* const physicsChild{ Instantiate() };
 				physicsChild->SetName(name + L"_Physics");
-				
+
 				Transform* const childTransform{ physicsChild->GetComponent<Transform>() };
 				childTransform->SetParent(gameObject->GetComponent<Transform>());
-				
+
 				childTransform->SetLocalRotation(Quaternion::Euler(45.0f, 0.0f, 0.0f));
 				childTransform->SetLocalPosition(Vector3D::GetZero());
 				childTransform->SetLocalScale(Vector3D::GetOne());
@@ -224,7 +225,7 @@ void Scene_Stage1::BuildSceneObjects(std::wstring_view mapPath_)
 		}
 
 		const std::streampos pos{ file.tellg() };
-		uint8_t nextTagLen{ 0 };
+		uint8_t              nextTagLen{ 0 };
 		if (static_cast<bool>(file.read(reinterpret_cast<char*>(&nextTagLen), sizeof(uint8_t))))
 		{
 			std::string nextTag(nextTagLen, '\0');
@@ -249,7 +250,7 @@ bool Scene_Stage1::ReadTag(std::ifstream& file_, const std::string& expectedTag_
 	{
 		return false;
 	}
-	
+
 	std::string tag(tagLength, '\0');
 	if (static_cast<bool>(file_.read(&tag[0], tagLength)) == false)
 	{
@@ -266,7 +267,7 @@ std::wstring Scene_Stage1::ReadString(std::ifstream& file_)
 	{
 		return L"";
 	}
-	
+
 	std::string str(strLength, '\0');
 	if (static_cast<bool>(file_.read(&str[0], strLength)) == false)
 	{

@@ -36,18 +36,24 @@ std::expected<void, std::wstring> Shader::Compile(std::wstring_view vsEntry_, st
 #endif
 
 	Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
-	
+
 	// Vertex Shader
 	HRESULT hr = D3DCompileFromFile(
-		path.c_str(), nullptr, nullptr, 
-		std::string(vsEntry_.begin(), vsEntry_.end()).c_str(), 
-		"vs_5_0", compileFlags, 0, &vsBlob, &errorBlob);
+		path.c_str(),
+		nullptr,
+		nullptr,
+		std::string(vsEntry_.begin(), vsEntry_.end()).c_str(),
+		"vs_5_0",
+		compileFlags,
+		0,
+		&vsBlob,
+		&errorBlob);
 
 	if (FAILED(hr))
 	{
 		if (errorBlob)
 		{
-			const char* errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
+			const char*       errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
 			const std::string errorText(errorChars, errorBlob->GetBufferSize());
 			return std::unexpected<std::wstring>(std::wstring(errorText.begin(), errorText.end()));
 		}
@@ -56,15 +62,21 @@ std::expected<void, std::wstring> Shader::Compile(std::wstring_view vsEntry_, st
 
 	// Pixel Shader
 	hr = D3DCompileFromFile(
-		path.c_str(), nullptr, nullptr, 
-		std::string(psEntry_.begin(), psEntry_.end()).c_str(), 
-		"ps_5_0", compileFlags, 0, &psBlob, &errorBlob);
+		path.c_str(),
+		nullptr,
+		nullptr,
+		std::string(psEntry_.begin(), psEntry_.end()).c_str(),
+		"ps_5_0",
+		compileFlags,
+		0,
+		&psBlob,
+		&errorBlob);
 
 	if (FAILED(hr))
 	{
 		if (errorBlob)
 		{
-			const char* errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
+			const char*       errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
 			const std::string errorText(errorChars, errorBlob->GetBufferSize());
 			return std::unexpected<std::wstring>(std::wstring(errorText.begin(), errorText.end()));
 		}

@@ -43,7 +43,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 	}
 
 	Quaternion rotation{ transform->GetLocalRotation() };
-	float yawInput{ 0.0f };
+	float      yawInput{ 0.0f };
 	if (InputSystem::GetInstance().IsKeyDown(KeyCode::A))
 	{
 		yawInput -= 1.0f;
@@ -57,7 +57,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 	rotation = rotation * Quaternion::Euler(0.0f, yawInput * yawSpeed * deltaTime_, 0.0f);
 	transform->SetLocalRotation(rotation);
 
-	Vector3D moveDelta{ Vector3D::GetZero() };
+	Vector3D       moveDelta{ Vector3D::GetZero() };
 	const Vector3D forward{ rotation * Vector3D::GetForward() };
 	if (InputSystem::GetInstance().IsKeyDown(KeyCode::W))
 	{
@@ -68,7 +68,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 		moveDelta -= forward * (moveSpeed * deltaTime_);
 	}
 
-	Vector3D currentPos{ transform->GetWorldPosition() };
+	Vector3D    currentPos{ transform->GetWorldPosition() };
 	const float maxStepHeight{ 0.5f };
 
 	if (std::abs(moveDelta.x) > Mathf::Epsilon)
@@ -77,7 +77,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 
 		if (IsColliding(true))
 		{
-			bool climbed{ false };
+			bool  climbed{ false };
 			float testY{ currentPos.y };
 			while (testY < currentPos.y + maxStepHeight)
 			{
@@ -104,7 +104,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 
 		if (IsColliding(true))
 		{
-			bool climbed{ false };
+			bool  climbed{ false };
 			float testY{ currentPos.y };
 			while (testY < currentPos.y + maxStepHeight)
 			{
@@ -132,14 +132,16 @@ void PlayerController::OnUpdate(float deltaTime_)
 		if (scene != nullptr)
 		{
 			const Vector3D projectileDirection{ (rotation * Vector3D::GetForward()).GetNormalized() };
-			const Vector3D spawnPosition{ transform->GetWorldPosition() + projectileDirection * 1.0f + Vector3D{ 0.0f, 1.0f, 0.0f } };
+			const Vector3D spawnPosition{ transform->GetWorldPosition() + projectileDirection * 1.0f +
+										  Vector3D{ 0.0f, 1.0f, 0.0f } };
 
 			GameObject* const projectile{ scene->Instantiate(spawnPosition, rotation) };
 			projectile->SetName(L"PlayerProjectile");
 			projectile->SetTag(L"PlayerProjectile");
 
-			Mesh* const mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Sphere.bin") };
-			Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/PlayerProjectile.bin") };
+			Mesh* const     mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Sphere.bin") };
+			Material* const material{ ResourceSystem::GetInstance().GetResource<Material>(
+				L"Resources/Materials/PlayerProjectile.bin") };
 
 			MeshRenderer* const meshRenderer{ projectile->AddComponent<MeshRenderer>() };
 			meshRenderer->SetMesh(mesh);
@@ -174,12 +176,12 @@ void PlayerController::OnUpdate(float deltaTime_)
 	}
 
 	verticalVelocity += gravity * deltaTime_;
-	float remainingY{ verticalVelocity * deltaTime_ };
+	float       remainingY{ verticalVelocity * deltaTime_ };
 	const float maxStepY{ 0.1f };
-	bool blockedOnY{ false };
+	bool        blockedOnY{ false };
 	for (int stepIndex{ 0 }; stepIndex < 64 && std::abs(remainingY) > Mathf::Epsilon; ++stepIndex)
 	{
-		const float stepY{ std::clamp(remainingY, -maxStepY, maxStepY) };
+		const float    stepY{ std::clamp(remainingY, -maxStepY, maxStepY) };
 		const Vector3D beforeStepPos{ transform->GetWorldPosition() };
 		transform->SetWorldPosition(Vector3D{ beforeStepPos.x, beforeStepPos.y + stepY, beforeStepPos.z });
 
@@ -205,7 +207,7 @@ void PlayerController::OnUpdate(float deltaTime_)
 
 bool PlayerController::IsColliding(bool ignoreFloor_)
 {
-	GameObject* const owner{ GetOwner() };
+	GameObject* const   owner{ GetOwner() };
 	CubeCollider* const myCollider{ owner->GetComponent<CubeCollider>() };
 	if (myCollider == nullptr)
 	{

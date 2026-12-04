@@ -24,10 +24,10 @@ private:
 	float moveSpeed{ 5.0f };
 	float detectionRange{ 15.0f };
 	float rotationSpeed{ 120.0f };
-	
+
 	float verticalVelocity{ 0.0f };
 	float gravity{ -20.0f };
-	bool isGrounded{ false };
+	bool  isGrounded{ false };
 
 	bool hasDetectedPlayer{ false };
 };

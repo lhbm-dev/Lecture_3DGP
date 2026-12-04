@@ -17,7 +17,9 @@ public:
 	bool Load() override;
 	void Unload() override;
 
-	std::expected<void, std::wstring> Compile(std::wstring_view vsEntry_ = L"VSMain", std::wstring_view psEntry_ = L"PSMain");
+	std::expected<void, std::wstring> Compile(
+		std::wstring_view vsEntry_ = L"VSMain",
+		std::wstring_view psEntry_ = L"PSMain");
 
 	[[nodiscard]] ID3DBlob* GetVSBlob() const noexcept;
 	[[nodiscard]] ID3DBlob* GetPSBlob() const noexcept;

@@ -31,6 +31,6 @@ public:
 	void OnUpdate(float deltaTime_) override;
 
 private:
-	DirectX::BoundingSphere localSphere{ {0.0f, 0.0f, 0.0f}, 1.0f };
-	DirectX::BoundingSphere worldSphere{ {0.0f, 0.0f, 0.0f}, 1.0f };
+	DirectX::BoundingSphere localSphere{ { 0.0f, 0.0f, 0.0f }, 1.0f };
+	DirectX::BoundingSphere worldSphere{ { 0.0f, 0.0f, 0.0f }, 1.0f };
 };

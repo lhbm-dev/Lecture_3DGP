@@ -67,9 +67,18 @@ public:
 	void SetPipelineState(ID3D12PipelineState* pipelineState_);
 	void SetVertexBuffer(const D3D12_VERTEX_BUFFER_VIEW& vertexBufferView_);
 	void SetIndexBuffer(const D3D12_INDEX_BUFFER_VIEW& indexBufferView_);
-	
-	void DrawIndexedInstanced(UINT indexCountPerInstance_, UINT instanceCount_, UINT startIndexLocation_, INT baseVertexLocation_, UINT startInstanceLocation_);
-	void DrawInstanced(UINT vertexCountPerInstance_, UINT instanceCount_, UINT startVertexLocation_, UINT startInstanceLocation_);
+
+	void DrawIndexedInstanced(
+		UINT indexCountPerInstance_,
+		UINT instanceCount_,
+		UINT startIndexLocation_,
+		INT  baseVertexLocation_,
+		UINT startInstanceLocation_);
+	void DrawInstanced(
+		UINT vertexCountPerInstance_,
+		UINT instanceCount_,
+		UINT startVertexLocation_,
+		UINT startInstanceLocation_);
 
 	void ExecuteLightingPass();
 	void SetRenderTargetToBackBuffer();
@@ -110,13 +119,13 @@ private:
 	uint32_t width{ 800 };
 	uint32_t height{ 600 };
 
-	Microsoft::WRL::ComPtr<ID3D12Device> device;
-	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue;
-	Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocators[BackBufferCount];
+	Microsoft::WRL::ComPtr<ID3D12Device>              device;
+	Microsoft::WRL::ComPtr<ID3D12CommandQueue>        commandQueue;
+	Microsoft::WRL::ComPtr<ID3D12CommandAllocator>    commandAllocators[BackBufferCount];
 	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList;
 
 	Microsoft::WRL::ComPtr<IDXGISwapChain3> swapChain;
-	uint32_t frameIndex{ 0 };
+	uint32_t                                frameIndex{ 0 };
 
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap;
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
@@ -140,31 +149,31 @@ private:
 	Microsoft::WRL::ComPtr<ID3D12PipelineState> lightingPipelineState;
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> constantBuffer;
-	uint8_t* mappedConstantData{ nullptr };
-	uint32_t constantBufferOffset{ 0 };
+	uint8_t*                               mappedConstantData{ nullptr };
+	uint32_t                               constantBufferOffset{ 0 };
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> instanceUploadBuffer;
-	uint8_t* mappedInstanceData{ nullptr };
-	uint32_t instanceBufferCapacity{ 1024 * 1024 * 8 };
-	uint32_t instanceBufferOffset{ 0 };
+	uint8_t*                               mappedInstanceData{ nullptr };
+	uint32_t                               instanceBufferCapacity{ 1024 * 1024 * 8 };
+	uint32_t                               instanceBufferOffset{ 0 };
 
 	D3D12_VIEWPORT viewport{};
-	D3D12_RECT scissorRect{};
+	D3D12_RECT     scissorRect{};
 
-	Camera* camera{ nullptr };
+	Camera*                   camera{ nullptr };
 	D3D12_GPU_VIRTUAL_ADDRESS cameraCbvAddress{ 0 };
 	D3D12_GPU_VIRTUAL_ADDRESS lightCbvAddress{ 0 };
 
 	Microsoft::WRL::ComPtr<ID3D12Fence> fence;
-	uint64_t fenceValues[BackBufferCount]{ 0 };
-	HANDLE fenceEvent{ nullptr };
+	uint64_t                            fenceValues[BackBufferCount]{ 0 };
+	HANDLE                              fenceEvent{ nullptr };
 };
 
 template <class T>
 inline D3D12_GPU_VIRTUAL_ADDRESS RenderSystem::UploadConstantsData(const T& data_)
 {
 	const uint32_t size{ (static_cast<uint32_t>(sizeof(T)) + 255) & ~255 };
-	
+
 	const uint32_t frameStartOffset{ frameIndex * (MaxConstantBufferSize / BackBufferCount) };
 	const uint32_t frameEndOffset{ (frameIndex + 1) * (MaxConstantBufferSize / BackBufferCount) };
 

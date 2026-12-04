@@ -3,7 +3,7 @@
 
 const std::wstring& Resource::GetPath() const noexcept
 {
-    return path;
+	return path;
 }
 
 void Resource::SetPath(std::wstring_view path_)
@@ -13,7 +13,7 @@ void Resource::SetPath(std::wstring_view path_)
 
 const std::wstring& Resource::GetName() const noexcept
 {
-    return name;
+	return name;
 }
 
 void Resource::SetName(std::wstring_view name_)

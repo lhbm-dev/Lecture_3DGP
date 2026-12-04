@@ -120,7 +120,7 @@ bool RenderSystem::BeginFrame()
 	}
 
 	D3D12_RESOURCE_BARRIER barriers[2]{};
-	
+
 	barriers[0].Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
 	barriers[0].Transition.pResource = gbufferAlbedo.Get();
 	barriers[0].Transition.StateBefore = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
@@ -138,7 +138,7 @@ bool RenderSystem::BeginFrame()
 	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandles[2]{};
 	rtvHandles[0] = gbufferRtvHeap->GetCPUDescriptorHandleForHeapStart();
 	rtvHandles[1].ptr = rtvHandles[0].ptr + gbufferRtvDescriptorSize;
-	
+
 	const D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle{ dsvHeap->GetCPUDescriptorHandleForHeapStart() };
 
 	commandList->OMSetRenderTargets(2, rtvHandles, FALSE, &dsvHandle);
@@ -147,7 +147,8 @@ bool RenderSystem::BeginFrame()
 	const float clearNormal[4]{ 0.5f, 0.5f, 1.0f, 0.0f };
 	commandList->ClearRenderTargetView(rtvHandles[0], clearAlbedo, 0, nullptr);
 	commandList->ClearRenderTargetView(rtvHandles[1], clearNormal, 0, nullptr);
-	commandList->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f, 0, 0, nullptr);
+	commandList
+		->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f, 0, 0, nullptr);
 
 	commandList->RSSetViewports(1, &viewport);
 	commandList->RSSetScissorRects(1, &scissorRect);
@@ -199,7 +200,7 @@ void RenderSystem::SetCamera(Camera* camera_)
 	if (camera != nullptr && commandList != nullptr)
 	{
 		const Vector4D& rect{ camera->GetViewport() };
-		D3D12_VIEWPORT vp{};
+		D3D12_VIEWPORT  vp{};
 		vp.TopLeftX = rect.x * static_cast<float>(width);
 		vp.TopLeftY = rect.y * static_cast<float>(height);
 		vp.Width = rect.z * static_cast<float>(width);
@@ -220,7 +221,7 @@ void RenderSystem::SetCamera(Camera* camera_)
 		CameraConstants data{};
 		data.viewMatrix = camera->GetViewMatrix();
 		data.projectionMatrix = camera->GetProjectionMatrix();
-		
+
 		cameraCbvAddress = UploadConstantsData(data);
 		commandList->SetGraphicsRootConstantBufferView(0, cameraCbvAddress);
 
@@ -231,21 +232,21 @@ void RenderSystem::SetCamera(Camera* camera_)
 
 		switch (camera->GetClearMode())
 		{
-		case Camera::ClearType::SolidColor:
-		{
-			const ColorRGBA& clearColor{ camera->GetClearColor() };
-			const float clearAlbedo[4]{ clearColor.x, clearColor.y, clearColor.z, clearColor.w };
-			commandList->ClearRenderTargetView(gbufferRtvs[0], clearAlbedo, 0, nullptr);
-			break;
-		}
-		case Camera::ClearType::DepthOnly:
-		{
-			break;
-		}
-		case Camera::ClearType::Nothing:
-		{
-			break;
-		}
+			case Camera::ClearType::SolidColor:
+			{
+				const ColorRGBA& clearColor{ camera->GetClearColor() };
+				const float      clearAlbedo[4]{ clearColor.x, clearColor.y, clearColor.z, clearColor.w };
+				commandList->ClearRenderTargetView(gbufferRtvs[0], clearAlbedo, 0, nullptr);
+				break;
+			}
+			case Camera::ClearType::DepthOnly:
+			{
+				break;
+			}
+			case Camera::ClearType::Nothing:
+			{
+				break;
+			}
 		}
 	}
 }
@@ -257,7 +258,7 @@ void RenderSystem::SetLights(std::span<Light* const> lights_)
 
 	if (camera != nullptr)
 	{
-		if (Transform* cameraTransform{ camera->GetOwner()->GetComponent<Transform>() })
+		if (Transform * cameraTransform{ camera->GetOwner()->GetComponent<Transform>() })
 		{
 			data.cameraPosition = cameraTransform->GetWorldPosition();
 		}
@@ -276,14 +277,9 @@ void RenderSystem::SetLights(std::span<Light* const> lights_)
 		}
 
 		const ColorRGBA& lightColor{ light->GetColor() };
-		data.lights[activeCount] = Vector4D{
-			lightColor.x,
-			lightColor.y,
-			lightColor.z,
-			light->GetIntensity()
-		};
+		data.lights[activeCount] = Vector4D{ lightColor.x, lightColor.y, lightColor.z, light->GetIntensity() };
 
-		if (Transform* lightTransform{ light->GetOwner()->GetComponent<Transform>() })
+		if (Transform * lightTransform{ light->GetOwner()->GetComponent<Transform>() })
 		{
 			const Vector3D forward{ lightTransform->GetWorldMatrix().GetForward() };
 			data.lightDirs[activeCount] = Vector4D{ forward.x, forward.y, forward.z, 1.0f };
@@ -298,7 +294,8 @@ void RenderSystem::SetLights(std::span<Light* const> lights_)
 
 void RenderSystem::ExecuteLightingPass()
 {
-	if (commandList == nullptr || renderTargets[frameIndex] == nullptr || srvHeap == nullptr || gbufferAlbedo == nullptr || gbufferNormal == nullptr)
+	if (commandList == nullptr || renderTargets[frameIndex] == nullptr || srvHeap == nullptr ||
+		gbufferAlbedo == nullptr || gbufferNormal == nullptr)
 	{
 		return;
 	}
@@ -363,13 +360,13 @@ void RenderSystem::SetRenderTargetToBackBuffer()
 
 	D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle{ rtvHeap->GetCPUDescriptorHandleForHeapStart() };
 	rtvHandle.ptr += static_cast<size_t>(frameIndex) * rtvDescriptorSize;
-	
+
 	commandList->OMSetRenderTargets(1, &rtvHandle, FALSE, nullptr);
 
 	if (camera != nullptr)
 	{
 		const Vector4D& rect{ camera->GetViewport() };
-		D3D12_VIEWPORT vp{};
+		D3D12_VIEWPORT  vp{};
 		vp.TopLeftX = rect.x * static_cast<float>(width);
 		vp.TopLeftY = rect.y * static_cast<float>(height);
 		vp.Width = rect.z * static_cast<float>(width);
@@ -388,13 +385,34 @@ void RenderSystem::SetRenderTargetToBackBuffer()
 	}
 }
 
-ID3D12Device* RenderSystem::GetDevice() const noexcept { return device.Get(); }
-ID3D12GraphicsCommandList* RenderSystem::GetCommandList() const noexcept { return commandList.Get(); }
-const D3D12_VIEWPORT& RenderSystem::GetViewport() const noexcept { return viewport; }
-ID3D12RootSignature* RenderSystem::GetDefaultRootSignature() const noexcept { return rootSignature.Get(); }
-ID3D12PipelineState* RenderSystem::GetDefaultPipelineState() const noexcept { return gameObjectPipelineState.Get(); }
-ID3D12PipelineState* RenderSystem::GetUIPipelineState() const noexcept { return uiObjectPipelineState.Get(); }
-ID3D12PipelineState* RenderSystem::GetLightingPipelineState() const noexcept { return lightingPipelineState.Get(); }
+ID3D12Device* RenderSystem::GetDevice() const noexcept
+{
+	return device.Get();
+}
+ID3D12GraphicsCommandList* RenderSystem::GetCommandList() const noexcept
+{
+	return commandList.Get();
+}
+const D3D12_VIEWPORT& RenderSystem::GetViewport() const noexcept
+{
+	return viewport;
+}
+ID3D12RootSignature* RenderSystem::GetDefaultRootSignature() const noexcept
+{
+	return rootSignature.Get();
+}
+ID3D12PipelineState* RenderSystem::GetDefaultPipelineState() const noexcept
+{
+	return gameObjectPipelineState.Get();
+}
+ID3D12PipelineState* RenderSystem::GetUIPipelineState() const noexcept
+{
+	return uiObjectPipelineState.Get();
+}
+ID3D12PipelineState* RenderSystem::GetLightingPipelineState() const noexcept
+{
+	return lightingPipelineState.Get();
+}
 
 void RenderSystem::SetPipelineState(ID3D12PipelineState* pipelineState_)
 {
@@ -420,19 +438,34 @@ void RenderSystem::SetVertexBuffer(const D3D12_VERTEX_BUFFER_VIEW& vertexBufferV
 	}
 }
 
-void RenderSystem::DrawIndexedInstanced(UINT indexCountPerInstance_, UINT instanceCount_, UINT startIndexLocation_, INT baseVertexLocation_, UINT startInstanceLocation_)
+void RenderSystem::DrawIndexedInstanced(
+	UINT indexCountPerInstance_,
+	UINT instanceCount_,
+	UINT startIndexLocation_,
+	INT  baseVertexLocation_,
+	UINT startInstanceLocation_)
 {
 	if (commandList != nullptr)
 	{
-		commandList->DrawIndexedInstanced(indexCountPerInstance_, instanceCount_, startIndexLocation_, baseVertexLocation_, startInstanceLocation_);
+		commandList->DrawIndexedInstanced(
+			indexCountPerInstance_,
+			instanceCount_,
+			startIndexLocation_,
+			baseVertexLocation_,
+			startInstanceLocation_);
 	}
 }
 
-void RenderSystem::DrawInstanced(UINT vertexCountPerInstance_, UINT instanceCount_, UINT startVertexLocation_, UINT startInstanceLocation_)
+void RenderSystem::DrawInstanced(
+	UINT vertexCountPerInstance_,
+	UINT instanceCount_,
+	UINT startVertexLocation_,
+	UINT startInstanceLocation_)
 {
 	if (commandList != nullptr)
 	{
-		commandList->DrawInstanced(vertexCountPerInstance_, instanceCount_, startVertexLocation_, startInstanceLocation_);
+		commandList
+			->DrawInstanced(vertexCountPerInstance_, instanceCount_, startVertexLocation_, startInstanceLocation_);
 	}
 }
 
@@ -456,7 +489,8 @@ void RenderSystem::SetMaterialConstants(const MaterialConstants& data_)
 
 void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span<const Matrix4x4> worldMatrices_)
 {
-	if (mesh_ == nullptr || material_ == nullptr || worldMatrices_.empty() || commandList == nullptr || device == nullptr || mappedInstanceData == nullptr)
+	if (mesh_ == nullptr || material_ == nullptr || worldMatrices_.empty() || commandList == nullptr ||
+		device == nullptr || mappedInstanceData == nullptr)
 	{
 		return;
 	}
@@ -495,7 +529,7 @@ void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span
 	while (remaining > 0)
 	{
 		const uint32_t availableBytes{ frameEndOffset - instanceBufferOffset };
-		uint32_t chunkCapacity{ availableBytes / matrixSize };
+		uint32_t       chunkCapacity{ availableBytes / matrixSize };
 		if (chunkCapacity == 0)
 		{
 			return;
@@ -576,7 +610,12 @@ std::expected<void, std::wstring> RenderSystem::CreateCommandObjects()
 		}
 	}
 
-	if (FAILED(device->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, commandAllocators[0].Get(), nullptr, IID_PPV_ARGS(&commandList))))
+	if (FAILED(device->CreateCommandList(
+			0,
+			D3D12_COMMAND_LIST_TYPE_DIRECT,
+			commandAllocators[0].Get(),
+			nullptr,
+			IID_PPV_ARGS(&commandList))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Command List.");
 	}
@@ -673,7 +712,13 @@ std::expected<void, std::wstring> RenderSystem::CreateDescriptorHeaps()
 	dsClear.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
 	dsClear.DepthStencil.Depth = 1.0f;
 
-	if (FAILED(device->CreateCommittedResource(&depthHeapProps, D3D12_HEAP_FLAG_NONE, &dsDesc, D3D12_RESOURCE_STATE_DEPTH_WRITE, &dsClear, IID_PPV_ARGS(&depthStencilBuffer))))
+	if (FAILED(device->CreateCommittedResource(
+			&depthHeapProps,
+			D3D12_HEAP_FLAG_NONE,
+			&dsDesc,
+			D3D12_RESOURCE_STATE_DEPTH_WRITE,
+			&dsClear,
+			IID_PPV_ARGS(&depthStencilBuffer))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Depth Buffer.");
 	}
@@ -723,11 +768,23 @@ std::expected<void, std::wstring> RenderSystem::CreateGBuffers()
 	clear.Color[2] = 0.0f;
 	clear.Color[3] = 1.0f;
 
-	if (FAILED(device->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &texDesc, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, &clear, IID_PPV_ARGS(&gbufferAlbedo))))
+	if (FAILED(device->CreateCommittedResource(
+			&heapProps,
+			D3D12_HEAP_FLAG_NONE,
+			&texDesc,
+			D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+			&clear,
+			IID_PPV_ARGS(&gbufferAlbedo))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Albedo GBuffer.");
 	}
-	if (FAILED(device->CreateCommittedResource(&heapProps, D3D12_HEAP_FLAG_NONE, &texDesc, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, &clear, IID_PPV_ARGS(&gbufferNormal))))
+	if (FAILED(device->CreateCommittedResource(
+			&heapProps,
+			D3D12_HEAP_FLAG_NONE,
+			&texDesc,
+			D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+			&clear,
+			IID_PPV_ARGS(&gbufferNormal))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Normal GBuffer.");
 	}
@@ -737,7 +794,7 @@ std::expected<void, std::wstring> RenderSystem::CreateGBuffers()
 	rtvHandle.ptr += gbufferRtvDescriptorSize;
 	device->CreateRenderTargetView(gbufferNormal.Get(), nullptr, rtvHandle);
 
-	D3D12_CPU_DESCRIPTOR_HANDLE srvHandle{ srvHeap->GetCPUDescriptorHandleForHeapStart() };
+	D3D12_CPU_DESCRIPTOR_HANDLE     srvHandle{ srvHeap->GetCPUDescriptorHandleForHeapStart() };
 	D3D12_SHADER_RESOURCE_VIEW_DESC srv{};
 	srv.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 	srv.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
@@ -768,7 +825,7 @@ std::expected<void, std::wstring> RenderSystem::CreateRootSignature()
 	range.NumDescriptors = 2;
 	range.BaseShaderRegister = 0;
 	range.OffsetInDescriptorsFromTableStart = 0;
-	
+
 	params[4].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
 	params[4].DescriptorTable.NumDescriptorRanges = 1;
 	params[4].DescriptorTable.pDescriptorRanges = &range;
@@ -794,7 +851,11 @@ std::expected<void, std::wstring> RenderSystem::CreateRootSignature()
 	{
 		return std::unexpected<std::wstring>(L"Failed to serialize Root Signature.");
 	}
-	if (FAILED(device->CreateRootSignature(0, signature->GetBufferPointer(), signature->GetBufferSize(), IID_PPV_ARGS(&rootSignature))))
+	if (FAILED(device->CreateRootSignature(
+			0,
+			signature->GetBufferPointer(),
+			signature->GetBufferSize(),
+			IID_PPV_ARGS(&rootSignature))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Root Signature.");
 	}
@@ -848,7 +909,8 @@ std::expected<void, std::wstring> RenderSystem::CreatePipelineStates()
 		return std::unexpected<std::wstring>(L"Failed to create gameObjectPipelineState.");
 	}
 
-	Shader* const lShader{ ResourceSystem::GetInstance().GetResource<Shader>(L"Resources/Shaders/DeferredLighting.hlsl") };
+	Shader* const lShader{ ResourceSystem::GetInstance().GetResource<Shader>(
+		L"Resources/Shaders/DeferredLighting.hlsl") };
 	if (lShader == nullptr)
 	{
 		return std::unexpected<std::wstring>(L"Failed to load DeferredLighting shader.");
@@ -893,8 +955,14 @@ std::expected<void, std::wstring> RenderSystem::CreateConstantBuffer()
 	rd.Format = DXGI_FORMAT_UNKNOWN;
 	rd.SampleDesc.Count = 1;
 	rd.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
-	
-	if (FAILED(device->CreateCommittedResource(&hp, D3D12_HEAP_FLAG_NONE, &rd, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&constantBuffer))))
+
+	if (FAILED(device->CreateCommittedResource(
+			&hp,
+			D3D12_HEAP_FLAG_NONE,
+			&rd,
+			D3D12_RESOURCE_STATE_GENERIC_READ,
+			nullptr,
+			IID_PPV_ARGS(&constantBuffer))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Constant Buffer.");
 	}
@@ -914,7 +982,13 @@ std::expected<void, std::wstring> RenderSystem::CreateConstantBuffer()
 	instanceDesc.SampleDesc.Count = 1;
 	instanceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
-	if (FAILED(device->CreateCommittedResource(&hp, D3D12_HEAP_FLAG_NONE, &instanceDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&instanceUploadBuffer))))
+	if (FAILED(device->CreateCommittedResource(
+			&hp,
+			D3D12_HEAP_FLAG_NONE,
+			&instanceDesc,
+			D3D12_RESOURCE_STATE_GENERIC_READ,
+			nullptr,
+			IID_PPV_ARGS(&instanceUploadBuffer))))
 	{
 		return std::unexpected<std::wstring>(L"Failed to create Instance Upload Buffer.");
 	}
@@ -945,7 +1019,10 @@ std::expected<void, std::wstring> RenderSystem::CreateSyncObjects()
 
 void RenderSystem::MoveToNextFrame()
 {
-	if (commandQueue == nullptr || fence == nullptr) return;
+	if (commandQueue == nullptr || fence == nullptr)
+	{
+		return;
+	}
 	const uint64_t currentFenceValue{ fenceValues[frameIndex] };
 	commandQueue->Signal(fence.Get(), currentFenceValue);
 	frameIndex = swapChain->GetCurrentBackBufferIndex();
@@ -959,7 +1036,10 @@ void RenderSystem::MoveToNextFrame()
 
 void RenderSystem::WaitForGpu()
 {
-	if (commandQueue == nullptr || fence == nullptr || fenceEvent == nullptr) return;
+	if (commandQueue == nullptr || fence == nullptr || fenceEvent == nullptr)
+	{
+		return;
+	}
 	const uint64_t current{ fenceValues[frameIndex] };
 	commandQueue->Signal(fence.Get(), current);
 	fence->SetEventOnCompletion(current, fenceEvent);

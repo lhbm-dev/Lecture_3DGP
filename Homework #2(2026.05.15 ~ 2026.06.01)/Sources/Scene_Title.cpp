@@ -31,7 +31,7 @@ void Scene_Title::OnLoad()
 	Light* const light{ lightObject->AddComponent<Light>() };
 	light->SetIntensity(1.0f);
 	light->SetColor(ColorRGBA::GetWhite());
-	
+
 	// 타이틀 로고
 	{
 		GameObject* const titleObject{ Instantiate() };
@@ -41,7 +41,7 @@ void Scene_Title::OnLoad()
 		Transform* const titleTransform{ titleObject->GetComponent<Transform>() };
 		titleTransform->SetLocalPosition(Vector3D{ 0.0f, 10.0f, 50.0f });
 
-		Mesh* const titleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Title.bin") };
+		Mesh* const     titleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Title.bin") };
 		Material* const titleMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"DefaultMaterial") };
 		if (titleMaterial != nullptr)
 		{
@@ -62,7 +62,7 @@ void Scene_Title::OnLoad()
 		Transform* const buttonTransform{ buttonObject->GetComponent<Transform>() };
 		buttonTransform->SetLocalPosition(Vector3D{ 0.0f, -10.0f, 50.0f });
 
-		Mesh* const buttonMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Button.bin") };
+		Mesh* const     buttonMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Button.bin") };
 		Material* const buttonMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"DefaultMaterial") };
 		if (buttonMaterial != nullptr)
 		{

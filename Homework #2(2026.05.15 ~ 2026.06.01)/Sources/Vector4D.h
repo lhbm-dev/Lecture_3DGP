@@ -63,7 +63,10 @@ public:
 	[[nodiscard]] static DirectX::XMVECTOR Load(const Vector4D& vec_) noexcept;
 	static void Store(Vector4D& d_, DirectX::XMVECTOR s_) noexcept;
 
-	[[nodiscard]] static bool IsApproximately(const Vector4D& lhs_, const Vector4D& rhs_, float epsilon_ = Mathf::Epsilon) noexcept;
+	[[nodiscard]] static bool IsApproximately(
+		const Vector4D& lhs_,
+		const Vector4D& rhs_,
+		float           epsilon_ = Mathf::Epsilon) noexcept;
 
 	[[nodiscard]] static Vector4D Max(const Vector4D& a_, const Vector4D& b_) noexcept;
 	[[nodiscard]] static Vector4D Min(const Vector4D& a_, const Vector4D& b_) noexcept;
@@ -80,7 +83,10 @@ public:
 	[[nodiscard]] static Vector4D SlerpUnclamped(const Vector4D& a_, const Vector4D& b_, float t_) noexcept;
 	[[nodiscard]] static Vector4D Project(const Vector4D& vector_, const Vector4D& onNormal_) noexcept;
 	[[nodiscard]] static Vector4D Reflect(const Vector4D& vector_, const Vector4D& normal_) noexcept;
-	[[nodiscard]] static Vector4D MoveTowards(const Vector4D& current_, const Vector4D& target_, float maxDistanceDelta_) noexcept;
+	[[nodiscard]] static Vector4D MoveTowards(
+		const Vector4D& current_,
+		const Vector4D& target_,
+		float           maxDistanceDelta_) noexcept;
 
 	[[nodiscard]] operator Vector2D() const noexcept;
 	[[nodiscard]] operator Vector3D() const noexcept;

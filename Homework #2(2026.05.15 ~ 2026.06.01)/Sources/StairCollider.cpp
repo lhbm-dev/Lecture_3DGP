@@ -54,7 +54,7 @@ bool StairCollider::IsIntersects(const CubeCollider* other_) const
 	}
 
 	const Matrix4x4 invWorld{ transform->GetWorldMatrix().GetInverse() };
-	Vector3D cubeCorners[8];
+	Vector3D        cubeCorners[8];
 	other_->GetVolume().GetCorners(cubeCorners);
 
 	for (const Vector3D& corner : cubeCorners)
@@ -69,9 +69,10 @@ bool StairCollider::IsIntersects(const CubeCollider* other_) const
 	const Vector3D half{ localSize * 0.5f };
 	const Vector3D min{ localCenter - half };
 	const Vector3D max{ localCenter + half };
-	Vector3D candidates[8]{
-		Vector3D(min.x, min.y, min.z), Vector3D(max.x, min.y, min.z), Vector3D(min.x, min.y, max.z), Vector3D(max.x, min.y, max.z),
-		Vector3D(min.x, max.y, min.z), Vector3D(max.x, max.y, min.z), Vector3D(min.x, max.y, max.z), Vector3D(max.x, max.y, max.z),
+	Vector3D       candidates[8]{
+		Vector3D(min.x, min.y, min.z), Vector3D(max.x, min.y, min.z), Vector3D(min.x, min.y, max.z),
+		Vector3D(max.x, min.y, max.z), Vector3D(min.x, max.y, min.z), Vector3D(max.x, max.y, min.z),
+		Vector3D(min.x, max.y, max.z), Vector3D(max.x, max.y, max.z),
 	};
 
 	const Matrix4x4 world{ transform->GetWorldMatrix() };
@@ -128,11 +129,9 @@ void StairCollider::UpdateVolume()
 		return;
 	}
 
-	DirectX::BoundingOrientedBox localBox{
-		{ localCenter.x, localCenter.y, localCenter.z },
-		{ localSize.x * 0.5f, localSize.y * 0.5f, localSize.z * 0.5f },
-		{ 0.0f, 0.0f, 0.0f, 1.0f }
-	};
+	DirectX::BoundingOrientedBox localBox{ { localCenter.x, localCenter.y, localCenter.z },
+										   { localSize.x * 0.5f, localSize.y * 0.5f, localSize.z * 0.5f },
+										   { 0.0f, 0.0f, 0.0f, 1.0f } };
 
 	localBox.Transform(worldBox, Matrix4x4::Load(transform->GetWorldMatrix()));
 }
@@ -166,20 +165,11 @@ bool StairCollider::IsPointInsideWedgeLocal(const Vector3D& pointLocal_) const
 	float t{ 0.0f };
 	switch (slopeAxis)
 	{
-	case SlopeAxis::PositiveZ:
-		t = (pointLocal_.z - min.z) / std::max(max.z - min.z, epsilon);
-		break;
-	case SlopeAxis::NegativeZ:
-		t = (max.z - pointLocal_.z) / std::max(max.z - min.z, epsilon);
-		break;
-	case SlopeAxis::PositiveX:
-		t = (pointLocal_.x - min.x) / std::max(max.x - min.x, epsilon);
-		break;
-	case SlopeAxis::NegativeX:
-		t = (max.x - pointLocal_.x) / std::max(max.x - min.x, epsilon);
-		break;
-	default:
-		return false;
+		case SlopeAxis::PositiveZ: t = (pointLocal_.z - min.z) / std::max(max.z - min.z, epsilon); break;
+		case SlopeAxis::NegativeZ: t = (max.z - pointLocal_.z) / std::max(max.z - min.z, epsilon); break;
+		case SlopeAxis::PositiveX: t = (pointLocal_.x - min.x) / std::max(max.x - min.x, epsilon); break;
+		case SlopeAxis::NegativeX: t = (max.x - pointLocal_.x) / std::max(max.x - min.x, epsilon); break;
+		default: return false;
 	}
 
 	const float topY{ min.y + t * (max.y - min.y) };

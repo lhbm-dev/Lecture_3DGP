@@ -18,7 +18,7 @@ protected:
 
 private:
 	Vector3D velocity{ Vector3D::GetZero() };
-	float lifeTime{ 0.6f };
-	float elapsedTime{ 0.0f };
-	float gravity{ -18.0f };
+	float    lifeTime{ 0.6f };
+	float    elapsedTime{ 0.0f };
+	float    gravity{ -18.0f };
 };

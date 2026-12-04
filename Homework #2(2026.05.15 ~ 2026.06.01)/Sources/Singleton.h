@@ -19,10 +19,9 @@ public:
 	[[nodiscard]] static TInstance& GetInstance();
 };
 
-template<class TInstance>
+template <class TInstance>
 TInstance& Singleton<TInstance>::GetInstance()
 {
 	static TInstance* instance = new TInstance();
 	return *instance;
 }
-

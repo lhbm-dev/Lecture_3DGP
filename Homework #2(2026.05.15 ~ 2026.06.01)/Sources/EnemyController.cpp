@@ -28,7 +28,7 @@ void EnemyController::OnStart()
 void EnemyController::OnUpdate(float deltaTime_)
 {
 	GameObject* const owner{ GetOwner() };
-	Transform* const transform{ owner->GetComponent<Transform>() };
+	Transform* const  transform{ owner->GetComponent<Transform>() };
 	GameObject* const player{ owner->GetScene()->FindObjectWithTag(L"Player") };
 
 	if (player == nullptr)
@@ -38,7 +38,7 @@ void EnemyController::OnUpdate(float deltaTime_)
 
 	const Vector3D playerPos{ player->GetComponent<Transform>()->GetWorldPosition() };
 	const Vector3D currentPos{ transform->GetWorldPosition() };
-	const float distanceToPlayer{ Vector3D::Distance(currentPos, playerPos) };
+	const float    distanceToPlayer{ Vector3D::Distance(currentPos, playerPos) };
 
 	if (distanceToPlayer <= detectionRange)
 	{
@@ -47,14 +47,15 @@ void EnemyController::OnUpdate(float deltaTime_)
 
 	if (hasDetectedPlayer)
 	{
-		const Vector3D moveDir{ Vector3D::Normalize(playerPos - currentPos) };
+		const Vector3D   moveDir{ Vector3D::Normalize(playerPos - currentPos) };
 		const Quaternion targetRotation{ Quaternion::LookRotation(moveDir, Vector3D::GetUp()) };
-		transform->SetWorldRotation(Quaternion::Slerp(transform->GetWorldRotation(), targetRotation, rotationSpeed * deltaTime_));
+		transform->SetWorldRotation(
+			Quaternion::Slerp(transform->GetWorldRotation(), targetRotation, rotationSpeed * deltaTime_));
 
 		Vector3D moveDelta{ moveDir * (moveSpeed * deltaTime_) };
 		moveDelta.y = 0.0f;
 
-		Vector3D currentPos{ transform->GetWorldPosition() };
+		Vector3D    currentPos{ transform->GetWorldPosition() };
 		const float maxStepHeight{ 0.5f };
 
 		// X-axis move + step-up check
@@ -63,7 +64,7 @@ void EnemyController::OnUpdate(float deltaTime_)
 			transform->SetWorldPosition(Vector3D{ currentPos.x + moveDelta.x, currentPos.y, currentPos.z });
 			if (IsColliding(true))
 			{
-				bool climbed{ false };
+				bool  climbed{ false };
 				float testY{ currentPos.y };
 				while (testY < currentPos.y + maxStepHeight)
 				{
@@ -89,7 +90,7 @@ void EnemyController::OnUpdate(float deltaTime_)
 			transform->SetWorldPosition(Vector3D{ currentPos.x, currentPos.y, currentPos.z + moveDelta.z });
 			if (IsColliding(true))
 			{
-				bool climbed{ false };
+				bool  climbed{ false };
 				float testY{ currentPos.y };
 				while (testY < currentPos.y + maxStepHeight)
 				{
@@ -111,13 +112,13 @@ void EnemyController::OnUpdate(float deltaTime_)
 
 	// Gravity
 	verticalVelocity += gravity * deltaTime_;
-	float remainingY{ verticalVelocity * deltaTime_ };
+	float       remainingY{ verticalVelocity * deltaTime_ };
 	const float maxStepY{ 0.1f };
-	bool blockedOnY{ false };
+	bool        blockedOnY{ false };
 
 	for (int stepIndex{ 0 }; stepIndex < 64 && std::abs(remainingY) > Mathf::Epsilon; ++stepIndex)
 	{
-		const float stepY{ std::clamp(remainingY, -maxStepY, maxStepY) };
+		const float    stepY{ std::clamp(remainingY, -maxStepY, maxStepY) };
 		const Vector3D beforeStepPos{ transform->GetWorldPosition() };
 		transform->SetWorldPosition(Vector3D{ beforeStepPos.x, beforeStepPos.y + stepY, beforeStepPos.z });
 
@@ -154,7 +155,7 @@ void EnemyController::OnCollisionEnter(Collider* other_)
 
 bool EnemyController::IsColliding(bool ignoreFloor_)
 {
-	GameObject* const owner{ GetOwner() };
+	GameObject* const   owner{ GetOwner() };
 	CubeCollider* const myCollider{ owner->GetComponent<CubeCollider>() };
 	if (myCollider == nullptr)
 	{
@@ -162,7 +163,7 @@ bool EnemyController::IsColliding(bool ignoreFloor_)
 	}
 
 	myCollider->UpdateVolume();
-	
+
 	const std::vector<Collider*> nearbyColliders{ PhysicsSystem::GetInstance().GetNearbyStaticColliders(myCollider) };
 	for (Collider* const otherCol : nearbyColliders)
 	{
@@ -178,7 +179,7 @@ bool EnemyController::IsColliding(bool ignoreFloor_)
 			{
 				continue;
 			}
-			return true; 
+			return true;
 		}
 	}
 	return false;
@@ -186,29 +187,28 @@ bool EnemyController::IsColliding(bool ignoreFloor_)
 
 void EnemyController::SpawnExplosionParticles(const Vector3D& origin_)
 {
-	Scene* const scene{ GetOwner()->GetScene() };
-	Mesh* const particleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Sphere.bin") };
-	Material* const particleMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/Particle.bin") };
+	Scene* const    scene{ GetOwner()->GetScene() };
+	Mesh* const     particleMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Sphere.bin") };
+	Material* const particleMaterial{ ResourceSystem::GetInstance().GetResource<Material>(
+		L"Resources/Materials/Particle.bin") };
 
 	constexpr int ParticleCount{ 10 };
 	for (int i{ 0 }; i < ParticleCount; ++i)
 	{
 		GameObject* const particle{ scene->Instantiate(origin_) };
 		particle->SetName(L"ExplodeParticle");
-		
-		const Vector3D randomDir{ 
-			(static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f,
-			(static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f,
-			(static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f
-		};
+
+		const Vector3D randomDir{ (static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f,
+								  (static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f,
+								  (static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f };
 
 		ExplodeParticle* const logic{ particle->AddComponent<ExplodeParticle>() };
 		logic->SetVelocity(Vector3D::Normalize(randomDir) * 5.0f);
-		
+
 		MeshRenderer* const renderer{ particle->AddComponent<MeshRenderer>() };
 		renderer->SetMesh(particleMesh);
 		renderer->SetMaterial(particleMaterial);
-		
+
 		particle->GetComponent<Transform>()->SetLocalScale(Vector3D{ 0.2f, 0.2f, 0.2f });
 	}
 }
