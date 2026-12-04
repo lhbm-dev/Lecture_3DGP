@@ -14,8 +14,8 @@
 #include "PlayerController.h"
 #include "ResourceSystem.h"
 #include "Shader.h"
-#include "StairCollider.h"
 #include "StageSceneController.h"
+#include "StairCollider.h"
 #include "Transform.h"
 
 void Scene_Stage2::OnLoad()
@@ -57,9 +57,10 @@ void Scene_Stage2::OnLoad()
 	crosshairObject->SetName(L"Crosshair");
 	crosshairObject->SetTag(L"UI");
 
-	Mesh* const crosshairMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Crosshair.bin") };
-	Material* const crosshairMaterial{ ResourceSystem::GetInstance().GetResource<Material>(L"Resources/Materials/Crosshair.bin") };
-	Shader* const uiShader{ ResourceSystem::GetInstance().GetResource<Shader>(L"Resources/Shaders/UIObject.hlsl") };
+	Mesh* const     crosshairMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Crosshair.bin") };
+	Material* const crosshairMaterial{ ResourceSystem::GetInstance().GetResource<Material>(
+		L"Resources/Materials/Crosshair.bin") };
+	Shader* const   uiShader{ ResourceSystem::GetInstance().GetResource<Shader>(L"Resources/Shaders/UIObject.hlsl") };
 	if (crosshairMaterial != nullptr && uiShader != nullptr)
 	{
 		crosshairMaterial->SetShader(uiShader);
@@ -109,11 +110,12 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 		return;
 	}
 
-	const std::streamoff totalBytes{ static_cast<std::streamoff>(std::filesystem::file_size(std::wstring(mapPath_.begin(), mapPath_.end()))) };
-	const std::streamoff currentPos{ file.tellg() };
-	const std::streamoff remainBytes{ std::max<std::streamoff>(0, totalBytes - currentPos) };
+	const std::streamoff     totalBytes{ static_cast<std::streamoff>(
+		std::filesystem::file_size(std::wstring(mapPath_.begin(), mapPath_.end()))) };
+	const std::streamoff     currentPos{ file.tellg() };
+	const std::streamoff     remainBytes{ std::max<std::streamoff>(0, totalBytes - currentPos) };
 	constexpr std::streamoff MinBytesPerObject{ 1 + 12 + 1 + 1 + (sizeof(float) * 16) };
-	const uint32_t maxPossibleObjects{ static_cast<uint32_t>(remainBytes / MinBytesPerObject) };
+	const uint32_t           maxPossibleObjects{ static_cast<uint32_t>(remainBytes / MinBytesPerObject) };
 	if (maxPossibleObjects == 0)
 	{
 		Logger::Error(L"[StageLoad] maxPossibleObjects is 0. map='{}'", std::wstring(mapPath_));
@@ -121,12 +123,16 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 	}
 	if (objectCount > maxPossibleObjects)
 	{
-		Logger::Warning(L"[StageLoad] objectCount clamped {} -> {}. map='{}'", objectCount, maxPossibleObjects, std::wstring(mapPath_));
+		Logger::Warning(
+			L"[StageLoad] objectCount clamped {} -> {}. map='{}'",
+			objectCount,
+			maxPossibleObjects,
+			std::wstring(mapPath_));
 		objectCount = maxPossibleObjects;
 	}
 	Logger::Trace(L"[StageLoad] Begin map='{}' objectCount={}", std::wstring(mapPath_), objectCount);
 
-	Mesh* defaultMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Cube.bin") };
+	Mesh*     defaultMesh{ ResourceSystem::GetInstance().GetResource<Mesh>(L"Resources/Meshes/Cube.bin") };
 	Material* defaultMat{ ResourceSystem::GetInstance().GetResource<Material>(L"DefaultMaterial") };
 
 	for (uint32_t i{ 0 }; i < objectCount; ++i)
@@ -155,7 +161,7 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 
 		std::wstring meshPath{ L"Resources/Meshes/Cube.bin" };
 		std::wstring matPath{ L"DefaultMaterial" };
-		bool isStaticCollider{ true };
+		bool         isStaticCollider{ true };
 
 		if (name.find(L"Player") != std::wstring::npos)
 		{
@@ -189,14 +195,21 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 			matPath = L"Resources/Materials/Floor_Night.bin";
 		}
 
-		Mesh* mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(meshPath) };
-		Material* mat{ ResourceSystem::GetInstance().GetResource<Material>(matPath) };
+		Mesh*          mesh{ ResourceSystem::GetInstance().GetResource<Mesh>(meshPath) };
+		Material*      mat{ ResourceSystem::GetInstance().GetResource<Material>(matPath) };
 		const Vector3D worldPos{ worldMatrix.GetWorldPosition() };
 
 		if (i < 200 || (i % 500) == 0)
 		{
-			Logger::Trace(L"[StageLoad] [{}] name='{}' pos=({:.2f},{:.2f},{:.2f}) mesh='{}' mat='{}'",
-				i, name, worldPos.x, worldPos.y, worldPos.z, meshPath, matPath);
+			Logger::Trace(
+				L"[StageLoad] [{}] name='{}' pos=({:.2f},{:.2f},{:.2f}) mesh='{}' mat='{}'",
+				i,
+				name,
+				worldPos.x,
+				worldPos.y,
+				worldPos.z,
+				meshPath,
+				matPath);
 		}
 
 		MeshRenderer* renderer{ gameObject->AddComponent<MeshRenderer>() };
@@ -207,8 +220,8 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 		{
 			const Vector3D& min{ mesh->GetBoundsMin() };
 			const Vector3D& max{ mesh->GetBoundsMax() };
-			Vector3D center{ (min + max) * 0.5f };
-			Vector3D size{ max - min };
+			Vector3D        center{ (min + max) * 0.5f };
+			Vector3D        size{ max - min };
 			if (name.find(L"Stair") != std::wstring::npos)
 			{
 				StairCollider* stairCollider{ gameObject->AddComponent<StairCollider>() };
@@ -238,7 +251,7 @@ void Scene_Stage2::BuildSceneObjects(std::wstring_view mapPath_)
 		}
 
 		std::streampos pos{ file.tellg() };
-		uint8_t nextTagLen{ 0 };
+		uint8_t        nextTagLen{ 0 };
 		if (static_cast<bool>(file.read(reinterpret_cast<char*>(&nextTagLen), sizeof(uint8_t))))
 		{
 			std::string nextTag(nextTagLen, '\0');

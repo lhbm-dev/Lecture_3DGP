@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "PhysicsSystem.h"
 
 #include "Collider.h"
@@ -44,7 +43,7 @@ void PhysicsSystem::AddCollider(Collider* collider_)
 	if (std::find(colliders.begin(), colliders.end(), collider_) == colliders.end())
 	{
 		colliders.emplace_back(collider_);
-		
+
 		if (collider_->IsStatic())
 		{
 			RegisterStaticObjectsToGrid();
@@ -125,14 +124,19 @@ bool PhysicsSystem::IsCollidingWithStatic(Collider* collider_) const
 	return false;
 }
 
-bool PhysicsSystem::Raycast(const Vector3D& rayOrigin_, const Vector3D& rayDir_, RaycastHit& hitInfo_, float maxDistance_) const
+bool PhysicsSystem::Raycast(
+	const Vector3D& rayOrigin_,
+	const Vector3D& rayDir_,
+	RaycastHit&     hitInfo_,
+	float           maxDistance_) const
 {
 	Collider* closestCollider{ nullptr };
-	float minDistance{ maxDistance_ };
+	float     minDistance{ maxDistance_ };
 
 	for (Collider* col : colliders)
 	{
-		if (col == nullptr || col->GetOwner() == nullptr || col->GetOwner()->IsDestroyed() || col->GetOwner()->IsActive() == false)
+		if (col == nullptr || col->GetOwner() == nullptr || col->GetOwner()->IsDestroyed() ||
+			col->GetOwner()->IsActive() == false)
 		{
 			continue;
 		}
@@ -190,7 +194,7 @@ void PhysicsSystem::Clear()
 	pendingAddColliders.clear();
 	pendingRemoveColliders.clear();
 	previousCollisions.clear();
-	
+
 	for (std::vector<Cell>& row : grid)
 	{
 		for (Cell& cell : row)
@@ -206,7 +210,9 @@ void PhysicsSystem::ApplyPendingColliderChanges()
 	if (pendingRemoveColliders.empty() == false)
 	{
 		std::sort(pendingRemoveColliders.begin(), pendingRemoveColliders.end());
-		pendingRemoveColliders.erase(std::unique(pendingRemoveColliders.begin(), pendingRemoveColliders.end()), pendingRemoveColliders.end());
+		pendingRemoveColliders.erase(
+			std::unique(pendingRemoveColliders.begin(), pendingRemoveColliders.end()),
+			pendingRemoveColliders.end());
 		for (Collider* collider : pendingRemoveColliders)
 		{
 			if (collider == nullptr)
@@ -232,7 +238,9 @@ void PhysicsSystem::ApplyPendingColliderChanges()
 	if (pendingAddColliders.empty() == false)
 	{
 		std::sort(pendingAddColliders.begin(), pendingAddColliders.end());
-		pendingAddColliders.erase(std::unique(pendingAddColliders.begin(), pendingAddColliders.end()), pendingAddColliders.end());
+		pendingAddColliders.erase(
+			std::unique(pendingAddColliders.begin(), pendingAddColliders.end()),
+			pendingAddColliders.end());
 		for (Collider* collider : pendingAddColliders)
 		{
 			if (collider == nullptr)
@@ -259,7 +267,9 @@ void PhysicsSystem::RemoveColliderFromCollisionHistory(Collider* collider_)
 		return;
 	}
 
-	std::erase_if(previousCollisions, [collider_](const ColliderPair& pair)
+	std::erase_if(
+		previousCollisions,
+		[collider_](const ColliderPair& pair)
 	{
 		return pair.c1 == collider_ || pair.c2 == collider_;
 	});
@@ -274,11 +284,12 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 			cell.dynamicColliders.clear();
 		}
 	}
-	
+
 	std::vector<Collider*> dynamicColliders;
 	for (Collider* col : colliders)
 	{
-		if (col == nullptr || col->GetOwner() == nullptr || col->GetOwner()->IsDestroyed() || col->GetOwner()->IsActive() == false)
+		if (col == nullptr || col->GetOwner() == nullptr || col->GetOwner()->IsDestroyed() ||
+			col->GetOwner()->IsActive() == false)
 		{
 			continue;
 		}
@@ -286,9 +297,9 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 		if (col->IsStatic() == false)
 		{
 			dynamicColliders.emplace_back(col);
-			
+
 			const DirectX::BoundingBox aabb{ col->GetBoundingVolume() };
-			
+
 			const int minX{ static_cast<int>((aabb.Center.x - aabb.Extents.x - gridOrigin.x) / cellSize) };
 			const int minZ{ static_cast<int>((aabb.Center.z - aabb.Extents.z - gridOrigin.z) / cellSize) };
 			const int maxX{ static_cast<int>((aabb.Center.x + aabb.Extents.x - gridOrigin.x) / cellSize) };
@@ -315,7 +326,7 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 			continue;
 		}
 		const DirectX::BoundingBox aabb{ col1->GetBoundingVolume() };
-		
+
 		const int minX{ static_cast<int>((aabb.Center.x - aabb.Extents.x - gridOrigin.x) / cellSize) };
 		const int minZ{ static_cast<int>((aabb.Center.z - aabb.Extents.z - gridOrigin.z) / cellSize) };
 		const int maxX{ static_cast<int>((aabb.Center.x + aabb.Extents.x - gridOrigin.x) / cellSize) };
@@ -339,7 +350,7 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 						}
 						if (col1->IsIntersects(col2))
 						{
-							currentCollisions.insert({col1, col2});
+							currentCollisions.insert({ col1, col2 });
 						}
 					}
 					for (Collider* col2 : grid[z][x].staticColliders)
@@ -352,17 +363,19 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 						{
 							const uintptr_t ptr1{ reinterpret_cast<uintptr_t>(col1) };
 							const uintptr_t ptr2{ reinterpret_cast<uintptr_t>(col2) };
-							currentCollisions.insert(ptr1 < ptr2 ? ColliderPair{col1, col2} : ColliderPair{col2, col1});
+							currentCollisions.insert(
+								ptr1 < ptr2 ? ColliderPair{ col1, col2 } : ColliderPair{ col2, col1 });
 						}
 					}
 				}
 			}
 		}
 	}
-	
+
 	for (const ColliderPair& pair : currentCollisions)
 	{
-		if (pair.c1 == nullptr || pair.c2 == nullptr || pair.c1->GetOwner() == nullptr || pair.c2->GetOwner() == nullptr)
+		if (pair.c1 == nullptr || pair.c2 == nullptr || pair.c1->GetOwner() == nullptr ||
+			pair.c2->GetOwner() == nullptr)
 		{
 			continue;
 		}
@@ -394,7 +407,8 @@ void PhysicsSystem::ProcessPhysics(float fixedDeltaTime_)
 
 	for (const ColliderPair& pair : previousCollisions)
 	{
-		if (pair.c1 == nullptr || pair.c2 == nullptr || pair.c1->GetOwner() == nullptr || pair.c2->GetOwner() == nullptr)
+		if (pair.c1 == nullptr || pair.c2 == nullptr || pair.c1->GetOwner() == nullptr ||
+			pair.c2->GetOwner() == nullptr)
 		{
 			continue;
 		}
@@ -499,9 +513,7 @@ std::vector<Collider*> PhysicsSystem::GetNearbyStaticColliders(Collider* collide
 	const int maxX{ static_cast<int>((aabb.Center.x + aabb.Extents.x - gridOrigin.x) / cellSize) };
 	const int maxZ{ static_cast<int>((aabb.Center.z + aabb.Extents.z - gridOrigin.z) / cellSize) };
 
-	const bool outOfGrid{
-		maxX < 0 || maxZ < 0 || minX >= gridWidth || minZ >= gridHeight
-	};
+	const bool outOfGrid{ maxX < 0 || maxZ < 0 || minX >= gridWidth || minZ >= gridHeight };
 
 	if (!outOfGrid)
 	{

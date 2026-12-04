@@ -26,6 +26,6 @@ private:
 	bool ReadTag(std::ifstream& file_, const std::string& expectedTag_);
 	std::wstring ReadString(std::ifstream& file_);
 
-	Shader* shader{ nullptr };
+	Shader*   shader{ nullptr };
 	ColorRGBA color{ 1.0f, 1.0f, 1.0f, 1.0f };
 };

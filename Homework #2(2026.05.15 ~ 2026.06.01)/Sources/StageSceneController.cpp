@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "StageSceneController.h"
 
 #include <windows.h>
@@ -64,4 +63,3 @@ int StageSceneController::CountAliveEnemies() const
 	}
 	return count;
 }
-

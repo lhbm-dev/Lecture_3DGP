@@ -232,7 +232,7 @@ float Vector2D::Angle(const Vector2D& a_, const Vector2D& b_) noexcept
 {
 	const Vector2D from{ Normalize(a_) };
 	const Vector2D to{ Normalize(b_) };
-	const float dot{ std::clamp(Dot(from, to), -1.0f, 1.0f) };
+	const float    dot{ std::clamp(Dot(from, to), -1.0f, 1.0f) };
 	return std::acos(dot);
 }
 
@@ -245,10 +245,7 @@ float Vector2D::SignedAngle(const Vector2D& from_, const Vector2D& to_) noexcept
 
 Vector2D Vector2D::Clamp(const Vector2D& value_, const Vector2D& min_, const Vector2D& max_) noexcept
 {
-	return Vector2D(
-		Mathf::Clamp(value_.x, min_.x, max_.x),
-		Mathf::Clamp(value_.y, min_.y, max_.y)
-	);
+	return Vector2D(Mathf::Clamp(value_.x, min_.x, max_.x), Mathf::Clamp(value_.y, min_.y, max_.y));
 }
 
 Vector2D Vector2D::ClampMagnitude(const Vector2D& vector_, float maxLength_) noexcept
@@ -322,10 +319,10 @@ Vector2D Vector2D::SlerpUnclamped(const Vector2D& a_, const Vector2D& b_, float 
 	const Vector2D from{ a_ / aMag };
 	const Vector2D to{ b_ / bMag };
 
-	float dot{ std::clamp(Dot(from, to), -1.0f, 1.0f) };
+	float       dot{ std::clamp(Dot(from, to), -1.0f, 1.0f) };
 	const float theta{ std::acos(dot) * t_ };
 
-	Vector2D relative{ to - from * dot };
+	Vector2D    relative{ to - from * dot };
 	const float relativeMag{ relative.GetMagnitude() };
 	if (relativeMag <= Mathf::Epsilon)
 	{
@@ -334,7 +331,7 @@ Vector2D Vector2D::SlerpUnclamped(const Vector2D& a_, const Vector2D& b_, float 
 
 	relative /= relativeMag;
 	const Vector2D direction{ from * std::cos(theta) + relative * std::sin(theta) };
-	const float magnitude{ Mathf::Lerp(aMag, bMag, t_) };
+	const float    magnitude{ Mathf::Lerp(aMag, bMag, t_) };
 
 	return direction * magnitude;
 }
@@ -355,7 +352,7 @@ Vector2D Vector2D::Reflect(const Vector2D& vector_, const Vector2D& normal_) noe
 Vector2D Vector2D::MoveTowards(const Vector2D& current_, const Vector2D& target_, float maxDistanceDelta_) noexcept
 {
 	const Vector2D delta{ target_ - current_ };
-	const float distance{ delta.GetMagnitude() };
+	const float    distance{ delta.GetMagnitude() };
 
 	if (distance <= maxDistanceDelta_ || distance <= Mathf::Epsilon)
 	{
@@ -368,17 +365,17 @@ Vector2D Vector2D::MoveTowards(const Vector2D& current_, const Vector2D& target_
 Vector2D Vector2D::SmoothDamp(
 	const Vector2D& current_,
 	const Vector2D& target_,
-	Vector2D& currentVelocity_,
-	float smoothTime_,
-	float maxSpeed_,
-	float deltaTime_) noexcept
+	Vector2D&       currentVelocity_,
+	float           smoothTime_,
+	float           maxSpeed_,
+	float           deltaTime_) noexcept
 {
 	smoothTime_ = std::max(0.0001f, smoothTime_);
 	const float omega{ 2.0f / smoothTime_ };
 	const float x{ omega * deltaTime_ };
 	const float exp{ 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x) };
 
-	Vector2D change{ current_ - target_ };
+	Vector2D       change{ current_ - target_ };
 	const Vector2D originalTarget{ target_ };
 
 	const float maxChange{ maxSpeed_ * smoothTime_ };
@@ -399,21 +396,21 @@ Vector2D Vector2D::SmoothDamp(
 }
 
 Vector2D::Vector2D(const Vector3D& vector_) noexcept
-    : DirectX::XMFLOAT2(vector_.x, vector_.y)
+	: DirectX::XMFLOAT2(vector_.x, vector_.y)
 {
 }
 
 Vector2D::Vector2D(const Vector4D& vector_) noexcept
-    : DirectX::XMFLOAT2(vector_.x, vector_.y)
+	: DirectX::XMFLOAT2(vector_.x, vector_.y)
 {
 }
 
 Vector2D::operator Vector3D() const noexcept
 {
-    return Vector3D(x, y, 0.0f);
+	return Vector3D(x, y, 0.0f);
 }
 
 Vector2D::operator Vector4D() const noexcept
 {
-    return Vector4D(x, y, 0.0f, 0.0f);
+	return Vector4D(x, y, 0.0f, 0.0f);
 }

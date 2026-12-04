@@ -32,7 +32,7 @@ public:
 
 	void Update(float deltaTime_);
 	void FixedUpdate(float fixedDeltaTime_);
-		
+
 	void Render();
 
 	GameObject* Instantiate();
@@ -59,7 +59,7 @@ public:
 
 	[[nodiscard]] std::span<Camera* const> GetCameras();
 	[[nodiscard]] std::span<const Camera* const> GetCameras() const;
-	
+
 	[[nodiscard]] std::span<Light* const> GetLights();
 	[[nodiscard]] std::span<const Light* const> GetLights() const;
 
@@ -74,7 +74,7 @@ protected:
 	bool isLoaded{ false };
 
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
-	std::vector<GameObject*> destroyQueue;
-	std::vector<Camera*> cameras;
-	std::vector<Light*> lights;
+	std::vector<GameObject*>                 destroyQueue;
+	std::vector<Camera*>                     cameras;
+	std::vector<Light*>                      lights;
 };

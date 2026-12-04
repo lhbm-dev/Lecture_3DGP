@@ -1,14 +1,13 @@
 ﻿#include "Precompiled.h"
-
 #include "ResourceSystem.h"
 
 #include <algorithm>
 
+#include "Logger.h"
 #include "Material.h"
 #include "Mesh.h"
 #include "Shader.h"
 #include "Vector4D.h"
-#include "Logger.h"
 
 void ResourceSystem::Initialize()
 {
@@ -25,8 +24,8 @@ void ResourceSystem::Initialize()
 			if (entry.is_regular_file())
 			{
 				const std::filesystem::path path{ entry.path() };
-				const std::wstring extension{ path.extension().wstring() };
-				const std::wstring parentFolder{ path.parent_path().filename().wstring() };
+				const std::wstring          extension{ path.extension().wstring() };
+				const std::wstring          parentFolder{ path.parent_path().filename().wstring() };
 
 				if (extension == L".bin")
 				{
@@ -68,13 +67,13 @@ void ResourceSystem::Initialize()
 		std::unique_ptr<Material> defaultMat{ std::make_unique<Material>() };
 		defaultMat->SetName(L"DefaultMaterial");
 		defaultMat->SetColor(ColorRGBA{ 1.0f, 1.0f, 1.0f, 1.0f });
-		
+
 		Shader* const defaultShader{ GetResource<Shader>(L"Resources/Shaders/GameObject.hlsl") };
 		if (defaultShader != nullptr)
 		{
 			defaultMat->SetShader(defaultShader);
 		}
-		
+
 		const std::wstring key{ NormalizeKey(L"DefaultMaterial") };
 		resources[key] = std::move(defaultMat);
 		Logger::Trace(L"[Resource] Created default material: {}", key);
@@ -82,7 +81,10 @@ void ResourceSystem::Initialize()
 
 	Logger::Info(
 		L"[Resource] Initialize done. materials={}, meshes={}, shaders={}, total={}",
-		materialCount, meshCount, shaderCount, resources.size());
+		materialCount,
+		meshCount,
+		shaderCount,
+		resources.size());
 }
 
 void ResourceSystem::Release()
@@ -102,7 +104,8 @@ void ResourceSystem::Release()
 void ResourceSystem::UnloadResource(const std::filesystem::path& path_)
 {
 	const std::wstring key{ NormalizeKey(path_.wstring()) };
-	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) }; it != resources.end())
+	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) };
+		it != resources.end())
 	{
 		if (it->second != nullptr)
 		{

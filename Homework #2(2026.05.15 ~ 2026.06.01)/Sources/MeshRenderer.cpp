@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "MeshRenderer.h"
 
 #include "GameObject.h"
@@ -17,7 +16,7 @@ void MeshRenderer::OnRender()
 		return;
 	}
 
-	RenderSystem& rs{ RenderSystem::GetInstance() };
+	RenderSystem&       rs{ RenderSystem::GetInstance() };
 	ID3D12Device* const device{ rs.GetDevice() };
 	if (device == nullptr)
 	{
@@ -39,7 +38,7 @@ void MeshRenderer::OnRender()
 	}
 
 	const Matrix4x4& worldMatrix{ transform->GetWorldMatrix() };
-	
+
 	RenderSystem::ObjectConstants objectData{};
 	objectData.worldMatrix = worldMatrix;
 	rs.SetObjectConstants(objectData);

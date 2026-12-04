@@ -12,4 +12,3 @@ protected:
 	void OnLoad() override;
 	void OnUnload() override;
 };
-

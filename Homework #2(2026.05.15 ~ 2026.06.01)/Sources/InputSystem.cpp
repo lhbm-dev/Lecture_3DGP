@@ -5,7 +5,7 @@ void InputSystem::Reset()
 {
 	keyStates.fill(false);
 	prevKeyStates.fill(false);
-	
+
 	buttonStates.fill(false);
 	prevButtonStates.fill(false);
 
@@ -41,10 +41,10 @@ void InputSystem::Update()
 	{
 		POINT pt;
 		GetCursorPos(&pt);
-		
+
 		POINT clientPt = pt;
 		ScreenToClient(hWnd, &clientPt);
-		
+
 		prevMousePosition = mousePosition;
 		mousePosition.x = static_cast<float>(clientPt.x);
 		mousePosition.y = static_cast<float>(clientPt.y);
@@ -59,7 +59,7 @@ void InputSystem::Update()
 			POINT centerPt{ centerX, centerY };
 			ClientToScreen(hWnd, &centerPt);
 			SetCursorPos(centerPt.x, centerPt.y);
-			
+
 			// Next frame's prev position will be the center
 			mousePosition.x = static_cast<float>(centerX);
 			mousePosition.y = static_cast<float>(centerY);
@@ -124,11 +124,13 @@ void InputSystem::SetCursorLock(bool isLocked_)
 
 	if (isCursorLocked)
 	{
-		while (ShowCursor(FALSE) >= 0);
+		while (ShowCursor(FALSE) >= 0)
+			;
 	}
 	else
 	{
-		while (ShowCursor(TRUE) < 0);
+		while (ShowCursor(TRUE) < 0)
+			;
 	}
 }
 

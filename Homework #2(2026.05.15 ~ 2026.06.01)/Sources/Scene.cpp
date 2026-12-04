@@ -2,6 +2,7 @@
 #include "Scene.h"
 
 #include <unordered_map>
+
 #include "Camera.h"
 #include "Collider.h"
 #include "Light.h"
@@ -110,7 +111,7 @@ void Scene::Render()
 
 		struct BatchKey final
 		{
-			Mesh* mesh;
+			Mesh*     mesh;
 			Material* material;
 
 			bool operator==(const BatchKey& other_) const noexcept
@@ -130,11 +131,12 @@ void Scene::Render()
 		};
 
 		std::unordered_map<BatchKey, std::vector<Matrix4x4>, BatchKeyHash> batches;
-		std::vector<GameObject*> fallbackRenderObjects;
+		std::vector<GameObject*>                                           fallbackRenderObjects;
 
 		for (const std::unique_ptr<GameObject>& gameObject : gameObjects)
 		{
-			if (gameObject == nullptr || !gameObject->IsActive() || gameObject->IsDestroyed() || gameObject->GetTag() == L"UI")
+			if (gameObject == nullptr || !gameObject->IsActive() || gameObject->IsDestroyed() ||
+				gameObject->GetTag() == L"UI")
 			{
 				continue;
 			}
@@ -152,8 +154,8 @@ void Scene::Render()
 
 			if (MeshRenderer* meshRenderer{ gameObject->GetComponent<MeshRenderer>() }; meshRenderer != nullptr)
 			{
-				Mesh* const mesh{ meshRenderer->GetMesh() };
-				Material* const material{ meshRenderer->GetMaterial() };
+				Mesh* const      mesh{ meshRenderer->GetMesh() };
+				Material* const  material{ meshRenderer->GetMaterial() };
 				Transform* const transform{ gameObject->GetComponent<Transform>() };
 
 				if (mesh != nullptr && material != nullptr && transform != nullptr)
@@ -185,7 +187,8 @@ void Scene::Render()
 		RenderSystem::GetInstance().SetPipelineState(RenderSystem::GetInstance().GetUIPipelineState());
 		for (const std::unique_ptr<GameObject>& gameObject : gameObjects)
 		{
-			if (gameObject == nullptr || !gameObject->IsActive() || gameObject->IsDestroyed() || gameObject->GetTag() != L"UI")
+			if (gameObject == nullptr || !gameObject->IsActive() || gameObject->IsDestroyed() ||
+				gameObject->GetTag() != L"UI")
 			{
 				continue;
 			}
@@ -327,9 +330,13 @@ GameObject* Scene::Pick(const Vector3D& rayOrigin_, const Vector3D& rayDir_, flo
 
 GameObject* Scene::FindObjectWithName(std::wstring_view name_)
 {
-	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(gameObjects, 
-		[name_](const std::unique_ptr<GameObject>& go) { return go->GetName() == name_; }) };
-	
+	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(
+		gameObjects,
+		[name_](const std::unique_ptr<GameObject>& go)
+	{
+		return go->GetName() == name_;
+	}) };
+
 	if (found != gameObjects.end())
 	{
 		return found->get();
@@ -339,8 +346,12 @@ GameObject* Scene::FindObjectWithName(std::wstring_view name_)
 
 GameObject* Scene::FindObjectWithTag(std::wstring_view tag_)
 {
-	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(gameObjects,
-		[tag_](const std::unique_ptr<GameObject>& go) { return go->GetTag() == tag_; }) };
+	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(
+		gameObjects,
+		[tag_](const std::unique_ptr<GameObject>& go)
+	{
+		return go->GetTag() == tag_;
+	}) };
 
 	if (found != gameObjects.end())
 	{
@@ -408,20 +419,33 @@ void Scene::ProcessDestroyQueue()
 			continue;
 		}
 
-		cameras.erase(std::remove_if(cameras.begin(), cameras.end(),
-			[gameObject](Camera* camera) { return camera == nullptr || camera->GetOwner() == gameObject; }),
+		cameras.erase(
+			std::remove_if(
+				cameras.begin(),
+				cameras.end(),
+				[gameObject](Camera* camera)
+		{
+			return camera == nullptr || camera->GetOwner() == gameObject;
+		}),
 			cameras.end());
 
-		lights.erase(std::remove_if(lights.begin(), lights.end(),
-			[gameObject](Light* light) { return light == nullptr || light->GetOwner() == gameObject; }),
+		lights.erase(
+			std::remove_if(
+				lights.begin(),
+				lights.end(),
+				[gameObject](Light* light)
+		{
+			return light == nullptr || light->GetOwner() == gameObject;
+		}),
 			lights.end());
 	}
 
-	std::erase_if(gameObjects, [](const std::unique_ptr<GameObject>& go)
+	std::erase_if(
+		gameObjects,
+		[](const std::unique_ptr<GameObject>& go)
 	{
 		return go == nullptr || go->IsDestroyed();
 	});
 
 	destroyQueue.clear();
 }
-

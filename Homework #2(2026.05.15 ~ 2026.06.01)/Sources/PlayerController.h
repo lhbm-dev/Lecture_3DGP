@@ -28,11 +28,11 @@ private:
 	float verticalVelocity{ 0.0f };
 	float gravity{ -20.0f };
 	float jumpSpeed{ 8.0f };
-	bool isGrounded{ false };
+	bool  isGrounded{ false };
 
 	float fireTimer{ 0.0f };
 	float fireCooldown{ 0.2f };
 	float projectileSpeed{ 40.0f };
 	float projectileLifetime{ 2.0f };
-	bool gameOverTriggered{ false };
+	bool  gameOverTriggered{ false };
 };
