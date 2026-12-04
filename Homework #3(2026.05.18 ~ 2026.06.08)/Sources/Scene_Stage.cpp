@@ -175,7 +175,8 @@ void Scene_Stage::SpawnEnemy(const Vector3D& position_)
 
 	enemyObject->AddComponent<EnemyController>();
 
-	if (AnimationClip* const idleAnim{ ResourceSystem::GetInstance().GetResource<AnimationClip>(GetPlayerAnimationPath()) })
+	if (AnimationClip* const idleAnim{
+			ResourceSystem::GetInstance().GetResource<AnimationClip>(GetPlayerAnimationPath()) })
 	{
 		Animator* const animator{ enemyObject->AddComponent<Animator>() };
 		animator->Play(idleAnim, true);
@@ -236,12 +237,12 @@ Vector3D Scene_Stage::ResolvePlayerSpawnPosition() const
 		return spawnPosition;
 	}
 
-	const float terrainHeight{ terrain->SampleHeightAtLocalPosition(spawnPosition.x, spawnPosition.z) };
+	const float    terrainHeight{ terrain->SampleHeightAtLocalPosition(spawnPosition.x, spawnPosition.z) };
 	const Vector3D colliderSize{ GetPlayerColliderSize() };
 	const Vector3D colliderCenter{ GetPlayerColliderCenter() };
-	const float colliderBottomOffset{ colliderCenter.y - (colliderSize.y * 0.5f) };
-	const float minimumVisualClearance{ 22.0f };
-	const float minimumSafeY{ terrainHeight - colliderBottomOffset + minimumVisualClearance };
+	const float    colliderBottomOffset{ colliderCenter.y - (colliderSize.y * 0.5f) };
+	const float    minimumVisualClearance{ 22.0f };
+	const float    minimumSafeY{ terrainHeight - colliderBottomOffset + minimumVisualClearance };
 
 	if (spawnPosition.y < minimumSafeY)
 	{
@@ -259,12 +260,12 @@ Vector3D Scene_Stage::ResolveEnemySpawnPosition(Vector3D spawnPosition_) const
 		return spawnPosition_;
 	}
 
-	const float terrainHeight{ terrain->SampleHeightAtLocalPosition(spawnPosition_.x, spawnPosition_.z) };
+	const float    terrainHeight{ terrain->SampleHeightAtLocalPosition(spawnPosition_.x, spawnPosition_.z) };
 	const Vector3D colliderSize{ GetEnemyColliderSize() };
 	const Vector3D colliderCenter{ GetEnemyColliderCenter() };
-	const float colliderBottomOffset{ colliderCenter.y - (colliderSize.y * 0.5f) };
-	const float minimumVisualClearance{ 24.0f };
-	const float minimumSafeY{ terrainHeight - colliderBottomOffset + minimumVisualClearance };
+	const float    colliderBottomOffset{ colliderCenter.y - (colliderSize.y * 0.5f) };
+	const float    minimumVisualClearance{ 24.0f };
+	const float    minimumSafeY{ terrainHeight - colliderBottomOffset + minimumVisualClearance };
 
 	if (spawnPosition_.y < minimumSafeY)
 	{
@@ -282,8 +283,8 @@ void Scene_Stage::CreateEnemies()
 		return;
 	}
 
-	Vector3D playerPos{ ResolvePlayerSpawnPosition() };
-	const Vector3D spawnerPos{ GetEnemySpawnerPosition() };
+	Vector3D                    playerPos{ ResolvePlayerSpawnPosition() };
+	const Vector3D              spawnerPos{ GetEnemySpawnerPosition() };
 	const std::vector<Vector3D> spawnPositions{ GenerateEnemySpawnPositions(spawnerPos, playerPos, spawnCount) };
 
 	for (const Vector3D& spawnPosition : spawnPositions)
@@ -392,7 +393,8 @@ void Scene_Stage::PlayPlayerIdleAnimation(GameObject* playerObject_)
 		return;
 	}
 
-	AnimationClip* const playerIdleAnim{ ResourceSystem::GetInstance().GetResource<AnimationClip>(GetPlayerAnimationPath()) };
+	AnimationClip* const playerIdleAnim{ ResourceSystem::GetInstance().GetResource<AnimationClip>(
+		GetPlayerAnimationPath()) };
 	if (playerIdleAnim == nullptr)
 	{
 		Logger::Warning(L"Animation not found: {}", GetPlayerAnimationPath());
@@ -406,7 +408,7 @@ void Scene_Stage::PlayPlayerIdleAnimation(GameObject* playerObject_)
 std::vector<Vector3D> Scene_Stage::GenerateEnemySpawnPositions(
 	const Vector3D& center_,
 	const Vector3D& playerPosition_,
-	int spawnCount_)
+	int             spawnCount_)
 {
 	std::vector<Vector3D> spawnPositions{};
 	if (spawnCount_ <= 0)
@@ -415,18 +417,18 @@ std::vector<Vector3D> Scene_Stage::GenerateEnemySpawnPositions(
 	}
 
 	const Vector3D halfExtents{ GetEnemySpawnHalfExtents() };
-	const float minDistance{ GetEnemyMinDistanceFromPlayer() };
-	const float minSqrDistance{ minDistance * minDistance };
-	const int gridColumns{ static_cast<int>(std::ceil(std::sqrt(static_cast<float>(spawnCount_) * 2.0f))) };
-	const int gridRows{ gridColumns };
-	const float cellWidth{ (halfExtents.x * 2.0f) / static_cast<float>(gridColumns) };
-	const float cellDepth{ (halfExtents.z * 2.0f) / static_cast<float>(gridRows) };
-	const float jitterX{ cellWidth * 0.28f };
-	const float jitterZ{ cellDepth * 0.28f };
+	const float    minDistance{ GetEnemyMinDistanceFromPlayer() };
+	const float    minSqrDistance{ minDistance * minDistance };
+	const int      gridColumns{ static_cast<int>(std::ceil(std::sqrt(static_cast<float>(spawnCount_) * 2.0f))) };
+	const int      gridRows{ gridColumns };
+	const float    cellWidth{ (halfExtents.x * 2.0f) / static_cast<float>(gridColumns) };
+	const float    cellDepth{ (halfExtents.z * 2.0f) / static_cast<float>(gridRows) };
+	const float    jitterX{ cellWidth * 0.28f };
+	const float    jitterZ{ cellDepth * 0.28f };
 
 	std::uniform_real_distribution<float> xJitterDistribution(-jitterX, jitterX);
 	std::uniform_real_distribution<float> zJitterDistribution(-jitterZ, jitterZ);
-	std::vector<Vector3D> candidates{};
+	std::vector<Vector3D>                 candidates{};
 	candidates.reserve(static_cast<std::size_t>(gridColumns * gridRows));
 	std::vector<Vector3D> rejectedCandidates{};
 	rejectedCandidates.reserve(static_cast<std::size_t>(gridColumns * gridRows));
@@ -435,8 +437,10 @@ std::vector<Vector3D> Scene_Stage::GenerateEnemySpawnPositions(
 	{
 		for (int column{ 0 }; column < gridColumns; ++column)
 		{
-			const float x{ center_.x - halfExtents.x + (static_cast<float>(column) + 0.5f) * cellWidth + xJitterDistribution(randomEngine) };
-			const float z{ center_.z - halfExtents.z + (static_cast<float>(row) + 0.5f) * cellDepth + zJitterDistribution(randomEngine) };
+			const float x{ center_.x - halfExtents.x + (static_cast<float>(column) + 0.5f) * cellWidth +
+						   xJitterDistribution(randomEngine) };
+			const float z{ center_.z - halfExtents.z + (static_cast<float>(row) + 0.5f) * cellDepth +
+						   zJitterDistribution(randomEngine) };
 			candidates.emplace_back(x, center_.y, z);
 		}
 	}
@@ -444,10 +448,7 @@ std::vector<Vector3D> Scene_Stage::GenerateEnemySpawnPositions(
 	std::shuffle(candidates.begin(), candidates.end(), randomEngine);
 	for (const Vector3D& candidate : candidates)
 	{
-		const Vector3D horizontalOffset{
-			candidate.x - playerPosition_.x,
-			0.0f,
-			candidate.z - playerPosition_.z };
+		const Vector3D horizontalOffset{ candidate.x - playerPosition_.x, 0.0f, candidate.z - playerPosition_.z };
 
 		if (horizontalOffset.GetSqrMagnitude() < minSqrDistance)
 		{
@@ -462,7 +463,10 @@ std::vector<Vector3D> Scene_Stage::GenerateEnemySpawnPositions(
 		}
 	}
 
-	std::sort(rejectedCandidates.begin(), rejectedCandidates.end(), [&playerPosition_](const Vector3D& left_, const Vector3D& right_)
+	std::sort(
+		rejectedCandidates.begin(),
+		rejectedCandidates.end(),
+		[&playerPosition_](const Vector3D& left_, const Vector3D& right_)
 	{
 		const Vector3D leftOffset{ left_.x - playerPosition_.x, 0.0f, left_.z - playerPosition_.z };
 		const Vector3D rightOffset{ right_.x - playerPosition_.x, 0.0f, right_.z - playerPosition_.z };

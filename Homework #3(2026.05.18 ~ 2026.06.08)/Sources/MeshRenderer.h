@@ -21,6 +21,6 @@ protected:
 	void OnRender() override;
 
 private:
-	Mesh* mesh{ nullptr };
+	Mesh*     mesh{ nullptr };
 	Material* material{ nullptr };
 };

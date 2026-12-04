@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "MeshRenderer.h"
 
 #include "Camera.h"
@@ -25,11 +24,11 @@ void MeshRenderer::OnRender()
 	}
 
 	const Matrix4x4& worldMatrix{ transform->GetWorldMatrix() };
-	Scene* const scene{ GetOwner()->GetScene() };
+	Scene* const     scene{ GetOwner()->GetScene() };
 	if (scene != nullptr)
 	{
 		const std::span<Camera* const> cameras{ scene->GetCameras() };
-		Camera* const camera{ cameras.empty() ? nullptr : cameras.front() };
+		Camera* const                  camera{ cameras.empty() ? nullptr : cameras.front() };
 		if (camera != nullptr)
 		{
 			DirectX::BoundingBox bounds{};

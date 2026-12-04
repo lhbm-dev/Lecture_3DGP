@@ -261,7 +261,9 @@ void GameObject::FlushPendingComponents()
 				continue;
 			}
 
-			std::erase_if(components, [componentToRemove](const std::unique_ptr<Component>& component)
+			std::erase_if(
+				components,
+				[componentToRemove](const std::unique_ptr<Component>& component)
 			{
 				if (component.get() != componentToRemove)
 				{

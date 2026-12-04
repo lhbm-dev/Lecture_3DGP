@@ -232,7 +232,8 @@ void RenderSystem::Clear(const ColorRGBA& clearColor_)
 
 	const FLOAT clearColor[]{ clearColor_.x, clearColor_.y, clearColor_.z, clearColor_.w };
 	commandList->ClearRenderTargetView(rtvHandle, clearColor, 0, nullptr);
-	commandList->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f, 0, 0, nullptr);
+	commandList
+		->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f, 0, 0, nullptr);
 }
 
 void RenderSystem::Present()
@@ -304,9 +305,11 @@ void RenderSystem::DrawMesh(Mesh* mesh_, Material* material_, const Matrix4x4& w
 
 void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span<const Matrix4x4> worldMatrices_)
 {
-	if (mesh_ == nullptr || material_ == nullptr || device == nullptr || commandList == nullptr || graphicsRootSignature == nullptr)
+	if (mesh_ == nullptr || material_ == nullptr || device == nullptr || commandList == nullptr ||
+		graphicsRootSignature == nullptr)
 	{
-		Logger::Error(L"DrawMeshInstanced failed: mesh, material, device, command list, or root signature is not initialized.");
+		Logger::Error(
+			L"DrawMeshInstanced failed: mesh, material, device, command list, or root signature is not initialized.");
 		return;
 	}
 
@@ -323,7 +326,11 @@ void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span
 		return;
 	}
 
-	if (!shader->HasPipelineState() && !shader->CreatePipelineState(device.Get(), graphicsRootSignature.Get(), DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_D24_UNORM_S8_UINT))
+	if (!shader->HasPipelineState() && !shader->CreatePipelineState(
+										   device.Get(),
+										   graphicsRootSignature.Get(),
+										   DXGI_FORMAT_R8G8B8A8_UNORM,
+										   DXGI_FORMAT_D24_UNORM_S8_UINT))
 	{
 		Logger::Critical(L"DrawMeshInstanced failed: failed to create shader PSO. shader={}", shader->GetPath());
 		return;
@@ -345,11 +352,7 @@ void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span
 	commandList->SetPipelineState(shader->GetPipelineState());
 	commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-	D3D12_VERTEX_BUFFER_VIEW vertexBufferViews[2]
-	{
-		mesh_->GetVertexBufferView(),
-		instanceBufferView
-	};
+	D3D12_VERTEX_BUFFER_VIEW vertexBufferViews[2]{ mesh_->GetVertexBufferView(), instanceBufferView };
 	commandList->IASetVertexBuffers(0, static_cast<UINT>(std::size(vertexBufferViews)), vertexBufferViews);
 
 	if (mesh_->GetIndexCount() > 0)
@@ -360,7 +363,11 @@ void RenderSystem::DrawMeshInstanced(Mesh* mesh_, Material* material_, std::span
 	}
 	else
 	{
-		commandList->DrawInstanced(static_cast<UINT>(mesh_->GetVertices().size()), static_cast<UINT>(worldMatrices_.size()), 0, 0);
+		commandList->DrawInstanced(
+			static_cast<UINT>(mesh_->GetVertices().size()),
+			static_cast<UINT>(worldMatrices_.size()),
+			0,
+			0);
 	}
 }
 
@@ -371,7 +378,9 @@ void RenderSystem::Render()
 		return;
 	}
 
-	std::ranges::sort(renderRequests, [](const RenderRequest& lhs_, const RenderRequest& rhs_)
+	std::ranges::sort(
+		renderRequests,
+		[](const RenderRequest& lhs_, const RenderRequest& rhs_)
 	{
 		if (lhs_.mesh != rhs_.mesh)
 		{
@@ -384,10 +393,9 @@ void RenderSystem::Render()
 	for (std::size_t beginIndex{ 0 }; beginIndex < renderRequests.size();)
 	{
 		const RenderRequest& firstRequest{ renderRequests[beginIndex] };
-		std::size_t endIndex{ beginIndex + 1 };
-		while (endIndex < renderRequests.size()
-			&& renderRequests[endIndex].mesh == firstRequest.mesh
-			&& renderRequests[endIndex].material == firstRequest.material)
+		std::size_t          endIndex{ beginIndex + 1 };
+		while (endIndex < renderRequests.size() && renderRequests[endIndex].mesh == firstRequest.mesh &&
+			   renderRequests[endIndex].material == firstRequest.material)
 		{
 			++endIndex;
 		}
@@ -500,17 +508,20 @@ bool RenderSystem::CreateGraphicsRootSignature()
 
 	Microsoft::WRL::ComPtr<ID3DBlob> signatureBlob;
 	Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
-	if (FAILED(::D3D12SerializeRootSignature(
-		&rootSignatureDesc,
-		D3D_ROOT_SIGNATURE_VERSION_1,
-		&signatureBlob,
-		&errorBlob)))
+	if (FAILED(
+			::D3D12SerializeRootSignature(
+				&rootSignatureDesc,
+				D3D_ROOT_SIGNATURE_VERSION_1,
+				&signatureBlob,
+				&errorBlob)))
 	{
 		if (errorBlob != nullptr)
 		{
-			const char* errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
+			const char*       errorChars{ static_cast<const char*>(errorBlob->GetBufferPointer()) };
 			const std::string errorText(errorChars, errorBlob->GetBufferSize());
-			Logger::Critical(L"Failed to serialize graphics root signature: {}", std::wstring(errorText.begin(), errorText.end()));
+			Logger::Critical(
+				L"Failed to serialize graphics root signature: {}",
+				std::wstring(errorText.begin(), errorText.end()));
 		}
 		else
 		{
@@ -520,10 +531,10 @@ bool RenderSystem::CreateGraphicsRootSignature()
 	}
 
 	if (FAILED(device->CreateRootSignature(
-		0,
-		signatureBlob->GetBufferPointer(),
-		signatureBlob->GetBufferSize(),
-		IID_PPV_ARGS(&graphicsRootSignature))))
+			0,
+			signatureBlob->GetBufferPointer(),
+			signatureBlob->GetBufferSize(),
+			IID_PPV_ARGS(&graphicsRootSignature))))
 	{
 		Logger::Critical(L"Failed to create graphics root signature.");
 		return false;
@@ -559,7 +570,12 @@ bool RenderSystem::CreateCommandObjects()
 		}
 	}
 
-	if (FAILED(device->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, commandAllocators[0].Get(), nullptr, IID_PPV_ARGS(&commandList))))
+	if (FAILED(device->CreateCommandList(
+			0,
+			D3D12_COMMAND_LIST_TYPE_DIRECT,
+			commandAllocators[0].Get(),
+			nullptr,
+			IID_PPV_ARGS(&commandList))))
 	{
 		Logger::Critical(L"Failed to create command list.");
 		return false;
@@ -611,13 +627,9 @@ bool RenderSystem::CreateSwapChain(HWND window_)
 	swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 
 	Microsoft::WRL::ComPtr<IDXGISwapChain1> swapChain1;
-	if (FAILED(factory->CreateSwapChainForHwnd(
-		commandQueue.Get(), 
-		window_, 
-		&swapChainDesc,
-		nullptr, 
-		nullptr, 
-		&swapChain1)))
+	if (FAILED(
+			factory
+				->CreateSwapChainForHwnd(commandQueue.Get(), window_, &swapChainDesc, nullptr, nullptr, &swapChain1)))
 	{
 		Logger::Critical(L"Failed to create swap chain.");
 		return false;
@@ -648,8 +660,8 @@ bool RenderSystem::CreateRenderTargetViews()
 
 	if (FAILED(device->CreateDescriptorHeap(&rtvHeapDesc, IID_PPV_ARGS(&rtvHeap))))
 	{
-		 Logger::Critical(L"Failed to create RTV heap.");
-		 return false;
+		Logger::Critical(L"Failed to create RTV heap.");
+		return false;
 	}
 	rtvDescriptorSize = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 
@@ -711,12 +723,12 @@ bool RenderSystem::CreateDepthStencilView()
 	heapProperties.Type = D3D12_HEAP_TYPE_DEFAULT;
 
 	if (FAILED(device->CreateCommittedResource(
-		&heapProperties,
-		D3D12_HEAP_FLAG_NONE,
-		&depthResourceDesc,
-		D3D12_RESOURCE_STATE_DEPTH_WRITE,
-		&depthOptimizedClearValue,
-		IID_PPV_ARGS(&depthStencilBuffer))))
+			&heapProperties,
+			D3D12_HEAP_FLAG_NONE,
+			&depthResourceDesc,
+			D3D12_RESOURCE_STATE_DEPTH_WRITE,
+			&depthOptimizedClearValue,
+			IID_PPV_ARGS(&depthStencilBuffer))))
 	{
 		Logger::Critical(L"Failed to create depth stencil buffer resource.");
 		return false;
@@ -776,12 +788,12 @@ bool RenderSystem::CreateConstantBuffers()
 		resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
 		if (FAILED(device->CreateCommittedResource(
-			&heapProperties,
-			D3D12_HEAP_FLAG_NONE,
-			&resourceDesc,
-			D3D12_RESOURCE_STATE_GENERIC_READ,
-			nullptr,
-			IID_PPV_ARGS(&constantBuffer.resource))))
+				&heapProperties,
+				D3D12_HEAP_FLAG_NONE,
+				&resourceDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&constantBuffer.resource))))
 		{
 			Logger::Critical(L"Failed to create constant buffer resource.");
 			return false;
@@ -812,12 +824,12 @@ bool RenderSystem::CreateConstantBuffers()
 		resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
 		if (FAILED(device->CreateCommittedResource(
-			&heapProperties,
-			D3D12_HEAP_FLAG_NONE,
-			&resourceDesc,
-			D3D12_RESOURCE_STATE_GENERIC_READ,
-			nullptr,
-			IID_PPV_ARGS(&instanceBuffer.resource))))
+				&heapProperties,
+				D3D12_HEAP_FLAG_NONE,
+				&resourceDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&instanceBuffer.resource))))
 		{
 			Logger::Critical(L"Failed to create instance buffer resource.");
 			return false;
@@ -845,13 +857,16 @@ D3D12_VERTEX_BUFFER_VIEW RenderSystem::UploadInstanceWorldMatrices(std::span<con
 	}
 
 	FrameInstanceBuffer& instanceBuffer{ instanceBuffers[frameIndex] };
-	const UINT sizeInBytes{ static_cast<UINT>(sizeof(Matrix4x4) * worldMatrices_.size()) };
-	const UINT alignedSize{ AlignBufferSize(sizeInBytes, 16) };
+	const UINT           sizeInBytes{ static_cast<UINT>(sizeof(Matrix4x4) * worldMatrices_.size()) };
+	const UINT           alignedSize{ AlignBufferSize(sizeInBytes, 16) };
 	if (instanceBuffer.mappedData == nullptr || instanceBuffer.currentOffset + alignedSize > MaxInstanceBufferSize)
 	{
 		Logger::Error(
-			L"[RenderSystem] Instance buffer upload failed: buffer is not mapped or there is not enough space. requestedSize={}, currentOffset={}, maxSize={}",
-			alignedSize, instanceBuffer.currentOffset, MaxInstanceBufferSize);
+			L"[RenderSystem] Instance buffer upload failed: buffer is not mapped or there is not enough space. "
+			L"requestedSize={}, currentOffset={}, maxSize={}",
+			alignedSize,
+			instanceBuffer.currentOffset,
+			MaxInstanceBufferSize);
 		return bufferView;
 	}
 
@@ -878,7 +893,7 @@ void RenderSystem::WaitForGPU()
 
 	fence->SetEventOnCompletion(current, fenceEvent);
 	::WaitForSingleObjectEx(fenceEvent, INFINITE, FALSE);
-	
+
 	fenceValues[frameIndex]++;
 }
 
@@ -899,7 +914,7 @@ void RenderSystem::MoveToNextFrame()
 		fence->SetEventOnCompletion(fenceValues[frameIndex], fenceEvent);
 		WaitForSingleObjectEx(fenceEvent, INFINITE, FALSE);
 	}
-	
+
 	fenceValues[frameIndex] = currentFenceValue + 1;
 }
 
@@ -912,12 +927,15 @@ D3D12_GPU_VIRTUAL_ADDRESS RenderSystem::UploadConstantData(const void* data_, UI
 	}
 
 	FrameConstantBuffer& constantBuffer{ constantBuffers[frameIndex] };
-	const UINT alignedSize{ AlignConstantBufferSize(sizeInBytes_) };
+	const UINT           alignedSize{ AlignConstantBufferSize(sizeInBytes_) };
 	if (constantBuffer.mappedData == nullptr || constantBuffer.currentOffset + alignedSize > MaxConstantBufferSize)
 	{
 		Logger::Error(
-			L"[RenderSystem] Constant data upload failed: buffer is not mapped or there is not enough space. requestedSize={}, currentOffset={}, maxSize={}",
-			alignedSize, constantBuffer.currentOffset, MaxConstantBufferSize);
+			L"[RenderSystem] Constant data upload failed: buffer is not mapped or there is not enough space. "
+			L"requestedSize={}, currentOffset={}, maxSize={}",
+			alignedSize,
+			constantBuffer.currentOffset,
+			MaxConstantBufferSize);
 		return 0;
 	}
 

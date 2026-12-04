@@ -84,15 +84,15 @@ protected:
 private:
 	[[nodiscard]] Vector4D GetViewportPixelRect() const;
 
-	float nearPlane{ 0.1f };
-	float farPlane{ 100.0f };
+	float    nearPlane{ 0.1f };
+	float    farPlane{ 100.0f };
 	Vector4D viewportRect{ 0.0f, 0.0f, 1.0f, 1.0f };
 
 	ProjectionType projectionType{ ProjectionType::Perspective };
-	
+
 	float fov{ 60.0f };
 	float orthographicSize{ 5.0f };
-	
+
 	ClearType clearType{ ClearType::SolidColor };
 	ColorRGBA clearColor{ ColorRGBA::GetBlue() };
 

@@ -36,7 +36,7 @@ public:
 	void Update();
 	void LateUpdate();
 	void FixedUpdate();
-		
+
 	void Render();
 
 	GameObject* Instantiate();
@@ -51,7 +51,11 @@ public:
 	GameObject* Instantiate(const Model* model_, const Vector3D& position_);
 	GameObject* Instantiate(const Model* model_, const Quaternion& rotation_);
 	GameObject* Instantiate(const Model* model_, Transform* parent_);
-	GameObject* Instantiate(const Model* model_, const Vector3D& position_, const Quaternion& rotation_, Transform* parent_);
+	GameObject* Instantiate(
+		const Model*      model_,
+		const Vector3D&   position_,
+		const Quaternion& rotation_,
+		Transform*        parent_);
 
 	void Destroy(GameObject* gameObject_);
 
@@ -73,7 +77,7 @@ public:
 
 	[[nodiscard]] std::span<Camera* const> GetCameras();
 	[[nodiscard]] std::span<const Camera* const> GetCameras() const;
-	
+
 	[[nodiscard]] std::span<Light* const> GetLights();
 	[[nodiscard]] std::span<const Light* const> GetLights() const;
 
@@ -92,7 +96,7 @@ protected:
 
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	std::vector<std::unique_ptr<GameObject>> addObjects;
-	std::vector<GameObject*> destroyObjects;
-	std::vector<Camera*> cameras;
-	std::vector<Light*> lights;
+	std::vector<GameObject*>                 destroyObjects;
+	std::vector<Camera*>                     cameras;
+	std::vector<Light*>                      lights;
 };

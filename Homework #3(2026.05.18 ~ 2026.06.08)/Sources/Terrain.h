@@ -35,9 +35,9 @@ private:
 private:
 	uint32_t width{ 0 };
 	uint32_t height{ 0 };
-	float cellSize{ 4.0f };
-	float heightScale{ 120.0f };
-	bool is16Bit{ false };
+	float    cellSize{ 4.0f };
+	float    heightScale{ 120.0f };
+	bool     is16Bit{ false };
 
 	std::vector<uint16_t> samples;
 	std::unique_ptr<Mesh> mesh;

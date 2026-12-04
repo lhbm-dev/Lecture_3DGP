@@ -81,65 +81,65 @@ private:
 	[[nodiscard]] static UINT AlignBufferSize(UINT sizeInBytes_, UINT alignment_) noexcept;
 
 	static constexpr std::size_t BackBufferCount{ 2 };
-	static constexpr std::size_t MaxConstantBufferSize{ 1024 * 1024 * 8 }; // 8MB
+	static constexpr std::size_t MaxConstantBufferSize{ 1024 * 1024 * 8 };  // 8MB
 	static constexpr std::size_t MaxInstanceBufferSize{ 1024 * 1024 * 16 }; // 16MB
 
 	struct FrameConstantBuffer final
 	{
 		Microsoft::WRL::ComPtr<ID3D12Resource> resource;
-		std::byte* mappedData{ nullptr };
-		D3D12_GPU_VIRTUAL_ADDRESS gpuAddress{ 0 };
-		UINT currentOffset{ 0 };
+		std::byte*                             mappedData{ nullptr };
+		D3D12_GPU_VIRTUAL_ADDRESS              gpuAddress{ 0 };
+		UINT                                   currentOffset{ 0 };
 	};
 
 	struct FrameInstanceBuffer final
 	{
 		Microsoft::WRL::ComPtr<ID3D12Resource> resource;
-		std::byte* mappedData{ nullptr };
-		D3D12_GPU_VIRTUAL_ADDRESS gpuAddress{ 0 };
-		UINT currentOffset{ 0 };
+		std::byte*                             mappedData{ nullptr };
+		D3D12_GPU_VIRTUAL_ADDRESS              gpuAddress{ 0 };
+		UINT                                   currentOffset{ 0 };
 	};
 
 	struct RenderRequest final
 	{
-		Mesh* mesh{ nullptr };
+		Mesh*     mesh{ nullptr };
 		Material* material{ nullptr };
 		Matrix4x4 worldMatrix;
 	};
 
 	Microsoft::WRL::ComPtr<IDXGIFactory7> factory;
 
-	Microsoft::WRL::ComPtr<ID3D12Device> device;
+	Microsoft::WRL::ComPtr<ID3D12Device>        device;
 	Microsoft::WRL::ComPtr<ID3D12RootSignature> graphicsRootSignature;
 
-	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue;
+	Microsoft::WRL::ComPtr<ID3D12CommandQueue>                                  commandQueue;
 	std::array<Microsoft::WRL::ComPtr<ID3D12CommandAllocator>, BackBufferCount> commandAllocators;
-	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList;
+	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList>                           commandList;
 
 	Microsoft::WRL::ComPtr<IDXGISwapChain3> swapChain;
-	UINT frameIndex{ 0 };
+	UINT                                    frameIndex{ 0 };
 
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap;
-	uint32_t rtvDescriptorSize{ 0 };
-	
+	uint32_t                                     rtvDescriptorSize{ 0 };
+
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
-	uint32_t dsvDescriptorSize{ 0 };
+	uint32_t                                     dsvDescriptorSize{ 0 };
 
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> srvHeap;
-	uint32_t srvDescriptorSize{ 0 };
+	uint32_t                                     srvDescriptorSize{ 0 };
 
 	std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, BackBufferCount> renderTargets;
-	Microsoft::WRL::ComPtr<ID3D12Resource> depthStencilBuffer;
+	Microsoft::WRL::ComPtr<ID3D12Resource>                              depthStencilBuffer;
 
 	D3D12_VIEWPORT viewport{};
-	D3D12_RECT scissorRect{};
+	D3D12_RECT     scissorRect{};
 
-	Microsoft::WRL::ComPtr<ID3D12Fence> fence;
+	Microsoft::WRL::ComPtr<ID3D12Fence>        fence;
 	std::array<std::uint64_t, BackBufferCount> fenceValues;
-	HANDLE fenceEvent{ nullptr };
+	HANDLE                                     fenceEvent{ nullptr };
 
 	std::array<FrameConstantBuffer, BackBufferCount> constantBuffers;
 	std::array<FrameInstanceBuffer, BackBufferCount> instanceBuffers;
-	std::vector<RenderRequest> renderRequests;
-	std::vector<Matrix4x4> batchedWorldMatrices;
+	std::vector<RenderRequest>                       renderRequests;
+	std::vector<Matrix4x4>                           batchedWorldMatrices;
 };

@@ -16,11 +16,7 @@
 #include "SceneSystem.h"
 #include "TimeSystem.h"
 
-LRESULT CALLBACK WndProc(
-	_In_ HWND hWnd,
-	_In_ UINT uMsg,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam)
+LRESULT CALLBACK WndProc(_In_ HWND hWnd, _In_ UINT uMsg, _In_ WPARAM wParam, _In_ LPARAM lParam)
 {
 	if (uMsg == WM_DESTROY)
 	{
@@ -31,23 +27,20 @@ LRESULT CALLBACK WndProc(
 	return ::DefWindowProcW(hWnd, uMsg, wParam, lParam);
 }
 
-HWND mainWindow{ nullptr };
+HWND              mainWindow{ nullptr };
 constexpr LPCWSTR WindowClassName{ L"Homework #3 Class" };
 constexpr LPCWSTR WindowTitle{ L"Homework #3(2026.05.18 ~ 2026.06.08)" };
-constexpr int WindowWidth{ 800 };
-constexpr int WindowHeight{ 600 };
-constexpr DWORD WindowStyle{ WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX };
+constexpr int     WindowWidth{ 800 };
+constexpr int     WindowHeight{ 600 };
+constexpr DWORD   WindowStyle{ WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX };
 
 bool isRunning{ false };
 
-INT APIENTRY wWinMain(
-    _In_ HINSTANCE hInstance,
-    _In_opt_ HINSTANCE hPrevInstance,
-    _In_ PWSTR pCmdLine,
-    _In_ INT nCmdShow)
+INT APIENTRY
+wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ PWSTR pCmdLine, _In_ INT nCmdShow)
 {
-    UNREFERENCED_PARAMETER(hPrevInstance);
-    UNREFERENCED_PARAMETER(pCmdLine);
+	UNREFERENCED_PARAMETER(hPrevInstance);
+	UNREFERENCED_PARAMETER(pCmdLine);
 
 #if defined(_DEBUG)
 	assert(::AllocConsole());
@@ -76,15 +69,17 @@ INT APIENTRY wWinMain(
 	const int windowPosY{ (screenHeight - WindowHeight) / 2 };
 
 	mainWindow = ::CreateWindowExW(
-		0, 
-		WindowClassName, 
-		WindowTitle, 
+		0,
+		WindowClassName,
+		WindowTitle,
 		WindowStyle,
-		windowPosX, windowPosY, 
-		WindowWidth, WindowHeight,
-		nullptr, 
-		nullptr, 
-		hInstance, 
+		windowPosX,
+		windowPosY,
+		WindowWidth,
+		WindowHeight,
+		nullptr,
+		nullptr,
+		hInstance,
 		nullptr);
 
 	if (mainWindow == nullptr)

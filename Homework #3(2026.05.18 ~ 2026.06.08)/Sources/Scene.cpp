@@ -2,8 +2,9 @@
 #include "Scene.h"
 
 #include <cstdint>
-#include <unordered_map>
 #include <format>
+#include <unordered_map>
+
 #include "Camera.h"
 #include "Light.h"
 #include "Logger.h"
@@ -282,7 +283,10 @@ GameObject* Scene::Instantiate(const Model* model_)
 		GameObject* const gameObject{ Instantiate() };
 		if (gameObject == nullptr)
 		{
-			Logger::Critical(L"[Scene] Instantiate failed: Instantiate returned null. model={}, node={}", model_->GetModelName(), node.name);
+			Logger::Critical(
+				L"[Scene] Instantiate failed: Instantiate returned null. model={}, node={}",
+				model_->GetModelName(),
+				node.name);
 			return nullptr;
 		}
 
@@ -293,11 +297,14 @@ GameObject* Scene::Instantiate(const Model* model_)
 	for (std::size_t i{ 0 }; i < nodes.size(); ++i)
 	{
 		const ModelNodeData& node{ nodes[i] };
-		GameObject* const gameObject{ createdObjects[i] };
-		Transform* const transform{ gameObject->GetComponent<Transform>() };
+		GameObject* const    gameObject{ createdObjects[i] };
+		Transform* const     transform{ gameObject->GetComponent<Transform>() };
 		if (transform == nullptr)
 		{
-			Logger::Critical(L"[Scene] Instantiate failed: node has no Transform. model={}, node={}", model_->GetModelName(), node.name);
+			Logger::Critical(
+				L"[Scene] Instantiate failed: node has no Transform. model={}, node={}",
+				model_->GetModelName(),
+				node.name);
 			return nullptr;
 		}
 
@@ -306,7 +313,11 @@ GameObject* Scene::Instantiate(const Model* model_)
 			const std::size_t parentIndex{ static_cast<std::size_t>(node.parentIndex) };
 			if (parentIndex >= createdObjects.size() || createdObjects[parentIndex] == nullptr)
 			{
-				Logger::Critical(L"[Scene] Instantiate failed: invalid parent index. model={}, node={}, parent={}", model_->GetModelName(), node.name, node.parentIndex);
+				Logger::Critical(
+					L"[Scene] Instantiate failed: invalid parent index. model={}, node={}, parent={}",
+					model_->GetModelName(),
+					node.name,
+					node.parentIndex);
 				return nullptr;
 			}
 
@@ -325,7 +336,10 @@ GameObject* Scene::Instantiate(const Model* model_)
 			GameObject* const rendererObject{ Instantiate(transform) };
 			if (rendererObject == nullptr)
 			{
-				Logger::Critical(L"[Scene] Instantiate failed: renderer object creation failed. model={}, node={}", model_->GetModelName(), node.name);
+				Logger::Critical(
+					L"[Scene] Instantiate failed: renderer object creation failed. model={}, node={}",
+					model_->GetModelName(),
+					node.name);
 				return nullptr;
 			}
 
@@ -397,7 +411,11 @@ GameObject* Scene::Instantiate(const Model* model_, Transform* parent_)
 	return root;
 }
 
-GameObject* Scene::Instantiate(const Model* model_, const Vector3D& position_, const Quaternion& rotation_, Transform* parent_)
+GameObject* Scene::Instantiate(
+	const Model*      model_,
+	const Vector3D&   position_,
+	const Quaternion& rotation_,
+	Transform*        parent_)
 {
 	GameObject* const root{ Instantiate(model_, position_, rotation_) };
 	if (root == nullptr)
@@ -461,9 +479,13 @@ void Scene::Destroy(GameObject* gameObject_)
 
 GameObject* Scene::FindObjectWithName(std::wstring_view name_)
 {
-	std::vector<std::unique_ptr<GameObject>>::iterator result{ std::ranges::find_if(gameObjects, 
-		[name_](const std::unique_ptr<GameObject>& go) { return go->GetName() == name_; }) };
-	
+	std::vector<std::unique_ptr<GameObject>>::iterator result{ std::ranges::find_if(
+		gameObjects,
+		[name_](const std::unique_ptr<GameObject>& go)
+	{
+		return go->GetName() == name_;
+	}) };
+
 	if (result != gameObjects.end())
 	{
 		return result->get();
@@ -475,11 +497,11 @@ GameObject* Scene::FindObjectWithName(std::wstring_view name_)
 std::vector<GameObject*> Scene::FindObjectsWithName(std::wstring_view name_)
 {
 	std::vector<GameObject*> results;
-	for (const std::unique_ptr<GameObject>& gameObject : gameObjects
-		| std::views::filter([name_](const std::unique_ptr<GameObject>& go)
-		{
-			return go != nullptr && !go->IsDestroyed() && go->GetName() == name_;
-		}))
+	for (const std::unique_ptr<GameObject>& gameObject :
+		 gameObjects | std::views::filter([name_](const std::unique_ptr<GameObject>& go)
+	{
+		return go != nullptr && !go->IsDestroyed() && go->GetName() == name_;
+	}))
 	{
 		results.emplace_back(gameObject.get());
 	}
@@ -490,11 +512,11 @@ std::vector<GameObject*> Scene::FindObjectsWithName(std::wstring_view name_)
 std::vector<const GameObject*> Scene::FindObjectsWithName(std::wstring_view name_) const
 {
 	std::vector<const GameObject*> results;
-	for (const std::unique_ptr<GameObject>& gameObject : gameObjects
-		| std::views::filter([name_](const std::unique_ptr<GameObject>& go)
-		{
-			return go != nullptr && !go->IsDestroyed() && go->GetName() == name_;
-		}))
+	for (const std::unique_ptr<GameObject>& gameObject :
+		 gameObjects | std::views::filter([name_](const std::unique_ptr<GameObject>& go)
+	{
+		return go != nullptr && !go->IsDestroyed() && go->GetName() == name_;
+	}))
 	{
 		results.emplace_back(gameObject.get());
 	}
@@ -504,8 +526,12 @@ std::vector<const GameObject*> Scene::FindObjectsWithName(std::wstring_view name
 
 GameObject* Scene::FindObjectWithTag(std::wstring_view tag_)
 {
-	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(gameObjects,
-		[tag_](const std::unique_ptr<GameObject>& go) { return go->GetTag() == tag_; }) };
+	std::vector<std::unique_ptr<GameObject>>::iterator found{ std::ranges::find_if(
+		gameObjects,
+		[tag_](const std::unique_ptr<GameObject>& go)
+	{
+		return go->GetTag() == tag_;
+	}) };
 
 	if (found != gameObjects.end())
 	{
@@ -517,11 +543,11 @@ GameObject* Scene::FindObjectWithTag(std::wstring_view tag_)
 std::vector<GameObject*> Scene::FindObjectsWithTag(std::wstring_view tag_)
 {
 	std::vector<GameObject*> results;
-	for (const std::unique_ptr<GameObject>& gameObject : gameObjects
-		| std::views::filter([tag_](const std::unique_ptr<GameObject>& go)
-		{
-			return go != nullptr && !go->IsDestroyed() && go->GetTag() == tag_;
-		}))
+	for (const std::unique_ptr<GameObject>& gameObject :
+		 gameObjects | std::views::filter([tag_](const std::unique_ptr<GameObject>& go)
+	{
+		return go != nullptr && !go->IsDestroyed() && go->GetTag() == tag_;
+	}))
 	{
 		results.emplace_back(gameObject.get());
 	}
@@ -532,11 +558,11 @@ std::vector<GameObject*> Scene::FindObjectsWithTag(std::wstring_view tag_)
 std::vector<const GameObject*> Scene::FindObjectsWithTag(std::wstring_view tag_) const
 {
 	std::vector<const GameObject*> results;
-	for (const std::unique_ptr<GameObject>& gameObject : gameObjects
-		| std::views::filter([tag_](const std::unique_ptr<GameObject>& go)
-		{
-			return go != nullptr && !go->IsDestroyed() && go->GetTag() == tag_;
-		}))
+	for (const std::unique_ptr<GameObject>& gameObject :
+		 gameObjects | std::views::filter([tag_](const std::unique_ptr<GameObject>& go)
+	{
+		return go != nullptr && !go->IsDestroyed() && go->GetTag() == tag_;
+	}))
 	{
 		results.emplace_back(gameObject.get());
 	}
@@ -631,16 +657,19 @@ void Scene::FlushDestroyObjects()
 		gameObject->Destroy();
 	}
 
-	std::erase_if(gameObjects, [](const std::unique_ptr<GameObject>& gameObject)
+	std::erase_if(
+		gameObjects,
+		[](const std::unique_ptr<GameObject>& gameObject)
 	{
 		return gameObject == nullptr || gameObject->IsDestroyPending() || gameObject->IsDestroyed();
 	});
 
-	std::erase_if(addObjects, [](const std::unique_ptr<GameObject>& gameObject)
+	std::erase_if(
+		addObjects,
+		[](const std::unique_ptr<GameObject>& gameObject)
 	{
 		return gameObject == nullptr || gameObject->IsDestroyPending() || gameObject->IsDestroyed();
 	});
 
 	destroyObjects.clear();
 }
-

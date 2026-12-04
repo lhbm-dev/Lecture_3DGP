@@ -1,9 +1,11 @@
 ﻿#pragma once
 
 #include <cstdint>
-#include <d3d12.h>
 #include <vector>
+
 #include <wrl.h>
+
+#include <d3d12.h>
 
 #include "ColorRGBA.h"
 #include "Resource.h"
@@ -63,21 +65,21 @@ private:
 	void RebuildFlattenedIndices();
 
 	std::wstring meshName;
-	uint32_t sourceVertexCount{ 0 };
+	uint32_t     sourceVertexCount{ 0 };
 
-	std::vector<Vertex> vertices;
-	std::vector<uint32_t> indices;
-	std::vector<Vector3D> positions;
-	std::vector<Vector3D> normals;
-	std::vector<Vector2D> textureCoordinates;
-	std::vector<ColorRGBA> colors;
+	std::vector<Vertex>                vertices;
+	std::vector<uint32_t>              indices;
+	std::vector<Vector3D>              positions;
+	std::vector<Vector3D>              normals;
+	std::vector<Vector2D>              textureCoordinates;
+	std::vector<ColorRGBA>             colors;
 	std::vector<std::vector<uint32_t>> subMeshes;
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexBuffer;
-	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};
+	D3D12_VERTEX_BUFFER_VIEW               vertexBufferView{};
 
 	Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer;
-	D3D12_INDEX_BUFFER_VIEW indexBufferView{};
+	D3D12_INDEX_BUFFER_VIEW                indexBufferView{};
 
 	Vector3D boundsCenter;
 	Vector3D boundsExtents;

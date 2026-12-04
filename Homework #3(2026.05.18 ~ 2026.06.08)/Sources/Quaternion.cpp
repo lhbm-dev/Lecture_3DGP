@@ -324,7 +324,7 @@ Vector3D Quaternion::GetEulerAngles() const noexcept
 void Quaternion::ToAngleAxis(float& angleDegrees_, Vector3D& axis_) const noexcept
 {
 	DirectX::XMVECTOR axis;
-	float angleRadians;
+	float             angleRadians;
 	DirectX::XMQuaternionToAxisAngle(&axis, &angleRadians, Load(*this));
 
 	Vector3D::Store(axis_, axis);
@@ -356,7 +356,7 @@ void Quaternion::SetFromToRotation(const Vector3D& from_, const Vector3D& to_) n
 		return;
 	}
 
-	Vector3D axis{ Vector3D::Cross(from, to) };
+	Vector3D    axis{ Vector3D::Cross(from, to) };
 	const float angleDegrees{ std::acos(dot) * Mathf::Rad2Deg };
 	*this = AngleAxis(angleDegrees, axis);
 }
@@ -376,14 +376,21 @@ Quaternion Quaternion::AngleAxis(float angleDegrees_, Vector3D axis_) noexcept
 	Vector3D normalizedAxis{ Vector3D::Normalize(axis_) };
 
 	Quaternion result;
-	Store(result, DirectX::XMQuaternionRotationAxis(DirectX::XMLoadFloat3(&normalizedAxis), angleDegrees_ * Mathf::Deg2Rad));
+	Store(
+		result,
+		DirectX::XMQuaternionRotationAxis(DirectX::XMLoadFloat3(&normalizedAxis), angleDegrees_ * Mathf::Deg2Rad));
 	return result;
 }
 
 Quaternion Quaternion::Euler(float xDegrees_, float yDegrees_, float zDegrees_) noexcept
 {
 	Quaternion result;
-	Store(result, DirectX::XMQuaternionRotationRollPitchYaw(xDegrees_ * Mathf::Deg2Rad, yDegrees_ * Mathf::Deg2Rad, zDegrees_ * Mathf::Deg2Rad));
+	Store(
+		result,
+		DirectX::XMQuaternionRotationRollPitchYaw(
+			xDegrees_ * Mathf::Deg2Rad,
+			yDegrees_ * Mathf::Deg2Rad,
+			zDegrees_ * Mathf::Deg2Rad));
 	return result;
 }
 
@@ -415,7 +422,7 @@ Quaternion Quaternion::FromToRotation(const Vector3D& fromDirection_, const Vect
 		return AngleAxis(180.0f, axis);
 	}
 
-	Vector3D axis{ Vector3D::Cross(from, to) };
+	Vector3D    axis{ Vector3D::Cross(from, to) };
 	const float angleDegrees{ std::acos(dot) * Mathf::Rad2Deg };
 	return AngleAxis(angleDegrees, axis);
 }

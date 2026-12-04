@@ -9,15 +9,15 @@
 
 struct KeyframeData final
 {
-	float time{ 0.0f };
-	Vector3D position;
+	float      time{ 0.0f };
+	Vector3D   position;
 	Quaternion rotation;
-	Vector3D scale;
+	Vector3D   scale;
 };
 
 struct AnimationTrack final
 {
-	std::wstring nodeName;
+	std::wstring              nodeName;
 	std::vector<KeyframeData> keyframes;
 };
 
@@ -36,8 +36,8 @@ public:
 	[[nodiscard]] const std::vector<AnimationTrack>& GetTracks() const noexcept;
 
 private:
-	std::wstring animationName;
-	float duration{ 0.0f };
-	float ticksPerSecond{ 30.0f };
+	std::wstring                animationName;
+	float                       duration{ 0.0f };
+	float                       ticksPerSecond{ 30.0f };
 	std::vector<AnimationTrack> tracks;
 };

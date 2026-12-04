@@ -59,7 +59,7 @@ void SceneSystem::Render()
 
 	RenderSystem::GetInstance().PreRender();
 
-	ColorRGBA clearColor{ 0.1f, 0.15f, 0.2f, 1.0f };
+	ColorRGBA                      clearColor{ 0.1f, 0.15f, 0.2f, 1.0f };
 	const std::span<Camera* const> cameras{ currentScene->GetCameras() };
 	if (!cameras.empty() && cameras.front() != nullptr)
 	{
@@ -80,7 +80,8 @@ void SceneSystem::AddScene(std::wstring_view sceneName_, std::unique_ptr<Scene> 
 
 void SceneSystem::RemoveScene(std::wstring_view sceneName_)
 {
-	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(std::wstring(sceneName_)) };
+	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(
+		std::wstring(sceneName_)) };
 	if (it != scenes.end())
 	{
 		if (currentScene == it->second.get())
@@ -100,7 +101,8 @@ void SceneSystem::RemoveScene(std::wstring_view sceneName_)
 
 void SceneSystem::LoadScene(std::wstring_view sceneName_)
 {
-	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(std::wstring(sceneName_)) };
+	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(
+		std::wstring(sceneName_)) };
 	if (it != scenes.end())
 	{
 		nextScene = it->second.get();
@@ -109,7 +111,8 @@ void SceneSystem::LoadScene(std::wstring_view sceneName_)
 
 void SceneSystem::UnloadScene(std::wstring_view sceneName_)
 {
-	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(std::wstring(sceneName_)) };
+	const std::unordered_map<std::wstring, std::unique_ptr<Scene>>::iterator it{ scenes.find(
+		std::wstring(sceneName_)) };
 	if (it != scenes.end())
 	{
 		if (currentScene == it->second.get())

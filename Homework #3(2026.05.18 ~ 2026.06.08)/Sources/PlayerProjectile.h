@@ -20,7 +20,7 @@ protected:
 
 private:
 	Vector3D direction{ Vector3D::GetForward() };
-	float speed{ 30.0f };
-	float lifeTime{ 2.0f };
-	float elapsedTime{ 0.0f };
+	float    speed{ 30.0f };
+	float    lifeTime{ 2.0f };
+	float    elapsedTime{ 0.0f };
 };
