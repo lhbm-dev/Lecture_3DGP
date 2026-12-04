@@ -57,7 +57,7 @@ Matrix4x4 Camera::GetViewMatrix() const
 	}
 
 	const Matrix4x4 worldMatrix = transform->GetWorldMatrix();
-	Matrix4x4 viewMatrix;
+	Matrix4x4       viewMatrix;
 	if (worldMatrix.TryGetInverse(viewMatrix))
 	{
 		return viewMatrix;

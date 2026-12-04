@@ -23,12 +23,20 @@ public:
 	void Unload();
 
 protected:
-	virtual void OnLoad() {}
-	virtual void OnUpdate() {}
-	virtual void OnRender() {}
-	virtual void OnUnload() {}
+	virtual void OnLoad()
+	{
+	}
+	virtual void OnUpdate()
+	{
+	}
+	virtual void OnRender()
+	{
+	}
+	virtual void OnUnload()
+	{
+	}
 
 private:
-	std::vector<Camera*> cameras;
+	std::vector<Camera*>                 cameras;
 	std::vector<std::unique_ptr<Object>> objects;
 };

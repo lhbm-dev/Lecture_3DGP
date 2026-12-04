@@ -25,7 +25,7 @@ private:
 	void ApplyCameraSettings(Camera* camera_) const;
 
 	static std::size_t playerScore;
-	TextView* scoreTextView{ nullptr };
-	Object* cameraObject{ nullptr };
-	bool isOrthographicCameraActive{ false };
+	TextView*          scoreTextView{ nullptr };
+	Object*            cameraObject{ nullptr };
+	bool               isOrthographicCameraActive{ false };
 };

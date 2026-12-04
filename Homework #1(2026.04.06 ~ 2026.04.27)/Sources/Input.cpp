@@ -85,7 +85,7 @@ Vector2D Input::GetMousePositionDelta()
 	return currentMousePosition - lastMousePosition;
 }
 
-std::array<Input::InputState, Input::MAX_KEYS> Input::keyStates{};
+std::array<Input::InputState, Input::MAX_KEYS>          Input::keyStates{};
 std::array<Input::InputState, Input::MAX_MOUSE_BUTTONS> Input::buttonStates{};
 
 Vector2D Input::lastMousePosition{};

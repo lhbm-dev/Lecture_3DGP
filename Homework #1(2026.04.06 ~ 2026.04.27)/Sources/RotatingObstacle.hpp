@@ -28,13 +28,13 @@ protected:
 private:
 	void ChooseNextMovementDirection();
 
-	float rotationSpeed{ 90.0f };
-	float collisionRadius{ 1.0f };
-	float movementSpeed{ 3.0f };
-	float minDirectionChangeInterval{ 1.5f };
-	float maxDirectionChangeInterval{ 3.5f };
-	float remainingDirectionChangeTime{ 0.0f };
-	Vector3D movementDirection{ Vector3D::GetForward() };
-	int obstacleSize{ 1 };
+	float        rotationSpeed{ 90.0f };
+	float        collisionRadius{ 1.0f };
+	float        movementSpeed{ 3.0f };
+	float        minDirectionChangeInterval{ 1.5f };
+	float        maxDirectionChangeInterval{ 3.5f };
+	float        remainingDirectionChangeTime{ 0.0f };
+	Vector3D     movementDirection{ Vector3D::GetForward() };
+	int          obstacleSize{ 1 };
 	std::mt19937 randomEngine{ std::random_device{}() };
 };

@@ -20,7 +20,7 @@ protected:
 
 private:
 	Vector3D velocity{ Vector3D::GetZero() };
-	float lifetime{ 0.6f };
-	float elapsedTime{ 0.0f };
+	float    lifetime{ 0.6f };
+	float    elapsedTime{ 0.0f };
 	Vector3D initialScale{ Vector3D::GetOne() };
 };

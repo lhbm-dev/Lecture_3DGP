@@ -94,7 +94,7 @@ void Transform::SetWorldScale(const Vector3D& scale_)
 
 Transform* Transform::GetParent()
 {
-    return parent;
+	return parent;
 }
 
 const Transform* Transform::GetParent() const

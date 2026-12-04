@@ -105,8 +105,8 @@ float Timer::unscaledFixedDeltaTime = 1.0f / 60.0f;
 
 float Timer::timeScale = 1.0f;
 
-int Timer::frameCount = 0;
-int Timer::frameCounterInCurrentSecond = 0;
+int   Timer::frameCount = 0;
+int   Timer::frameCounterInCurrentSecond = 0;
 float Timer::fps = 0.0f;
 float Timer::fpsElapsedTime = 0.0f;
 

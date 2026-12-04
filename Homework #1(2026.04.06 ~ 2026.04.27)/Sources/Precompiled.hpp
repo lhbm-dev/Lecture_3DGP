@@ -39,18 +39,18 @@ using Vector = DirectX::XMVECTOR;
 using Matrix = DirectX::XMMATRIX;
 
 // C#의 정적 클래스를 흉내.
-#define STATIC_CLASS(type)                      \
-	public:                                     \
-	    type() = delete;                        \
-        ~type() = delete;                       \
-                                                \
-        type(const type&) = delete;             \
-        type& operator=(const type&) = delete;  \
-                                                \
-        type(type&&) = delete;                  \
-        type& operator=(type&&) = delete;       \
-                                                \
-        void* operator new(size_t) = delete;    \
-        void* operator new[](size_t) = delete;  \
-        void operator delete(void*) = delete;   \
-        void operator delete[](void*) = delete; 
+#define STATIC_CLASS(type) \
+public: \
+	type() = delete; \
+	~type() = delete; \
+\
+	type(const type&) = delete; \
+	type& operator=(const type&) = delete; \
+\
+	type(type&&) = delete; \
+	type& operator=(type&&) = delete; \
+\
+	void* operator new(size_t) = delete; \
+	void* operator new[](size_t) = delete; \
+	void operator delete(void*) = delete; \
+	void operator delete[](void*) = delete;

@@ -35,9 +35,9 @@ public:
 	[[nodiscard]] Matrix4x4 GetWorldMatrix() const;
 
 private:
-	Vector3D position{ Vector3D::GetZero() };
+	Vector3D   position{ Vector3D::GetZero() };
 	Quaternion rotation{ Quaternion::GetIdentity() };
-	Vector3D scale{ Vector3D::GetOne() };
+	Vector3D   scale{ Vector3D::GetOne() };
 
 	Transform* parent{ nullptr };
 };

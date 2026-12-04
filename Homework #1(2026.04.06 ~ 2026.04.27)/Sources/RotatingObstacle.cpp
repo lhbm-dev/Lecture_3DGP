@@ -30,7 +30,7 @@ namespace
 			return;
 		}
 
-		std::mt19937 randomEngine(std::random_device{}());
+		std::mt19937                          randomEngine(std::random_device{}());
 		std::uniform_real_distribution<float> directionDistribution(-1.0f, 1.0f);
 		std::uniform_real_distribution<float> speedDistribution(8.0f, 16.0f);
 		std::uniform_real_distribution<float> lifeDistribution(0.35f, 0.8f);
@@ -138,14 +138,14 @@ void RotatingObstacle::SetObstacleSize(int obstacleSize_)
 
 void RotatingObstacle::OnUpdate()
 {
-	Object* owner = GetOwner();
+	Object*    owner = GetOwner();
 	Transform* transform = GetTransform();
 	if (!owner || !transform)
 	{
 		return;
 	}
 
-	const float deltaTime = Timer::GetDeltaTime();
+	const float      deltaTime = Timer::GetDeltaTime();
 	const Quaternion deltaRotation = Quaternion::Euler(0.0f, rotationSpeed * Timer::GetDeltaTime(), 0.0f);
 	transform->SetWorldRotation(transform->GetWorldRotation() * deltaRotation);
 
@@ -164,7 +164,7 @@ void RotatingObstacle::OnUpdate()
 		return;
 	}
 
-	const Vector3D obstaclePosition = transform->GetWorldPosition();
+	const Vector3D  obstaclePosition = transform->GetWorldPosition();
 	const Collider* obstacleCollider = owner->GetComponent<CollisionSphere>();
 	if (!obstacleCollider)
 	{
@@ -210,8 +210,8 @@ void RotatingObstacle::OnUpdate()
 
 	if (hitBullet)
 	{
-		MeshRenderer* obstacleRenderer = owner->GetComponent<MeshRenderer>();
-		const ColorRGBA explosionColor = obstacleRenderer ? obstacleRenderer->GetColor() : ColorRGBA::GetWhite();
+		MeshRenderer*     obstacleRenderer = owner->GetComponent<MeshRenderer>();
+		const ColorRGBA   explosionColor = obstacleRenderer ? obstacleRenderer->GetColor() : ColorRGBA::GetWhite();
 		const std::size_t gainedScore = static_cast<std::size_t>(obstacleSize * 100);
 
 		SpawnExplosionParticles(scene, obstaclePosition, explosionColor);

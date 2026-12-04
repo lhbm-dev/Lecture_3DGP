@@ -40,7 +40,7 @@ void CameraController::OnLateUpdate()
 	}
 
 	const Quaternion targetRotation = target->GetWorldRotation();
-	const Vector3D targetPosition = target->GetWorldPosition() + (targetRotation * offset);
+	const Vector3D   targetPosition = target->GetWorldPosition() + (targetRotation * offset);
 
 	const Vector3D currentPosition = transform->GetWorldPosition();
 	const Vector3D smoothedPosition = Vector3D::SmoothDamp(
@@ -49,8 +49,7 @@ void CameraController::OnLateUpdate()
 		followVelocity,
 		0.125f,
 		std::numeric_limits<float>::infinity(),
-		Timer::GetDeltaTime()
-	);
+		Timer::GetDeltaTime());
 
 	transform->SetWorldPosition(smoothedPosition);
 

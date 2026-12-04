@@ -17,14 +17,14 @@ public:
 
 	// 테스트용
 	static Mesh* CreateCube(float size_ = 1.0f, const ColorRGB& color_ = ColorRGB::GetWhite());
-	
+
 	const std::vector<Vertex>& GetVertices() const;
 	const std::vector<std::uint32_t>& GetIndices() const;
 
 private:
 	static std::unordered_map<std::string, std::unique_ptr<Mesh>> loadedMeshes;
-	static std::uint64_t generatedMeshId;
+	static std::uint64_t                                          generatedMeshId;
 
-	std::vector<Vertex> vertices;
+	std::vector<Vertex>        vertices;
 	std::vector<std::uint32_t> indices;
 };

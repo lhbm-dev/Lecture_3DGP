@@ -35,7 +35,7 @@ void Particle::OnAttach()
 void Particle::OnUpdate()
 {
 	Transform* transform = GetTransform();
-	Object* owner = GetOwner();
+	Object*    owner = GetOwner();
 	if (!transform || !owner)
 	{
 		return;

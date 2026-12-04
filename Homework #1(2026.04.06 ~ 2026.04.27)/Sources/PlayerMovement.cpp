@@ -25,7 +25,6 @@ void PlayerMovement::SetMoveSpeed(float moveSpeed_)
 
 void PlayerMovement::OnAttach()
 {
-
 }
 
 void PlayerMovement::OnUpdate()
@@ -40,7 +39,7 @@ void PlayerMovement::OnUpdate()
 	fireTimer = std::max(0.0f, fireTimer - deltaTime);
 
 	Quaternion currentRotation = transform->GetWorldRotation();
-	float yawInput = 0.0f;
+	float      yawInput = 0.0f;
 	if (Input::IsKeyHeld(VK_LEFT))
 	{
 		yawInput -= 1.0f;
@@ -57,8 +56,8 @@ void PlayerMovement::OnUpdate()
 	}
 
 	const Vector3D forward = Quaternion::Normalize(currentRotation) * Vector3D::GetForward();
-	Vector3D movement = transform->GetWorldPosition();
-	float moveInput = 0.0f;
+	Vector3D       movement = transform->GetWorldPosition();
+	float          moveInput = 0.0f;
 
 	if (Input::IsKeyHeld(VK_UP))
 	{
@@ -91,10 +90,8 @@ void PlayerMovement::OnUpdate()
 			return;
 		}
 
-		const Vector3D muzzlePosition =
-			transform->GetWorldPosition() +
-			forward * bulletSpawnForwardOffset +
-			Vector3D::GetUp() * bulletSpawnUpOffset;
+		const Vector3D muzzlePosition = transform->GetWorldPosition() + forward * bulletSpawnForwardOffset +
+										Vector3D::GetUp() * bulletSpawnUpOffset;
 
 		Object* bulletObject = scene->AddObject();
 		bulletObject->SetName("Bullet");
@@ -107,7 +104,7 @@ void PlayerMovement::OnUpdate()
 
 		MeshRenderer* bulletRenderer = bulletObject->AddComponent<MeshRenderer>();
 		bulletRenderer->SetMesh(Mesh::LoadFromFile("./Resources/Meshes/Sphere.obj"));
-		
+
 		CollisionSphere* collisionSphere = bulletObject->AddComponent<CollisionSphere>();
 		if (collisionSphere)
 		{

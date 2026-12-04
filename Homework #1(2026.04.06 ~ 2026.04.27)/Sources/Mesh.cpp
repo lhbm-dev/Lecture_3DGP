@@ -20,7 +20,7 @@ Mesh* Mesh::CreateFromData(std::vector<Vertex> vertices_, std::vector<std::uint3
 	mesh->indices = std::move(indices_);
 
 	const std::string meshKey = "__generated_mesh_" + std::to_string(generatedMeshId++);
-	Mesh* meshPtr = mesh.get();
+	Mesh*             meshPtr = mesh.get();
 	loadedMeshes[meshKey] = std::move(mesh);
 	return meshPtr;
 }
@@ -29,27 +29,15 @@ Mesh* Mesh::CreateCube(float size_, const ColorRGB& color_)
 {
 	const float halfSize = size_ * 0.5f;
 
-	std::vector<Vertex> cubeVertices
-	{
-		{ Vector3D(-halfSize, -halfSize, -halfSize), color_ },
-		{ Vector3D( halfSize, -halfSize, -halfSize), color_ },
-		{ Vector3D( halfSize,  halfSize, -halfSize), color_ },
-		{ Vector3D(-halfSize,  halfSize, -halfSize), color_ },
-		{ Vector3D(-halfSize, -halfSize,  halfSize), color_ },
-		{ Vector3D( halfSize, -halfSize,  halfSize), color_ },
-		{ Vector3D( halfSize,  halfSize,  halfSize), color_ },
-		{ Vector3D(-halfSize,  halfSize,  halfSize), color_ }
+	std::vector<Vertex> cubeVertices{
+		{ Vector3D(-halfSize, -halfSize, -halfSize), color_ }, { Vector3D(halfSize, -halfSize, -halfSize), color_ },
+		{ Vector3D(halfSize, halfSize, -halfSize), color_ },   { Vector3D(-halfSize, halfSize, -halfSize), color_ },
+		{ Vector3D(-halfSize, -halfSize, halfSize), color_ },  { Vector3D(halfSize, -halfSize, halfSize), color_ },
+		{ Vector3D(halfSize, halfSize, halfSize), color_ },    { Vector3D(-halfSize, halfSize, halfSize), color_ }
 	};
 
-	std::vector<std::uint32_t> cubeIndices
-	{
-		0, 1, 2, 0, 2, 3,
-		4, 6, 5, 4, 7, 6,
-		0, 4, 5, 0, 5, 1,
-		3, 2, 6, 3, 6, 7,
-		1, 5, 6, 1, 6, 2,
-		0, 3, 7, 0, 7, 4
-	};
+	std::vector<std::uint32_t> cubeIndices{ 0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6, 0, 4, 5, 0, 5, 1,
+											3, 2, 6, 3, 6, 7, 1, 5, 6, 1, 6, 2, 0, 3, 7, 0, 7, 4 };
 
 	return CreateFromData(std::move(cubeVertices), std::move(cubeIndices));
 }
@@ -57,7 +45,7 @@ Mesh* Mesh::CreateCube(float size_, const ColorRGB& color_)
 Mesh* Mesh::LoadFromFile(const std::string& filePath_)
 {
 	const std::filesystem::path resolvedPath(filePath_);
-	std::ifstream file(resolvedPath);
+	std::ifstream               file(resolvedPath);
 
 	if (!file)
 	{
@@ -99,7 +87,7 @@ Mesh* Mesh::LoadFromFile(const std::string& filePath_)
 		}
 
 		std::istringstream stream(line);
-		std::string token;
+		std::string        token;
 		stream >> token;
 
 		if (token == "v")
@@ -124,7 +112,7 @@ Mesh* Mesh::LoadFromFile(const std::string& filePath_)
 		else if (token == "f")
 		{
 			std::vector<std::uint32_t> polygonIndices;
-			std::string indexToken;
+			std::string                indexToken;
 			while (stream >> indexToken)
 			{
 				const std::size_t slashPosition = indexToken.find('/');
@@ -209,4 +197,4 @@ Mesh* Mesh::LoadFromFile(const std::string& filePath_)
 }
 
 std::unordered_map<std::string, std::unique_ptr<Mesh>> Mesh::loadedMeshes;
-std::uint64_t Mesh::generatedMeshId = 0;
+std::uint64_t                                          Mesh::generatedMeshId = 0;

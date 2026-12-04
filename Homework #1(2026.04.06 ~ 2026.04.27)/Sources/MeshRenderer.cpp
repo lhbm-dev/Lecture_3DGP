@@ -12,8 +12,7 @@
 #include "Transform.hpp"
 
 namespace
-{
-}
+{}
 
 Mesh* MeshRenderer::GetMesh() const
 {
@@ -42,7 +41,7 @@ void MeshRenderer::OnRender()
 		return;
 	}
 
-	const Camera* camera = Renderer::GetCamera();
+	const Camera*    camera = Renderer::GetCamera();
 	const Transform* transform = GetTransform();
 	if (!camera || !transform)
 	{

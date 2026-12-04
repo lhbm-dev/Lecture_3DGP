@@ -20,7 +20,6 @@ protected:
 	virtual void OnRender() override;
 
 private:
-	Mesh* mesh{ nullptr };
+	Mesh*     mesh{ nullptr };
 	ColorRGBA color{ ColorRGBA::GetWhite() };
 };
-

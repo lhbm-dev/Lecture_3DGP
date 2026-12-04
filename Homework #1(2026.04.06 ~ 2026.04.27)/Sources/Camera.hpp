@@ -37,7 +37,6 @@ protected:
 
 private:
 	Viewport viewport{ 0.0f, 0.0f, 1.0f, 1.0f };
-	float nearClipPlane{ 0.1f };
-	float farClipPlane{ 100.0f };
+	float    nearClipPlane{ 0.1f };
+	float    farClipPlane{ 100.0f };
 };
-

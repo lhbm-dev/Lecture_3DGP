@@ -43,10 +43,11 @@ void Logger::Critical(const char* format, ...)
 
 void Logger::Log(const char* level, WORD consoleColor, const char* format, va_list args)
 {
-	FILE* out = (strcmp(level, "ERROR") == 0 || strcmp(level, "CRITICAL") == 0) ? stderr : stdout;
+	FILE*  out = (strcmp(level, "ERROR") == 0 || strcmp(level, "CRITICAL") == 0) ? stderr : stdout;
 	HANDLE consoleHandle = (out == stderr) ? GetStdHandle(STD_ERROR_HANDLE) : GetStdHandle(STD_OUTPUT_HANDLE);
 	CONSOLE_SCREEN_BUFFER_INFO consoleInfo{};
-	const bool hasConsoleInfo = consoleHandle != INVALID_HANDLE_VALUE && GetConsoleScreenBufferInfo(consoleHandle, &consoleInfo);
+	const bool                 hasConsoleInfo =
+		consoleHandle != INVALID_HANDLE_VALUE && GetConsoleScreenBufferInfo(consoleHandle, &consoleInfo);
 
 	if (hasConsoleInfo)
 	{
