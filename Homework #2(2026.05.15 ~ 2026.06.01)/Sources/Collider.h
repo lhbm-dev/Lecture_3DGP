@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include <DirectXCollision.h>
+
 #include "Component.h"
 #include "Vector3D.h"
 

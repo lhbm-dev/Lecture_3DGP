@@ -7,10 +7,11 @@
 #include <span>
 #include <string>
 
-#include <d3d12.h>
-#include <dxgi1_6.h>
 #include <windows.h>
 #include <wrl.h>
+
+#include <d3d12.h>
+#include <dxgi1_6.h>
 
 #include "ColorRGBA.h"
 #include "Matrix4x4.h"

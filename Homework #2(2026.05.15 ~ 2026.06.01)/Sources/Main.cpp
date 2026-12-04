@@ -5,10 +5,10 @@
 #include "RenderSystem.h"
 #include "ResourceSystem.h"
 #include "Scene_Menu.h"
-#include "SceneSystem.h"
 #include "Scene_Stage1.h"
 #include "Scene_Stage2.h"
 #include "Scene_Title.h"
+#include "SceneSystem.h"
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {

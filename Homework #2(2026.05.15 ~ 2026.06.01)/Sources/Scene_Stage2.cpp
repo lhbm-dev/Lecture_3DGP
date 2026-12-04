@@ -14,8 +14,8 @@
 #include "PlayerController.h"
 #include "ResourceSystem.h"
 #include "Shader.h"
-#include "StairCollider.h"
 #include "StageSceneController.h"
+#include "StairCollider.h"
 #include "Transform.h"
 
 void Scene_Stage2::OnLoad()

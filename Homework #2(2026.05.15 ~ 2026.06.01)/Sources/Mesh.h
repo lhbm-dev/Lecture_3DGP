@@ -1,9 +1,11 @@
 ﻿#pragma once
 
 #include <cstdint>
-#include <d3d12.h>
 #include <vector>
+
 #include <wrl.h>
+
+#include <d3d12.h>
 
 #include "Resource.h"
 #include "Vector3D.h"

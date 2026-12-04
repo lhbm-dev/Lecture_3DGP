@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "Scene_Title.h"
 
 #include "Camera.h"

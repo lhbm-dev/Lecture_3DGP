@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include <DirectXMath.h>
 #include <iostream>
+
+#include <DirectXMath.h>
 
 #include "MathF.h"
 

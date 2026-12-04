@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "EnemyController.h"
 
 #include "Collider.h"

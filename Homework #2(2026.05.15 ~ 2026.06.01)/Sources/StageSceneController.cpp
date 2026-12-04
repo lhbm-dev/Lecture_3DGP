@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.h"
-
 #include "StageSceneController.h"
 
 #include <windows.h>

@@ -1,14 +1,13 @@
 ﻿#include "Precompiled.h"
-
 #include "ResourceSystem.h"
 
 #include <algorithm>
 
+#include "Logger.h"
 #include "Material.h"
 #include "Mesh.h"
 #include "Shader.h"
 #include "Vector4D.h"
-#include "Logger.h"
 
 void ResourceSystem::Initialize()
 {

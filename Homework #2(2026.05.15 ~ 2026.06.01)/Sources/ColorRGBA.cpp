@@ -1,5 +1,6 @@
 ﻿#include "Precompiled.h"
 #include "ColorRGBA.h"
+
 #include "ColorRGB.h"
 #include "Vector3D.h"
 #include "Vector4D.h"
