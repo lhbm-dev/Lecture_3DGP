@@ -76,7 +76,7 @@
 #include <dxgi1_6.h>
 #include <dxgidebug.h>
 
-#include <directx-dxc/dxcapi.h>
+#include <dxcapi.h>
 
 #include <directxmath/DirectXCollision.h>
 #include <directxmath/DirectXColors.h>
