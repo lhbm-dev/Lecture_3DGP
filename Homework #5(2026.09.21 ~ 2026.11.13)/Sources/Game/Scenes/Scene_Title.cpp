@@ -1,17 +1,17 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_Title.hpp"
 
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
-#include "Framework/UI.hpp"
-
 #include "../Components/TitleAnimationSequence.hpp"
 
 #include "../Core/Assets.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Platform.hpp"
+#include "Framework/Resources.hpp"
+#include "Framework/UI.hpp"
 
 namespace TUK::Game
 {

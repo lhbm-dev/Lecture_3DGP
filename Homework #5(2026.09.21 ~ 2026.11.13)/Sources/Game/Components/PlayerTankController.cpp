@@ -1,15 +1,15 @@
 ﻿#include "Precompiled.hpp"
 #include "PlayerTankController.hpp"
 
-#include "ProjectileController.hpp"
-#include "TerrainAlignment.hpp"
+#include "../Core/Assets.hpp"
+#include "../Core/Input.hpp"
+#include "../Core/Time.hpp"
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Resources.hpp"
 
-#include "../Core/Assets.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/Time.hpp"
+#include "ProjectileController.hpp"
+#include "TerrainAlignment.hpp"
 
 namespace TUK::Game
 {

@@ -3,11 +3,12 @@
 
 #include "../Core/App.hpp"
 
-#include "../Objects/GameObject.hpp"
-#include "../Objects/Transform.hpp"
-#include "../Objects/Scene.hpp"
-
 #include "../Graphics/Camera.hpp"
+
+#include "../Objects/GameObject.hpp"
+#include "../Objects/Scene.hpp"
+#include "../Objects/Transform.hpp"
+
 #ifdef _DEBUG
 	#include "../Graphics/GPUCommandBuffer.hpp"
 	#include "../Graphics/GPUConstants.hpp"

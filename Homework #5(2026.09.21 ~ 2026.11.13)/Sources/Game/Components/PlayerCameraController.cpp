@@ -1,13 +1,13 @@
 ﻿#include "Precompiled.hpp"
 #include "PlayerCameraController.hpp"
 
-#include "Framework/Graphics.hpp"
-#include "Framework/Math.hpp"
-#include "Framework/Resources.hpp"
-
 #include "../Core/Assets.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/Time.hpp"
+
+#include "Framework/Graphics.hpp"
+#include "Framework/Math.hpp"
+#include "Framework/Resources.hpp"
 
 namespace TUK::Game
 {

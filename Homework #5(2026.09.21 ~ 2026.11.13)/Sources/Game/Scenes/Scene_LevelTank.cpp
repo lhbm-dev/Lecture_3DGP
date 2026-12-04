@@ -1,20 +1,20 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_LevelTank.hpp"
 
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Objects.hpp"
-#include "Framework/Resources.hpp"
-#include "Framework/UI.hpp"
+#include "../Components/EnemyTankController.hpp"
+#include "../Components/PlayerCameraController.hpp"
+#include "../Components/PlayerTankController.hpp"
 
 #include "../Core/Assets.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
 #include "../Core/Time.hpp"
 
-#include "../Components/EnemyTankController.hpp"
-#include "../Components/PlayerCameraController.hpp"
-#include "../Components/PlayerTankController.hpp"
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Resources.hpp"
+#include "Framework/UI.hpp"
 
 namespace TUK::Game
 {

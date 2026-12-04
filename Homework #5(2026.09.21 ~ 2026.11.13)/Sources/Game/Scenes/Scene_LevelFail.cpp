@@ -1,15 +1,15 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_LevelFail.hpp"
 
+#include "../Core/Assets.hpp"
+#include "../Core/Input.hpp"
+#include "../Core/SceneManager.hpp"
+
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
 #include "Framework/UI.hpp"
-
-#include "../Core/Assets.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/SceneManager.hpp"
 
 namespace TUK::Game
 {

@@ -1,12 +1,12 @@
 ﻿#pragma once
 
+#include "../Core/Common.hpp"
+
 #include "CollisionTypes.hpp"
 #include "Matrix4x4.hpp"
 #include "Quaternion.hpp"
 #include "Vector3D.hpp"
 #include "Vector4D.hpp"
-
-#include "../Core/Common.hpp"
 
 namespace TUK::Framework
 {

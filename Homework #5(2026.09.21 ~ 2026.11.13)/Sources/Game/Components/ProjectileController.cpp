@@ -1,16 +1,16 @@
 ﻿#include "Precompiled.hpp"
 #include "ProjectileController.hpp"
 
-#include "EnemyJetController.hpp"
-#include "EnemyTankController.hpp"
-#include "PlayerJetController.hpp"
-#include "PlayerTankController.hpp"
+#include "../Core/Assets.hpp"
+#include "../Core/Time.hpp"
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Resources.hpp"
 
-#include "../Core/Assets.hpp"
-#include "../Core/Time.hpp"
+#include "EnemyJetController.hpp"
+#include "EnemyTankController.hpp"
+#include "PlayerJetController.hpp"
+#include "PlayerTankController.hpp"
 
 namespace TUK::Game
 {

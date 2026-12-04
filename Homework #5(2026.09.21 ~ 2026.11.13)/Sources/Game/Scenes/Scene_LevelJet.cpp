@@ -1,20 +1,20 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_LevelJet.hpp"
 
+#include "../Components/EnemyJetController.hpp"
+#include "../Components/PlayerCameraController.hpp"
+#include "../Components/PlayerJetController.hpp"
+
+#include "../Core/Assets.hpp"
+#include "../Core/Input.hpp"
+#include "../Core/SceneManager.hpp"
+
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
 #include "Framework/UI.hpp"
-
-#include "../Core/Assets.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/SceneManager.hpp"
-
-#include "../Components/EnemyJetController.hpp"
-#include "../Components/PlayerCameraController.hpp"
-#include "../Components/PlayerJetController.hpp"
 
 namespace TUK::Game
 {

@@ -2,10 +2,10 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/Component.hpp"
-
 #include "../Math/ColorRGBA.hpp"
 #include "../Math/Matrix4x4.hpp"
+
+#include "../Objects/Component.hpp"
 
 namespace TUK::Framework
 {

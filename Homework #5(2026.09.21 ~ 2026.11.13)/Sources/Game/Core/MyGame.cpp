@@ -1,17 +1,17 @@
 ﻿#include "Precompiled.hpp"
 #include "MyGame.hpp"
 
+#include "../Scenes/Scene_LevelClear.hpp"
+#include "../Scenes/Scene_LevelFail.hpp"
+#include "../Scenes/Scene_LevelJet.hpp"
+#include "../Scenes/Scene_LevelTank.hpp"
+#include "../Scenes/Scene_Title.hpp"
+
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
-
-#include "../Scenes/Scene_LevelJet.hpp"
-#include "../Scenes/Scene_LevelClear.hpp"
-#include "../Scenes/Scene_LevelFail.hpp"
-#include "../Scenes/Scene_LevelTank.hpp"
-#include "../Scenes/Scene_Title.hpp"
 
 #include "Assets.hpp"
 #include "Input.hpp"

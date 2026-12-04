@@ -3,11 +3,11 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/GameObject.hpp"
-#include "../Objects/Transform.hpp"
-
 #include "../Graphics/GPUCommandBuffer.hpp"
 #include "../Graphics/GPUConstants.hpp"
+
+#include "../Objects/GameObject.hpp"
+#include "../Objects/Transform.hpp"
 
 #include "../Resources/BitmapFontAsset.hpp"
 #include "../Resources/MaterialAsset.hpp"

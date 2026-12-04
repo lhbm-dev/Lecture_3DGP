@@ -3,11 +3,11 @@
 
 #include "../Core/Common.hpp"
 
+#include "../Math/Quaternion.hpp"
+
 #include "../Objects/GameObject.hpp"
 #include "../Objects/Scene.hpp"
 #include "../Objects/Transform.hpp"
-
-#include "../Math/Quaternion.hpp"
 
 namespace TUK::Framework
 {

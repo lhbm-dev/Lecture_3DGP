@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #include "Framework/Core.hpp"
-#include "Framework/Platform.hpp"
-#include "Framework/Objects.hpp"
 #include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
 
 namespace TUK::Game
