@@ -1,8 +1,8 @@
 ﻿#include "Precompiled.hpp"
 #include "MyEngine.hpp"
 
-#include "../Framework/Platform.hpp"
 #include "../Framework/Graphics.hpp"
+#include "../Framework/Platform.hpp"
 
 namespace TUK::Game
 {

@@ -13,13 +13,13 @@
 #include <utility>
 #include <vector>
 
-#include "AssetSubsystem.hpp"
-#include "MaterialAsset.hpp"
-
 #include "Framework/Graphics/GPUDevice.hpp"
 
 #include "Framework/Math/Quaternion.hpp"
 #include "Framework/Math/Vector3D.hpp"
+
+#include "AssetSubsystem.hpp"
+#include "MaterialAsset.hpp"
 
 namespace TUK::Framework
 {

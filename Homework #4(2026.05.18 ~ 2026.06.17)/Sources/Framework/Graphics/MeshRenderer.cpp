@@ -3,10 +3,10 @@
 
 #include <iostream>
 
-#include "../Resources/ModelAsset.hpp"
-
 #include "../Entities/Entity.hpp"
 #include "../Entities/Transform.hpp"
+
+#include "../Resources/ModelAsset.hpp"
 
 #include "GPUCommandBuffer.hpp"
 

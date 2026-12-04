@@ -1,12 +1,12 @@
 ﻿#include "Precompiled.hpp"
+#include "ShaderAssetLoader.hpp"
 
 #include <utility>
 
-#include "ShaderAssetLoader.hpp"
-#include "ShaderAsset.hpp"
-
 #include "../Graphics/GPUDevice.hpp"
 #include "../Graphics/GPUShader.hpp"
+
+#include "ShaderAsset.hpp"
 
 namespace TUK::Framework
 {

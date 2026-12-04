@@ -1,5 +1,4 @@
 ﻿#include "Precompiled.hpp"
-
 #include "AssetSubsystem.hpp"
 
 namespace TUK::Framework

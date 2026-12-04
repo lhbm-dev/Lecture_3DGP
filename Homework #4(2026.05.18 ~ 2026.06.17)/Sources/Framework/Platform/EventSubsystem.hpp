@@ -5,8 +5,8 @@
 #include <functional>
 #include <memory>
 #include <memory_resource>
-#include <typeindex>
 #include <type_traits>
+#include <typeindex>
 #include <unordered_map>
 #include <utility>
 #include <vector>

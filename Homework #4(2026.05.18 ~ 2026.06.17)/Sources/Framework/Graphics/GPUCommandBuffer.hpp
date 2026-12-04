@@ -8,15 +8,15 @@
 #include <utility>
 #include <vector>
 
-#include <directx/d3d12.h>
-
 #include <wrl/client.h>
 
-#include "GPUBuffer.hpp"
-#include "GPUGraphicsPipelineState.hpp"
+#include <directx/d3d12.h>
 
 #include "../Math/ColorRGBA.hpp"
 #include "../Math/Matrix4x4.hpp"
+
+#include "GPUBuffer.hpp"
+#include "GPUGraphicsPipelineState.hpp"
 
 namespace TUK::Framework
 {
