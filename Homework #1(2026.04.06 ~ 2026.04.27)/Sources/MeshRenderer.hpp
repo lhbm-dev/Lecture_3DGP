@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "Component.hpp"
 #include "ColorRGBA.hpp"
+#include "Component.hpp"
 
 class Mesh;
 

@@ -1,10 +1,10 @@
 ﻿#include "Precompiled.hpp"
 #include "ObstacleSpawner.hpp"
 
-#include "Mesh.hpp"
-#include "MeshRenderer.hpp"
 #include "CollisionBox.hpp"
 #include "CollisionSphere.hpp"
+#include "Mesh.hpp"
+#include "MeshRenderer.hpp"
 #include "Object.hpp"
 #include "Quaternion.hpp"
 #include "RotatingObstacle.hpp"

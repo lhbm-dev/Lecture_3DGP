@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include "Vector2D.hpp"
 #include <chrono>
+
+#include "Vector2D.hpp"
 
 class Timer final
 {

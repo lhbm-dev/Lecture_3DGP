@@ -1,8 +1,8 @@
 ﻿#include "Precompiled.hpp"
 #include "Camera.hpp"
 
-#include "Renderer.hpp"
 #include "Object.hpp"
+#include "Renderer.hpp"
 #include "Scene.hpp"
 #include "Transform.hpp"
 

@@ -1,8 +1,8 @@
 ﻿#include "Precompiled.hpp"
 #include "Window.hpp"
 
-#include "Logger.hpp"
 #include "Input.hpp"
+#include "Logger.hpp"
 #include "Renderer.hpp"
 
 HWND Window::GetHWND()

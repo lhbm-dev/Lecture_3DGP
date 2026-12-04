@@ -1,7 +1,8 @@
 ﻿#pragma once
 
-#include "Component.hpp"
 #include <random>
+
+#include "Component.hpp"
 
 class Mesh;
 

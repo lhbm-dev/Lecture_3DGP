@@ -1,10 +1,11 @@
 ﻿#pragma once
 
-#include "ColorRGBA.hpp"
-#include "Matrix4x4.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <vector>
+
+#include "ColorRGBA.hpp"
+#include "Matrix4x4.hpp"
 
 class Camera;
 class Mesh;

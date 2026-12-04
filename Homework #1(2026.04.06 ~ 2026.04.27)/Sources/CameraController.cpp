@@ -2,8 +2,8 @@
 #include "CameraController.hpp"
 
 #include "Quaternion.hpp"
-#include "Transform.hpp"
 #include "Timer.hpp"
+#include "Transform.hpp"
 
 Transform* CameraController::GetTarget() const
 {

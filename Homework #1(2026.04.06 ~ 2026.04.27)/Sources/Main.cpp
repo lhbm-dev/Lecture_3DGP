@@ -1,12 +1,11 @@
 ﻿#include "Precompiled.hpp"
 
-#include "Renderer.hpp"
-#include "Logger.hpp"
-#include "Window.hpp"
-#include "Timer.hpp"
 #include "Input.hpp"
-
+#include "Logger.hpp"
+#include "Renderer.hpp"
 #include "Scene_Game.hpp"
+#include "Timer.hpp"
+#include "Window.hpp"
 
 INT APIENTRY
 WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ INT nCmdShow)

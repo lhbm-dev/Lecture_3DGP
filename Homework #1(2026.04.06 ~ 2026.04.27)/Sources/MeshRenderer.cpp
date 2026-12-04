@@ -2,10 +2,10 @@
 #include "MeshRenderer.hpp"
 
 #include "Camera.hpp"
+#include "Collider.hpp"
 #include "CollisionBox.hpp"
 #include "CollisionFrustum.hpp"
 #include "CollisionSphere.hpp"
-#include "Collider.hpp"
 #include "Mesh.hpp"
 #include "Object.hpp"
 #include "Renderer.hpp"
