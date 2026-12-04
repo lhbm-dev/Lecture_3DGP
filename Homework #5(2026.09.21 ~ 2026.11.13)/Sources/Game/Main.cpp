@@ -1,18 +1,15 @@
 ﻿#include "Precompiled.hpp"
 
-#include "Framework/Core.hpp"
-
 #include "Core/MyEngine.hpp"
 #include "Core/MyGame.hpp"
+
+#include "Framework/Core.hpp"
 
 using namespace TUK::Framework;
 using namespace TUK::Game;
 
-INT APIENTRY _tWinMain(
-	_In_ HINSTANCE hInstance,
-	_In_opt_ HINSTANCE hPrevInstance,
-	_In_ LPTSTR lpCmdLine,
-	_In_ INT nCmdShow)
+INT APIENTRY
+_tWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPTSTR lpCmdLine, _In_ INT nCmdShow)
 {
 	UNREFERENCED_PARAMETER(hInstance);
 	UNREFERENCED_PARAMETER(hPrevInstance);
@@ -32,7 +29,7 @@ INT APIENTRY _tWinMain(
 
 	i32 exitCode = 0;
 	{
-		MyGame app;
+		MyGame   app;
 		MyEngine engine;
 		exitCode = engine.Run(&app);
 	}

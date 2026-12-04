@@ -145,22 +145,31 @@ namespace TUK::Framework
 					continue;
 				}
 
-				const f32 targetWidth = static_cast<f32>(bounds.right);
-				const f32 targetHeight = static_cast<f32>(bounds.bottom);
-				const D3D12_RECT clearRect
-				{
-					std::max(scissor.left, static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftX, 0.0f, targetWidth)))),
-					std::max(scissor.top, static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftY, 0.0f, targetHeight)))),
-					std::min(scissor.right, static_cast<LONG>(std::ceil(std::clamp(viewport.TopLeftX + viewport.Width, 0.0f, targetWidth)))),
-					std::min(scissor.bottom, static_cast<LONG>(std::ceil(std::clamp(viewport.TopLeftY + viewport.Height, 0.0f, targetHeight))))
+				const f32        targetWidth = static_cast<f32>(bounds.right);
+				const f32        targetHeight = static_cast<f32>(bounds.bottom);
+				const D3D12_RECT clearRect{
+					std::max(
+						scissor.left,
+						static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftX, 0.0f, targetWidth)))),
+					std::max(
+						scissor.top,
+						static_cast<LONG>(std::floor(std::clamp(viewport.TopLeftY, 0.0f, targetHeight)))),
+					std::min(
+						scissor.right,
+						static_cast<LONG>(
+							std::ceil(std::clamp(viewport.TopLeftX + viewport.Width, 0.0f, targetWidth)))),
+					std::min(
+						scissor.bottom,
+						static_cast<LONG>(
+							std::ceil(std::clamp(viewport.TopLeftY + viewport.Height, 0.0f, targetHeight))))
 				};
 				if (clearRect.left >= clearRect.right || clearRect.top >= clearRect.bottom)
 				{
 					continue;
 				}
 
-				Vector3D<f32> lightDir{ -0.5f, -1.0f, 0.5f };
-				f32 lightIntensity = 1.0f;
+				Vector3D<f32>  lightDir{ -0.5f, -1.0f, 0.5f };
+				f32            lightIntensity = 1.0f;
 				ColorRGBA<f32> lightColor = ColorRGBA<f32>::GetWhite();
 				ColorRGBA<f32> ambientColor{ 0.15f, 0.15f, 0.15f, 1.0f };
 
@@ -172,15 +181,12 @@ namespace TUK::Framework
 					ambientColor = mainLight->GetAmbientColor();
 				}
 
-				const CameraConstants constants
-				{
-					.view = activeCamera->GetViewMatrix(),
-					.projection = activeCamera->GetProjectionMatrix(),
-					.lightDirection = lightDir,
-					.lightIntensity = lightIntensity,
-					.lightColor = lightColor,
-					.ambientLightColor = ambientColor
-				};
+				const CameraConstants constants{ .view = activeCamera->GetViewMatrix(),
+												 .projection = activeCamera->GetProjectionMatrix(),
+												 .lightDirection = lightDir,
+												 .lightIntensity = lightIntensity,
+												 .lightColor = lightColor,
+												 .ambientLightColor = ambientColor };
 				if (auto uploaded = commandBuffer.SetGraphicsConstants(constants); !uploaded)
 				{
 					LOG_ERROR("월드의 카메라 상수 설정에 실패했습니다: {}", uploaded.error());
@@ -190,7 +196,7 @@ namespace TUK::Framework
 				commandBuffer.SetViewport(viewport);
 				commandBuffer.SetScissorRect(scissor);
 				const auto& clearColor = activeCamera->GetClearColor();
-				const f32 color[]{ clearColor.GetR(), clearColor.GetG(), clearColor.GetB(), clearColor.GetA() };
+				const f32   color[]{ clearColor.GetR(), clearColor.GetG(), clearColor.GetB(), clearColor.GetA() };
 				commandBuffer.ClearRenderTarget(color, clearRect);
 				commandBuffer.ClearDepthStencil(GPUTarget::DEPTH_CLEAR_VALUE, clearRect);
 
@@ -271,7 +277,7 @@ namespace TUK::Framework
 
 	GameObject* Scene::Instantiate()
 	{
-		auto gameObject = std::make_unique<GameObject>(this);
+		auto        gameObject = std::make_unique<GameObject>(this);
 		GameObject* result = gameObject.get();
 		objects.push_back(std::move(gameObject));
 		return result;
@@ -306,7 +312,7 @@ namespace TUK::Framework
 	GameObject* Scene::Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent)
 	{
 		GameObject* gameObject = Instantiate(parent);
-		Transform* transform = gameObject->GetComponent<Transform>();
+		Transform*  transform = gameObject->GetComponent<Transform>();
 		transform->SetLocalPosition(position);
 		transform->SetLocalRotation(rotation);
 		return gameObject;
@@ -317,7 +323,10 @@ namespace TUK::Framework
 		return Instantiate(model, static_cast<Transform*>(nullptr));
 	}
 
-	GameObject* Scene::Instantiate(const ModelAsset* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation)
+	GameObject* Scene::Instantiate(
+		const ModelAsset*      model,
+		const Vector3D<f32>&   position,
+		const Quaternion<f32>& rotation)
 	{
 		return Instantiate(model, position, rotation, nullptr);
 	}
@@ -365,7 +374,7 @@ namespace TUK::Framework
 		}
 
 		std::vector<GameObject*> nodeObjects(submodels.size(), nullptr);
-		std::vector<Transform*> nodeTransforms(submodels.size(), nullptr);
+		std::vector<Transform*>  nodeTransforms(submodels.size(), nullptr);
 		for (usize index = 0; index < submodels.size(); ++index)
 		{
 			const Submodel& node = submodels[index];
@@ -401,10 +410,10 @@ namespace TUK::Framework
 	}
 
 	GameObject* Scene::Instantiate(
-		const ModelAsset* model,
-		const Vector3D<f32>& position,
+		const ModelAsset*      model,
+		const Vector3D<f32>&   position,
 		const Quaternion<f32>& rotation,
-		Transform* parent)
+		Transform*             parent)
 	{
 		GameObject* gameObject = Instantiate(model, parent);
 		if (gameObject)
@@ -433,7 +442,9 @@ namespace TUK::Framework
 			return;
 		}
 
-		const auto destroyedCount = std::ranges::count_if(objects, [](const auto& gameObject)
+		const auto destroyedCount = std::ranges::count_if(
+			objects,
+			[](const auto& gameObject)
 		{
 			return gameObject->IsDestroyed();
 		});
@@ -469,7 +480,7 @@ namespace TUK::Framework
 		if (objects.empty())
 		{
 			activeCameras.clear();
-		activeDirectionalLights.clear();
+			activeDirectionalLights.clear();
 			return;
 		}
 

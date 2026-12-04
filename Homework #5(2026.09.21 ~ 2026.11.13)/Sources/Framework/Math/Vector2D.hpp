@@ -95,45 +95,66 @@ namespace TUK::Framework
 		[[nodiscard]] static DirectX::XMVECTOR Load(const Vector2D& vec) noexcept requires std::same_as<TScalar, f32>;
 		static void Store(Vector2D& d, DirectX::XMVECTOR s) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static bool IsApproximately(const Vector2D& lhs, const Vector2D& rhs, f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static bool IsApproximately(
+			const Vector2D& lhs,
+			const Vector2D& rhs,
+			f32             epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Max(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector2D Min(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Max(const Vector2D& a, const Vector2D& b) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Min(const Vector2D& a, const Vector2D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Clamp(const Vector2D& value, const Vector2D& min, const Vector2D& max) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector2D ClampMagnitude(const Vector2D& vector, f32 maxLength) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Clamp(const Vector2D& value, const Vector2D& min, const Vector2D& max) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D ClampMagnitude(const Vector2D& vector, f32 maxLength) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Scale(const Vector2D& vector, const Vector2D& scale) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Scale(const Vector2D& vector, const Vector2D& scale) noexcept
+			requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector2D Normalize(const Vector2D& value) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static f32 Dot(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector2D Cross(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Cross(const Vector2D& a, const Vector2D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Perpendicular(const Vector2D& vector) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Perpendicular(const Vector2D& vector) noexcept requires std::same_as<TScalar, f32>
+		;
 
-		[[nodiscard]] static f32 Distance(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Distance(const Vector2D& a, const Vector2D& b) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static f32 Angle(const Vector2D& a, const Vector2D& b) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static f32 SignedAngle(const Vector2D& from, const Vector2D& to) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 Angle(const Vector2D& a, const Vector2D& b) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static f32 SignedAngle(const Vector2D& from, const Vector2D& to) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Reflect(const Vector2D& vector, const Vector2D& normal) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Reflect(const Vector2D& vector, const Vector2D& normal) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Lerp(const Vector2D& a, const Vector2D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector2D LerpUnclamped(const Vector2D& a, const Vector2D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Lerp(const Vector2D& a, const Vector2D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D LerpUnclamped(const Vector2D& a, const Vector2D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D Slerp(const Vector2D& a, const Vector2D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static Vector2D SlerpUnclamped(const Vector2D& a, const Vector2D& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D Slerp(const Vector2D& a, const Vector2D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D SlerpUnclamped(const Vector2D& a, const Vector2D& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static Vector2D MoveTowards(const Vector2D& current, const Vector2D& target, f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static Vector2D MoveTowards(
+			const Vector2D& current,
+			const Vector2D& target,
+			f32             maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector2D SmoothDamp(
 			const Vector2D& current,
 			const Vector2D& target,
-			Vector2D& currentVelocity,
-			f32 smoothTime,
-			f32 maxSpeed,
-			f32 deltaTime) noexcept requires std::same_as<TScalar, f32>;
+			Vector2D&       currentVelocity,
+			f32             smoothTime,
+			f32             maxSpeed,
+			f32             deltaTime) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT2, DirectX::XMFLOAT2> value;

@@ -40,8 +40,8 @@ namespace TUK::Framework
 		void Unsubscribe(Delegate<const Event&>::ListenerId id) noexcept;
 
 	private:
-		std::vector<Action<>> writeBuffer;
-		std::vector<Action<>> readBuffer;
+		std::vector<Action<>>                                       writeBuffer;
+		std::vector<Action<>>                                       readBuffer;
 		std::unordered_map<std::type_index, Delegate<const Event&>> listeners;
 	};
 
@@ -98,16 +98,18 @@ namespace TUK::Framework
 	{
 		return listeners[std::type_index(typeid(TEvent))].AddListener(
 			[callback = std::move(callback)](const Event& event)
+		{
+			if (callback)
 			{
-				if (callback)
-				{
-					callback(static_cast<const TEvent&>(event));
-				}
-			});
+				callback(static_cast<const TEvent&>(event));
+			}
+		});
 	}
 
 	template <std::derived_from<Event> TEvent, class TObject>
-	Delegate<const Event&>::ListenerId EventSubsystem::Subscribe(TObject* object, void (TObject::*method)(const TEvent&))
+	Delegate<const Event&>::ListenerId EventSubsystem::Subscribe(
+		TObject* object,
+		void (TObject::*method)(const TEvent&))
 	{
 		return Subscribe<TEvent>(std::bind_front(method, object));
 	}

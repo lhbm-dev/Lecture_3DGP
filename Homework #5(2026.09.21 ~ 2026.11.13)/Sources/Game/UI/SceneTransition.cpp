@@ -44,7 +44,7 @@ namespace TUK::Game
 			return;
 		}
 
-		const D3D12_RECT& bounds = commandBuffer.GetActiveTargetBounds();
+		const D3D12_RECT&      bounds = commandBuffer.GetActiveTargetBounds();
 		const CD3DX12_VIEWPORT viewport(
 			static_cast<f32>(bounds.left),
 			static_cast<f32>(bounds.top),
@@ -53,14 +53,10 @@ namespace TUK::Game
 		commandBuffer.SetViewport(viewport);
 		commandBuffer.SetScissorRect(bounds);
 
-		const ColorRGBA<f32> color{
-			fadeColor.GetR(),
-			fadeColor.GetG(),
-			fadeColor.GetB(),
-			fadeColor.GetA() * opacity
-		};
+		const ColorRGBA<f32> color{ fadeColor.GetR(), fadeColor.GetG(), fadeColor.GetB(), fadeColor.GetA() * opacity };
 		commandBuffer.SetGraphicsRootConstants(
-			GPUCommandBuffer::ROOT_CONSTANT_SLOT, std::as_bytes(std::span(&color, 1)));
+			GPUCommandBuffer::ROOT_CONSTANT_SLOT,
+			std::as_bytes(std::span(&color, 1)));
 
 		commandBuffer.SetGPUGraphicsPipelineState(material->GetGraphicsPipelineState());
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());

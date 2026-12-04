@@ -1,16 +1,16 @@
 ﻿#include "Precompiled.hpp"
 #include "ProjectileController.hpp"
 
-#include "EnemyJetController.hpp"
-#include "EnemyTankController.hpp"
-#include "PlayerJetController.hpp"
-#include "PlayerTankController.hpp"
+#include "../Core/Assets.hpp"
+#include "../Core/Time.hpp"
 
 #include "Framework/Graphics.hpp"
 #include "Framework/Resources.hpp"
 
-#include "../Core/Assets.hpp"
-#include "../Core/Time.hpp"
+#include "EnemyJetController.hpp"
+#include "EnemyTankController.hpp"
+#include "PlayerJetController.hpp"
+#include "PlayerTankController.hpp"
 
 namespace TUK::Game
 {
@@ -49,13 +49,13 @@ namespace TUK::Game
 	void ProjectileController::OnUpdate()
 	{
 		GameObject* owner = GetOwner();
-		const f32 previousTime = elapsedTime;
+		const f32   previousTime = elapsedTime;
 		elapsedTime = std::min(lifetime, elapsedTime + Time::GetDeltaTime());
 
 		const Vector3D<f32> previousPosition = launchPosition + launchDirection * (moveSpeed * previousTime);
 		const Vector3D<f32> position = launchPosition + launchDirection * (moveSpeed * elapsedTime);
-		f32 nearestDistance = moveSpeed * (elapsedTime - previousTime);
-		GameObject* hitObject = nullptr;
+		f32                 nearestDistance = moveSpeed * (elapsedTime - previousTime);
+		GameObject*         hitObject = nullptr;
 
 		if (Scene* scene = owner->GetScene(); scene && !targetTag.empty() && nearestDistance > 0.0f)
 		{
@@ -73,7 +73,7 @@ namespace TUK::Game
 				for (Component* component : candidate->GetComponents())
 				{
 					const Collider* collider = dynamic_cast<const Collider*>(component);
-					f32 hitDistance = 0.0f;
+					f32             hitDistance = 0.0f;
 					if (collider && collider->Raycast(previousPosition, launchDirection, hitDistance, nearestDistance))
 					{
 						nearestDistance = hitDistance;
@@ -86,7 +86,7 @@ namespace TUK::Game
 		if (hitObject)
 		{
 			const Vector3D<f32> hitPosition = previousPosition + launchDirection * nearestDistance;
-			const bool isTargetHit = hitObject->CompareTag(targetTag);
+			const bool          isTargetHit = hitObject->CompareTag(targetTag);
 			SpawnExplosionBillboard(owner->GetScene(), hitPosition, isTargetHit ? 8.0f : 5.0f);
 
 			if (isTargetHit)
@@ -113,7 +113,12 @@ namespace TUK::Game
 					LOG_INFO("플레이어 전투기 피격! 현재 체력={}", playerJet->GetHealth());
 				}
 
-				LOG_INFO("발사체 명중: 발사체 이름={}, 태그={}; 대상 이름={}, 태그={}", owner->GetName(), owner->GetTag(), hitObject->GetName(), hitObject->GetTag());
+				LOG_INFO(
+					"발사체 명중: 발사체 이름={}, 태그={}; 대상 이름={}, 태그={}",
+					owner->GetName(),
+					owner->GetTag(),
+					hitObject->GetName(),
+					hitObject->GetTag());
 				if (shouldDestroy)
 				{
 					DestroyHierarchy(hitObject);

@@ -8,7 +8,7 @@ namespace TUK::Framework
 {
 	struct AnimationFrame final
 	{
-		f32 time = 0.0f;
+		f32                time = 0.0f;
 		std::array<f32, 3> position{};
 		std::array<f32, 4> rotation{};
 		std::array<f32, 3> scale{};
@@ -16,7 +16,7 @@ namespace TUK::Framework
 
 	struct AnimationTransform final
 	{
-		std::string path;
+		std::string                 path;
 		std::vector<AnimationFrame> frames;
 	};
 
@@ -24,10 +24,10 @@ namespace TUK::Framework
 	{
 	public:
 		explicit AnimationAsset(
-			std::filesystem::path path,
-			std::string name,
-			f32 length,
-			f32 frameRate,
+			std::filesystem::path             path,
+			std::string                       name,
+			f32                               length,
+			f32                               frameRate,
 			std::vector<AnimationTransform>&& transforms) noexcept;
 
 		[[nodiscard]] const std::string& GetName() const noexcept;
@@ -36,17 +36,17 @@ namespace TUK::Framework
 		[[nodiscard]] std::span<const AnimationTransform> GetTransforms() const noexcept;
 
 	private:
-		std::string name;
-		f32 length = 0.0f;
-		f32 frameRate = 0.0f;
+		std::string                     name;
+		f32                             length = 0.0f;
+		f32                             frameRate = 0.0f;
 		std::vector<AnimationTransform> transforms;
 	};
 
 	inline AnimationAsset::AnimationAsset(
-		std::filesystem::path path,
-		std::string name,
-		f32 length,
-		f32 frameRate,
+		std::filesystem::path             path,
+		std::string                       name,
+		f32                               length,
+		f32                               frameRate,
 		std::vector<AnimationTransform>&& transforms) noexcept
 		: Asset(std::move(path))
 		, name(std::move(name))

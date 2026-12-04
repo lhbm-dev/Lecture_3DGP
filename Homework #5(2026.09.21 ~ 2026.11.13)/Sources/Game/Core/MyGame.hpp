@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #include "Framework/Core.hpp"
-#include "Framework/Platform.hpp"
-#include "Framework/Objects.hpp"
 #include "Framework/Graphics.hpp"
+#include "Framework/Objects.hpp"
+#include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
 
 namespace TUK::Game
@@ -27,11 +27,11 @@ namespace TUK::Game
 		void OnAssetSubsystemAdded(AssetSubsystem* subsystem);
 		void OnAssetSubsystemRemoved(AssetSubsystem* subsystem);
 
-		EventSubsystem* eventSubsystem = nullptr;
+		EventSubsystem*   eventSubsystem = nullptr;
 		DisplaySubsystem* displaySubsystem = nullptr;
-		RenderSubsystem* renderSubsystem = nullptr;
-		SceneSubsystem* sceneSubsystem = nullptr;
-		InputSubsystem* inputSubsystem = nullptr;
-		AssetSubsystem* assetSubsystem = nullptr;
+		RenderSubsystem*  renderSubsystem = nullptr;
+		SceneSubsystem*   sceneSubsystem = nullptr;
+		InputSubsystem*   inputSubsystem = nullptr;
+		AssetSubsystem*   assetSubsystem = nullptr;
 	};
 }

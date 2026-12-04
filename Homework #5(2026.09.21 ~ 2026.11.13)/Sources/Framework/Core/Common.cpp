@@ -9,12 +9,12 @@ namespace TUK::Framework
 		{
 			switch (level)
 			{
-				case Logger::Category::TRACE:		return "TRACE";
-				case Logger::Category::INFO:		return "INFO";
-				case Logger::Category::WARNING:		return "WARNING";
+				case Logger::Category::TRACE: return "TRACE";
+				case Logger::Category::INFO: return "INFO";
+				case Logger::Category::WARNING: return "WARNING";
 				case Logger::Category::ERROR_LEVEL: return "ERROR";
-				case Logger::Category::CRITICAL:	return "CRITICAL";
-				default:							break;
+				case Logger::Category::CRITICAL: return "CRITICAL";
+				default: break;
 			}
 
 			std::unreachable();
@@ -47,14 +47,23 @@ namespace TUK::Framework
 			}
 
 			const int size = static_cast<int>(wide.size());
-			const int length = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide.data(), size, nullptr, 0, nullptr, nullptr);
+			const int length =
+				WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide.data(), size, nullptr, 0, nullptr, nullptr);
 			if (length <= 0)
 			{
 				return {};
 			}
 
 			std::string utf8(static_cast<std::size_t>(length), '\0');
-			WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide.data(), size, utf8.data(), length, nullptr, nullptr);
+			WideCharToMultiByte(
+				CP_UTF8,
+				WC_ERR_INVALID_CHARS,
+				wide.data(),
+				size,
+				utf8.data(),
+				length,
+				nullptr,
+				nullptr);
 			return utf8;
 		}
 	}
@@ -97,13 +106,8 @@ namespace TUK::Framework
 
 	void Logger::Log(Category level, std::string_view message, const std::source_location& location)
 	{
-		const std::string line = std::format(
-			"[{}] {} ({}:{})\n",
-			GetCategoryName(level),
-			message,
-			location.file_name(),
-			location.line()
-		);
+		const std::string line =
+			std::format("[{}] {} ({}:{})\n", GetCategoryName(level), message, location.file_name(), location.line());
 
 		std::osyncstream(std::clog) << line << std::flush;
 
@@ -122,8 +126,7 @@ namespace TUK::Framework
 			GetCategoryName(level),
 			utf8Message,
 			location.file_name(),
-			location.line()
-		);
+			location.line());
 
 		std::osyncstream(std::clog) << line << std::flush;
 

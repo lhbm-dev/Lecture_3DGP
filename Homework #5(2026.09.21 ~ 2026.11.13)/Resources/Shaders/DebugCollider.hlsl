@@ -11,29 +11,30 @@
 
 cbuffer CameraConstants : register(b0)
 {
-    float4x4 view;
-    float4x4 projection;
+	float4x4 view;
+	float4x4 projection;
 };
 
 cbuffer DebugLineConstants : register(b2)
 {
-    float4 color;
-    float4 positions[192];
+	float4 color;
+	float4 positions[192];
 };
 
 struct VSOutput
 {
-    float4 position : SV_POSITION;
+	float4 position : SV_POSITION;
 };
 
 VSOutput VSMain(uint vertexID : SV_VertexID)
 {
-    VSOutput output;
-    output.position = mul(mul(positions[vertexID], view), projection);
-    return output;
+	VSOutput output;
+	output.position = mul(mul(positions[vertexID], view), projection);
+	return output;
 }
 
-float4 PSMain() : SV_TARGET
+float4 PSMain()
+	: SV_TARGET
 {
-    return color;
+	return color;
 }

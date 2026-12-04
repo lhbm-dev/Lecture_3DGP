@@ -26,7 +26,7 @@ namespace TUK::Framework
 
 	private:
 		Microsoft::WRL::ComPtr<ID3D12Fence> d3dFence;
-		u64 fenceValue;
+		u64                                 fenceValue;
 	};
 
 	inline GPUFence::GPUFence(Microsoft::WRL::ComPtr<ID3D12Fence> d3dFence) noexcept

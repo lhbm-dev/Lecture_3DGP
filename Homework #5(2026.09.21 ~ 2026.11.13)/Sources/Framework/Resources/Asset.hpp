@@ -20,7 +20,7 @@ namespace TUK::Framework
 		[[nodiscard]] const std::filesystem::path& GetPath() const noexcept;
 
 	private:
-		std::string name;
+		std::string           name;
 		std::filesystem::path path;
 	};
 

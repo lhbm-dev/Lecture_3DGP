@@ -3,12 +3,12 @@
 
 #include "../Core/Common.hpp"
 
-#include "../Objects/GameObject.hpp"
-#include "../Objects/Transform.hpp"
-#include "../Objects/Scene.hpp"
-
 #include "../Math/Quaternion.hpp"
 #include "../Math/Vector3D.hpp"
+
+#include "../Objects/GameObject.hpp"
+#include "../Objects/Scene.hpp"
+#include "../Objects/Transform.hpp"
 
 #include "GPUCommandBuffer.hpp"
 #include "GPUDevice.hpp"
@@ -34,7 +34,7 @@ namespace TUK::Framework
 			return Matrix4x4<f32>::GetIdentity();
 		}
 
-		const Vector3D<f32> position = transform->GetWorldPosition();
+		const Vector3D<f32>   position = transform->GetWorldPosition();
 		const Quaternion<f32> rotation = transform->GetWorldRotation();
 
 		const Matrix4x4<f32> translationMatrix = Matrix4x4<f32>::Translate(-position);

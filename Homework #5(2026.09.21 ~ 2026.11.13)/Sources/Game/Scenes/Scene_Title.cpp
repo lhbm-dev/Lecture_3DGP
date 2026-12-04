@@ -1,17 +1,17 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_Title.hpp"
 
-#include "Framework/Core.hpp"
-#include "Framework/Graphics.hpp"
-#include "Framework/Platform.hpp"
-#include "Framework/Resources.hpp"
-#include "Framework/UI.hpp"
-
 #include "../Components/TitleAnimationSequence.hpp"
 
 #include "../Core/Assets.hpp"
 #include "../Core/Input.hpp"
 #include "../Core/SceneManager.hpp"
+
+#include "Framework/Core.hpp"
+#include "Framework/Graphics.hpp"
+#include "Framework/Platform.hpp"
+#include "Framework/Resources.hpp"
+#include "Framework/UI.hpp"
 
 namespace TUK::Game
 {
@@ -37,7 +37,8 @@ namespace TUK::Game
 			const Vector2D<i32> clientSize = display->GetClientSize();
 
 			Camera* camera = cameraGameObject->AddComponent<Camera>();
-			camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+			camera->SetViewport(
+				CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 			camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 			camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
@@ -55,7 +56,9 @@ namespace TUK::Game
 				skybox->SetTag("Skybox");
 
 				SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-				skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
+				skyboxRenderer->SetCubemap(
+					Assets::LoadAsset<CubemapAsset>(
+						"Resources/Cubemaps/Polyverse Skies - Blue Sky/Polyverse Skies - Blue Sky.dds"));
 				skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
 			}
 
@@ -65,7 +68,9 @@ namespace TUK::Game
 				skybox->SetTag("Skybox");
 
 				SkyboxRenderer* nightSkybox = skybox->AddComponent<SkyboxRenderer>();
-				nightSkybox->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+				nightSkybox->SetCubemap(
+					Assets::LoadAsset<CubemapAsset>(
+						"Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
 				nightSkybox->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
 				sequence->SetNightSkybox(nightSkybox);
 			}

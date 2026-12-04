@@ -17,12 +17,7 @@
 
 namespace TUK::Framework
 {
-	void BillboardRenderer::Play(
-		f32 newDuration,
-		u32 newColumns,
-		u32 newRows,
-		bool isLoop,
-		bool isAutoDestroy) noexcept
+	void BillboardRenderer::Play(f32 newDuration, u32 newColumns, u32 newRows, bool isLoop, bool isAutoDestroy) noexcept
 	{
 		duration = std::max(0.0f, newDuration);
 		columns = std::max(1u, newColumns);
@@ -47,7 +42,7 @@ namespace TUK::Framework
 		}
 
 		const TimeSubsystem* timeSubsystem = Engine::GetInstance().GetSubsystem<TimeSubsystem>();
-		const f32 deltaTime = timeSubsystem ? timeSubsystem->GetDeltaTime() : (1.0f / 60.0f);
+		const f32            deltaTime = timeSubsystem ? timeSubsystem->GetDeltaTime() : (1.0f / 60.0f);
 
 		elapsedTime += deltaTime;
 		const u32 totalFrames = columns * rows;
@@ -91,14 +86,11 @@ namespace TUK::Framework
 			return;
 		}
 
-		const GameObject* owner = GetOwner();
-		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
+		const GameObject*     owner = GetOwner();
+		const Transform*      transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		const Matrix4x4<f32>& worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 
-		const ObjectConstants objectConstants
-		{
-			.world = worldMatrix
-		};
+		const ObjectConstants objectConstants{ .world = worldMatrix };
 
 		if (auto result = commandBuffer.SetGraphicsConstants(objectConstants); !result)
 		{
@@ -106,15 +98,12 @@ namespace TUK::Framework
 			return;
 		}
 
-		const BillboardConstants constants
-		{
-			.size = size,
-			.frameIndex = frameIndex,
-			.columns = columns,
-			.rows = rows,
-			.padding = Vector3D<f32>{},
-			.color = color
-		};
+		const BillboardConstants constants{ .size = size,
+											.frameIndex = frameIndex,
+											.columns = columns,
+											.rows = rows,
+											.padding = Vector3D<f32>{},
+											.color = color };
 
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{

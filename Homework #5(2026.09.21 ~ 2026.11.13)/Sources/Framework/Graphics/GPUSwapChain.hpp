@@ -11,12 +11,12 @@ namespace TUK::Framework
 {
 	struct GPUSwapChainCreateInfo final
 	{
-		Microsoft::WRL::ComPtr<IDXGISwapChain4> dxgiSwapChain;
+		Microsoft::WRL::ComPtr<IDXGISwapChain4>      dxgiSwapChain;
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap;
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
-		Microsoft::WRL::ComPtr<ID3D12Resource> depthStencil;
-		std::vector<GPUTexture2D> backBuffers;
-		u32 rtvDescriptorSize = 0;
+		Microsoft::WRL::ComPtr<ID3D12Resource>       depthStencil;
+		std::vector<GPUTexture2D>                    backBuffers;
+		u32                                          rtvDescriptorSize = 0;
 	};
 
 	class GPUSwapChain
@@ -39,10 +39,10 @@ namespace TUK::Framework
 		Microsoft::WRL::ComPtr<IDXGISwapChain4> dxgiSwapChain;
 
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvHeap;
-		UINT rtvDescriptorSize;
+		UINT                                         rtvDescriptorSize;
 
 		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvHeap;
-		Microsoft::WRL::ComPtr<ID3D12Resource> depthStencil;
+		Microsoft::WRL::ComPtr<ID3D12Resource>       depthStencil;
 
 		std::vector<GPUTexture2D> backBuffers;
 	};

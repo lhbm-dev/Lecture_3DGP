@@ -10,8 +10,8 @@ namespace TUK::Framework
 	{
 	public:
 		static constexpr usize MAX_BYTES = 512 * 1024 * 1024;
-		static constexpr u32 MAX_ELEMENTS = 16 * 1024 * 1024;
-		static constexpr u32 MAX_DEPTH = 128;
+		static constexpr u32   MAX_ELEMENTS = 16 * 1024 * 1024;
+		static constexpr u32   MAX_DEPTH = 128;
 
 		explicit BinaryReader(std::ifstream& file) noexcept;
 		~BinaryReader() noexcept = default;
@@ -23,7 +23,7 @@ namespace TUK::Framework
 		BinaryReader& operator=(BinaryReader&&) = delete;
 
 		template <class T>
-		requires ((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
+		requires((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
 		[[nodiscard]] bool Read(T& value);
 
 		[[nodiscard]] bool Read(bool& value);
@@ -45,8 +45,8 @@ namespace TUK::Framework
 		[[nodiscard]] static bool IsValidText(std::string_view text) noexcept;
 
 		std::ifstream& file;
-		usize remainingBytes = 0;
-		usize allocationBudget = MAX_BYTES;
+		usize          remainingBytes = 0;
+		usize          allocationBudget = MAX_BYTES;
 	};
 
 	inline BinaryReader::BinaryReader(std::ifstream& file) noexcept
@@ -70,8 +70,7 @@ namespace TUK::Framework
 	}
 
 	template <class T>
-	requires ((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>)
-	bool BinaryReader::Read(T& value)
+	requires((std::integral<T> && !std::same_as<T, bool>) || std::floating_point<T>) bool BinaryReader::Read(T& value)
 	{
 		std::array<char, sizeof(T)> encoded{};
 		if (!ReadBytes(encoded.data(), encoded.size()))
@@ -107,7 +106,7 @@ namespace TUK::Framework
 
 	inline bool BinaryReader::Read(std::string& value)
 	{
-		u32 length = 0;
+		u32  length = 0;
 		bool complete = false;
 		for (u32 i = 0; i < 5; ++i)
 		{
@@ -200,8 +199,8 @@ namespace TUK::Framework
 				continue;
 			}
 
-			u32 codepoint = 0;
-			u32 minimum = 0;
+			u32   codepoint = 0;
+			u32   minimum = 0;
 			usize continuationCount = 0;
 			if (first >= 0xC2 && first <= 0xDF)
 			{

@@ -51,14 +51,14 @@ namespace TUK::Framework
 	private:
 		[[nodiscard]] const FontCharacterData* GetCharacter(u32 unicode) const noexcept;
 
-		const TextureAsset* texture = nullptr;
+		const TextureAsset*    texture = nullptr;
 		const BitmapFontAsset* font = nullptr;
-		const MaterialAsset* material = nullptr;
+		const MaterialAsset*   material = nullptr;
 
-		std::string text = "New Text!";
-		f32 fontSize = 32.0f;
-		TextHorizontalAlignment horizontalAlignment = TextHorizontalAlignment::LEFT;
-		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
+		std::string                                       text = "New Text!";
+		f32                                               fontSize = 32.0f;
+		TextHorizontalAlignment                           horizontalAlignment = TextHorizontalAlignment::LEFT;
+		ColorRGBA<f32>                                    color = ColorRGBA<f32>::GetWhite();
 		std::unordered_map<u32, const FontCharacterData*> characterMap;
 	};
 

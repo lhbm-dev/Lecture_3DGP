@@ -51,11 +51,11 @@ namespace TUK::Framework
 		std::bitset<256> currentkeys{};
 		std::bitset<256> previousKeys{};
 
-		u32 currentButtons = 0;
-		u32 previousButtons = 0;
+		u32  currentButtons = 0;
+		u32  previousButtons = 0;
 		bool hasMouseButtonState = false;
 
-		bool hasMousePosition = false;
+		bool          hasMousePosition = false;
 		Vector2D<i32> mousePosition{};
 		Vector2D<i32> mousePositionDelta{};
 		Vector2D<i32> mouseWheelDelta{};

@@ -5,10 +5,10 @@ namespace TUK::Game
 {
 	namespace
 	{
-		SceneSubsystem* sceneSubsystem = nullptr;
+		SceneSubsystem*                         sceneSubsystem = nullptr;
 		std::unordered_map<std::string, Scene*> scenesByName;
 
-		SceneTransition* sceneTransition = nullptr;
+		SceneTransition*             sceneTransition = nullptr;
 		Delegate<Scene*>::ListenerId enterSceneListenerId = 0;
 
 		[[nodiscard]] SceneTransition* GetTransition(Scene* scene)

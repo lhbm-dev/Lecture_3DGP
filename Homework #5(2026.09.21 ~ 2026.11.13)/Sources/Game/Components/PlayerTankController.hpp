@@ -58,8 +58,8 @@ namespace TUK::Game
 		static constexpr f32 DEFAULT_MOUSE_SENSITIVITY = 0.1f;
 		static constexpr f32 DEFAULT_TILT_ALIGN_SPEED = 10.0f;
 
-		static constexpr f32 DEFAULT_PROJECTILE_SPEED = 120.0f;
-		static constexpr f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_SPEED = 120.0f;
+		static constexpr f32              DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 		static inline const Vector3D<f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 2.33f, 6.43f };
 
 		i32 health = DEFAULT_HEALTH;
@@ -71,13 +71,13 @@ namespace TUK::Game
 		f32 tiltAlignSpeed = DEFAULT_TILT_ALIGN_SPEED;
 
 		Quaternion<f32> yawRotation = Quaternion<f32>::GetIdentity();
-		Vector3D<f32> smoothedUp = Vector3D<f32>::GetUp();
+		Vector3D<f32>   smoothedUp = Vector3D<f32>::GetUp();
 
-		f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-		f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+		f32           projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+		f32           projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 		Vector3D<f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
-		const MeshAsset* projectileMesh = nullptr;
+		const MeshAsset*     projectileMesh = nullptr;
 		const MaterialAsset* projectileMaterial = nullptr;
 	};
 

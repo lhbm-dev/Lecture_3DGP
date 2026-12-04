@@ -1,9 +1,9 @@
 ﻿#include "Precompiled.hpp"
 #include "App.hpp"
 
-#include "Engine.hpp"
-
 #include "../Platform/TimeSubsystem.hpp"
+
+#include "Engine.hpp"
 
 namespace TUK::Framework
 {

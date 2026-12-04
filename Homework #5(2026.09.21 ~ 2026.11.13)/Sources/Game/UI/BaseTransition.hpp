@@ -49,10 +49,10 @@ namespace TUK::Game
 		void SetState(TransitionState value) noexcept;
 
 	private:
-		bool closeAfterOpen = false;
-		bool isPlaying = false;
+		bool            closeAfterOpen = false;
+		bool            isPlaying = false;
 		TransitionState state = TransitionState::IDLE;
-		f32 progress = 0.0f;
+		f32             progress = 0.0f;
 	};
 
 	inline bool BaseTransition::IsCloseAfterOpen() const noexcept

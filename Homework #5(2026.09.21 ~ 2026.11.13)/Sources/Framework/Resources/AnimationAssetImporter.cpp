@@ -20,9 +20,9 @@ namespace TUK::Framework
 		}
 
 		BinaryReader reader(file);
-		std::string name;
-		f32 length = 0.0f;
-		f32 frameRate = 0.0f;
+		std::string  name;
+		f32          length = 0.0f;
+		f32          frameRate = 0.0f;
 		if (!reader.Read(name, length, frameRate))
 		{
 			return std::unexpected("애니메이션 헤더가 유효하지 않습니다.");
@@ -77,8 +77,8 @@ namespace TUK::Framework
 				{
 					magnitude += component * component;
 				}
-				if (frame.time < 0.0f || frame.time < previous || frame.time > length ||
-					!std::isfinite(magnitude) || magnitude < 0.000001f)
+				if (frame.time < 0.0f || frame.time < previous || frame.time > length || !std::isfinite(magnitude) ||
+					magnitude < 0.000001f)
 				{
 					return std::unexpected("애니메이션 프레임 시간 또는 회전값이 유효하지 않습니다.");
 				}

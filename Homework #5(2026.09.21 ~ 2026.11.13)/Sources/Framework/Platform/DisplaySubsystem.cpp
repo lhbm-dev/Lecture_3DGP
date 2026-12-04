@@ -61,7 +61,8 @@ namespace TUK::Framework
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayResizeEvent{ { display }, Vector2D<std::int32_t>{ LOWORD(lParam), HIWORD(lParam) } });
+					eventSubsystem->PushEvent(
+						DisplayResizeEvent{ { display }, Vector2D<std::int32_t>{ LOWORD(lParam), HIWORD(lParam) } });
 				}
 				return 0;
 			}
@@ -69,7 +70,9 @@ namespace TUK::Framework
 			{
 				if (eventSubsystem)
 				{
-					eventSubsystem->PushEvent(DisplayMoveEvent{ { display }, Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
+					eventSubsystem->PushEvent(
+						DisplayMoveEvent{ { display },
+										  Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
 				}
 				return 0;
 			}
@@ -148,10 +151,12 @@ namespace TUK::Framework
 
 	SystemStatus DisplaySubsystem::OnPostTick()
 	{
-		const usize removed = std::erase_if(displays, [](const std::unique_ptr<Display>& display)
-			{
-				return display->ShouldClose();
-			});
+		const usize removed = std::erase_if(
+			displays,
+			[](const std::unique_ptr<Display>& display)
+		{
+			return display->ShouldClose();
+		});
 		if (removed != 0 && displays.empty())
 		{
 			return SystemStatus::SUCCESS;
@@ -206,10 +211,12 @@ namespace TUK::Framework
 	{
 		ASSERT_FMT(display, "삭제할 디스플레이가 nullptr입니다.");
 
-		std::erase_if(displays, [display](const std::unique_ptr<Display>& item)
-			{
-				return item.get() == display;
-			});
+		std::erase_if(
+			displays,
+			[display](const std::unique_ptr<Display>& item)
+		{
+			return item.get() == display;
+		});
 	}
 
 	usize DisplaySubsystem::GetDisplayCount() const noexcept
@@ -229,37 +236,45 @@ namespace TUK::Framework
 
 	Display* DisplaySubsystem::FindDisplayByHWND(HWND hWnd) noexcept
 	{
-		const auto result = std::ranges::find_if(displays, [hWnd](const auto& display)
-			{
-				return display->GetHWND() == hWnd;
-			});
+		const auto result = std::ranges::find_if(
+			displays,
+			[hWnd](const auto& display)
+		{
+			return display->GetHWND() == hWnd;
+		});
 		return result != displays.end() ? result->get() : nullptr;
 	}
 
 	const Display* DisplaySubsystem::FindDisplayByHWND(HWND hWnd) const noexcept
 	{
-		const auto result = std::ranges::find_if(displays, [hWnd](const auto& display)
-			{
-				return display->GetHWND() == hWnd;
-			});
+		const auto result = std::ranges::find_if(
+			displays,
+			[hWnd](const auto& display)
+		{
+			return display->GetHWND() == hWnd;
+		});
 		return result != displays.end() ? result->get() : nullptr;
 	}
 
 	Display* DisplaySubsystem::FindDisplayByID(Display::ID id) noexcept
 	{
-		const auto result = std::ranges::find_if(displays, [id](const auto& display)
-			{
-				return display->GetID() == id;
-			});
+		const auto result = std::ranges::find_if(
+			displays,
+			[id](const auto& display)
+		{
+			return display->GetID() == id;
+		});
 		return result != displays.end() ? result->get() : nullptr;
 	}
 
 	const Display* DisplaySubsystem::FindDisplayByID(Display::ID id) const noexcept
 	{
-		const auto result = std::ranges::find_if(displays, [id](const auto& display)
-			{
-				return display->GetID() == id;
-			});
+		const auto result = std::ranges::find_if(
+			displays,
+			[id](const auto& display)
+		{
+			return display->GetID() == id;
+		});
 		return result != displays.end() ? result->get() : nullptr;
 	}
 
@@ -270,10 +285,12 @@ namespace TUK::Framework
 			return false;
 		}
 
-		return std::ranges::any_of(displays, [display](const auto& item)
-			{
-				return item.get() == display;
-			});
+		return std::ranges::any_of(
+			displays,
+			[display](const auto& item)
+		{
+			return item.get() == display;
+		});
 	}
 
 	bool DisplaySubsystem::IsDisplayValid(HWND hWnd) const noexcept

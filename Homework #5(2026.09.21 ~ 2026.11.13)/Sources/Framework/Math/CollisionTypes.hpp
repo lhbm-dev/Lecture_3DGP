@@ -1,10 +1,10 @@
 ﻿#pragma once
 
+#include "../Core/Common.hpp"
+
 #include "Quaternion.hpp"
 #include "Vector3D.hpp"
 #include "Vector4D.hpp"
-
-#include "../Core/Common.hpp"
 
 namespace TUK::Framework
 {
@@ -27,7 +27,10 @@ namespace TUK::Framework
 		[[nodiscard]] DirectX::XMVECTOR NormalizePlane(const Vector4D<f32>& plane) noexcept;
 		[[nodiscard]] DirectX::XMVECTOR NormalizeDirection(const Vector3D<f32>& direction) noexcept;
 		[[nodiscard]] Quaternion<f32> NormalizeRotation(const Quaternion<f32>& rotation) noexcept;
-		void AssertNonDegenerateTriangle(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) noexcept;
+		void AssertNonDegenerateTriangle(
+			const Vector3D<f32>& v0,
+			const Vector3D<f32>& v1,
+			const Vector3D<f32>& v2) noexcept;
 		[[nodiscard]] const DirectX::XMFLOAT3* AsXMFloat3Pointer(std::span<const Vector3D<f32>> points) noexcept;
 
 		template <class TDirectXBox>
@@ -56,12 +59,17 @@ namespace TUK::Framework
 		inline Quaternion<f32> NormalizeRotation(const Quaternion<f32>& rotation) noexcept
 		{
 			ASSERT_FMT(rotation.IsFinite(), "rotation의 성분이 유한한 값이 아닙니다.");
-			ASSERT_FMT(rotation.GetSqrMagnitude() > std::numeric_limits<f32>::epsilon(), "rotation이 0 쿼터니언입니다.");
+			ASSERT_FMT(
+				rotation.GetSqrMagnitude() > std::numeric_limits<f32>::epsilon(),
+				"rotation이 0 쿼터니언입니다.");
 
 			return Quaternion<f32>::Normalize(rotation);
 		}
 
-		inline void AssertNonDegenerateTriangle(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) noexcept
+		inline void AssertNonDegenerateTriangle(
+			const Vector3D<f32>& v0,
+			const Vector3D<f32>& v1,
+			const Vector3D<f32>& v2) noexcept
 		{
 			const Vector3D<f32> normal = Vector3D<f32>::Cross(v1 - v0, v2 - v0);
 			ASSERT_FMT(normal.GetSqrMagnitude() > 0.0f, "삼각형이 퇴화(degenerate) 상태입니다.");

@@ -8,10 +8,10 @@ namespace TUK::Framework
 {
 	struct GPUMeshCreateInfo final
 	{
-		GPUBuffer vertexBuffer;
+		GPUBuffer                vertexBuffer;
 		D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};
-		GPUBuffer indexBuffer;
-		D3D12_INDEX_BUFFER_VIEW indexBufferView{};
+		GPUBuffer                indexBuffer;
+		D3D12_INDEX_BUFFER_VIEW  indexBufferView{};
 		D3D12_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_UNDEFINED;
 	};
 
@@ -37,10 +37,10 @@ namespace TUK::Framework
 		[[nodiscard]] D3D12_PRIMITIVE_TOPOLOGY GetD3DTopology() const noexcept;
 
 	private:
-		GPUBuffer vertexBuffer;
+		GPUBuffer                vertexBuffer;
 		D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
 
-		GPUBuffer indexBuffer;
+		GPUBuffer               indexBuffer;
 		D3D12_INDEX_BUFFER_VIEW indexBufferView;
 
 		D3D12_PRIMITIVE_TOPOLOGY primitive;

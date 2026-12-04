@@ -51,13 +51,13 @@ namespace TUK::Framework
 
 		Microsoft::WRL::ComPtr<GameInput::v3::IGameInput> gameInput;
 
-		const Display* activeDisplay = nullptr;
-		InputProvider provider{};
+		const Display*                                                activeDisplay = nullptr;
+		InputProvider                                                 provider{};
 		std::unordered_map<std::string, std::unique_ptr<InputAction>> actions;
 
-		bool isInputEnabled = true;
-		bool needsInputSync = false;
-		bool hasMouseHistory = false;
+		bool          isInputEnabled = true;
+		bool          needsInputSync = false;
+		bool          hasMouseHistory = false;
 		Vector2D<i32> lastMousePosition{};
 		Vector2D<i32> lastMouseWheel{};
 	};

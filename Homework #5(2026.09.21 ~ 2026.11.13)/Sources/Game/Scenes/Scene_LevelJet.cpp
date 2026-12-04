@@ -1,20 +1,20 @@
 ﻿#include "Precompiled.hpp"
 #include "Scene_LevelJet.hpp"
 
+#include "../Components/EnemyJetController.hpp"
+#include "../Components/PlayerCameraController.hpp"
+#include "../Components/PlayerJetController.hpp"
+
+#include "../Core/Assets.hpp"
+#include "../Core/Input.hpp"
+#include "../Core/SceneManager.hpp"
+
 #include "Framework/Core.hpp"
 #include "Framework/Graphics.hpp"
 #include "Framework/Objects.hpp"
 #include "Framework/Platform.hpp"
 #include "Framework/Resources.hpp"
 #include "Framework/UI.hpp"
-
-#include "../Core/Assets.hpp"
-#include "../Core/Input.hpp"
-#include "../Core/SceneManager.hpp"
-
-#include "../Components/EnemyJetController.hpp"
-#include "../Components/PlayerCameraController.hpp"
-#include "../Components/PlayerJetController.hpp"
 
 namespace TUK::Game
 {
@@ -47,9 +47,8 @@ namespace TUK::Game
 			terrainGameObject->AddComponent<TerrainCollider>();
 		}
 
-		const f32 terrainHeight = (terrain && terrain->IsValid())
-			? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero())
-			: 0.0f;
+		const f32 terrainHeight =
+			(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(Vector3D<f32>::GetZero()) : 0.0f;
 
 		PlayerCameraController* cameraController = nullptr;
 		{
@@ -72,7 +71,8 @@ namespace TUK::Game
 			Input::EnableCursorBlock(true);
 
 			Camera* camera = cameraGameObject->AddComponent<Camera>();
-			camera->SetViewport(CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
+			camera->SetViewport(
+				CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 			camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));
 			camera->SetClearColor(ColorRGBA<f32>::GetBlue());
 
@@ -85,7 +85,9 @@ namespace TUK::Game
 			skybox->SetTag("Skybox");
 
 			SkyboxRenderer* skyboxRenderer = skybox->AddComponent<SkyboxRenderer>();
-			skyboxRenderer->SetCubemap(Assets::LoadAsset<CubemapAsset>("Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
+			skyboxRenderer->SetCubemap(
+				Assets::LoadAsset<CubemapAsset>(
+					"Resources/Cubemaps/Polyverse Skies - Night Sky/Polyverse Skies - Night Sky.dds"));
 			skyboxRenderer->SetMaterial(Assets::LoadAsset<MaterialAsset>("Resources/Materials/Skybox.tukmat"));
 		}
 
@@ -105,7 +107,8 @@ namespace TUK::Game
 		}
 
 		{
-			GameObject* playerObject = Instantiate(Assets::LoadAsset<ModelAsset>("Resources/Models/StarSparrow1.tukmodel"));
+			GameObject* playerObject =
+				Instantiate(Assets::LoadAsset<ModelAsset>("Resources/Models/StarSparrow1.tukmodel"));
 			ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
 
 			playerObject->SetName("Jet");
@@ -144,12 +147,13 @@ namespace TUK::Game
 				enemyObject->SetName(std::format("Enemy Jet {}", index + 1));
 				enemyObject->SetTag("Enemy");
 
-				const f32 x = -spawnWidth * 0.5f + (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
-				const f32 z = -spawnDepth * 0.5f + (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
+				const f32 x = -spawnWidth * 0.5f +
+							  (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
+				const f32 z = -spawnDepth * 0.5f +
+							  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
 				Vector3D<f32> enemyPosition(x, 0.0f, z);
-				const f32 enemyTerrainHeight = (terrain && terrain->IsValid())
-					? terrain->SampleHeightAtWorldPosition(enemyPosition)
-					: 0.0f;
+				const f32     enemyTerrainHeight =
+					(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
 				enemyPosition.SetY(enemyTerrainHeight + 30.0f);
 
 				Transform* enemyTransform = enemyObject->GetComponent<Transform>();
@@ -175,8 +179,8 @@ namespace TUK::Game
 			constexpr f32 HUD_MARGIN_Y = 14.0f;
 
 			const DisplaySubsystem* displays = Engine::GetInstance().GetSubsystem<DisplaySubsystem>();
-			const Display* display = displays ? displays->GetDisplay(0) : nullptr;
-			const Vector2D<i32> clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
+			const Display*          display = displays ? displays->GetDisplay(0) : nullptr;
+			const Vector2D<i32>     clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
 			const f32 hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
 			const f32 firstRowY = -static_cast<f32>(clientSize.GetY()) * 0.5f + HUD_ROW_HEIGHT * 0.5f + HUD_MARGIN_Y;
 
@@ -201,8 +205,12 @@ namespace TUK::Game
 				return textView;
 			};
 
-			hpTextView = createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
-			leftTextView = createHudTextView("Left Text", firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP, std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
+			hpTextView =
+				createHudTextView("HP Text", firstRowY, std::format("HP: {}/{}", maxPlayerHealth, maxPlayerHealth));
+			leftTextView = createHudTextView(
+				"Left Text",
+				firstRowY + HUD_ROW_HEIGHT + HUD_ROW_GAP,
+				std::format("LEFT: {}/{}", totalEnemyCount, totalEnemyCount));
 		}
 
 		if (InputAction* cancelAction = Input::GetAction("Cancel"))
@@ -274,8 +282,9 @@ namespace TUK::Game
 			return;
 		}
 
-		const GameObject* terrainObject = FindGameObjectByTag("Terrain");
-		const TerrainCollider* terrainCollider = terrainObject ? terrainObject->GetComponent<TerrainCollider>() : nullptr;
+		const GameObject*      terrainObject = FindGameObjectByTag("Terrain");
+		const TerrainCollider* terrainCollider =
+			terrainObject ? terrainObject->GetComponent<TerrainCollider>() : nullptr;
 		if (!terrainCollider)
 		{
 			return;
@@ -296,7 +305,10 @@ namespace TUK::Game
 			const BoxCollider* collider = gameObject->GetComponent<BoxCollider>();
 			if (terrainCollider->Intersects(collider))
 			{
-				LOG_INFO("LevelJet 게임 오버: 지형 충돌 발생 (오브젝트 이름={}, 태그={})", gameObject->GetName(), gameObject->GetTag());
+				LOG_INFO(
+					"LevelJet 게임 오버: 지형 충돌 발생 (오브젝트 이름={}, 태그={})",
+					gameObject->GetName(),
+					gameObject->GetTag());
 				gameObject->Destroy();
 				isGameOver = SceneManager::LoadScene("Game Over", 0.0f);
 				return;

@@ -12,38 +12,39 @@
 
 cbuffer CameraConstants : register(b0)
 {
-    float4x4 view;
-    float4x4 projection;
+	float4x4 view;
+	float4x4 projection;
 };
 
 cbuffer ObjectConstants : register(b1)
 {
-    float4x4 world;
+	float4x4 world;
 };
 
 cbuffer DebugColorConstants : register(b2)
 {
-    float4 color;
+	float4 color;
 };
 
 struct VSInput
 {
-    float3 position : POSITION;
+	float3 position : POSITION;
 };
 
 struct VSOutput
 {
-    float4 position : SV_POSITION;
+	float4 position : SV_POSITION;
 };
 
 VSOutput VSMain(VSInput input)
 {
-    VSOutput output;
-    output.position = mul(mul(mul(float4(input.position, 1.0f), world), view), projection);
-    return output;
+	VSOutput output;
+	output.position = mul(mul(mul(float4(input.position, 1.0f), world), view), projection);
+	return output;
 }
 
-float4 PSMain() : SV_TARGET
+float4 PSMain()
+	: SV_TARGET
 {
-    return color;
+	return color;
 }
