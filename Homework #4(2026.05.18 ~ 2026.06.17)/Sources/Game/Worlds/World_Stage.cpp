@@ -105,6 +105,8 @@ namespace TUK::Game
 			choices.push_back({ x - WIDTH * 0.5f, x + WIDTH * 0.5f, y - 0.5f, y + 0.5f, destination, exits });
 		};
 		choice("TutorialText", -2.4f, 2.0f, Stage::Tutorial);
+		choice("Level1Text", 2.4f, 2.0f, Stage::Level1);
+		choice("StartText", -2.4f, -1.6f, Stage::Level1);
 		choice("EndText", 2.4f, -1.6f, Stage::Menu, true);
 	}
 
@@ -119,7 +121,7 @@ namespace TUK::Game
 		{
 			return;
 		}
-		constexpr int enemyCount = 3;
+		const int enemyCount = stage == Stage::Tutorial ? 3 : 8;
 		enemies.reserve(enemyCount);
 		for (int i = 0; i < enemyCount; ++i)
 		{
@@ -130,6 +132,10 @@ namespace TUK::Game
 			{
 				enemies.push_back({ enemy, position, 2.0f + 0.25f * i });
 			}
+		}
+		if (stage == Stage::Level1)
+		{
+			(void)SpawnModel("ArenaGoal", Point(0.0f, GroundAt(0.0f, 72.0f) + 6.0f, 72.0f), Point(7.0f, 1.0f, 7.0f));
 		}
 		UpdateCamera();
 	}
