@@ -19,7 +19,7 @@ namespace TUK::Game
 		void OnRenderSubsystemAdded(RenderSubsystem* subsystem);
 
 		DisplaySubsystem* displaySubsystem = nullptr;
-		RenderSubsystem* renderSubsystem = nullptr;
-		EventSubsystem* eventSubsystem = nullptr;
+		RenderSubsystem*  renderSubsystem = nullptr;
+		EventSubsystem*   eventSubsystem = nullptr;
 	};
 }

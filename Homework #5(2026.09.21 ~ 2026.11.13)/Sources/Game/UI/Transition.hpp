@@ -46,13 +46,13 @@ namespace TUK::Game
 		f32 openDuration = 0.35f;
 		f32 closeDuration = 0.35f;
 
-		Delegate<> onOpenBegin;
-		Delegate<> onOpenComplete;
-		Delegate<> onCloseBegin;
-		Delegate<> onCloseComplete;
-		Delegate<> onPlay;
-		Delegate<> onPause;
-		Delegate<> onStop;
+		Delegate<>    onOpenBegin;
+		Delegate<>    onOpenComplete;
+		Delegate<>    onCloseBegin;
+		Delegate<>    onCloseComplete;
+		Delegate<>    onPlay;
+		Delegate<>    onPause;
+		Delegate<>    onStop;
 		Delegate<f32> onProgressChanged;
 	};
 

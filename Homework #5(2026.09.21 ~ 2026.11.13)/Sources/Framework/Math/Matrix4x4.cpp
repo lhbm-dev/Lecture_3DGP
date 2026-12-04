@@ -42,18 +42,25 @@ namespace TUK::Framework
 
 	template <Scalarable TScalar>
 	Matrix4x4<TScalar>::Matrix4x4(
-		TScalar m00, TScalar m01, TScalar m02, TScalar m03,
-		TScalar m10, TScalar m11, TScalar m12, TScalar m13,
-		TScalar m20, TScalar m21, TScalar m22, TScalar m23,
-		TScalar m30, TScalar m31, TScalar m32, TScalar m33) noexcept
+		TScalar m00,
+		TScalar m01,
+		TScalar m02,
+		TScalar m03,
+		TScalar m10,
+		TScalar m11,
+		TScalar m12,
+		TScalar m13,
+		TScalar m20,
+		TScalar m21,
+		TScalar m22,
+		TScalar m23,
+		TScalar m30,
+		TScalar m31,
+		TScalar m32,
+		TScalar m33) noexcept
 		: value{}
 	{
-		const TScalar components[16]{
-			m00, m01, m02, m03,
-			m10, m11, m12, m13,
-			m20, m21, m22, m23,
-			m30, m31, m32, m33
-		};
+		const TScalar components[16]{ m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33 };
 		for (usize index = 0; index < 16; ++index)
 		{
 			(*this)[index] = components[index];
@@ -61,30 +68,26 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar>::Matrix4x4(DirectX::XMMATRIX matrix) noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar>::Matrix4x4(DirectX::XMMATRIX matrix) noexcept requires std::same_as<TScalar, f32>
 		: value{}
 	{
 		Store(*this, matrix);
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar>::Matrix4x4(const DirectX::XMFLOAT4X4& source) noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar>::Matrix4x4(const DirectX::XMFLOAT4X4& source) noexcept requires std::same_as<TScalar, f32>
 		: value(source)
 	{
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar>::operator DirectX::XMMATRIX() const noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar>::operator DirectX::XMMATRIX() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Load(*this);
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar>::operator DirectX::XMFLOAT4X4() const noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar>::operator DirectX::XMFLOAT4X4() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return value;
 	}
@@ -215,8 +218,7 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	f32 Matrix4x4<TScalar>::GetDeterminant() const noexcept
-		requires std::same_as<TScalar, f32>
+	f32 Matrix4x4<TScalar>::GetDeterminant() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return DirectX::XMVectorGetX(DirectX::XMMatrixDeterminant(Load(*this)));
 	}
@@ -243,12 +245,11 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar> Matrix4x4<TScalar>::GetInverse() const noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar> Matrix4x4<TScalar>::GetInverse() const noexcept requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMVECTOR determinant;
-		const auto inverse = DirectX::XMMatrixInverse(&determinant, Load(*this));
-		const f32 scalar = DirectX::XMVectorGetX(determinant);
+		const auto        inverse = DirectX::XMMatrixInverse(&determinant, Load(*this));
+		const f32         scalar = DirectX::XMVectorGetX(determinant);
 		ASSERT_FMT(std::isfinite(scalar), "scalar가 유한한 값이 아닙니다.");
 		ASSERT_FMT(scalar != 0.0f, "scalar가 0입니다.");
 
@@ -262,11 +263,11 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Quaternion<TScalar> Matrix4x4<TScalar>::GetRotation() const noexcept
-		requires std::same_as<TScalar, f32>
+	Quaternion<TScalar> Matrix4x4<TScalar>::GetRotation() const noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector3D<f32> scale = GetScale();
-		if (scale.GetX() <= std::numeric_limits<f32>::epsilon() || scale.GetY() <= std::numeric_limits<f32>::epsilon() || scale.GetZ() <= std::numeric_limits<f32>::epsilon())
+		if (scale.GetX() <= std::numeric_limits<f32>::epsilon() ||
+			scale.GetY() <= std::numeric_limits<f32>::epsilon() || scale.GetZ() <= std::numeric_limits<f32>::epsilon())
 		{
 			return Quaternion<TScalar>::GetIdentity();
 		}
@@ -283,8 +284,7 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<f32> Matrix4x4<TScalar>::GetScale() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<f32> Matrix4x4<TScalar>::GetScale() const noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector3D<f32> xAxis(value._11, value._12, value._13);
 		const Vector3D<f32> yAxis(value._21, value._22, value._23);
@@ -293,36 +293,34 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<f32> Matrix4x4<TScalar>::GetLossyScale() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<f32> Matrix4x4<TScalar>::GetLossyScale() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return GetScale();
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<f32> Matrix4x4<TScalar>::GetForward() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<f32> Matrix4x4<TScalar>::GetForward() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector3D<f32>(value._31, value._32, value._33).GetNormalized();
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<f32> Matrix4x4<TScalar>::GetUp() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<f32> Matrix4x4<TScalar>::GetUp() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector3D<f32>(value._21, value._22, value._23).GetNormalized();
 	}
 
 	template <Scalarable TScalar>
-	Vector3D<f32> Matrix4x4<TScalar>::GetRight() const noexcept
-		requires std::same_as<TScalar, f32>
+	Vector3D<f32> Matrix4x4<TScalar>::GetRight() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return Vector3D<f32>(value._11, value._12, value._13).GetNormalized();
 	}
 
 	template <Scalarable TScalar>
-	void Matrix4x4<TScalar>::SetTRS(const Vector3D<f32>& position, const Quaternion<TScalar>& rotation, const Vector3D<f32>& scale) noexcept
-		requires std::same_as<TScalar, f32>
+	void Matrix4x4<TScalar>::SetTRS(
+		const Vector3D<f32>&       position,
+		const Quaternion<TScalar>& rotation,
+		const Vector3D<f32>&       scale) noexcept requires std::same_as<TScalar, f32>
 	{
 		*this = TRS(position, rotation, scale);
 	}
@@ -360,7 +358,9 @@ namespace TUK::Framework
 		if constexpr (std::same_as<TScalar, f32>)
 		{
 			Vector3D<TScalar> result{};
-			Vector3D<TScalar>::Store(result, DirectX::XMVector3TransformNormal(Vector3D<TScalar>::Load(vector), Load(*this)));
+			Vector3D<TScalar>::Store(
+				result,
+				DirectX::XMVector3TransformNormal(Vector3D<TScalar>::Load(vector), Load(*this)));
 			return result;
 		}
 		else
@@ -377,8 +377,8 @@ namespace TUK::Framework
 		requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMVECTOR determinant;
-		const auto inverse = DirectX::XMMatrixInverse(&determinant, Load(*this));
-		const f32 scalar = DirectX::XMVectorGetX(determinant);
+		const auto        inverse = DirectX::XMMatrixInverse(&determinant, Load(*this));
+		const f32         scalar = DirectX::XMVectorGetX(determinant);
 		if (!std::isfinite(scalar) || scalar == 0.0f)
 		{
 			return false;
@@ -400,15 +400,14 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	bool Matrix4x4<TScalar>::CanInverse() const noexcept
-		requires std::same_as<TScalar, f32>
+	bool Matrix4x4<TScalar>::CanInverse() const noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(GetDeterminant()) > std::numeric_limits<f32>::epsilon();
 	}
 
 	template <Scalarable TScalar>
-	bool Matrix4x4<TScalar>::TryDecompose(Vector3D<f32>& position, Quaternion<TScalar>& rotation, Vector3D<f32>& scale) const noexcept
-		requires std::same_as<TScalar, f32>
+	bool Matrix4x4<TScalar>::TryDecompose(Vector3D<f32>& position, Quaternion<TScalar>& rotation, Vector3D<f32>& scale)
+		const noexcept requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMVECTOR scaleVec;
 		DirectX::XMVECTOR rotVec;
@@ -424,8 +423,7 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	bool Matrix4x4<TScalar>::IsValidTRS() const noexcept
-		requires std::same_as<TScalar, f32>
+	bool Matrix4x4<TScalar>::IsValidTRS() const noexcept requires std::same_as<TScalar, f32>
 	{
 		if (std::abs(value._14) > std::numeric_limits<f32>::epsilon() ||
 			std::abs(value._24) > std::numeric_limits<f32>::epsilon() ||
@@ -480,7 +478,10 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	bool Matrix4x4<TScalar>::IsApproximately(const Matrix4x4<TScalar>& lhs, const Matrix4x4<TScalar>& rhs, f32 epsilon) noexcept
+	bool Matrix4x4<TScalar>::IsApproximately(
+		const Matrix4x4<TScalar>& lhs,
+		const Matrix4x4<TScalar>& rhs,
+		f32                       epsilon) noexcept
 	{
 		ASSERT_FMT(epsilon >= 0.0f, "epsilon이 0 이상이어야 합니다.");
 
@@ -499,7 +500,8 @@ namespace TUK::Framework
 	{
 		if constexpr (std::same_as<TScalar, f32>)
 		{
-			return Matrix4x4<TScalar>(DirectX::XMMatrixTranslation(translation.GetX(), translation.GetY(), translation.GetZ()));
+			return Matrix4x4<TScalar>(
+				DirectX::XMMatrixTranslation(translation.GetX(), translation.GetY(), translation.GetZ()));
 		}
 		else
 		{
@@ -536,29 +538,40 @@ namespace TUK::Framework
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar> Matrix4x4<TScalar>::TRS(const Vector3D<f32>& translation, const Quaternion<TScalar>& rotation, const Vector3D<f32>& scale) noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar> Matrix4x4<TScalar>::TRS(
+		const Vector3D<f32>&       translation,
+		const Quaternion<TScalar>& rotation,
+		const Vector3D<f32>&       scale) noexcept requires std::same_as<TScalar, f32>
 	{
 		return Scale(scale) * Rotate(rotation) * Translate(translation);
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar> Matrix4x4<TScalar>::LookAt(const Vector3D<f32>& from, const Vector3D<f32>& to, const Vector3D<f32>& up) noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar> Matrix4x4<TScalar>::LookAt(
+		const Vector3D<f32>& from,
+		const Vector3D<f32>& to,
+		const Vector3D<f32>& up) noexcept requires std::same_as<TScalar, f32>
 	{
-		return Matrix4x4<TScalar>(DirectX::XMMatrixLookAtLH(Vector3D<f32>::Load(from), Vector3D<f32>::Load(to), Vector3D<f32>::Load(up)));
+		return Matrix4x4<TScalar>(
+			DirectX::XMMatrixLookAtLH(Vector3D<f32>::Load(from), Vector3D<f32>::Load(to), Vector3D<f32>::Load(up)));
 	}
 
 	template <Scalarable TScalar>
 	Matrix4x4<TScalar> Matrix4x4<TScalar>::Perspective(f32 fovYDegrees, f32 aspect, f32 nearZ, f32 farZ) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		return Matrix4x4<TScalar>(DirectX::XMMatrixPerspectiveFovLH(fovYDegrees * (std::numbers::pi_v<f32> / 180.0f), aspect, nearZ, farZ));
+		return Matrix4x4<TScalar>(
+			DirectX::XMMatrixPerspectiveFovLH(fovYDegrees * (std::numbers::pi_v<f32> / 180.0f), aspect, nearZ, farZ));
 	}
 
 	template <Scalarable TScalar>
-	Matrix4x4<TScalar> Matrix4x4<TScalar>::Frustum(f32 left, f32 right, f32 bottom, f32 top, f32 nearZ, f32 farZ) noexcept
-		requires std::same_as<TScalar, f32>
+	Matrix4x4<TScalar> Matrix4x4<TScalar>::Frustum(
+		f32 left,
+		f32 right,
+		f32 bottom,
+		f32 top,
+		f32 nearZ,
+		f32 farZ) noexcept requires std::same_as<TScalar, f32>
 	{
 		return Matrix4x4<TScalar>(DirectX::XMMatrixPerspectiveOffCenterLH(left, right, bottom, top, nearZ, farZ));
 	}
@@ -581,8 +594,7 @@ namespace TUK::Framework
 	bool Matrix4x4<TScalar>::TryInverse3DAffine(const Matrix4x4<TScalar>& input, Matrix4x4<TScalar>& result) noexcept
 		requires std::same_as<TScalar, f32>
 	{
-		if (input.value._14 != 0.0f || input.value._24 != 0.0f ||
-			input.value._34 != 0.0f || input.value._44 != 1.0f)
+		if (input.value._14 != 0.0f || input.value._24 != 0.0f || input.value._34 != 0.0f || input.value._44 != 1.0f)
 		{
 			return false;
 		}

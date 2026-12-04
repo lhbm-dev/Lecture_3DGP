@@ -45,15 +45,15 @@ namespace TUK::Framework
 		[[nodiscard]] const GPUMesh& GetGPUMesh() const noexcept;
 
 	private:
-		Vector3D<f32> boundsCenter{};
-		Vector3D<f32> boundsExtents{};
-		std::vector<Vector3D<f32>> positions;
+		Vector3D<f32>               boundsCenter{};
+		Vector3D<f32>               boundsExtents{};
+		std::vector<Vector3D<f32>>  positions;
 		std::vector<ColorRGBA<f32>> colors;
-		std::vector<Vector3D<f32>> normals;
-		std::vector<Vector2D<f32>> textureCoords;
-		std::vector<MeshVertex> vertices;
-		std::vector<u32> indices;
-		GPUMesh gpuMesh;
+		std::vector<Vector3D<f32>>  normals;
+		std::vector<Vector2D<f32>>  textureCoords;
+		std::vector<MeshVertex>     vertices;
+		std::vector<u32>            indices;
+		GPUMesh                     gpuMesh;
 	};
 
 	inline MeshAsset::MeshAsset(std::filesystem::path path, GPUMesh&& gpuMesh) noexcept

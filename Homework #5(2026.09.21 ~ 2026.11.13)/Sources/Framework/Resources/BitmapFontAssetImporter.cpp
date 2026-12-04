@@ -20,17 +20,25 @@ namespace TUK::Framework
 		}
 
 		BinaryReader reader(file);
-		std::string name;
-		std::string renderMode;
-		bool isDistanceField = false;
-		f32 pointSize = 0.0f;
-		f32 faceScale = 0.0f;
-		f32 lineHeight = 0.0f;
-		f32 ascentLine = 0.0f;
-		f32 descentLine = 0.0f;
-		i32 atlasPadding = 0;
-		if (!reader.Read(name, renderMode, isDistanceField, pointSize,
-			faceScale, lineHeight, ascentLine, descentLine, atlasPadding))
+		std::string  name;
+		std::string  renderMode;
+		bool         isDistanceField = false;
+		f32          pointSize = 0.0f;
+		f32          faceScale = 0.0f;
+		f32          lineHeight = 0.0f;
+		f32          ascentLine = 0.0f;
+		f32          descentLine = 0.0f;
+		i32          atlasPadding = 0;
+		if (!reader.Read(
+				name,
+				renderMode,
+				isDistanceField,
+				pointSize,
+				faceScale,
+				lineHeight,
+				ascentLine,
+				descentLine,
+				atlasPadding))
 		{
 			return std::unexpected("폰트 헤더가 유효하지 않습니다.");
 		}
@@ -58,10 +66,21 @@ namespace TUK::Framework
 		std::vector<FontCharacterData> parsedCharacters(count);
 		for (auto& character : parsedCharacters)
 		{
-			if (!reader.Read(character.unicode, character.glyphIndex, character.atlasIndex,
-				character.characterScale, character.glyphScale, character.glyphRect, character.sampleRect,
-				character.uvMin, character.uvMax, character.width, character.height,
-				character.bearingX, character.bearingY, character.advance))
+			if (!reader.Read(
+					character.unicode,
+					character.glyphIndex,
+					character.atlasIndex,
+					character.characterScale,
+					character.glyphScale,
+					character.glyphRect,
+					character.sampleRect,
+					character.uvMin,
+					character.uvMax,
+					character.width,
+					character.height,
+					character.bearingX,
+					character.bearingY,
+					character.advance))
 			{
 				return std::unexpected("폰트 문자 데이터가 유효하지 않습니다.");
 			}
@@ -80,7 +99,8 @@ namespace TUK::Framework
 		std::unordered_map<i32, const FontAtlasData*> atlases;
 		for (const auto& atlas : parsedAtlases)
 		{
-			if (atlas.index < 0 || atlas.width <= 0 || atlas.height <= 0 || !atlases.emplace(atlas.index, &atlas).second)
+			if (atlas.index < 0 || atlas.width <= 0 || atlas.height <= 0 ||
+				!atlases.emplace(atlas.index, &atlas).second)
 			{
 				return std::unexpected("폰트 아틀라스가 유효하지 않거나 중복되었습니다.");
 			}
@@ -91,7 +111,8 @@ namespace TUK::Framework
 		{
 			const auto page = atlases.find(character.atlasIndex);
 			if (page == atlases.end() || character.unicode > 0x10FFFF ||
-				(character.unicode >= 0xD800 && character.unicode <= 0xDFFF) || !characters.insert(character.unicode).second)
+				(character.unicode >= 0xD800 && character.unicode <= 0xDFFF) ||
+				!characters.insert(character.unicode).second)
 			{
 				return std::unexpected("폰트 문자 매핑이 유효하지 않습니다.");
 			}

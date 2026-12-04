@@ -61,7 +61,8 @@ namespace TUK::Framework
 
 		[[nodiscard]] Vector3D<TScalar> ToVector3D() const noexcept;
 		[[nodiscard]] Vector4D<TScalar> ToVector4D(TScalar alpha) const noexcept;
-		[[nodiscard]] ColorRGBA<TScalar> ToColorRGBA(TScalar alpha = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) const noexcept;
+		[[nodiscard]] ColorRGBA<TScalar> ToColorRGBA(
+			TScalar alpha = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) const noexcept;
 
 		[[nodiscard]] static ColorRGB GetBlack() noexcept;
 		[[nodiscard]] static ColorRGB GetWhite() noexcept;
@@ -80,17 +81,24 @@ namespace TUK::Framework
 		[[nodiscard]] static DirectX::XMVECTOR Load(const ColorRGB& color) noexcept requires std::same_as<TScalar, f32>;
 		static void Store(ColorRGB& destination, DirectX::XMVECTOR source) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static bool IsApproximately(const ColorRGB& lhs, const ColorRGB& rhs, f32 epsilon = Mathf::Epsilon) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static bool IsApproximately(
+			const ColorRGB& lhs,
+			const ColorRGB& rhs,
+			f32             epsilon = Mathf::Epsilon) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static f32 LinearToGammaSpace(f32 value) noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] static f32 GammaToLinearSpace(f32 value) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static ColorRGB HSVToRGB(f32 h, f32 s, f32 v) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static ColorRGB HSVToRGB(f32 h, f32 s, f32 v, bool hdr) noexcept requires std::same_as<TScalar, f32>;
-		static void RGBToHSV(const ColorRGB& rgbColor, f32& h, f32& s, f32& v) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static ColorRGB HSVToRGB(f32 h, f32 s, f32 v, bool hdr) noexcept
+			requires std::same_as<TScalar, f32>;
+		static void RGBToHSV(const ColorRGB& rgbColor, f32& h, f32& s, f32& v) noexcept
+			requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static ColorRGB Lerp(const ColorRGB& a, const ColorRGB& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] static ColorRGB LerpUnclamped(const ColorRGB& a, const ColorRGB& b, f32 t) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static ColorRGB Lerp(const ColorRGB& a, const ColorRGB& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static ColorRGB LerpUnclamped(const ColorRGB& a, const ColorRGB& b, f32 t) noexcept
+			requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT3, DirectX::XMFLOAT3> value;

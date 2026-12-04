@@ -2,7 +2,7 @@
 #include "TerrainCollider.hpp"
 
 #ifdef _DEBUG
-#include "../Graphics/GPUCommandBuffer.hpp"
+	#include "../Graphics/GPUCommandBuffer.hpp"
 #endif
 
 #include "../Resources/TerrainAsset.hpp"
@@ -16,10 +16,10 @@ namespace TUK::Framework
 	{
 		template <class TCallback>
 		bool VisitTerrainTriangles(
-			const TerrainAsset* asset,
+			const TerrainAsset*   asset,
 			const Matrix4x4<f32>& world,
-			const BoundingBox& worldRegion,
-			TCallback&& callback) noexcept
+			const BoundingBox&    worldRegion,
+			TCallback&&           callback) noexcept
 		{
 			Matrix4x4<f32> inverse{};
 			if (!world.TryGetInverse(inverse))
@@ -33,13 +33,12 @@ namespace TUK::Framework
 
 			const f32 halfWidth = asset->GetLocalWidth() * 0.5f;
 			const f32 halfDepth = asset->GetLocalDepth() * 0.5f;
-			if (max.GetX() < -halfWidth || min.GetX() > halfWidth ||
-				max.GetZ() < -halfDepth || min.GetZ() > halfDepth)
+			if (max.GetX() < -halfWidth || min.GetX() > halfWidth || max.GetZ() < -halfDepth || min.GetZ() > halfDepth)
 			{
 				return false;
 			}
 
-			const f32 cellSize = asset->GetCellSize();
+			const f32  cellSize = asset->GetCellSize();
 			const auto cellIndex = [](f32 coordinate, f32 halfSize, f32 spacing, u32 maxCell, bool lower) -> u32
 			{
 				const f32 grid = (coordinate + halfSize) / spacing;
@@ -54,12 +53,10 @@ namespace TUK::Framework
 
 			const auto vertex = [&](u32 x, u32 z) -> Vector3D<f32>
 			{
-				return world.MultiplyPoint3x4(Vector3D<f32>
-				{
-					static_cast<f32>(x) * cellSize - halfWidth,
-					asset->GetNormalizedHeightAt(x, z) * asset->GetHeightScale(),
-					static_cast<f32>(z) * cellSize - halfDepth
-				});
+				return world.MultiplyPoint3x4(
+					Vector3D<f32>{ static_cast<f32>(x) * cellSize - halfWidth,
+								   asset->GetNormalizedHeightAt(x, z) * asset->GetHeightScale(),
+								   static_cast<f32>(z) * cellSize - halfDepth });
 			};
 
 			for (u32 z = minZ; z <= maxZ; ++z)
@@ -71,8 +68,7 @@ namespace TUK::Framework
 					const auto bottomLeft = vertex(x, z + 1);
 					const auto bottomRight = vertex(x + 1, z + 1);
 
-					if (callback(topLeft, bottomLeft, topRight) ||
-						callback(topRight, bottomLeft, bottomRight))
+					if (callback(topLeft, bottomLeft, topRight) || callback(topRight, bottomLeft, bottomRight))
 					{
 						return true;
 					}
@@ -117,7 +113,7 @@ namespace TUK::Framework
 		}
 
 		const GameObject* owner = GetOwner();
-		const Terrain* terrain = owner ? owner->GetComponent<Terrain>() : nullptr;
+		const Terrain*    terrain = owner ? owner->GetComponent<Terrain>() : nullptr;
 		return terrain ? terrain->GetTerrain() : nullptr;
 	}
 
@@ -130,10 +126,11 @@ namespace TUK::Framework
 	{
 		const TerrainAsset* terrain = GetTerrain();
 		return terrain && terrain->GetWidth() >= 2 && terrain->GetHeight() >= 2 &&
-			std::isfinite(terrain->GetCellSize()) && terrain->GetCellSize() > 0.0f &&
-			std::isfinite(terrain->GetHeightScale()) &&
-			terrain->GetNormalizedHeights().size() == static_cast<usize>(terrain->GetWidth()) * terrain->GetHeight() &&
-			HasValidTransform();
+			   std::isfinite(terrain->GetCellSize()) && terrain->GetCellSize() > 0.0f &&
+			   std::isfinite(terrain->GetHeightScale()) &&
+			   terrain->GetNormalizedHeights().size() ==
+				   static_cast<usize>(terrain->GetWidth()) * terrain->GetHeight() &&
+			   HasValidTransform();
 	}
 
 	BoundingBox TerrainCollider::GetWorldBounds() const noexcept
@@ -141,13 +138,14 @@ namespace TUK::Framework
 		ASSERT_FMT(IsValid(), "지형 콜라이더에는 유효한 하이트필드와 Transform이 필요합니다.");
 
 		const TerrainAsset* terrain = GetTerrain();
-		const f32 halfWidth = terrain->GetLocalWidth() * 0.5f;
-		const f32 halfDepth = terrain->GetLocalDepth() * 0.5f;
-		const f32 heightScale = terrain->GetHeightScale();
+		const f32           halfWidth = terrain->GetLocalWidth() * 0.5f;
+		const f32           halfDepth = terrain->GetLocalDepth() * 0.5f;
+		const f32           heightScale = terrain->GetHeightScale();
 
 		return BoundingBox::CreateFromMinMax(
-			Vector3D<f32>{ -halfWidth, std::min(0.0f, heightScale), -halfDepth },
-			Vector3D<f32>{ halfWidth, std::max(0.0f, heightScale), halfDepth }).GetTransformed(GetWorldMatrix());
+				   Vector3D<f32>{ -halfWidth, std::min(0.0f, heightScale), -halfDepth },
+				   Vector3D<f32>{ halfWidth, std::max(0.0f, heightScale), halfDepth })
+			.GetTransformed(GetWorldMatrix());
 	}
 
 	bool TerrainCollider::Intersects(const BoundingSphere& sphere) const noexcept
@@ -157,11 +155,14 @@ namespace TUK::Framework
 			return false;
 		}
 
-		return VisitTerrainTriangles(GetTerrain(), GetWorldMatrix(), BoundingBox::CreateFromSphere(sphere),
+		return VisitTerrainTriangles(
+			GetTerrain(),
+			GetWorldMatrix(),
+			BoundingBox::CreateFromSphere(sphere),
 			[&](const auto& v0, const auto& v1, const auto& v2)
-			{
-				return sphere.Intersects(v0, v1, v2);
-			});
+		{
+			return sphere.Intersects(v0, v1, v2);
+		});
 	}
 
 	bool TerrainCollider::Intersects(const BoundingOrientedBox& box) const noexcept
@@ -172,18 +173,21 @@ namespace TUK::Framework
 		}
 
 		const auto corners = box.GetCorners();
-		return VisitTerrainTriangles(GetTerrain(), GetWorldMatrix(), BoundingBox::CreateFromPoints(corners),
+		return VisitTerrainTriangles(
+			GetTerrain(),
+			GetWorldMatrix(),
+			BoundingBox::CreateFromPoints(corners),
 			[&](const auto& v0, const auto& v1, const auto& v2)
-			{
-				return box.Intersects(v0, v1, v2);
-			});
+		{
+			return box.Intersects(v0, v1, v2);
+		});
 	}
 
 	bool TerrainCollider::Raycast(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32& distance,
-		f32 maxDistance) const noexcept
+		f32&                 distance,
+		f32                  maxDistance) const noexcept
 	{
 		Vector3D<f32> normalizedDirection{};
 		if (!IsQueryEnabled() || !TryNormalizeRay(origin, direction, maxDistance, normalizedDirection))
@@ -219,25 +223,32 @@ namespace TUK::Framework
 			}
 		}
 
-		const auto region = BoundingBox::CreateFromPoints(
-			origin + normalizedDirection * enter, origin + normalizedDirection * exit);
+		const auto region =
+			BoundingBox::CreateFromPoints(origin + normalizedDirection * enter, origin + normalizedDirection * exit);
 
 		bool hit = false;
-		f32 closest = maxDistance;
-		VisitTerrainTriangles(GetTerrain(), GetWorldMatrix(), region,
+		f32  closest = maxDistance;
+		VisitTerrainTriangles(
+			GetTerrain(),
+			GetWorldMatrix(),
+			region,
 			[&](const auto& v0, const auto& v1, const auto& v2)
+		{
+			f32 candidate = 0.0f;
+			if (DirectX::TriangleTests::Intersects(
+					Vector3D<f32>::Load(origin),
+					Vector3D<f32>::Load(normalizedDirection),
+					Vector3D<f32>::Load(v0),
+					Vector3D<f32>::Load(v1),
+					Vector3D<f32>::Load(v2),
+					candidate) &&
+				candidate <= closest)
 			{
-				f32 candidate = 0.0f;
-				if (DirectX::TriangleTests::Intersects(
-					Vector3D<f32>::Load(origin), Vector3D<f32>::Load(normalizedDirection),
-					Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2), candidate) &&
-					candidate <= closest)
-				{
-					closest = candidate;
-					hit = true;
-				}
-				return false;
-			});
+				closest = candidate;
+				hit = true;
+			}
+			return false;
+		});
 
 		if (hit)
 		{

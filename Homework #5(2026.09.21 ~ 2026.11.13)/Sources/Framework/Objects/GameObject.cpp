@@ -73,8 +73,8 @@ namespace TUK::Framework
 			{
 				component->SetStarted(true);
 				component->OnStart();
-				if (!scene->IsEntered() || !isEnabled || isDestroyed ||
-					!component->IsEnabled() || component->IsDestroyed())
+				if (!scene->IsEntered() || !isEnabled || isDestroyed || !component->IsEnabled() ||
+					component->IsDestroyed())
 				{
 					continue;
 				}
@@ -101,11 +101,12 @@ namespace TUK::Framework
 
 	void GameObject::DestroyComponents()
 	{
-		const auto destroyedCount = std::ranges::count_if(components,
+		const auto destroyedCount = std::ranges::count_if(
+			components,
 			[](const auto& component)
-			{
-				return component->IsDestroyed();
-			});
+		{
+			return component->IsDestroyed();
+		});
 		if (destroyedCount == 0)
 		{
 			return;
@@ -113,11 +114,12 @@ namespace TUK::Framework
 
 		std::vector<std::unique_ptr<Component>> destroyed;
 		destroyed.reserve(static_cast<usize>(destroyedCount));
-		std::erase_if(componentsByType,
+		std::erase_if(
+			componentsByType,
 			[](const auto& entry)
-			{
-				return entry.second->IsDestroyed();
-			});
+		{
+			return entry.second->IsDestroyed();
+		});
 
 		usize remainingCount = 0;
 		for (usize index = 0; index < components.size(); ++index)

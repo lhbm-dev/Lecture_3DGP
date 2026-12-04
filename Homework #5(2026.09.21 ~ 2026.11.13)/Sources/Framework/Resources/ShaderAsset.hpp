@@ -31,15 +31,16 @@ namespace TUK::Framework
 		[[nodiscard]] D3D_PRIMITIVE_TOPOLOGY GetPrimitive() const noexcept;
 		void SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
 
-		[[nodiscard]] D3D12_GRAPHICS_PIPELINE_STATE_DESC CreatePipelineDescription(DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) const noexcept;
+		[[nodiscard]] D3D12_GRAPHICS_PIPELINE_STATE_DESC CreatePipelineDescription(
+			DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) const noexcept;
 
 	private:
-		GPUShader shader;
+		GPUShader                             shader;
 		std::vector<D3D12_INPUT_ELEMENT_DESC> inputElements;
-		D3D12_RASTERIZER_DESC rasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
-		D3D12_BLEND_DESC blendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
-		D3D12_DEPTH_STENCIL_DESC depthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
-		D3D_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+		D3D12_RASTERIZER_DESC                 rasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
+		D3D12_BLEND_DESC                      blendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
+		D3D12_DEPTH_STENCIL_DESC              depthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
+		D3D_PRIMITIVE_TOPOLOGY                primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 	};
 
 	inline ShaderAsset::ShaderAsset(std::filesystem::path path, GPUShader&& shader) noexcept
@@ -103,13 +104,12 @@ namespace TUK::Framework
 		primitive = value;
 	}
 
-	inline D3D12_GRAPHICS_PIPELINE_STATE_DESC ShaderAsset::CreatePipelineDescription(DXGI_FORMAT targetFormat) const noexcept
+	inline D3D12_GRAPHICS_PIPELINE_STATE_DESC ShaderAsset::CreatePipelineDescription(
+		DXGI_FORMAT targetFormat) const noexcept
 	{
 		D3D12_GRAPHICS_PIPELINE_STATE_DESC description{};
-		description.InputLayout = {
-			inputElements.empty() ? nullptr : inputElements.data(),
-			static_cast<u32>(inputElements.size())
-		};
+		description.InputLayout = { inputElements.empty() ? nullptr : inputElements.data(),
+									static_cast<u32>(inputElements.size()) };
 		description.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
 		if (primitive == D3D_PRIMITIVE_TOPOLOGY_POINTLIST)
 		{

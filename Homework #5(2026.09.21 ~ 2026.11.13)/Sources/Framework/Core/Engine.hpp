@@ -38,7 +38,9 @@ namespace TUK::Framework
 		Delegate<EngineSubsystem*>::ListenerId OnSubsystemRemoved(Action<TSubsystem*> callback);
 
 		template <std::derived_from<EngineSubsystem> TSubsystem, class TObject>
-		Delegate<EngineSubsystem*>::ListenerId OnSubsystemRemoved(TObject* object, void (TObject::*method)(TSubsystem*));
+		Delegate<EngineSubsystem*>::ListenerId OnSubsystemRemoved(
+			TObject* object,
+			void (TObject::*method)(TSubsystem*));
 
 		[[nodiscard]] i32 Run(App* target);
 
@@ -85,7 +87,9 @@ namespace TUK::Framework
 	}
 
 	template <std::derived_from<EngineSubsystem> TSubsystem, class TObject>
-	Delegate<EngineSubsystem*>::ListenerId Engine::OnSubsystemAdded(TObject* object, void (TObject::*method)(TSubsystem*))
+	Delegate<EngineSubsystem*>::ListenerId Engine::OnSubsystemAdded(
+		TObject* object,
+		void (TObject::*method)(TSubsystem*))
 	{
 		return System::OnSubsystemAdded<TSubsystem>(object, method);
 	}
@@ -97,7 +101,9 @@ namespace TUK::Framework
 	}
 
 	template <std::derived_from<EngineSubsystem> TSubsystem, class TObject>
-	Delegate<EngineSubsystem*>::ListenerId Engine::OnSubsystemRemoved(TObject* object, void (TObject::*method)(TSubsystem*))
+	Delegate<EngineSubsystem*>::ListenerId Engine::OnSubsystemRemoved(
+		TObject* object,
+		void (TObject::*method)(TSubsystem*))
 	{
 		return System::OnSubsystemRemoved<TSubsystem>(object, method);
 	}

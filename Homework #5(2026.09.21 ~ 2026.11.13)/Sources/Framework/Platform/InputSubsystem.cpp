@@ -182,9 +182,8 @@ namespace TUK::Framework
 		}
 
 		std::array<GameInputKeyState, 32> keyStates{};
-		const u32 READ_COUNT = reading->GetKeyState(
-			std::min(KEY_COUNT, static_cast<u32>(keyStates.size())),
-			keyStates.data());
+		const u32                         READ_COUNT =
+			reading->GetKeyState(std::min(KEY_COUNT, static_cast<u32>(keyStates.size())), keyStates.data());
 
 		for (u32 i = 0; i < READ_COUNT; ++i)
 		{
@@ -226,14 +225,9 @@ namespace TUK::Framework
 
 		targetProvider.SetMouseButtons(static_cast<u32>(mouseState.buttons));
 
-		const Vector2D<i32> CURRENT_POS{
-			static_cast<i32>(mouseState.positionX),
-			static_cast<i32>(mouseState.positionY)
-		};
-		const Vector2D<i32> CURRENT_WHEEL{
-			static_cast<i32>(mouseState.wheelX),
-			static_cast<i32>(mouseState.wheelY)
-		};
+		const Vector2D<i32> CURRENT_POS{ static_cast<i32>(mouseState.positionX),
+										 static_cast<i32>(mouseState.positionY) };
+		const Vector2D<i32> CURRENT_WHEEL{ static_cast<i32>(mouseState.wheelX), static_cast<i32>(mouseState.wheelY) };
 
 		if (hasMouseHistory)
 		{

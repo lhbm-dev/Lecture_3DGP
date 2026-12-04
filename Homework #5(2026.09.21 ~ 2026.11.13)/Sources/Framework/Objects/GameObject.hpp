@@ -84,7 +84,7 @@ namespace TUK::Framework
 		std::string name{ "New GameObject" };
 		std::string tag{ "Untagged" };
 
-		std::vector<std::unique_ptr<Component>> components;
+		std::vector<std::unique_ptr<Component>>         components;
 		std::unordered_map<std::type_index, Component*> componentsByType;
 
 		Scene* scene = nullptr;
@@ -183,7 +183,7 @@ namespace TUK::Framework
 	template <std::derived_from<Component> TComponent>
 	TComponent* GameObject::AddComponent()
 	{
-		auto component = std::make_unique<TComponent>(this);
+		auto        component = std::make_unique<TComponent>(this);
 		TComponent* componentPtr = component.get();
 
 		components.push_back(std::move(component));
@@ -244,17 +244,19 @@ namespace TUK::Framework
 
 	inline auto GameObject::GetComponents() noexcept
 	{
-		return components | std::views::transform([](const std::unique_ptr<Component>& componentPtr) -> Component*
-			{
-				return componentPtr.get();
-			});
+		return components | std::views::transform(
+								[](const std::unique_ptr<Component>& componentPtr) -> Component*
+		{
+			return componentPtr.get();
+		});
 	}
 
 	inline auto GameObject::GetComponents() const noexcept
 	{
-		return components | std::views::transform([](const std::unique_ptr<Component>& componentPtr) -> const Component*
-			{
-				return componentPtr.get();
-			});
+		return components | std::views::transform(
+								[](const std::unique_ptr<Component>& componentPtr) -> const Component*
+		{
+			return componentPtr.get();
+		});
 	}
 }

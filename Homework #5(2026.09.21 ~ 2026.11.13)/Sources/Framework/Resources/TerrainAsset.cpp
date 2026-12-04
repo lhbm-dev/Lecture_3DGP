@@ -10,8 +10,8 @@ namespace TUK::Framework
 			return 0.0f;
 		}
 
-		const u32 clampedX = std::min(x, width - 1);
-		const u32 clampedZ = std::min(z, height - 1);
+		const u32   clampedX = std::min(x, width - 1);
+		const u32   clampedZ = std::min(z, height - 1);
 		const usize index = static_cast<usize>(clampedZ) * width + clampedX;
 		if (index >= normalizedHeights.size())
 		{
@@ -56,14 +56,15 @@ namespace TUK::Framework
 
 	Vector3D<f32> TerrainAsset::CalculateGridNormal(
 		std::span<const f32> normalizedHeights,
-		u32 width,
-		u32 height,
-		u32 x,
-		u32 z,
-		f32 cellSize,
-		f32 heightScale) noexcept
+		u32                  width,
+		u32                  height,
+		u32                  x,
+		u32                  z,
+		f32                  cellSize,
+		f32                  heightScale) noexcept
 	{
-		if (width < 2 || height < 2 || cellSize <= 0.0f || normalizedHeights.size() < static_cast<usize>(width) * height)
+		if (width < 2 || height < 2 || cellSize <= 0.0f ||
+			normalizedHeights.size() < static_cast<usize>(width) * height)
 		{
 			return Vector3D<f32>::GetUp();
 		}
@@ -90,7 +91,7 @@ namespace TUK::Framework
 
 		const Vector3D<f32> tangentX{ spanX, heightR - heightL, 0.0f };
 		const Vector3D<f32> tangentZ{ 0.0f, heightU - heightD, spanZ };
-		Vector3D<f32> normal = Vector3D<f32>::Cross(tangentZ, tangentX);
+		Vector3D<f32>       normal = Vector3D<f32>::Cross(tangentZ, tangentX);
 		normal.Normalize();
 		return normal;
 	}

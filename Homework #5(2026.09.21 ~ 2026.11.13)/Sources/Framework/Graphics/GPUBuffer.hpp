@@ -9,7 +9,7 @@ namespace TUK::Framework
 	struct GPUBufferCreateInfo final
 	{
 		Microsoft::WRL::ComPtr<ID3D12Resource> d3dResource;
-		D3D12_HEAP_TYPE heapType = D3D12_HEAP_TYPE_DEFAULT;
+		D3D12_HEAP_TYPE                        heapType = D3D12_HEAP_TYPE_DEFAULT;
 	};
 
 	class GPUBuffer
@@ -33,7 +33,7 @@ namespace TUK::Framework
 
 	private:
 		Microsoft::WRL::ComPtr<ID3D12Resource> d3dResource;
-		D3D12_HEAP_TYPE heapType;
+		D3D12_HEAP_TYPE                        heapType;
 	};
 
 	inline GPUBuffer::GPUBuffer(GPUBufferCreateInfo&& createInfo) noexcept

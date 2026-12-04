@@ -28,30 +28,27 @@ namespace TUK::Framework
 
 			if ((lead & 0xE0u) == 0xC0u && index + 1 < text.size())
 			{
-				const u32 codePoint =
-					((static_cast<u32>(lead) & 0x1Fu) << 6) |
-					(static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu);
+				const u32 codePoint = ((static_cast<u32>(lead) & 0x1Fu) << 6) |
+									  (static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu);
 				index += 2;
 				return codePoint;
 			}
 
 			if ((lead & 0xF0u) == 0xE0u && index + 2 < text.size())
 			{
-				const u32 codePoint =
-					((static_cast<u32>(lead) & 0x0Fu) << 12) |
-					((static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu) << 6) |
-					(static_cast<u32>(static_cast<u8>(text[index + 2])) & 0x3Fu);
+				const u32 codePoint = ((static_cast<u32>(lead) & 0x0Fu) << 12) |
+									  ((static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu) << 6) |
+									  (static_cast<u32>(static_cast<u8>(text[index + 2])) & 0x3Fu);
 				index += 3;
 				return codePoint;
 			}
 
 			if ((lead & 0xF8u) == 0xF0u && index + 3 < text.size())
 			{
-				const u32 codePoint =
-					((static_cast<u32>(lead) & 0x07u) << 18) |
-					((static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu) << 12) |
-					((static_cast<u32>(static_cast<u8>(text[index + 2])) & 0x3Fu) << 6) |
-					(static_cast<u32>(static_cast<u8>(text[index + 3])) & 0x3Fu);
+				const u32 codePoint = ((static_cast<u32>(lead) & 0x07u) << 18) |
+									  ((static_cast<u32>(static_cast<u8>(text[index + 1])) & 0x3Fu) << 12) |
+									  ((static_cast<u32>(static_cast<u8>(text[index + 2])) & 0x3Fu) << 6) |
+									  (static_cast<u32>(static_cast<u8>(text[index + 3])) & 0x3Fu);
 				index += 4;
 				return codePoint;
 			}
@@ -104,13 +101,10 @@ namespace TUK::Framework
 			return;
 		}
 
-		ObjectConstants objectConstants
-		{
-			.world = transform->GetWorldMatrix()
-		};
+		ObjectConstants objectConstants{ .world = transform->GetWorldMatrix() };
 
-		const f32 scaleX = std::hypot(objectConstants.world[0], objectConstants.world[1]);
-		const f32 scaleY = std::hypot(objectConstants.world[4], objectConstants.world[5]);
+		const f32     scaleX = std::hypot(objectConstants.world[0], objectConstants.world[1]);
+		const f32     scaleY = std::hypot(objectConstants.world[4], objectConstants.world[5]);
 		constexpr f32 MIN_SCALE = 1.0e-6f;
 		if (scaleX > MIN_SCALE)
 		{
@@ -140,9 +134,9 @@ namespace TUK::Framework
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 
 		const D3D12_VIEWPORT& viewport = commandBuffer.GetActiveViewport();
-		const Vector2D<f32> viewportSize = (viewport.Width > 0.0f && viewport.Height > 0.0f)
-			? Vector2D<f32>{ viewport.Width, viewport.Height }
-			: Vector2D<f32>{ 1280.0f, 960.0f };
+		const Vector2D<f32>   viewportSize = (viewport.Width > 0.0f && viewport.Height > 0.0f)
+												 ? Vector2D<f32>{ viewport.Width, viewport.Height }
+												 : Vector2D<f32>{ 1280.0f, 960.0f };
 
 		const f32 pointSize = font->GetPointSize();
 		const f32 scale = (pointSize > 0.0f) ? (fontSize / pointSize) : 1.0f;
@@ -173,9 +167,8 @@ namespace TUK::Framework
 				}
 			}
 
-			return horizontalAlignment == TextHorizontalAlignment::CENTER
-				? -lineWidth * 0.5f
-				: scaleX * 0.5f - lineWidth;
+			return horizontalAlignment == TextHorizontalAlignment::CENTER ? -lineWidth * 0.5f
+																		  : scaleX * 0.5f - lineWidth;
 		};
 		f32 cursorX = getLineStartX(0);
 		f32 baselineY = -scaleY * 0.5f + font->GetAscentLine() * scale;
@@ -210,13 +203,13 @@ namespace TUK::Framework
 				const f32 glyphX = cursorX + character->bearingX * scale;
 				const f32 glyphY = baselineY - character->bearingY * scale;
 
-				const TextUIConstants constants
-				{
-					.viewportSize = viewportSize,
-					.glyphRect = Vector4D<f32>{ glyphX, glyphY, glyphWidth, glyphHeight },
-					.glyphUV = Vector4D<f32>{ character->uvMin[0], character->uvMin[1], character->uvMax[0], character->uvMax[1] },
-					.textColor = color
-				};
+				const TextUIConstants constants{ .viewportSize = viewportSize,
+												 .glyphRect = Vector4D<f32>{ glyphX, glyphY, glyphWidth, glyphHeight },
+												 .glyphUV = Vector4D<f32>{ character->uvMin[0],
+																		   character->uvMin[1],
+																		   character->uvMax[0],
+																		   character->uvMax[1] },
+												 .textColor = color };
 
 				if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 				{

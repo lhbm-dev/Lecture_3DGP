@@ -19,9 +19,9 @@ namespace TUK::Framework
 		void OnRender(GPUCommandBuffer& commandBuffer) override;
 
 		void Play(
-			f32 duration,
-			u32 columns = 1,
-			u32 rows = 1,
+			f32  duration,
+			u32  columns = 1,
+			u32  rows = 1,
 			bool isLooping = false,
 			bool isAutoDestroyOnFinish = true) noexcept;
 		void Stop() noexcept;
@@ -59,18 +59,18 @@ namespace TUK::Framework
 
 	private:
 		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
-		Vector2D<f32> size{ 1.0f, 1.0f };
-		u32 frameIndex = 0;
-		u32 columns = 1;
-		u32 rows = 1;
+		Vector2D<f32>  size{ 1.0f, 1.0f };
+		u32            frameIndex = 0;
+		u32            columns = 1;
+		u32            rows = 1;
 
-		f32 duration = 0.0f;
-		f32 elapsedTime = 0.0f;
+		f32  duration = 0.0f;
+		f32  elapsedTime = 0.0f;
 		bool isPlaying = false;
 		bool isLooping = false;
 		bool isAutoDestroyOnFinish = false;
 
-		const TextureAsset* texture = nullptr;
+		const TextureAsset*  texture = nullptr;
 		const MaterialAsset* material = nullptr;
 	};
 

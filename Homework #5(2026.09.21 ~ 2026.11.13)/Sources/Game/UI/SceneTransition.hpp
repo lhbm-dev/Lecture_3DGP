@@ -37,16 +37,16 @@ namespace TUK::Game
 		[[nodiscard]] Delegate<>& OnNextScene() noexcept;
 
 	private:
-		SceneSubsystem* scenes = nullptr;
-		InputSubsystem* input = nullptr;
-		const MaterialAsset* material = nullptr;
+		SceneSubsystem*       scenes = nullptr;
+		InputSubsystem*       input = nullptr;
+		const MaterialAsset*  material = nullptr;
 		std::filesystem::path materialPath = "Resources/Materials/SceneTransition.tukmat";
-		ColorRGBA<f32> fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
-		Scene* targetScene = nullptr;
-		bool wasInputEnabled = true;
+		ColorRGBA<f32>        fadeColor{ 0.0f, 0.0f, 0.0f, 1.0f };
+		Scene*                targetScene = nullptr;
+		bool                  wasInputEnabled = true;
 
 		Delegate<Scene*>::ListenerId exitSceneListenerId = 0;
-		Delegate<> onNextScene;
+		Delegate<>                   onNextScene;
 	};
 
 	inline bool SceneTransition::IsActive() const noexcept

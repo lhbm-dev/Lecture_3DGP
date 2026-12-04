@@ -16,7 +16,8 @@ namespace TUK::Game
 	{
 		if (InputAction* moveAction = Input::GetAction("Move"))
 		{
-			moveListenerId = moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
+			moveListenerId =
+				moveAction->OnPerformed().AddListener(std::bind_front(&PlayerJetController::OnMovePerformed, this));
 		}
 
 		projectileMesh = Assets::LoadAsset<MeshAsset>("Resources/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
@@ -41,8 +42,8 @@ namespace TUK::Game
 			return;
 		}
 
-		const f32 pitch = static_cast<f32>(mouseDelta.GetY()) * rotationSpeed;
-		const f32 yaw = static_cast<f32>(mouseDelta.GetX()) * rotationSpeed;
+		const f32             pitch = static_cast<f32>(mouseDelta.GetY()) * rotationSpeed;
+		const f32             yaw = static_cast<f32>(mouseDelta.GetX()) * rotationSpeed;
 		const Quaternion<f32> rotation = Quaternion<f32>::Euler(pitch, yaw, 0.0f) * transform->GetWorldRotation();
 		transform->SetWorldRotation(rotation);
 	}
@@ -86,7 +87,7 @@ namespace TUK::Game
 		}
 
 		const Vector2D<f32>& axis = context.value;
-		const f32 deltaTime = Time::GetDeltaTime();
+		const f32            deltaTime = Time::GetDeltaTime();
 
 		Vector3D<f32> direction(axis.GetX(), 0.0f, axis.GetY());
 		if (direction.GetSqrMagnitude() > 1.0f)
@@ -94,26 +95,26 @@ namespace TUK::Game
 			direction.Normalize();
 		}
 
-		const f32 speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
+		const f32             speedMultiplier = Input::IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 		const Quaternion<f32> rotation = transform->GetWorldRotation();
-		const Vector3D<f32> movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
+		const Vector3D<f32>   movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
 		transform->SetWorldPosition(transform->GetWorldPosition() + movement);
 	}
 
 	void PlayerJetController::Fire(const Vector3D<f32>& direction)
 	{
-		Scene* scene = GetOwner()->GetScene();
+		Scene*           scene = GetOwner()->GetScene();
 		const Transform* transform = GetOwner()->GetComponent<Transform>();
 		if (!scene || !transform || !projectileMesh || !projectileMaterial)
 		{
 			return;
 		}
 
-		const Vector3D<f32> position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
-		const Vector3D<f32> up = Vector3D<f32>::GetUp();
-		const Vector3D<f32> shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
+		const Vector3D<f32>   position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+		const Vector3D<f32>   up = Vector3D<f32>::GetUp();
+		const Vector3D<f32>   shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
 		const Quaternion<f32> aimRotation = Quaternion<f32>::LookRotation(direction, shotUp);
-		const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
+		const Vector3D<f32>   shotDirection = aimRotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
 		GameObject* projectile = scene->Instantiate(position, projectileRotation);

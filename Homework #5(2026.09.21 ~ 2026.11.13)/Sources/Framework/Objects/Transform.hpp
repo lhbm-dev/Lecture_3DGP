@@ -53,11 +53,11 @@ namespace TUK::Framework
 	private:
 		void UpdateMatrices() noexcept;
 
-		Vector3D<f32> localPosition{ 0.0f };
+		Vector3D<f32>   localPosition{ 0.0f };
 		Quaternion<f32> localRotation{ 0.0f };
-		Vector3D<f32> localScale{ 1.0f };
+		Vector3D<f32>   localScale{ 1.0f };
 
-		Transform* parent = nullptr;
+		Transform*              parent = nullptr;
 		std::vector<Transform*> children{};
 
 		Matrix4x4<f32> cachedWorldMatrix{ Matrix4x4<f32>::GetIdentity() };

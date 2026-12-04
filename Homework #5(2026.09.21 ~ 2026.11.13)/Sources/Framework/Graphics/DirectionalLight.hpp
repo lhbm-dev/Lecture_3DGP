@@ -55,7 +55,7 @@ namespace TUK::Framework
 		ColorRGBA<f32> ambientColor{ 0.15f, 0.15f, 0.15f, 1.0f };
 
 		Vector3D<f32> direction{ -0.5f, -1.0f, 0.5f };
-		f32 intensity = 1.0f;
+		f32           intensity = 1.0f;
 
 		bool useTransformRotation = true;
 	};

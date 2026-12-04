@@ -23,12 +23,12 @@ namespace TUK::Framework
 			return std::unexpected("리소스를 열 수 없습니다: " + path.generic_string());
 		}
 
-		BinaryReader reader(file);
+		BinaryReader               reader(file);
 		std::vector<Vector3D<f32>> parsedPositions;
 		std::vector<Vector3D<f32>> parsedNormals;
 		std::vector<Vector2D<f32>> parsedUVs;
-		std::vector<u32> parsedIndices;
-		i32 count = 0;
+		std::vector<u32>           parsedIndices;
+		i32                        count = 0;
 
 		if (!reader.ReadCount(count, sizeof(decltype(parsedPositions)::value_type)))
 		{
@@ -89,8 +89,8 @@ namespace TUK::Framework
 		}
 
 		if (!reader.IsAtEnd() || parsedPositions.empty() || parsedNormals.size() != parsedPositions.size() ||
-			(!parsedUVs.empty() && parsedUVs.size() != parsedPositions.size()) ||
-			parsedIndices.empty() || parsedIndices.size() % 3 != 0)
+			(!parsedUVs.empty() && parsedUVs.size() != parsedPositions.size()) || parsedIndices.empty() ||
+			parsedIndices.size() % 3 != 0)
 		{
 			return std::unexpected("메시 정점 속성 또는 인덱스 개수가 유효하지 않습니다.");
 		}
@@ -102,8 +102,8 @@ namespace TUK::Framework
 			boundsMin = Vector3D<f32>::Min(boundsMin, position);
 			boundsMax = Vector3D<f32>::Max(boundsMax, position);
 		}
-		const auto parsedBoundsCenter = boundsMin * 0.5f + boundsMax * 0.5f;
-		const auto parsedBoundsExtents = boundsMax * 0.5f - boundsMin * 0.5f;
+		const auto  parsedBoundsCenter = boundsMin * 0.5f + boundsMax * 0.5f;
+		const auto  parsedBoundsExtents = boundsMax * 0.5f - boundsMin * 0.5f;
 		const usize vertexCount = parsedPositions.size();
 
 		std::vector<MeshVertex> builtVertices(vertexCount);
@@ -113,15 +113,10 @@ namespace TUK::Framework
 			const Vector3D<f32>& norm = parsedNormals[i];
 
 			const Vector2D<f32> uv = parsedUVs.empty()
-				? Vector2D<f32>::GetZero()
-				: Vector2D<f32>{ parsedUVs[i].GetX(), 1.0f - parsedUVs[i].GetY() };
+										 ? Vector2D<f32>::GetZero()
+										 : Vector2D<f32>{ parsedUVs[i].GetX(), 1.0f - parsedUVs[i].GetY() };
 
-			builtVertices[i] = MeshVertex{
-				pos,
-				norm,
-				ColorRGBA<f32>::GetWhite(),
-				uv
-			};
+			builtVertices[i] = MeshVertex{ pos, norm, ColorRGBA<f32>::GetWhite(), uv };
 		}
 
 		auto gpuMesh = device.CreateMesh(

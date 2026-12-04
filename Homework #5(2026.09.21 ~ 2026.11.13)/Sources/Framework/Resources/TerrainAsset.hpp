@@ -16,14 +16,14 @@ namespace TUK::Framework
 	public:
 		explicit TerrainAsset(
 			std::filesystem::path path,
-			u32 width,
-			u32 height,
-			bool is16Bit,
-			f32 cellSize,
-			f32 heightScale,
-			const Vector2D<f32>& uvTiling,
-			std::vector<f32>&& normalizedHeights,
-			GPUMesh&& gpuMesh) noexcept;
+			u32                   width,
+			u32                   height,
+			bool                  is16Bit,
+			f32                   cellSize,
+			f32                   heightScale,
+			const Vector2D<f32>&  uvTiling,
+			std::vector<f32>&&    normalizedHeights,
+			GPUMesh&&             gpuMesh) noexcept;
 
 		[[nodiscard]] u32 GetWidth() const noexcept;
 		[[nodiscard]] u32 GetHeight() const noexcept;
@@ -42,36 +42,36 @@ namespace TUK::Framework
 		[[nodiscard]] Vector3D<f32> CalculateGridNormal(u32 x, u32 z) const noexcept;
 		[[nodiscard]] static Vector3D<f32> CalculateGridNormal(
 			std::span<const f32> normalizedHeights,
-			u32 width,
-			u32 height,
-			u32 x,
-			u32 z,
-			f32 cellSize,
-			f32 heightScale) noexcept;
+			u32                  width,
+			u32                  height,
+			u32                  x,
+			u32                  z,
+			f32                  cellSize,
+			f32                  heightScale) noexcept;
 
 		[[nodiscard]] const GPUMesh& GetGPUMesh() const noexcept;
 
 	private:
-		u32 width = 0;
-		u32 height = 0;
-		bool is16Bit = false;
-		f32 cellSize = 4.0f;
-		f32 heightScale = 120.0f;
-		Vector2D<f32> uvTiling{ 1.0f, 1.0f };
+		u32              width = 0;
+		u32              height = 0;
+		bool             is16Bit = false;
+		f32              cellSize = 4.0f;
+		f32              heightScale = 120.0f;
+		Vector2D<f32>    uvTiling{ 1.0f, 1.0f };
 		std::vector<f32> normalizedHeights;
-		GPUMesh gpuMesh;
+		GPUMesh          gpuMesh;
 	};
 
 	inline TerrainAsset::TerrainAsset(
 		std::filesystem::path path,
-		u32 width,
-		u32 height,
-		bool is16Bit,
-		f32 cellSize,
-		f32 heightScale,
-		const Vector2D<f32>& uvTiling,
-		std::vector<f32>&& normalizedHeights,
-		GPUMesh&& gpuMesh) noexcept
+		u32                   width,
+		u32                   height,
+		bool                  is16Bit,
+		f32                   cellSize,
+		f32                   heightScale,
+		const Vector2D<f32>&  uvTiling,
+		std::vector<f32>&&    normalizedHeights,
+		GPUMesh&&             gpuMesh) noexcept
 		: Asset(std::move(path))
 		, width(width)
 		, height(height)

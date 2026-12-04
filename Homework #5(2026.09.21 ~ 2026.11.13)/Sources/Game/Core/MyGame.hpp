@@ -27,11 +27,11 @@ namespace TUK::Game
 		void OnAssetSubsystemAdded(AssetSubsystem* subsystem);
 		void OnAssetSubsystemRemoved(AssetSubsystem* subsystem);
 
-		EventSubsystem* eventSubsystem = nullptr;
+		EventSubsystem*   eventSubsystem = nullptr;
 		DisplaySubsystem* displaySubsystem = nullptr;
-		RenderSubsystem* renderSubsystem = nullptr;
-		SceneSubsystem* sceneSubsystem = nullptr;
-		InputSubsystem* inputSubsystem = nullptr;
-		AssetSubsystem* assetSubsystem = nullptr;
+		RenderSubsystem*  renderSubsystem = nullptr;
+		SceneSubsystem*   sceneSubsystem = nullptr;
+		InputSubsystem*   inputSubsystem = nullptr;
+		AssetSubsystem*   assetSubsystem = nullptr;
 	};
 }

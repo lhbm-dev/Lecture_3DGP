@@ -51,7 +51,7 @@ namespace TUK::Framework
 		[[nodiscard]] Matrix4x4<f32> GetProjectionMatrix() const noexcept;
 
 	private:
-		ColorRGBA<f32> clearColor = ColorRGBA<f32>::GetBlack();
+		ColorRGBA<f32>       clearColor = ColorRGBA<f32>::GetBlack();
 		CameraProjectionType projectionType = CameraProjectionType::Perspective;
 
 		f32 fieldOfView = 60.0f;
@@ -60,7 +60,7 @@ namespace TUK::Framework
 		f32 farPlane = 1000.0f;
 
 		CD3DX12_VIEWPORT viewport{ 0.0f, 0.0f, 800.0f, 600.0f };
-		CD3DX12_RECT scissorRect{ 0, 0, 800, 600 };
+		CD3DX12_RECT     scissorRect{ 0, 0, 800, 600 };
 
 		f32 orthoSize = 10.0f;
 	};

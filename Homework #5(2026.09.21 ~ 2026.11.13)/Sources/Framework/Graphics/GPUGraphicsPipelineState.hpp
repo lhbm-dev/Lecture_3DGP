@@ -23,7 +23,8 @@ namespace TUK::Framework
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState;
 	};
 
-	inline GPUGraphicsPipelineState::GPUGraphicsPipelineState(Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept
+	inline GPUGraphicsPipelineState::GPUGraphicsPipelineState(
+		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept
 		: d3dPipelineState(std::move(d3dPipelineState))
 	{
 		ASSERT_FMT(this->d3dPipelineState.Get(), "d3dPipelineState가 nullptr입니다.");

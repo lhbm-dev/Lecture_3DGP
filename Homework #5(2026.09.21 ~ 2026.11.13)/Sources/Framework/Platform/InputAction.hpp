@@ -18,7 +18,7 @@ namespace TUK::Framework
 
 	struct InputActionContext final
 	{
-		InputPhase phase = InputPhase::STARTED;
+		InputPhase    phase = InputPhase::STARTED;
 		Vector2D<f32> value{};
 	};
 
@@ -65,17 +65,17 @@ namespace TUK::Framework
 		struct Binding final
 		{
 			BindingKind kind = BindingKind::KEY_BUTTON;
-			KeyCode primaryKey = KeyCode::NONE;
-			KeyCode secondaryKey = KeyCode::NONE;
-			KeyCode leftKey = KeyCode::NONE;
-			KeyCode rightKey = KeyCode::NONE;
-			ButtonCode mouseButton = ButtonCode::NONE;
+			KeyCode     primaryKey = KeyCode::NONE;
+			KeyCode     secondaryKey = KeyCode::NONE;
+			KeyCode     leftKey = KeyCode::NONE;
+			KeyCode     rightKey = KeyCode::NONE;
+			ButtonCode  mouseButton = ButtonCode::NONE;
 		};
 
-		std::string name;
+		std::string          name;
 		std::vector<Binding> bindings;
-		Vector2D<f32> currentValue{};
-		bool isActive = false;
+		Vector2D<f32>        currentValue{};
+		bool                 isActive = false;
 
 		ActionCallback onStarted;
 		ActionCallback onPerformed;
@@ -89,42 +89,27 @@ namespace TUK::Framework
 
 	inline void InputAction::AddButtonBinding(KeyCode key)
 	{
-		bindings.push_back(Binding
-		{
-			.kind = BindingKind::KEY_BUTTON,
-			.primaryKey = key
-		});
+		bindings.push_back(Binding{ .kind = BindingKind::KEY_BUTTON, .primaryKey = key });
 	}
 
 	inline void InputAction::AddMouseButtonBinding(ButtonCode button)
 	{
-		bindings.push_back(Binding
-		{
-			.kind = BindingKind::MOUSE_BUTTON,
-			.mouseButton = button
-		});
+		bindings.push_back(Binding{ .kind = BindingKind::MOUSE_BUTTON, .mouseButton = button });
 	}
 
 	inline void InputAction::AddAxis1DBinding(KeyCode negative, KeyCode positive)
 	{
-		bindings.push_back(Binding
-		{
-			.kind = BindingKind::AXIS_1D,
-			.primaryKey = negative,
-			.secondaryKey = positive
-		});
+		bindings.push_back(Binding{ .kind = BindingKind::AXIS_1D, .primaryKey = negative, .secondaryKey = positive });
 	}
 
 	inline void InputAction::AddVector2DBinding(KeyCode up, KeyCode down, KeyCode left, KeyCode right)
 	{
-		bindings.push_back(Binding
-		{
-			.kind = BindingKind::VECTOR_2D,
-			.primaryKey = up,
-			.secondaryKey = down,
-			.leftKey = left,
-			.rightKey = right
-		});
+		bindings.push_back(
+			Binding{ .kind = BindingKind::VECTOR_2D,
+					 .primaryKey = up,
+					 .secondaryKey = down,
+					 .leftKey = left,
+					 .rightKey = right });
 	}
 
 	inline void InputAction::ClearBindings() noexcept
@@ -159,20 +144,17 @@ namespace TUK::Framework
 				}
 				case BindingKind::AXIS_1D:
 				{
-					const f32 axis =
-						static_cast<f32>(provider.IsKeyHeld(binding.secondaryKey)) -
-						static_cast<f32>(provider.IsKeyHeld(binding.primaryKey));
+					const f32 axis = static_cast<f32>(provider.IsKeyHeld(binding.secondaryKey)) -
+									 static_cast<f32>(provider.IsKeyHeld(binding.primaryKey));
 					x += axis;
 					break;
 				}
 				case BindingKind::VECTOR_2D:
 				{
-					const f32 horizontal =
-						static_cast<f32>(provider.IsKeyHeld(binding.rightKey)) -
-						static_cast<f32>(provider.IsKeyHeld(binding.leftKey));
-					const f32 vertical =
-						static_cast<f32>(provider.IsKeyHeld(binding.primaryKey)) -
-						static_cast<f32>(provider.IsKeyHeld(binding.secondaryKey));
+					const f32 horizontal = static_cast<f32>(provider.IsKeyHeld(binding.rightKey)) -
+										   static_cast<f32>(provider.IsKeyHeld(binding.leftKey));
+					const f32 vertical = static_cast<f32>(provider.IsKeyHeld(binding.primaryKey)) -
+										 static_cast<f32>(provider.IsKeyHeld(binding.secondaryKey));
 					x += horizontal;
 					y += vertical;
 					break;
@@ -184,8 +166,8 @@ namespace TUK::Framework
 		y = std::clamp(y, -1.0f, 1.0f);
 
 		constexpr f32 EPSILON = 1.0e-5f;
-		const bool activeNow = (std::abs(x) > EPSILON) || (std::abs(y) > EPSILON);
-		const bool wasActive = isActive;
+		const bool    activeNow = (std::abs(x) > EPSILON) || (std::abs(y) > EPSILON);
+		const bool    wasActive = isActive;
 
 		currentValue = activeNow ? Vector2D<f32>(x, y) : Vector2D<f32>{};
 		isActive = activeNow;

@@ -16,8 +16,8 @@ namespace TUK::Framework
 
 		Matrix4x4<f32> view{};
 		Matrix4x4<f32> projection{};
-		Vector3D<f32> lightDirection{ -0.5f, -1.0f, 0.5f };
-		f32 lightIntensity = 1.0f;
+		Vector3D<f32>  lightDirection{ -0.5f, -1.0f, 0.5f };
+		f32            lightIntensity = 1.0f;
 		ColorRGBA<f32> lightColor{ 1.0f, 1.0f, 1.0f, 1.0f };
 		ColorRGBA<f32> ambientLightColor{ 0.15f, 0.15f, 0.15f, 1.0f };
 	};
@@ -35,10 +35,10 @@ namespace TUK::Framework
 
 		ColorRGBA<f32> baseColor{};
 		ColorRGBA<f32> emissiveColor{};
-		f32 metallic = 0.0f;
-		f32 roughness = 0.0f;
-		u32 textureMask = 0;
-		f32 padding = 0.0f;
+		f32            metallic = 0.0f;
+		f32            roughness = 0.0f;
+		u32            textureMask = 0;
+		f32            padding = 0.0f;
 		ColorRGBA<f32> specularColor{};
 	};
 
@@ -53,8 +53,8 @@ namespace TUK::Framework
 	{
 		static constexpr u32 ROOT_SLOT = 2;
 
-		Vector2D<f32> viewportSize{};
-		Vector2D<f32> padding{};
+		Vector2D<f32>  viewportSize{};
+		Vector2D<f32>  padding{};
 		ColorRGBA<f32> color{ 1.0f, 1.0f, 1.0f, 1.0f };
 	};
 
@@ -62,10 +62,10 @@ namespace TUK::Framework
 	{
 		static constexpr u32 ROOT_SLOT = 2;
 
-		Vector2D<f32> viewportSize{};
-		Vector2D<f32> padding{};
-		Vector4D<f32> glyphRect{};
-		Vector4D<f32> glyphUV{};
+		Vector2D<f32>  viewportSize{};
+		Vector2D<f32>  padding{};
+		Vector4D<f32>  glyphRect{};
+		Vector4D<f32>  glyphUV{};
 		ColorRGBA<f32> textColor{};
 	};
 
@@ -78,8 +78,8 @@ namespace TUK::Framework
 	{
 		static constexpr u32 ROOT_SLOT = 2;
 
-		Vector3D<f32> direction{ -0.5f, -1.0f, 0.5f };
-		f32 intensity = 1.0f;
+		Vector3D<f32>  direction{ -0.5f, -1.0f, 0.5f };
+		f32            intensity = 1.0f;
 		ColorRGBA<f32> color{ 1.0f, 1.0f, 1.0f, 1.0f };
 		ColorRGBA<f32> ambientColor{ 0.15f, 0.15f, 0.15f, 1.0f };
 	};
@@ -88,11 +88,11 @@ namespace TUK::Framework
 	{
 		static constexpr u32 ROOT_SLOT = 2;
 
-		Vector2D<f32> size{ 1.0f, 1.0f };
-		u32 frameIndex = 0;
-		u32 columns = 1;
-		u32 rows = 1;
-		Vector3D<f32> padding{};
+		Vector2D<f32>  size{ 1.0f, 1.0f };
+		u32            frameIndex = 0;
+		u32            columns = 1;
+		u32            rows = 1;
+		Vector3D<f32>  padding{};
 		ColorRGBA<f32> color{ 1.0f, 1.0f, 1.0f, 1.0f };
 	};
 }

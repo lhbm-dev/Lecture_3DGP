@@ -37,10 +37,10 @@ namespace TUK::Framework
 	private:
 		[[nodiscard]] std::expected<GPUDevice, std::string> CreateDevice() const;
 
-		std::optional<GPUDevice> device;
-		std::optional<GPUCommandBuffer> commandBuffer;
+		std::optional<GPUDevice>                      device;
+		std::optional<GPUCommandBuffer>               commandBuffer;
 		std::unordered_map<Display::ID, GPUSwapChain> swapChains;
-		std::optional<GPUFence> fence;
+		std::optional<GPUFence>                       fence;
 
 		Delegate<GPUCommandBuffer&> onRender;
 	};

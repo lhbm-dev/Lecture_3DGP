@@ -6,7 +6,7 @@ namespace TUK::Framework
 	void AssetSubsystem::UnloadAsset(const std::filesystem::path& path)
 	{
 		const std::filesystem::path normalizedPath = path.lexically_normal();
-		const auto cached = assetsByPath.find(normalizedPath);
+		const auto                  cached = assetsByPath.find(normalizedPath);
 		if (cached == assetsByPath.end())
 		{
 			return;
@@ -14,7 +14,9 @@ namespace TUK::Framework
 
 		const Asset* target = cached->second;
 		assetsByPath.erase(cached);
-		std::erase_if(assets, [target](const std::unique_ptr<Asset>& asset)
+		std::erase_if(
+			assets,
+			[target](const std::unique_ptr<Asset>& asset)
 		{
 			return asset.get() == target;
 		});

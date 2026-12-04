@@ -16,9 +16,9 @@ namespace TUK::Framework
 	BoundingBox::BoundingBox(const Vector3D<f32>& center, const Vector3D<f32>& extents) noexcept
 		: value(static_cast<DirectX::XMFLOAT3>(center), static_cast<DirectX::XMFLOAT3>(extents))
 	{
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-				   extents.GetY() >= 0.0f &&
-				   extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 	}
 
 	BoundingBox::BoundingBox(const DirectX::BoundingBox& source) noexcept
@@ -68,9 +68,9 @@ namespace TUK::Framework
 
 	void BoundingBox::SetExtents(const Vector3D<f32>& extents) noexcept
 	{
-		ASSERT_FMT(extents.GetX() >= 0.0f &&
-				   extents.GetY() >= 0.0f &&
-				   extents.GetZ() >= 0.0f, "extents의 각 성분은 0 이상이어야 합니다.");
+		ASSERT_FMT(
+			extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f,
+			"extents의 각 성분은 0 이상이어야 합니다.");
 		value.Extents = static_cast<DirectX::XMFLOAT3>(extents);
 	}
 
@@ -97,9 +97,9 @@ namespace TUK::Framework
 
 	void BoundingBox::SetMinMax(const Vector3D<f32>& min, const Vector3D<f32>& max) noexcept
 	{
-		ASSERT_FMT(min.GetX() <= max.GetX() &&
-				   min.GetY() <= max.GetY() &&
-				   min.GetZ() <= max.GetZ(), "min은 max보다 작거나 같아야 합니다.");
+		ASSERT_FMT(
+			min.GetX() <= max.GetX() && min.GetY() <= max.GetY() && min.GetZ() <= max.GetZ(),
+			"min은 max보다 작거나 같아야 합니다.");
 
 		Set((min + max) * 0.5f, (max - min) * 0.5f);
 	}
@@ -112,10 +112,7 @@ namespace TUK::Framework
 	bool BoundingBox::IsValid() const noexcept
 	{
 		const Vector3D<f32> extents = GetExtents();
-		return IsFinite() &&
-			   extents.GetX() >= 0.0f &&
-			   extents.GetY() >= 0.0f &&
-			   extents.GetZ() >= 0.0f;
+		return IsFinite() && extents.GetX() >= 0.0f && extents.GetY() >= 0.0f && extents.GetZ() >= 0.0f;
 	}
 
 	std::array<Vector3D<f32>, BoundingBox::CORNER_COUNT> BoundingBox::GetCorners() const noexcept
@@ -141,7 +138,10 @@ namespace TUK::Framework
 		return result;
 	}
 
-	BoundingBox BoundingBox::GetTransformed(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept
+	BoundingBox BoundingBox::GetTransformed(
+		f32                    scale,
+		const Quaternion<f32>& rotation,
+		const Vector3D<f32>&   translation) const noexcept
 	{
 		BoundingBox result{};
 		Transform(result, scale, rotation, translation);
@@ -163,14 +163,14 @@ namespace TUK::Framework
 		value.Transform(out.value, Matrix4x4<f32>::Load(matrix));
 	}
 
-	void BoundingBox::Transform(BoundingBox& out, f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) const noexcept
+	void BoundingBox::Transform(
+		BoundingBox&           out,
+		f32                    scale,
+		const Quaternion<f32>& rotation,
+		const Vector3D<f32>&   translation) const noexcept
 	{
 		const Quaternion<f32> normalizedRotation = Detail::NormalizeRotation(rotation);
-		value.Transform(
-			out.value,
-			scale,
-			Quaternion<f32>::Load(normalizedRotation),
-			Vector3D<f32>::Load(translation));
+		value.Transform(out.value, scale, Quaternion<f32>::Load(normalizedRotation), Vector3D<f32>::Load(translation));
 	}
 
 	ContainmentType BoundingBox::Contains(const Vector3D<f32>& point) const noexcept
@@ -178,12 +178,11 @@ namespace TUK::Framework
 		return static_cast<ContainmentType>(value.Contains(Vector3D<f32>::Load(point)));
 	}
 
-	ContainmentType BoundingBox::Contains(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept
+	ContainmentType BoundingBox::Contains(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2)
+		const noexcept
 	{
-		return static_cast<ContainmentType>(value.Contains(
-			Vector3D<f32>::Load(v0),
-			Vector3D<f32>::Load(v1),
-			Vector3D<f32>::Load(v2)));
+		return static_cast<ContainmentType>(
+			value.Contains(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2)));
 	}
 
 	ContainmentType BoundingBox::Contains(const BoundingSphere& sphere) const noexcept
@@ -226,13 +225,11 @@ namespace TUK::Framework
 		return value.Intersects(frustum);
 	}
 
-	bool BoundingBox::Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2) const noexcept
+	bool BoundingBox::Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2)
+		const noexcept
 	{
 		Detail::AssertNonDegenerateTriangle(v0, v1, v2);
-		return value.Intersects(
-			Vector3D<f32>::Load(v0),
-			Vector3D<f32>::Load(v1),
-			Vector3D<f32>::Load(v2));
+		return value.Intersects(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2));
 	}
 
 	PlaneIntersectionType BoundingBox::Intersects(const Vector4D<f32>& plane) const noexcept
@@ -240,12 +237,10 @@ namespace TUK::Framework
 		return static_cast<PlaneIntersectionType>(value.Intersects(Detail::NormalizePlane(plane)));
 	}
 
-	bool BoundingBox::Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance) const noexcept
+	bool BoundingBox::Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance)
+		const noexcept
 	{
-		return value.Intersects(
-			Vector3D<f32>::Load(origin),
-			Detail::NormalizeDirection(direction),
-			distance);
+		return value.Intersects(Vector3D<f32>::Load(origin), Detail::NormalizeDirection(direction), distance);
 	}
 
 	ContainmentType BoundingBox::ContainedBy(

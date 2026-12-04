@@ -21,13 +21,9 @@ namespace TUK::Game
 		{
 			if (Transform* transform = owner->GetComponent<Transform>())
 			{
-				Vector3D<f32> position = transform->GetWorldPosition();
-				const Quaternion<f32> alignedRotation = AlignTankToTerrain(
-					owner->GetScene(),
-					position,
-					smoothedUp,
-					wanderDirection,
-					1.0f);
+				Vector3D<f32>         position = transform->GetWorldPosition();
+				const Quaternion<f32> alignedRotation =
+					AlignTankToTerrain(owner->GetScene(), position, smoothedUp, wanderDirection, 1.0f);
 				transform->SetWorldPosition(position);
 				transform->SetWorldRotation(alignedRotation);
 			}
@@ -48,14 +44,14 @@ namespace TUK::Game
 
 		UpdateTarget();
 
-		const f32 deltaTime = Time::GetDeltaTime();
+		const f32           deltaTime = Time::GetDeltaTime();
 		const Vector3D<f32> position = transform->GetWorldPosition();
-		Vector3D<f32> direction = wanderDirection;
-		f32 movementDistance = moveSpeed * deltaTime;
-		bool isChasing = false;
+		Vector3D<f32>       direction = wanderDirection;
+		f32                 movementDistance = moveSpeed * deltaTime;
+		bool                isChasing = false;
 
 		const GameObject* player = GetTarget();
-		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
+		const Transform*  playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 		if (playerTransform)
 		{
 			Vector3D<f32> offset = playerTransform->GetWorldPosition() - position;
@@ -80,14 +76,10 @@ namespace TUK::Game
 			direction = wanderDirection;
 		}
 
-		Vector3D<f32> nextPosition = position + direction * movementDistance;
-		const f32 blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
-		const Quaternion<f32> alignedRotation = AlignTankToTerrain(
-			owner->GetScene(),
-			nextPosition,
-			smoothedUp,
-			direction,
-			blendFactor);
+		Vector3D<f32>         nextPosition = position + direction * movementDistance;
+		const f32             blendFactor = ComputeTiltBlendFactor(tiltAlignSpeed, deltaTime);
+		const Quaternion<f32> alignedRotation =
+			AlignTankToTerrain(owner->GetScene(), nextPosition, smoothedUp, direction, blendFactor);
 
 		transform->SetWorldRotation(alignedRotation);
 		transform->SetWorldPosition(nextPosition);
@@ -104,7 +96,7 @@ namespace TUK::Game
 		fireTimeRemaining = std::max(0.0f, fireTimeRemaining - Time::GetDeltaTime());
 
 		const GameObject* attackTarget = GetTarget();
-		const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
+		const Transform*  targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
 		if (!targetTransform)
 		{
 			return;
@@ -113,7 +105,8 @@ namespace TUK::Game
 		const Vector3D<f32> offset = targetTransform->GetWorldPosition() - transform->GetWorldPosition();
 		if (offset.GetSqrMagnitude() <= attackRange * attackRange && fireTimeRemaining <= 0.0f)
 		{
-			const Vector3D<f32> muzzlePosition = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+			const Vector3D<f32> muzzlePosition =
+				transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
 			const Vector3D<f32> aimPosition = targetTransform->GetWorldPosition() + aimOffset;
 			const Vector3D<f32> direction = aimPosition - muzzlePosition;
 			if (!direction.IsZero())
@@ -133,7 +126,9 @@ namespace TUK::Game
 			{
 				if (gameObject == target)
 				{
-					return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player") ? target : nullptr;
+					return !gameObject->IsDestroyed() && gameObject->IsEnabled() && gameObject->CompareTag("Player")
+							   ? target
+							   : nullptr;
 				}
 			}
 		}
@@ -151,7 +146,7 @@ namespace TUK::Game
 	void EnemyTankController::UpdateTarget()
 	{
 		const Transform* transform = GetOwner()->GetComponent<Transform>();
-		Scene* scene = GetOwner()->GetScene();
+		Scene*           scene = GetOwner()->GetScene();
 		if (!transform || !scene)
 		{
 			target = nullptr;
@@ -162,7 +157,9 @@ namespace TUK::Game
 		if (target)
 		{
 			const Transform* targetTransform = target->GetComponent<Transform>();
-			if (!targetTransform || (targetTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() > releaseRange * releaseRange)
+			if (!targetTransform ||
+				(targetTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() >
+					releaseRange * releaseRange)
 			{
 				target = nullptr;
 			}
@@ -170,9 +167,11 @@ namespace TUK::Game
 
 		if (!target)
 		{
-			GameObject* player = scene->FindGameObjectByTag("Player");
+			GameObject*      player = scene->FindGameObjectByTag("Player");
 			const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
-			if (playerTransform && player->IsEnabled() && (playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <= detectionRange * detectionRange)
+			if (playerTransform && player->IsEnabled() &&
+				(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
+					detectionRange * detectionRange)
 			{
 				target = player;
 			}
@@ -181,22 +180,23 @@ namespace TUK::Game
 
 	void EnemyTankController::Fire(const Vector3D<f32>& direction)
 	{
-		Scene* scene = GetOwner()->GetScene();
+		Scene*           scene = GetOwner()->GetScene();
 		const Transform* transform = GetOwner()->GetComponent<Transform>();
 		if (!scene || !transform || !projectileMesh || !projectileMaterial)
 		{
 			return;
 		}
 
-		const Vector3D<f32> position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
-		const Vector3D<f32> up = Vector3D<f32>::GetUp();
-		const Vector3D<f32> shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
+		const Vector3D<f32>   position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+		const Vector3D<f32>   up = Vector3D<f32>::GetUp();
+		const Vector3D<f32>   shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
 		const Quaternion<f32> aimRotation = Quaternion<f32>::LookRotation(direction, shotUp);
 
 		for (i32 index = -1; index <= 1; ++index)
 		{
-			const Quaternion<f32> rotation = aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
-			const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
+			const Quaternion<f32> rotation =
+				aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
+			const Vector3D<f32>   shotDirection = rotation * Vector3D<f32>::GetForward();
 			const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
 
 			GameObject* projectile = scene->Instantiate(position, projectileRotation);

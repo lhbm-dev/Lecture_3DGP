@@ -44,7 +44,7 @@ namespace TUK::Framework
 				if (transform)
 				{
 					const Quaternion<f32> rotation = transform->GetWorldRotation();
-					const Vector3D<f32> rotatedDirection = rotation * direction;
+					const Vector3D<f32>   rotatedDirection = rotation * direction;
 					if (!rotatedDirection.IsZero())
 					{
 						return rotatedDirection.GetNormalized();
@@ -63,12 +63,9 @@ namespace TUK::Framework
 
 	DirectionalLightConstants DirectionalLight::GetConstants() const noexcept
 	{
-		return DirectionalLightConstants
-		{
-			.direction = GetDirection(),
-			.intensity = intensity,
-			.color = GetEffectiveColor(),
-			.ambientColor = GetEffectiveAmbientColor()
-		};
+		return DirectionalLightConstants{ .direction = GetDirection(),
+										  .intensity = intensity,
+										  .color = GetEffectiveColor(),
+										  .ambientColor = GetEffectiveAmbientColor() };
 	}
 }

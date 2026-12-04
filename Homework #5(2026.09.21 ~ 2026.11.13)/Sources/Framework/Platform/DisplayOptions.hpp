@@ -12,11 +12,11 @@ namespace TUK::Framework
 {
 	struct DisplayOptions final
 	{
-		LPCTSTR caption;
+		LPCTSTR       caption;
 		Vector2D<i32> position;
 		Vector2D<i32> size;
-		DWORD style;
-		DWORD styleEx;
-		int show;
+		DWORD         style;
+		DWORD         styleEx;
+		int           show;
 	};
 }

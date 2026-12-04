@@ -18,10 +18,7 @@ namespace TUK::Framework
 			return;
 		}
 
-		const SkyboxConstants constants
-		{
-			.color = color
-		};
+		const SkyboxConstants constants{ .color = color };
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{
 			LOG_ERROR("스카이박스 색상 상수를 바인딩하지 못했습니다: {}", result.error());
@@ -29,7 +26,7 @@ namespace TUK::Framework
 		}
 
 		const GPUTexture2D& texture = cubemap->GetTexture();
-		const auto description = texture.GetD3DResource().GetDesc();
+		const auto          description = texture.GetD3DResource().GetDesc();
 
 		D3D12_SHADER_RESOURCE_VIEW_DESC view{};
 		view.Format = description.Format;
