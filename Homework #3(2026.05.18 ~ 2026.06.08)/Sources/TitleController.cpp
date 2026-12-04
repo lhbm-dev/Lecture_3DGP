@@ -78,7 +78,7 @@ void TitleController::OnUpdate()
 	}
 
 	GameObject* const owner{ GetOwner() };
-	Scene* const scene{ owner != nullptr ? owner->GetScene() : nullptr };
+	Scene* const      scene{ owner != nullptr ? owner->GetScene() : nullptr };
 	if (scene == nullptr)
 	{
 		return;
@@ -175,8 +175,10 @@ void TitleController::UpdateTitleLogoRotation()
 		return;
 	}
 
-	constexpr float rotationSpeed{ 35.0f };
-	const Quaternion rotationDelta{ Quaternion::Euler(0.0f, rotationSpeed * TimeSystem::GetInstance().GetDeltaTime(), 0.0f) };
+	constexpr float  rotationSpeed{ 35.0f };
+	const Quaternion rotationDelta{
+		Quaternion::Euler(0.0f, rotationSpeed * TimeSystem::GetInstance().GetDeltaTime(), 0.0f)
+	};
 	logoTransform->SetLocalRotation(logoTransform->GetLocalRotation() * rotationDelta);
 }
 
@@ -184,22 +186,58 @@ void TitleController::RevealMenuButtons()
 {
 	isMenuVisible = true;
 
-	if (tutorialButtonObject != nullptr) tutorialButtonObject->SetActive(true);
-	if (level1ButtonObject != nullptr) level1ButtonObject->SetActive(true);
-	if (level2ButtonObject != nullptr) level2ButtonObject->SetActive(true);
-	if (level3ButtonObject != nullptr) level3ButtonObject->SetActive(true);
-	if (startButtonObject != nullptr) startButtonObject->SetActive(true);
-	if (endButtonObject != nullptr) endButtonObject->SetActive(true);
+	if (tutorialButtonObject != nullptr)
+	{
+		tutorialButtonObject->SetActive(true);
+	}
+	if (level1ButtonObject != nullptr)
+	{
+		level1ButtonObject->SetActive(true);
+	}
+	if (level2ButtonObject != nullptr)
+	{
+		level2ButtonObject->SetActive(true);
+	}
+	if (level3ButtonObject != nullptr)
+	{
+		level3ButtonObject->SetActive(true);
+	}
+	if (startButtonObject != nullptr)
+	{
+		startButtonObject->SetActive(true);
+	}
+	if (endButtonObject != nullptr)
+	{
+		endButtonObject->SetActive(true);
+	}
 }
 
 void TitleController::HideMenuButtons()
 {
-	if (tutorialButtonObject != nullptr) tutorialButtonObject->SetActive(false);
-	if (level1ButtonObject != nullptr) level1ButtonObject->SetActive(false);
-	if (level2ButtonObject != nullptr) level2ButtonObject->SetActive(false);
-	if (level3ButtonObject != nullptr) level3ButtonObject->SetActive(false);
-	if (startButtonObject != nullptr) startButtonObject->SetActive(false);
-	if (endButtonObject != nullptr) endButtonObject->SetActive(false);
+	if (tutorialButtonObject != nullptr)
+	{
+		tutorialButtonObject->SetActive(false);
+	}
+	if (level1ButtonObject != nullptr)
+	{
+		level1ButtonObject->SetActive(false);
+	}
+	if (level2ButtonObject != nullptr)
+	{
+		level2ButtonObject->SetActive(false);
+	}
+	if (level3ButtonObject != nullptr)
+	{
+		level3ButtonObject->SetActive(false);
+	}
+	if (startButtonObject != nullptr)
+	{
+		startButtonObject->SetActive(false);
+	}
+	if (endButtonObject != nullptr)
+	{
+		endButtonObject->SetActive(false);
+	}
 }
 
 void TitleController::ExplodeTitleLogo()
@@ -209,7 +247,7 @@ void TitleController::ExplodeTitleLogo()
 		return;
 	}
 
-	Scene* const scene{ titleLogoObject->GetScene() };
+	Scene* const     scene{ titleLogoObject->GetScene() };
 	Transform* const logoTransform{ titleLogoObject->GetComponent<Transform>() };
 	if (scene == nullptr || logoTransform == nullptr)
 	{
@@ -217,8 +255,9 @@ void TitleController::ExplodeTitleLogo()
 	}
 
 	ResourceSystem& resourceSystem{ ResourceSystem::GetInstance() };
-	Mesh* const particleMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/Particle.bin") };
-	Material* const particleMaterial{ resourceSystem.GetResource<Material>(L"Resources/Materials/ExplodeParticle.bin") };
+	Mesh* const     particleMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/Particle.bin") };
+	Material* const particleMaterial{ resourceSystem.GetResource<Material>(
+		L"Resources/Materials/ExplodeParticle.bin") };
 	if (particleMesh == nullptr || particleMaterial == nullptr)
 	{
 		Logger::Warning(L"Title logo explosion particle resource not found.");
@@ -242,14 +281,11 @@ void TitleController::ExplodeTitleLogo()
 	constexpr int particleCount{ 16 };
 	for (int i{ 0 }; i < particleCount; ++i)
 	{
-		const float angle{ (std::numbers::pi_v<float> * 2.0f * static_cast<float>(i) / static_cast<float>(particleCount)) + angleJitterDistribution(randomEngine) };
-		const float speed{ speedDistribution(randomEngine) };
-		const Vector3D velocity
-		{
-			std::cos(angle) * speed,
-			upwardDistribution(randomEngine),
-			std::sin(angle) * speed
-		};
+		const float    angle{ (std::numbers::pi_v<float> * 2.0f * static_cast<float>(i) /
+							   static_cast<float>(particleCount)) +
+							  angleJitterDistribution(randomEngine) };
+		const float    speed{ speedDistribution(randomEngine) };
+		const Vector3D velocity{ std::cos(angle) * speed, upwardDistribution(randomEngine), std::sin(angle) * speed };
 
 		GameObject* const particleObject{ scene->Instantiate(origin) };
 		if (particleObject == nullptr)
@@ -259,7 +295,8 @@ void TitleController::ExplodeTitleLogo()
 
 		particleObject->SetName(L"TitleLogoParticle");
 
-		if (Transform* const particleTransform{ particleObject->GetComponent<Transform>() }; particleTransform != nullptr)
+		if (Transform* const particleTransform{ particleObject->GetComponent<Transform>() };
+			particleTransform != nullptr)
 		{
 			particleTransform->SetLocalScale(Vector3D(2.5f, 2.5f, 2.5f));
 			particleTransform->SetLocalRotation(Quaternion::Euler(0.0f, 180.0f, 0.0f));
@@ -281,9 +318,11 @@ void TitleController::ExplodeTitleLogo()
 
 void TitleController::SelectLevel(std::wstring_view sceneName_, GameObject* buttonObject_)
 {
-	ResourceSystem& resourceSystem{ ResourceSystem::GetInstance() };
-	AnimationClip* const normalAnimation{ resourceSystem.GetResource<AnimationClip>(L"Resources/Animations/Normal.bin") };
-	AnimationClip* const selectedAnimation{ resourceSystem.GetResource<AnimationClip>(L"Resources/Animations/Selected.bin") };
+	ResourceSystem&      resourceSystem{ ResourceSystem::GetInstance() };
+	AnimationClip* const normalAnimation{ resourceSystem.GetResource<AnimationClip>(
+		L"Resources/Animations/Normal.bin") };
+	AnimationClip* const selectedAnimation{ resourceSystem.GetResource<AnimationClip>(
+		L"Resources/Animations/Selected.bin") };
 
 	auto applyAnimation = [&](GameObject* object_, bool isSelected_) -> void
 	{

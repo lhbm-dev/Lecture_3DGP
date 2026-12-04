@@ -106,7 +106,7 @@ Matrix4x4 Camera::GetViewMatrix() const
 Matrix4x4 Camera::GetProjectionMatrix() const
 {
 	const Vector4D viewport{ GetViewportPixelRect() };
-	
+
 	float aspectRatio{ 1.0f };
 	if (viewport.w > 0.0f)
 	{
@@ -115,20 +115,23 @@ Matrix4x4 Camera::GetProjectionMatrix() const
 
 	switch (projectionType)
 	{
-	case ProjectionType::Perspective:
-	{
-		return Matrix4x4::Perspective(fov, aspectRatio, nearPlane, farPlane);
-	}
-	case ProjectionType::Orthographic:
-	{
-		const float halfHeight{ orthographicSize };
-		const float halfWidth{ halfHeight * aspectRatio };
+		case ProjectionType::Perspective:
+		{
+			return Matrix4x4::Perspective(fov, aspectRatio, nearPlane, farPlane);
+		}
+		case ProjectionType::Orthographic:
+		{
+			const float halfHeight{ orthographicSize };
+			const float halfWidth{ halfHeight * aspectRatio };
 
-		return Matrix4x4::Ortho(
-			-halfWidth, halfWidth,
-			-halfHeight, halfHeight,
-			GetNearClipPlane(), GetFarClipPlane());
-	}
+			return Matrix4x4::Ortho(
+				-halfWidth,
+				halfWidth,
+				-halfHeight,
+				halfHeight,
+				GetNearClipPlane(),
+				GetFarClipPlane());
+		}
 	}
 
 	std::unreachable();
@@ -141,7 +144,7 @@ Matrix4x4 Camera::GetViewProjectionMatrix() const
 
 Vector4D Camera::GetViewportPixelRect() const
 {
-	const RenderSystem& rs{ RenderSystem::GetInstance() };
+	const RenderSystem&   rs{ RenderSystem::GetInstance() };
 	const D3D12_VIEWPORT& rsViewport{ rs.GetViewport() };
 
 	const float screenWidth{ rsViewport.Width };
@@ -183,13 +186,19 @@ void Camera::UpdateFrustum()
 
 bool Camera::IsInFrustum(const SphereCollider* collider_) const
 {
-	if (collider_ == nullptr) return true;
+	if (collider_ == nullptr)
+	{
+		return true;
+	}
 	return collider_->IsIntersects(frustum);
 }
 
 bool Camera::IsInFrustum(const CubeCollider* collider_) const
 {
-	if (collider_ == nullptr) return true;
+	if (collider_ == nullptr)
+	{
+		return true;
+	}
 	return collider_->IsIntersects(frustum);
 }
 
@@ -209,7 +218,7 @@ void Camera::ScreenPointToRay(const Vector2D& screenPoint_, Vector3D& rayOrigin_
 	const float y{ -((((screenPoint_.y - viewport.y) / viewport.w) * 2.0f) - 1.0f) };
 
 	const Matrix4x4 invVP{ GetViewProjectionMatrix().GetInverse() };
-	
+
 	DirectX::XMVECTOR rayNear{ DirectX::XMVectorSet(x, y, 0.0f, 1.0f) };
 	DirectX::XMVECTOR rayFar{ DirectX::XMVectorSet(x, y, 1.0f, 1.0f) };
 

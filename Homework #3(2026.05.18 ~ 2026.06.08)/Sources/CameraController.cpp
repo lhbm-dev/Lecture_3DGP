@@ -123,7 +123,8 @@ void CameraController::OnLateUpdate()
 	const Vector3D toTarget{ target->GetWorldPosition() - transform->GetWorldPosition() };
 	if (toTarget.GetSqrMagnitude() > Mathf::Epsilon)
 	{
-		transform->SetWorldRotation(Quaternion::LookRotation(toTarget.GetNormalized(), targetRotation * Vector3D::GetUp()));
+		transform->SetWorldRotation(
+			Quaternion::LookRotation(toTarget.GetNormalized(), targetRotation * Vector3D::GetUp()));
 	}
 	else
 	{

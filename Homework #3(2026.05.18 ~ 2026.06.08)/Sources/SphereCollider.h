@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include <DirectXCollision.h>
+
 #include "Collider.h"
 
 class Vector3D;
@@ -31,6 +32,6 @@ public:
 	void OnUpdate() override;
 
 private:
-	DirectX::BoundingSphere localSphere{ {0.0f, 0.0f, 0.0f}, 1.0f };
-	DirectX::BoundingSphere worldSphere{ {0.0f, 0.0f, 0.0f}, 1.0f };
+	DirectX::BoundingSphere localSphere{ { 0.0f, 0.0f, 0.0f }, 1.0f };
+	DirectX::BoundingSphere worldSphere{ { 0.0f, 0.0f, 0.0f }, 1.0f };
 };

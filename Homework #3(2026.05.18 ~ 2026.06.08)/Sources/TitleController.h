@@ -44,7 +44,7 @@ private:
 	GameObject* startButtonObject{ nullptr };
 	GameObject* endButtonObject{ nullptr };
 
-	bool isMenuVisible{ false };
+	bool         isMenuVisible{ false };
 	std::wstring selectedSceneName{ L"" };
 
 	std::mt19937 randomEngine{ std::random_device{}() };

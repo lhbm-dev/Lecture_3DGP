@@ -21,6 +21,6 @@ protected:
 	void OnRender() override;
 
 private:
-	Terrain* terrain{ nullptr };
+	Terrain*  terrain{ nullptr };
 	Material* material{ nullptr };
 };

@@ -23,10 +23,8 @@ void TimeSystem::Tick()
 	LARGE_INTEGER currentTime{};
 	::QueryPerformanceCounter(&currentTime);
 
-	const double seconds{
-		static_cast<double>(currentTime.QuadPart - lastTime.QuadPart)
-		/ static_cast<double>(frequency.QuadPart)
-	};
+	const double seconds{ static_cast<double>(currentTime.QuadPart - lastTime.QuadPart) /
+						  static_cast<double>(frequency.QuadPart) };
 
 	lastTime = currentTime;
 

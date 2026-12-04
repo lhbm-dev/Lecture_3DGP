@@ -14,15 +14,13 @@ namespace
 {
 	[[nodiscard]] bool HasDirectorySeparator(std::wstring_view value_) noexcept
 	{
-		return value_.find(L'/') != std::wstring_view::npos
-			|| value_.find(L'\\') != std::wstring_view::npos;
+		return value_.find(L'/') != std::wstring_view::npos || value_.find(L'\\') != std::wstring_view::npos;
 	}
 
 	[[nodiscard]] bool HasBinExtension(std::wstring_view value_) noexcept
 	{
 		const std::wstring_view extension{ L".bin" };
-		return value_.size() >= extension.size()
-			&& value_.substr(value_.size() - extension.size()) == extension;
+		return value_.size() >= extension.size() && value_.substr(value_.size() - extension.size()) == extension;
 	}
 }
 
@@ -80,7 +78,7 @@ bool Model::Load()
 			return false;
 		}
 
-		int32_t nodeIndex{ -1 };
+		int32_t       nodeIndex{ -1 };
 		ModelNodeData node{};
 		if (!ReadValue(file, nodeIndex) || !ReadValue(file, node.parentIndex))
 		{
@@ -97,7 +95,11 @@ bool Model::Load()
 
 		if (nodeIndex != static_cast<int32_t>(i))
 		{
-			Logger::Warning(L"[Model] Node index does not match read order. path={}, expected={}, actual={}", path, i, nodeIndex);
+			Logger::Warning(
+				L"[Model] Node index does not match read order. path={}, expected={}, actual={}",
+				path,
+				i,
+				nodeIndex);
 		}
 
 		if (!HasTag(file, "<LocalPosition>:") || !ReadValue(file, node.localPosition))
@@ -136,7 +138,11 @@ bool Model::Load()
 		{
 			if (!HasTag(file, "<Renderer>:"))
 			{
-				Logger::Critical(L"[Model] Load failed: <Renderer>: tag not found. path={}, node={}, renderer={}", path, node.name, rendererIndex);
+				Logger::Critical(
+					L"[Model] Load failed: <Renderer>: tag not found. path={}, node={}, renderer={}",
+					path,
+					node.name,
+					rendererIndex);
 				return false;
 			}
 
@@ -145,7 +151,10 @@ bool Model::Load()
 			renderer.materialName = ReadString(file);
 			if (renderer.meshName.empty() || renderer.materialName.empty())
 			{
-				Logger::Critical(L"[Model] Load failed: renderer resource name is empty. path={}, node={}", path, node.name);
+				Logger::Critical(
+					L"[Model] Load failed: renderer resource name is empty. path={}, node={}",
+					path,
+					node.name);
 				return false;
 			}
 

@@ -91,7 +91,7 @@ void Animator::RefreshNodeMap()
 	nodeMap.clear();
 
 	GameObject* const owner{ GetOwner() };
-	Transform* const rootTransform{ owner->GetComponent<Transform>() };
+	Transform* const  rootTransform{ owner->GetComponent<Transform>() };
 
 	auto traverse = [&](this auto& self, Transform* current_) -> void
 	{
@@ -126,7 +126,7 @@ void Animator::ApplyAnimation(float time_)
 		}
 
 		Transform* targetTransform{ nullptr };
-		
+
 		if (track.nodeName == L"Self")
 		{
 			targetTransform = GetOwner()->GetComponent<Transform>();
@@ -149,7 +149,7 @@ void Animator::ApplyAnimation(float time_)
 		{
 			targetTransform->SetLocalPosition(InterpolatePosition(track.keyframes, time_));
 		}
-		
+
 		if (HasScaleChanged(track.keyframes))
 		{
 			targetTransform->SetLocalScale(InterpolateScale(track.keyframes, time_));

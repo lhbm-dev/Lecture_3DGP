@@ -11,9 +11,9 @@ struct alignas(256) MaterialConstants final
 {
 	ColorRGBA baseColor;
 	ColorRGBA emissiveColor;
-	float metallic{ 0.0f };
-	float roughness{ 0.5f };
-	float padding[2]{};
+	float     metallic{ 0.0f };
+	float     roughness{ 0.5f };
+	float     padding[2]{};
 };
 
 class Material final : public Resource
@@ -59,14 +59,14 @@ public:
 	void SetRoughness(float roughness_) noexcept;
 
 private:
-	Shader* shader{ nullptr };
+	Shader*   shader{ nullptr };
 	ColorRGBA albedoColor{ 1.0f, 1.0f, 1.0f, 1.0f };
 	ColorRGBA emissiveColor{ 0.0f, 0.0f, 0.0f, 1.0f };
 	ColorRGBA specularColor{ 1.0f, 1.0f, 1.0f, 1.0f };
-	float glossiness{ 0.5f };
-	float smoothness{ 0.5f };
-	float metallic{ 0.0f };
-	float specularHighlight{ 0.0f };
-	float glossyReflection{ 0.0f };
-	float roughness{ 0.5f };
+	float     glossiness{ 0.5f };
+	float     smoothness{ 0.5f };
+	float     metallic{ 0.0f };
+	float     specularHighlight{ 0.0f };
+	float     glossyReflection{ 0.0f };
+	float     roughness{ 0.5f };
 };

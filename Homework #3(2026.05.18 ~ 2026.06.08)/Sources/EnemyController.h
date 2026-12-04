@@ -33,9 +33,9 @@ private:
 	void SpawnExplosionParticles(const Vector3D& center_);
 
 	Transform* playerTarget{ nullptr };
-	Vector3D wanderDirection{ Vector3D::GetForward() };
-	float wanderTimeRemaining{ 0.0f };
-	float attackTimer{ 0.0f };
+	Vector3D   wanderDirection{ Vector3D::GetForward() };
+	float      wanderTimeRemaining{ 0.0f };
+	float      attackTimer{ 0.0f };
 
 	float moveSpeed{ 8.0f };
 	float detectionRange{ 180.0f };
@@ -48,7 +48,7 @@ private:
 	float wanderDurationMax{ 4.0f };
 	float visualYawOffsetDegrees{ 0.0f };
 	float turnSpeed{ 360.0f };
-	bool isDying{ false };
+	bool  isDying{ false };
 
 	std::mt19937 randomEngine{ std::random_device{}() };
 };

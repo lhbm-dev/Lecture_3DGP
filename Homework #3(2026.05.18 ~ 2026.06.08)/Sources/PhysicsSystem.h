@@ -30,19 +30,24 @@ public:
 	[[nodiscard]] bool CheckCollision(Collider* collider_) const;
 	[[nodiscard]] bool IsCollidingWithStatic(Collider* collider_) const;
 	[[nodiscard]] std::vector<Collider*> GetNearbyStaticColliders(Collider* collider_) const;
-	
+
 	struct RaycastHit
 	{
-		Collider* collider{ nullptr };
+		Collider*   collider{ nullptr };
 		GameObject* gameObject{ nullptr };
-		Vector3D point{ Vector3D::GetZero() };
-		Vector3D normal{ Vector3D::GetUp() };
-		float distance{ 0.0f };
+		Vector3D    point{ Vector3D::GetZero() };
+		Vector3D    normal{ Vector3D::GetUp() };
+		float       distance{ 0.0f };
 	};
 
-	[[nodiscard]] bool Raycast(const Vector3D& rayOrigin_, const Vector3D& rayDir_, RaycastHit& hitInfo_, float maxDistance_ = 1000.0f) const;
+	[[nodiscard]] bool Raycast(
+		const Vector3D& rayOrigin_,
+		const Vector3D& rayDir_,
+		RaycastHit&     hitInfo_,
+		float           maxDistance_ = 1000.0f) const;
 	[[nodiscard]] bool Raycast(const Vector3D& rayOrigin_, const Vector3D& rayDir_, float maxDistance_ = 1000.0f) const;
-	[[nodiscard]] GameObject* Raycast(const Vector3D& rayOrigin_, const Vector3D& rayDir_, float* distance_ = nullptr) const;
+	[[nodiscard]] GameObject* Raycast(const Vector3D& rayOrigin_, const Vector3D& rayDir_, float* distance_ = nullptr)
+		const;
 
 	[[nodiscard]] std::vector<Collider*> OverlapBox(const Vector3D& center_, const Vector3D& halfExtents_) const;
 
@@ -62,7 +67,10 @@ private:
 
 		bool operator<(const ColliderPair& other) const
 		{
-			if (c1 != other.c1) return c1 < other.c1;
+			if (c1 != other.c1)
+			{
+				return c1 < other.c1;
+			}
 			return c2 < other.c2;
 		}
 	};
@@ -79,10 +87,10 @@ private:
 	std::set<ColliderPair> previousCollisions;
 
 	std::vector<std::vector<Cell>> grid;
-	Vector3D gridOrigin{ -300.0f, 0.0f, -300.0f };
-	float cellSize{ 10.0f };
-	int gridWidth{ 60 };
-	int gridHeight{ 60 };
+	Vector3D                       gridOrigin{ -300.0f, 0.0f, -300.0f };
+	float                          cellSize{ 10.0f };
+	int                            gridWidth{ 60 };
+	int                            gridHeight{ 60 };
 
 	bool isGridInitialized{ false };
 };

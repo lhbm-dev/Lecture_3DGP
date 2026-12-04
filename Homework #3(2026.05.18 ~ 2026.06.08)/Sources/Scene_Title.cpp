@@ -42,7 +42,7 @@ namespace
 
 		const Vector3D boundsCenter{ (boundsMin + boundsMax) * 0.5f };
 		const Vector3D boundsExtents{ (boundsMax - boundsMin) * 0.5f };
-		const float colliderDepth{ boundsExtents.z > 1.0f ? boundsExtents.z * 2.0f : 2.0f };
+		const float    colliderDepth{ boundsExtents.z > 1.0f ? boundsExtents.z * 2.0f : 2.0f };
 		collider_->SetCenter(boundsCenter);
 		collider_->SetSize(Vector3D(boundsExtents.x * 2.0f, boundsExtents.y * 2.0f, colliderDepth));
 		collider_->UpdateVolume();
@@ -81,7 +81,7 @@ void Scene_Title::OnLoad()
 		titleLogoObject->SetName(L"Title Logo");
 		titleLogoObject->AddComponent<Animator>();
 
-		Mesh* const logoMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/3D_GAME_PROGRAMMING_1.bin") };
+		Mesh* const         logoMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/3D_GAME_PROGRAMMING_1.bin") };
 		MeshRenderer* const logoRenderer{ titleLogoObject->AddComponent<MeshRenderer>() };
 		logoRenderer->SetMesh(logoMesh);
 		logoRenderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -111,7 +111,7 @@ void Scene_Title::OnLoad()
 		tutorialObject->SetName(L"Tutorial");
 		tutorialObject->AddComponent<Animator>();
 
-		Mesh* const tutorialMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/TUTORIAL.bin") };
+		Mesh* const         tutorialMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/TUTORIAL.bin") };
 		MeshRenderer* const tutorialRenderer{ tutorialObject->AddComponent<MeshRenderer>() };
 		tutorialRenderer->SetMesh(tutorialMesh);
 		tutorialRenderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -128,7 +128,7 @@ void Scene_Title::OnLoad()
 		level1Object->SetName(L"Level 1");
 		level1Object->AddComponent<Animator>();
 
-		Mesh* const level1Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_1.bin") };
+		Mesh* const         level1Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_1.bin") };
 		MeshRenderer* const level1Renderer{ level1Object->AddComponent<MeshRenderer>() };
 		level1Renderer->SetMesh(level1Mesh);
 		level1Renderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -145,7 +145,7 @@ void Scene_Title::OnLoad()
 		level2Object->SetName(L"Level 2");
 		level2Object->AddComponent<Animator>();
 
-		Mesh* const level2Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_2.bin") };
+		Mesh* const         level2Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_2.bin") };
 		MeshRenderer* const level2Renderer{ level2Object->AddComponent<MeshRenderer>() };
 		level2Renderer->SetMesh(level2Mesh);
 		level2Renderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -162,7 +162,7 @@ void Scene_Title::OnLoad()
 		level3Object->SetName(L"Level 3");
 		level3Object->AddComponent<Animator>();
 
-		Mesh* const level3Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_3.bin") };
+		Mesh* const         level3Mesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/LEVEL_3.bin") };
 		MeshRenderer* const level3Renderer{ level3Object->AddComponent<MeshRenderer>() };
 		level3Renderer->SetMesh(level3Mesh);
 		level3Renderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -179,7 +179,7 @@ void Scene_Title::OnLoad()
 		startObject->SetName(L"Start");
 		startObject->AddComponent<Animator>();
 
-		Mesh* const startMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/START.bin") };
+		Mesh* const         startMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/START.bin") };
 		MeshRenderer* const startRenderer{ startObject->AddComponent<MeshRenderer>() };
 		startRenderer->SetMesh(startMesh);
 		startRenderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));
@@ -196,7 +196,7 @@ void Scene_Title::OnLoad()
 		endObject->SetName(L"End");
 		endObject->AddComponent<Animator>();
 
-		Mesh* const endMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/END.bin") };
+		Mesh* const         endMesh{ resourceSystem.GetResource<Mesh>(L"Resources/Meshes/END.bin") };
 		MeshRenderer* const endRenderer{ endObject->AddComponent<MeshRenderer>() };
 		endRenderer->SetMesh(endMesh);
 		endRenderer->SetMaterial(resourceSystem.GetResource<Material>(L"Resources/Materials/UI.bin"));

@@ -1,17 +1,16 @@
 ﻿#include "Precompiled.h"
-
 #include "ResourceSystem.h"
 
 #include <algorithm>
 
 #include "AnimationClip.h"
+#include "Logger.h"
 #include "Material.h"
 #include "Mesh.h"
 #include "Model.h"
 #include "Shader.h"
 #include "Terrain.h"
 #include "Vector4D.h"
-#include "Logger.h"
 
 void ResourceSystem::Initialize()
 {
@@ -38,8 +37,8 @@ void ResourceSystem::Initialize()
 			if (entry.is_regular_file())
 			{
 				const std::filesystem::path path{ entry.path() };
-				const std::wstring extension{ path.extension().wstring() };
-				const std::wstring parentFolder{ path.parent_path().filename().wstring() };
+				const std::wstring          extension{ path.extension().wstring() };
+				const std::wstring          parentFolder{ path.parent_path().filename().wstring() };
 
 				if (extension == L".bin")
 				{
@@ -138,8 +137,15 @@ void ResourceSystem::Initialize()
 	}
 
 	Logger::Info(
-		L"Initialization completed. materials={}, meshes={}, models={}, terrains={}, animations={}, shaders={}, totalResources={}",
-		materialCount, meshCount, modelCount, terrainCount, animationCount, shaderCount, resources.size());
+		L"Initialization completed. materials={}, meshes={}, models={}, terrains={}, animations={}, shaders={}, "
+		L"totalResources={}",
+		materialCount,
+		meshCount,
+		modelCount,
+		terrainCount,
+		animationCount,
+		shaderCount,
+		resources.size());
 }
 
 void ResourceSystem::Release()
@@ -159,7 +165,8 @@ void ResourceSystem::Release()
 void ResourceSystem::UnloadResource(const std::filesystem::path& path_)
 {
 	const std::wstring key{ NormalizeKey(path_.wstring()) };
-	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) }; it != resources.end())
+	if (std::unordered_map<std::wstring, std::unique_ptr<Resource>>::iterator it{ resources.find(key) };
+		it != resources.end())
 	{
 		if (it->second != nullptr)
 		{

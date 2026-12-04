@@ -44,9 +44,9 @@ private:
 	[[nodiscard]] Vector3D InterpolateScale(const std::vector<KeyframeData>& keys_, float time_) const;
 
 	AnimationClip* currentClip{ nullptr };
-	float currentTime{ 0.0f };
-	bool isPlaying{ false };
-	bool isLooping{ true };
+	float          currentTime{ 0.0f };
+	bool           isPlaying{ false };
+	bool           isLooping{ true };
 
 	std::unordered_map<std::wstring, Transform*> nodeMap;
 };
