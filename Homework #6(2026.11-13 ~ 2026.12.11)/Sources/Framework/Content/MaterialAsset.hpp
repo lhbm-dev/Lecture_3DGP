@@ -46,34 +46,34 @@ namespace TUK
 			GPUGraphicsPipeline&& graphicsPipeline) noexcept;
 
 		[[nodiscard]] D3D12_CULL_MODE GetCullMode() const noexcept;
-		void                          SetCullMode(D3D12_CULL_MODE value) noexcept;
+		void SetCullMode(D3D12_CULL_MODE value) noexcept;
 
 		[[nodiscard]] D3D12_FILL_MODE GetFillMode() const noexcept;
-		void                          SetFillMode(D3D12_FILL_MODE value) noexcept;
+		void SetFillMode(D3D12_FILL_MODE value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetBaseColor() const noexcept;
-		void                                SetBaseColor(const ColorRGBA<f32>& value) noexcept;
+		void SetBaseColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetEmissiveColor() const noexcept;
-		void                                SetEmissiveColor(const ColorRGBA<f32>& value) noexcept;
+		void SetEmissiveColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetSpecularColor() const noexcept;
-		void                                SetSpecularColor(const ColorRGBA<f32>& value) noexcept;
+		void SetSpecularColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] f32 GetMetallic() const noexcept;
-		void              SetMetallic(f32 value) noexcept;
+		void SetMetallic(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetRoughness() const noexcept;
-		void              SetRoughness(f32 value) noexcept;
+		void SetRoughness(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetSmoothness() const noexcept;
-		void              SetSmoothness(f32 value) noexcept;
+		void SetSmoothness(f32 value) noexcept;
 
 		[[nodiscard]] const MaterialTextures& GetTextures() const noexcept;
-		void                                  SetTextures(const MaterialTextures& value) noexcept;
+		void SetTextures(const MaterialTextures& value) noexcept;
 
 		[[nodiscard]] D3D_PRIMITIVE_TOPOLOGY GetPrimitive() const noexcept;
-		void                                 SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
+		void SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
 
 		[[nodiscard]] const ShaderAsset* GetVertexShader() const noexcept;
 		[[nodiscard]] const ShaderAsset* GetPixelShader() const noexcept;
@@ -81,7 +81,7 @@ namespace TUK
 		[[nodiscard]] const GPUGraphicsPipeline& GetGraphicsPipeline() const noexcept;
 
 		[[nodiscard]] DXGI_FORMAT GetTargetFormat() const noexcept;
-		void                      SetTargetFormat(DXGI_FORMAT value) noexcept;
+		void SetTargetFormat(DXGI_FORMAT value) noexcept;
 
 	private:
 		D3D12_CULL_MODE cullMode = D3D12_CULL_MODE_BACK;

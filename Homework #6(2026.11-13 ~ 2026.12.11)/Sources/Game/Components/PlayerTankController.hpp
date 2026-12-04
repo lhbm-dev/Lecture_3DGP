@@ -19,33 +19,33 @@ public:
 	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void                   SetMoveSpeed(TUK::f32 value) noexcept;
+	void SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetBoostMultiplier() const noexcept;
-	void                   SetBoostMultiplier(TUK::f32 value) noexcept;
+	void SetBoostMultiplier(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetRotationSpeed() const noexcept;
-	void                   SetRotationSpeed(TUK::f32 value) noexcept;
+	void SetRotationSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetMouseSensitivity() const noexcept;
-	void                   SetMouseSensitivity(TUK::f32 value) noexcept;
+	void SetMouseSensitivity(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetTiltAlignSpeed() const noexcept;
-	void                   SetTiltAlignSpeed(TUK::f32 value) noexcept;
+	void SetTiltAlignSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileSpeed() const noexcept;
-	void                   SetProjectileSpeed(TUK::f32 value) noexcept;
+	void SetProjectileSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileLifetime() const noexcept;
-	void                   SetProjectileLifetime(TUK::f32 value) noexcept;
+	void SetProjectileLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
-	void                                         SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
-	void                   SetHealth(TUK::i32 value) noexcept;
-	[[nodiscard]] bool     IsAlive() const noexcept;
-	bool                   TakeDamage(TUK::i32 amount = 1) noexcept;
+	void SetHealth(TUK::i32 value) noexcept;
+	[[nodiscard]] bool IsAlive() const noexcept;
+	bool TakeDamage(TUK::i32 amount = 1) noexcept;
 
 private:
 	void Fire(const TUK::Vector3D<TUK::f32>& direction);

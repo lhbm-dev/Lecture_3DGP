@@ -17,7 +17,7 @@ namespace TUK
 	public:
 		SystemStatus Startup(SystemContext& systemContext) override;
 		SystemStatus Routine(SystemContext& systemContext) override;
-		void         Shutdown(SystemContext& systemContext) override;
+		void Shutdown(SystemContext& systemContext) override;
 
 		template <std::derived_from<AppSubsystem> TSubsystem>
 		TSubsystem* AddSubsystem();

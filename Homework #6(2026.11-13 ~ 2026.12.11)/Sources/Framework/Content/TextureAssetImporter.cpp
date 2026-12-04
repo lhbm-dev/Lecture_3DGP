@@ -35,15 +35,16 @@ namespace TUK
 		std::unique_ptr<uint8_t[]>             pixels;
 		std::vector<D3D12_SUBRESOURCE_DATA>    subresources;
 		bool                                   isCubeMap = false;
-		if (FAILED(DirectX::LoadDDSTextureFromFile(
-				&d3dDevice,
-				path.c_str(),
-				d3dResource.GetAddressOf(),
-				pixels,
-				subresources,
-				0,
-				nullptr,
-				&isCubeMap)))
+		if (FAILED(
+				DirectX::LoadDDSTextureFromFile(
+					&d3dDevice,
+					path.c_str(),
+					d3dResource.GetAddressOf(),
+					pixels,
+					subresources,
+					0,
+					nullptr,
+					&isCubeMap)))
 		{
 			return std::unexpected("이미지 디코딩에 실패했습니다: " + path.generic_string());
 		}

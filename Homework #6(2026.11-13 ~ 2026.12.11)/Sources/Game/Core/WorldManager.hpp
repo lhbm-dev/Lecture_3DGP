@@ -14,7 +14,7 @@ public:
 	void Initialize(TUK::WorldSubsystem* subsystem) noexcept;
 	void Release() noexcept;
 
-	TUK::World*               AddWorld(std::string_view name, std::unique_ptr<TUK::World> world);
+	TUK::World* AddWorld(std::string_view name, std::unique_ptr<TUK::World> world);
 	[[nodiscard]] TUK::World* FindWorldByName(std::string_view name) noexcept;
 
 	bool LoadWorld(TUK::World* targetWorld, TUK::f32 duration = 0.35f);

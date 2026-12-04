@@ -42,9 +42,9 @@ namespace TUK
 			f32                               sampleRate,
 			std::vector<AnimationTransform>&& animationTransforms) noexcept;
 
-		[[nodiscard]] const std::string&                  GetName() const noexcept;
-		[[nodiscard]] f32                                 GetLength() const noexcept;
-		[[nodiscard]] f32                                 GetFrameRate() const noexcept;
+		[[nodiscard]] const std::string& GetName() const noexcept;
+		[[nodiscard]] f32 GetLength() const noexcept;
+		[[nodiscard]] f32 GetFrameRate() const noexcept;
 		[[nodiscard]] std::span<const AnimationTransform> GetTransforms() const noexcept;
 
 	private:

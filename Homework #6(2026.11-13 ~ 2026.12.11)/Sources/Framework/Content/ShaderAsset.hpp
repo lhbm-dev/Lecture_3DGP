@@ -24,16 +24,16 @@ namespace TUK
 		void SetInputElements(std::vector<D3D12_INPUT_ELEMENT_DESC>&& value) noexcept;
 
 		[[nodiscard]] const D3D12_RASTERIZER_DESC& GetRasterizerState() const noexcept;
-		void                                       SetRasterizerState(const D3D12_RASTERIZER_DESC& value) noexcept;
+		void SetRasterizerState(const D3D12_RASTERIZER_DESC& value) noexcept;
 
 		[[nodiscard]] const D3D12_BLEND_DESC& GetBlendState() const noexcept;
-		void                                  SetBlendState(const D3D12_BLEND_DESC& value) noexcept;
+		void SetBlendState(const D3D12_BLEND_DESC& value) noexcept;
 
 		[[nodiscard]] const D3D12_DEPTH_STENCIL_DESC& GetDepthStencilState() const noexcept;
 		void SetDepthStencilState(const D3D12_DEPTH_STENCIL_DESC& value) noexcept;
 
 		[[nodiscard]] D3D_PRIMITIVE_TOPOLOGY GetPrimitive() const noexcept;
-		void                                 SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
+		void SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
 
 		[[nodiscard]] D3D12_GRAPHICS_PIPELINE_STATE_DESC CreatePipelineDescription(
 			DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) const noexcept;

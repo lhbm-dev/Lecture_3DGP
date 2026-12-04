@@ -57,7 +57,7 @@ namespace TUK
 		Delegate& operator+=(Listener callback) noexcept;
 
 		ListenerId AddListener(Listener callback);
-		void       RemoveListener(ListenerId id) noexcept;
+		void RemoveListener(ListenerId id) noexcept;
 
 		/**
 		 * @brief 현재 등록된 리스너 목록을 복사해 호출 중 추가 및 해제가 진행 중인 순회를 무효화하지 않도록 합니다.

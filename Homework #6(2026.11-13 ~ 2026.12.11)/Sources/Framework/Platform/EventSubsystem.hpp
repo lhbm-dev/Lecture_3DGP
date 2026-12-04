@@ -27,7 +27,7 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		/**
 		 * @brief 이벤트 값을 지연 큐에 복사합니다. 전달 중 추가된 이벤트는 다음 틱에서 처리합니다.

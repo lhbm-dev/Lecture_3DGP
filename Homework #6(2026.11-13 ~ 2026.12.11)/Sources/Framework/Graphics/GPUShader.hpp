@@ -21,7 +21,7 @@ namespace TUK
 		GPUShader(GPUShader&&) noexcept = default;
 		GPUShader& operator=(GPUShader&&) noexcept = default;
 
-		[[nodiscard]] IDxcBlob&             GetDXCBlob() const noexcept;
+		[[nodiscard]] IDxcBlob& GetDXCBlob() const noexcept;
 		[[nodiscard]] D3D12_SHADER_BYTECODE GetD3DBytecode() const noexcept;
 
 	private:

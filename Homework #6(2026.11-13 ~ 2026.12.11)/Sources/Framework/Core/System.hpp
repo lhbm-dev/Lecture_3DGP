@@ -25,7 +25,7 @@ namespace TUK
 
 		virtual SystemStatus Startup(SystemContext& systemContext);
 		virtual SystemStatus Routine(SystemContext& systemContext);
-		virtual void         Shutdown(SystemContext& systemContext);
+		virtual void Shutdown(SystemContext& systemContext);
 
 	protected:
 		template <std::derived_from<TSubsystem> TResult>

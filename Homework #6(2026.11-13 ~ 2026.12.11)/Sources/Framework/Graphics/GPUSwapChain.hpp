@@ -40,7 +40,7 @@ namespace TUK
 
 		void Present() const;
 
-		[[nodiscard]] GPUTarget        GetCurrentBackBufferTarget() const noexcept;
+		[[nodiscard]] GPUTarget GetCurrentBackBufferTarget() const noexcept;
 		[[nodiscard]] IDXGISwapChain4& GetDXGISwapChain() const noexcept;
 
 	private:

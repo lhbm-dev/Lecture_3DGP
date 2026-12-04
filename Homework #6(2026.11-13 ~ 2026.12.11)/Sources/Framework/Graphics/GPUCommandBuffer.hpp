@@ -99,11 +99,11 @@ namespace TUK
 		void ClearDepthStencil(f32 depth, const D3D12_RECT& rect) noexcept;
 		void SetGPUTarget(const GPUTarget& target) noexcept;
 
-		[[nodiscard]] DXGI_FORMAT                  GetActiveTargetFormat() const noexcept;
-		[[nodiscard]] const D3D12_RECT&            GetActiveTargetBounds() const noexcept;
-		[[nodiscard]] const D3D12_VIEWPORT&        GetActiveViewport() const noexcept;
+		[[nodiscard]] DXGI_FORMAT GetActiveTargetFormat() const noexcept;
+		[[nodiscard]] const D3D12_RECT& GetActiveTargetBounds() const noexcept;
+		[[nodiscard]] const D3D12_VIEWPORT& GetActiveViewport() const noexcept;
 		[[nodiscard]] ID3D12GraphicsCommandList10& GetD3DCommandList() const noexcept;
-		[[nodiscard]] ID3D12CommandAllocator&      GetD3DCommandAllocator() const noexcept;
+		[[nodiscard]] ID3D12CommandAllocator& GetD3DCommandAllocator() const noexcept;
 
 	private:
 		void TransitionResource(

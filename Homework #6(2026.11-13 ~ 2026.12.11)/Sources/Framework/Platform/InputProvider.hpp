@@ -46,7 +46,7 @@ namespace TUK
 		[[nodiscard]] bool IsMouseButtonHeld(ButtonCode button) const noexcept;
 		[[nodiscard]] bool IsMouseButtonReleased(ButtonCode button) const noexcept;
 
-		[[nodiscard]] bool          HasMousePosition() const noexcept;
+		[[nodiscard]] bool HasMousePosition() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMousePosition() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMousePositionDelta() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMouseWheelDelta() const noexcept;

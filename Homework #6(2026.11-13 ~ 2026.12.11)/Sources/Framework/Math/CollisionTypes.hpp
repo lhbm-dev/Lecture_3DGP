@@ -34,11 +34,11 @@ namespace TUK
 	{
 		[[nodiscard]] DirectX::XMVECTOR NormalizePlane(const Vector4D<f32>& plane) noexcept;
 		[[nodiscard]] DirectX::XMVECTOR NormalizeDirection(const Vector3D<f32>& direction) noexcept;
-		[[nodiscard]] Quaternion<f32>   NormalizeRotation(const Quaternion<f32>& rotation) noexcept;
-		void                            AssertNonDegenerateTriangle(
-									   const Vector3D<f32>& v0,
-									   const Vector3D<f32>& v1,
-									   const Vector3D<f32>& v2) noexcept;
+		[[nodiscard]] Quaternion<f32> NormalizeRotation(const Quaternion<f32>& rotation) noexcept;
+		void AssertNonDegenerateTriangle(
+			const Vector3D<f32>& v0,
+			const Vector3D<f32>& v1,
+			const Vector3D<f32>& v2) noexcept;
 		[[nodiscard]] const DirectX::XMFLOAT3* AsXMFloat3Pointer(std::span<const Vector3D<f32>> points) noexcept;
 
 		template <class TDirectXBox>

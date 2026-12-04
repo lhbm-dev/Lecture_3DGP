@@ -176,10 +176,11 @@ namespace TUK
 			{
 				std::abort();
 			}
-			SetLocalScale(Vector3D<f32>(
-				scale.GetX() / parentScale.GetX(),
-				scale.GetY() / parentScale.GetY(),
-				scale.GetZ() / parentScale.GetZ()));
+			SetLocalScale(
+				Vector3D<f32>(
+					scale.GetX() / parentScale.GetX(),
+					scale.GetY() / parentScale.GetY(),
+					scale.GetZ() / parentScale.GetZ()));
 		}
 		else
 		{

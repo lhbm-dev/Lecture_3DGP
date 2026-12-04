@@ -19,15 +19,15 @@ namespace TUK
 #endif
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;
-		void                        SetCenter(const Vector3D<f32>& value) noexcept;
+		void SetCenter(const Vector3D<f32>& value) noexcept;
 
 		[[nodiscard]] f32 GetRadius() const noexcept;
-		void              SetRadius(f32 value) noexcept;
+		void SetRadius(f32 value) noexcept;
 
 		[[nodiscard]] bool IsValid() const noexcept override;
 
 		[[nodiscard]] BoundingSphere GetWorldSphere() const noexcept;
-		[[nodiscard]] BoundingBox    GetWorldBounds() const noexcept override;
+		[[nodiscard]] BoundingBox GetWorldBounds() const noexcept override;
 
 		[[nodiscard]] bool Intersects(const BoundingSphere& sphere) const noexcept override;
 		[[nodiscard]] bool Intersects(const BoundingOrientedBox& box) const noexcept override;

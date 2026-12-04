@@ -20,7 +20,7 @@ namespace TUK
 		Asset(Asset&&) = delete;
 		Asset& operator=(Asset&&) = delete;
 
-		[[nodiscard]] std::string_view             GetName() const noexcept;
+		[[nodiscard]] std::string_view GetName() const noexcept;
 		[[nodiscard]] const std::filesystem::path& GetPath() const noexcept;
 
 	private:

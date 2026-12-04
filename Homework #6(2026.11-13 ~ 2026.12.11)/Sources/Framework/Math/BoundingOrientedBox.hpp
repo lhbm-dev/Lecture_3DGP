@@ -38,18 +38,18 @@ namespace TUK
 
 		[[nodiscard]] operator DirectX::BoundingOrientedBox() const noexcept;
 
-		[[nodiscard]] bool                  operator==(const BoundingOrientedBox& other) const noexcept;
-		[[nodiscard]] bool                  operator!=(const BoundingOrientedBox& other) const noexcept;
+		[[nodiscard]] bool operator==(const BoundingOrientedBox& other) const noexcept;
+		[[nodiscard]] bool operator!=(const BoundingOrientedBox& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const BoundingOrientedBox& other) const noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;
-		void                        SetCenter(const Vector3D<f32>& center) noexcept;
+		void SetCenter(const Vector3D<f32>& center) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetExtents() const noexcept;
-		void                        SetExtents(const Vector3D<f32>& extents) noexcept;
+		void SetExtents(const Vector3D<f32>& extents) noexcept;
 
 		[[nodiscard]] Quaternion<f32> GetOrientation() const noexcept;
-		void                          SetOrientation(const Quaternion<f32>& orientation) noexcept;
+		void SetOrientation(const Quaternion<f32>& orientation) noexcept;
 
 		void Set(
 			const Vector3D<f32>&   center,

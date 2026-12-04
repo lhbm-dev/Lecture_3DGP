@@ -49,7 +49,7 @@ namespace TUK
 		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		template <std::derived_from<Asset> TAsset>
@@ -76,9 +76,9 @@ namespace TUK
 	template <std::derived_from<AssetImporter<>> TAssetImporter, class... TArgs>
 	void AssetSubsystem::AddImporter(TArgs&&... args)
 	{
-		const auto getAssetType =
-			[]<class TImporter, std::derived_from<Asset> TAsset>(std::expected<std::unique_ptr<TAsset>, std::string> (
-				TImporter::*)(const std::filesystem::path&) const) noexcept
+		const auto getAssetType = []<class TImporter, std::derived_from<Asset> TAsset>(
+									  std::expected<std::unique_ptr<TAsset>, std::string> (TImporter::*)(
+										  const std::filesystem::path&) const) noexcept
 		{
 			return std::type_index(typeid(TAsset));
 		};

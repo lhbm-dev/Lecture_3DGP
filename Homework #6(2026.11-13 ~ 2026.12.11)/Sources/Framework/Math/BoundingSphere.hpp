@@ -32,15 +32,15 @@ namespace TUK
 
 		[[nodiscard]] operator DirectX::BoundingSphere() const noexcept;
 
-		[[nodiscard]] bool                  operator==(const BoundingSphere& other) const noexcept;
-		[[nodiscard]] bool                  operator!=(const BoundingSphere& other) const noexcept;
+		[[nodiscard]] bool operator==(const BoundingSphere& other) const noexcept;
+		[[nodiscard]] bool operator!=(const BoundingSphere& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const BoundingSphere& other) const noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;
-		void                        SetCenter(const Vector3D<f32>& center) noexcept;
+		void SetCenter(const Vector3D<f32>& center) noexcept;
 
 		[[nodiscard]] f32 GetRadius() const noexcept;
-		void              SetRadius(f32 radius) noexcept;
+		void SetRadius(f32 radius) noexcept;
 
 		void Set(const Vector3D<f32>& center, f32 radius) noexcept;
 

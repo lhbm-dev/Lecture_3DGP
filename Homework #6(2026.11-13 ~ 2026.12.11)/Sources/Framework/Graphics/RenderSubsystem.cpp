@@ -271,10 +271,10 @@ namespace TUK
 			Microsoft::WRL::ComPtr<ID3DBlob> serializedBlob;
 			Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
 			const HRESULT                    serializeResult = D3DX12SerializeVersionedRootSignature(
-                &rootSignatureDescription,
-                D3D_ROOT_SIGNATURE_VERSION_1_1,
-                serializedBlob.GetAddressOf(),
-                errorBlob.GetAddressOf());
+				&rootSignatureDescription,
+				D3D_ROOT_SIGNATURE_VERSION_1_1,
+				serializedBlob.GetAddressOf(),
+				errorBlob.GetAddressOf());
 			if (FAILED(serializeResult))
 			{
 				std::string message = std::format(
@@ -298,21 +298,23 @@ namespace TUK
 
 			Microsoft::WRL::ComPtr<ID3D12RootSignature> d3dRootSignature;
 			const HRESULT                               createResult = d3dDevice->CreateRootSignature(
-                0,
-                serializedBlob->GetBufferPointer(),
-                serializedBlob->GetBufferSize(),
-                IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
+				0,
+				serializedBlob->GetBufferPointer(),
+				serializedBlob->GetBufferSize(),
+				IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
 			if (FAILED(createResult))
 			{
-				return std::unexpected(std::format(
-					"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
-					static_cast<u32>(createResult)));
+				return std::unexpected(
+					std::format(
+						"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
+						static_cast<u32>(createResult)));
 			}
 
-			return GPUDevice(GPUDeviceCreateInfo{ .dxgiFactory = std::move(dxgiFactory),
-												  .d3dDevice = std::move(d3dDevice),
-												  .d3dCommandQueue = std::move(d3dCommandQueue),
-												  .d3dRootSignature = std::move(d3dRootSignature) });
+			return GPUDevice(
+				GPUDeviceCreateInfo{ .dxgiFactory = std::move(dxgiFactory),
+									 .d3dDevice = std::move(d3dDevice),
+									 .d3dCommandQueue = std::move(d3dCommandQueue),
+									 .d3dRootSignature = std::move(d3dRootSignature) });
 		}
 
 		return std::unexpected("GPU 디바이스 생성에 실패했습니다.");

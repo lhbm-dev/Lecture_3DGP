@@ -50,34 +50,34 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT4() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT4() const noexcept requires std::same_as<TScalar, i32>;
 
-		ColorRGBA  operator+(const ColorRGBA& other) const noexcept;
+		ColorRGBA operator+(const ColorRGBA& other) const noexcept;
 		ColorRGBA& operator+=(const ColorRGBA& other) noexcept;
 
-		ColorRGBA  operator-(const ColorRGBA& other) const noexcept;
+		ColorRGBA operator-(const ColorRGBA& other) const noexcept;
 		ColorRGBA& operator-=(const ColorRGBA& other) noexcept;
 
-		ColorRGBA  operator*(const ColorRGBA& other) const noexcept;
-		ColorRGBA  operator*(TScalar scalar) const noexcept;
+		ColorRGBA operator*(const ColorRGBA& other) const noexcept;
+		ColorRGBA operator*(TScalar scalar) const noexcept;
 		ColorRGBA& operator*=(const ColorRGBA& other) noexcept;
 		ColorRGBA& operator*=(TScalar scalar) noexcept;
 
-		ColorRGBA  operator/(TScalar scalar) const noexcept;
+		ColorRGBA operator/(TScalar scalar) const noexcept;
 		ColorRGBA& operator/=(TScalar scalar) noexcept;
 
 		bool operator==(const ColorRGBA& other) const noexcept;
 		bool operator!=(const ColorRGBA& other) const noexcept;
 
 		[[nodiscard]] TScalar GetR() const noexcept;
-		void                  SetR(TScalar component) noexcept;
+		void SetR(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetG() const noexcept;
-		void                  SetG(TScalar component) noexcept;
+		void SetG(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetB() const noexcept;
-		void                  SetB(TScalar component) noexcept;
+		void SetB(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetA() const noexcept;
-		void                  SetA(TScalar component) noexcept;
+		void SetA(TScalar component) noexcept;
 
 		void Set(TScalar r, TScalar g, TScalar b, TScalar a) noexcept;
 

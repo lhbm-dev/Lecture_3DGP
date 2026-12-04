@@ -22,7 +22,7 @@ namespace TUK
 #endif
 
 		[[nodiscard]] const TerrainAsset* GetTerrain() const noexcept;
-		void                              SetTerrain(const TerrainAsset* value) noexcept;
+		void SetTerrain(const TerrainAsset* value) noexcept;
 
 		[[nodiscard]] bool IsValid() const noexcept override;
 

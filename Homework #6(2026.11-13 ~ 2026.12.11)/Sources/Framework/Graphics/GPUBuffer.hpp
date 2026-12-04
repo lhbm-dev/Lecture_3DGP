@@ -44,8 +44,8 @@ namespace TUK
 		 */
 		[[nodiscard]] std::expected<void, std::string> Read(std::span<u8> data, u64 offset = 0) const;
 
-		[[nodiscard]] u64                       GetSizeInBytes() const noexcept;
-		[[nodiscard]] D3D12_HEAP_TYPE           GetD3DHeapType() const noexcept;
+		[[nodiscard]] u64 GetSizeInBytes() const noexcept;
+		[[nodiscard]] D3D12_HEAP_TYPE GetD3DHeapType() const noexcept;
 		[[nodiscard]] D3D12_GPU_VIRTUAL_ADDRESS GetGPUVirtualAddress() const noexcept;
 
 	private:

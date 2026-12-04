@@ -89,7 +89,7 @@ namespace TUK
 			Storage data;
 		};
 
-		[[nodiscard]] Value&       operator[](std::string_view key);
+		[[nodiscard]] Value& operator[](std::string_view key);
 		[[nodiscard]] const Value& operator[](std::string_view key) const noexcept;
 
 		/**

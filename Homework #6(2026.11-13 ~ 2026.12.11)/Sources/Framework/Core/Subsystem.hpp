@@ -24,7 +24,7 @@ namespace TUK
 		Subsystem& operator=(Subsystem&&) = delete;
 
 		virtual SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) = 0;
-		virtual void         OnShutdown([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual void OnShutdown([[maybe_unused]] SystemContext& systemContext) = 0;
 
 		[[nodiscard]] u8 GetPriority() const noexcept;
 

@@ -49,10 +49,10 @@ namespace TUK
 			D3D12_RESOURCE_FLAGS  flags = D3D12_RESOURCE_FLAG_NONE) const;
 		[[nodiscard]] std::expected<GPUBuffer, std::string> CreateUploadBuffer(std::span<const std::byte> data) const;
 		[[nodiscard]] std::expected<GPUCommandBuffer, std::string> CreateCommandBuffer() const;
-		[[nodiscard]] std::expected<GPUFence, std::string>         CreateFence() const;
-		[[nodiscard]] std::expected<GPUSwapChain, std::string>     CreateSwapChain(
-				const Display*               display,
-				const DXGI_SWAP_CHAIN_DESC1& description) const;
+		[[nodiscard]] std::expected<GPUFence, std::string> CreateFence() const;
+		[[nodiscard]] std::expected<GPUSwapChain, std::string> CreateSwapChain(
+			const Display*               display,
+			const DXGI_SWAP_CHAIN_DESC1& description) const;
 
 		[[nodiscard]] std::expected<GPUGraphicsPipeline, std::string> CreateGraphicsPipeline(
 			const D3D12_GRAPHICS_PIPELINE_STATE_DESC& description) const;
@@ -85,9 +85,9 @@ namespace TUK
 			DXGI_FORMAT                indexFormat,
 			D3D12_PRIMITIVE_TOPOLOGY   primitive) const;
 
-		[[nodiscard]] IDXGIFactory6&       GetDXGIFactory() const noexcept;
-		[[nodiscard]] ID3D12Device&        GetD3DDevice() const noexcept;
-		[[nodiscard]] ID3D12CommandQueue&  GetD3DCommandQueue() const noexcept;
+		[[nodiscard]] IDXGIFactory6& GetDXGIFactory() const noexcept;
+		[[nodiscard]] ID3D12Device& GetD3DDevice() const noexcept;
+		[[nodiscard]] ID3D12CommandQueue& GetD3DCommandQueue() const noexcept;
 		[[nodiscard]] ID3D12RootSignature& GetD3DRootSignature() const noexcept;
 
 	private:

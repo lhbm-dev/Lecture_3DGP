@@ -29,21 +29,21 @@ namespace TUK
 			std::vector<f32>&&    heightSamples,
 			GPUMesh&&             mesh) noexcept;
 
-		[[nodiscard]] u32  GetWidth() const noexcept;
-		[[nodiscard]] u32  GetHeight() const noexcept;
+		[[nodiscard]] u32 GetWidth() const noexcept;
+		[[nodiscard]] u32 GetHeight() const noexcept;
 		[[nodiscard]] bool Is16Bit() const noexcept;
 
-		[[nodiscard]] f32                  GetCellSize() const noexcept;
-		[[nodiscard]] f32                  GetHeightScale() const noexcept;
+		[[nodiscard]] f32 GetCellSize() const noexcept;
+		[[nodiscard]] f32 GetHeightScale() const noexcept;
 		[[nodiscard]] const Vector2D<f32>& GetUVTiling() const noexcept;
 
 		[[nodiscard]] f32 GetLocalWidth() const noexcept;
 		[[nodiscard]] f32 GetLocalDepth() const noexcept;
 
 		[[nodiscard]] std::span<const f32> GetNormalizedHeights() const noexcept;
-		[[nodiscard]] f32                  GetNormalizedHeightAt(u32 x, u32 z) const noexcept;
-		[[nodiscard]] f32                  SampleNormalizedHeight(f32 gridX, f32 gridZ) const noexcept;
-		[[nodiscard]] Vector3D<f32>        CalculateGridNormal(u32 x, u32 z) const noexcept;
+		[[nodiscard]] f32 GetNormalizedHeightAt(u32 x, u32 z) const noexcept;
+		[[nodiscard]] f32 SampleNormalizedHeight(f32 gridX, f32 gridZ) const noexcept;
+		[[nodiscard]] Vector3D<f32> CalculateGridNormal(u32 x, u32 z) const noexcept;
 		[[nodiscard]] static Vector3D<f32> CalculateGridNormal(
 			std::span<const f32> normalizedHeights,
 			u32                  width,

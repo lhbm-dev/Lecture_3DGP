@@ -105,10 +105,11 @@ namespace TUK
 				node.material = assetSubsystem->LoadAsset<MaterialAsset>(*materialPath);
 				if (!node.mesh || !node.material)
 				{
-					return std::unexpected(std::format(
-						"모델 리소스를 로드하지 못했습니다: {}, {}",
-						meshPath->generic_string(),
-						materialPath->generic_string()));
+					return std::unexpected(
+						std::format(
+							"모델 리소스를 로드하지 못했습니다: {}, {}",
+							meshPath->generic_string(),
+							materialPath->generic_string()));
 				}
 			}
 

@@ -85,16 +85,16 @@ namespace TUK
 		virtual void OnDestroy(SystemContext&);
 
 		[[nodiscard]] const Entity* GetOwner() const noexcept;
-		[[nodiscard]] Entity*       GetOwner() noexcept;
+		[[nodiscard]] Entity* GetOwner() noexcept;
 
 		[[nodiscard]] bool IsStarted() const noexcept;
-		void               SetStarted(bool value) noexcept;
+		void SetStarted(bool value) noexcept;
 
 		[[nodiscard]] bool IsEnabled() const noexcept;
-		void               SetEnabled(bool value) noexcept;
+		void SetEnabled(bool value) noexcept;
 
 		[[nodiscard]] bool IsDestroyed() const noexcept;
-		void               Destroy() noexcept;
+		void Destroy() noexcept;
 
 	protected:
 		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;

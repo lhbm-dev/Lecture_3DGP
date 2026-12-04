@@ -36,25 +36,25 @@ namespace TUK
 		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const TextureAsset* GetTexture() const noexcept;
-		void                              SetTexture(const TextureAsset* value) noexcept;
+		void SetTexture(const TextureAsset* value) noexcept;
 
 		[[nodiscard]] const BitmapFontAsset* GetFont() const noexcept;
-		void                                 SetFont(const BitmapFontAsset* value) noexcept;
+		void SetFont(const BitmapFontAsset* value) noexcept;
 
 		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void                               SetMaterial(const MaterialAsset* value) noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const std::string& GetText() const noexcept;
-		void                             SetText(std::string value) noexcept;
+		void SetText(std::string value) noexcept;
 
 		[[nodiscard]] f32 GetFontSize() const noexcept;
-		void              SetFontSize(f32 value) noexcept;
+		void SetFontSize(f32 value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
-		void                                SetColor(const ColorRGBA<f32>& value) noexcept;
+		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] TextHorizontalAlignment GetHorizontalAlignment() const noexcept;
-		void                                  SetHorizontalAlignment(TextHorizontalAlignment value) noexcept;
+		void SetHorizontalAlignment(TextHorizontalAlignment value) noexcept;
 
 	private:
 		[[nodiscard]] const FontCharacterData* GetCharacter(u32 unicode) const noexcept;

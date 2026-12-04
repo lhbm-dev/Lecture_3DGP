@@ -155,13 +155,13 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 			enemyObject->SetName(std::format("Enemy Jet {}", index + 1));
 			enemyObject->SetTag("Enemy");
 
-			const f32 x = -spawnWidth * 0.5f +
-						  (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
-			const f32 z = -spawnDepth * 0.5f +
-						  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
+			const f32     x = -spawnWidth * 0.5f +
+							  (static_cast<f32>(index % COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * columnWidth;
+			const f32     z = -spawnDepth * 0.5f +
+							  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
 			Vector3D<f32> enemyPosition(x, 0.0f, z);
 			const f32     enemyTerrainHeight =
-                (terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
+				(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
 			enemyPosition.SetY(enemyTerrainHeight + 30.0f);
 
 			Transform* enemyTransform = enemyObject->GetComponent<Transform>();

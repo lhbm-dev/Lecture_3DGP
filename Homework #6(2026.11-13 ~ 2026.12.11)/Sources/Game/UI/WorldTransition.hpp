@@ -24,17 +24,17 @@ public:
 	void CloseComplete() override;
 
 	[[nodiscard]] bool Go(TUK::World* world, TUK::f32 duration = 0.35f);
-	virtual void       NextWorld();
+	virtual void NextWorld();
 
-	[[nodiscard]] bool        IsActive() const noexcept;
+	[[nodiscard]] bool IsActive() const noexcept;
 	[[nodiscard]] TUK::World* GetTargetWorld() const noexcept;
-	void                      SetTargetWorld(TUK::World* world) noexcept;
+	void SetTargetWorld(TUK::World* world) noexcept;
 
 	[[nodiscard]] const TUK::MaterialAsset* GetMaterial() const noexcept;
-	void                                    SetMaterial(const TUK::MaterialAsset* value) noexcept;
+	void SetMaterial(const TUK::MaterialAsset* value) noexcept;
 
 	[[nodiscard]] const TUK::ColorRGBA<TUK::f32>& GetFadeColor() const noexcept;
-	void                                          SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept;
+	void SetFadeColor(const TUK::ColorRGBA<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::Delegate<>& OnNextWorld() noexcept;
 

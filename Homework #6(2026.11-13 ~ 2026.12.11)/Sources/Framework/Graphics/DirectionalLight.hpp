@@ -27,27 +27,27 @@ namespace TUK
 		void OnDisable(SystemContext&) override;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
-		void                                SetColor(const ColorRGBA<f32>& value) noexcept;
+		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] ColorRGB<f32> GetColorRGB() const noexcept;
-		void                        SetColor(const ColorRGB<f32>& value) noexcept;
+		void SetColor(const ColorRGB<f32>& value) noexcept;
 
 		[[nodiscard]] f32 GetIntensity() const noexcept;
-		void              SetIntensity(f32 value) noexcept;
+		void SetIntensity(f32 value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetAmbientColor() const noexcept;
-		void                                SetAmbientColor(const ColorRGBA<f32>& value) noexcept;
+		void SetAmbientColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] ColorRGB<f32> GetAmbientColorRGB() const noexcept;
-		void                        SetAmbientColor(const ColorRGB<f32>& value) noexcept;
+		void SetAmbientColor(const ColorRGB<f32>& value) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetDirection() const noexcept;
-		void                        SetDirection(const Vector3D<f32>& value) noexcept;
+		void SetDirection(const Vector3D<f32>& value) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetToLightDirection() const noexcept;
 
 		[[nodiscard]] bool IsUsingTransformRotation() const noexcept;
-		void               SetUseTransformRotation(bool value) noexcept;
+		void SetUseTransformRotation(bool value) noexcept;
 
 		[[nodiscard]] ColorRGBA<f32> GetEffectiveColor() const noexcept;
 		[[nodiscard]] ColorRGBA<f32> GetEffectiveAmbientColor() const noexcept;

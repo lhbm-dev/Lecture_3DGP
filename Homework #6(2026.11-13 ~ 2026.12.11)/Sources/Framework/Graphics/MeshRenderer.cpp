@@ -97,8 +97,8 @@ namespace TUK
 		{
 			gpuMesh = &mesh->GetGPUMesh();
 		}
-		else if (const Terrain* terrain = owner ? owner->GetComponent<Terrain>() : nullptr;
-				 terrain && terrain->IsValid())
+		else if (
+			const Terrain* terrain = owner ? owner->GetComponent<Terrain>() : nullptr; terrain && terrain->IsValid())
 		{
 			gpuMesh = &terrain->GetTerrain()->GetGPUMesh();
 		}

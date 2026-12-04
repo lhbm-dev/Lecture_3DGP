@@ -18,48 +18,48 @@ public:
 	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void                   SetMoveSpeed(TUK::f32 value) noexcept;
+	void SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetTiltAlignSpeed() const noexcept;
-	void                   SetTiltAlignSpeed(TUK::f32 value) noexcept;
+	void SetTiltAlignSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetWanderInterval() const noexcept;
-	void                   SetWanderInterval(TUK::f32 value) noexcept;
+	void SetWanderInterval(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetDetectionRange() const noexcept;
-	void                   SetDetectionRange(TUK::f32 value) noexcept;
+	void SetDetectionRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetReleaseRange() const noexcept;
-	void                   SetReleaseRange(TUK::f32 value) noexcept;
+	void SetReleaseRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetAttackRange() const noexcept;
-	void                   SetAttackRange(TUK::f32 value) noexcept;
+	void SetAttackRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFireInterval() const noexcept;
-	void                   SetFireInterval(TUK::f32 value) noexcept;
+	void SetFireInterval(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileSpeed() const noexcept;
-	void                   SetProjectileSpeed(TUK::f32 value) noexcept;
+	void SetProjectileSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileLifetime() const noexcept;
-	void                   SetProjectileLifetime(TUK::f32 value) noexcept;
+	void SetProjectileLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetBarrageAngle() const noexcept;
-	void                   SetBarrageAngle(TUK::f32 value) noexcept;
+	void SetBarrageAngle(TUK::f32 value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
-	void                                         SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetAimOffset() const noexcept;
-	void                                         SetAimOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void SetAimOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::Entity* GetTarget() const noexcept;
-	void                       SetTarget(TUK::Entity* value) noexcept;
+	void SetTarget(TUK::Entity* value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
-	void                   SetHealth(TUK::i32 value) noexcept;
-	[[nodiscard]] bool     IsAlive() const noexcept;
-	bool                   TakeDamage(TUK::i32 amount = 1) noexcept;
+	void SetHealth(TUK::i32 value) noexcept;
+	[[nodiscard]] bool IsAlive() const noexcept;
+	bool TakeDamage(TUK::i32 amount = 1) noexcept;
 
 private:
 	void ChooseWanderDirection();

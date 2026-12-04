@@ -17,22 +17,22 @@ public:
 	void OnPostRender(TUK::SystemContext&, TUK::GPUCommandBuffer& commandBuffer) override;
 
 	[[nodiscard]] const TUK::Transform* GetTarget() const noexcept;
-	void                                SetTarget(const TUK::Transform* value) noexcept;
+	void SetTarget(const TUK::Transform* value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFollowDistance() const noexcept;
-	void                   SetFollowDistance(TUK::f32 value) noexcept;
+	void SetFollowDistance(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFollowHeight() const noexcept;
-	void                   SetFollowHeight(TUK::f32 value) noexcept;
+	void SetFollowHeight(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetSmoothSpeed() const noexcept;
-	void                   SetSmoothSpeed(TUK::f32 value) noexcept;
+	void SetSmoothSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] bool IsFirstPerson() const noexcept;
-	void               SetFirstPerson(bool value) noexcept;
+	void SetFirstPerson(bool value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetFirstPersonOffset() const noexcept;
-	void                                         SetFirstPersonOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void SetFirstPersonOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 private:
 	static constexpr TUK::f32 DEFAULT_FOLLOW_DISTANCE = 10.0f;

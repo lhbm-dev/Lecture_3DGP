@@ -19,7 +19,7 @@ public:
 
 	TUK::SystemStatus Startup(TUK::SystemContext& systemContext) override;
 	TUK::SystemStatus Routine(TUK::SystemContext& systemContext) override;
-	void              Shutdown(TUK::SystemContext& systemContext) override;
+	void Shutdown(TUK::SystemContext& systemContext) override;
 
 	[[nodiscard]] WorldManager& GetWorldManager() noexcept;
 

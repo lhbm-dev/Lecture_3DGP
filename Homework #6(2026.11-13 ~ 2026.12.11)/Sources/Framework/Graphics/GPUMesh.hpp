@@ -34,12 +34,12 @@ namespace TUK
 		GPUMesh(GPUMesh&&) noexcept = default;
 		GPUMesh& operator=(GPUMesh&&) noexcept = default;
 
-		[[nodiscard]] const GPUBuffer&         GetVertexBuffer() const noexcept;
-		[[nodiscard]] u32                      GetVertexCount() const noexcept;
+		[[nodiscard]] const GPUBuffer& GetVertexBuffer() const noexcept;
+		[[nodiscard]] u32 GetVertexCount() const noexcept;
 		[[nodiscard]] D3D12_VERTEX_BUFFER_VIEW GetD3DVertexBufferView() const noexcept;
 
-		[[nodiscard]] const GPUBuffer&        GetIndexBuffer() const noexcept;
-		[[nodiscard]] u32                     GetIndexCount() const noexcept;
+		[[nodiscard]] const GPUBuffer& GetIndexBuffer() const noexcept;
+		[[nodiscard]] u32 GetIndexCount() const noexcept;
 		[[nodiscard]] D3D12_INDEX_BUFFER_VIEW GetD3DIndexBufferView() const noexcept;
 
 		[[nodiscard]] D3D12_PRIMITIVE_TOPOLOGY GetD3DTopology() const noexcept;

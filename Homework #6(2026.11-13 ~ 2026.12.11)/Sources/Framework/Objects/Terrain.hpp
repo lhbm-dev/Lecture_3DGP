@@ -24,10 +24,10 @@ namespace TUK
 		using Component::Component;
 
 		[[nodiscard]] const TerrainAsset* GetTerrain() const noexcept;
-		void                              SetTerrain(const TerrainAsset* value) noexcept;
+		void SetTerrain(const TerrainAsset* value) noexcept;
 
-		[[nodiscard]] f32                  GetCellSize() const noexcept;
-		[[nodiscard]] f32                  GetHeightScale() const noexcept;
+		[[nodiscard]] f32 GetCellSize() const noexcept;
+		[[nodiscard]] f32 GetHeightScale() const noexcept;
 		[[nodiscard]] const Vector2D<f32>& GetUVTiling() const noexcept;
 
 		[[nodiscard]] bool IsValid() const noexcept;
@@ -35,12 +35,12 @@ namespace TUK
 		[[nodiscard]] f32 GetLocalWidth() const noexcept;
 		[[nodiscard]] f32 GetLocalDepth() const noexcept;
 
-		[[nodiscard]] bool          ContainsLocalPosition(f32 localX, f32 localZ) const noexcept;
-		[[nodiscard]] f32           SampleHeightAtLocalPosition(f32 localX, f32 localZ) const noexcept;
+		[[nodiscard]] bool ContainsLocalPosition(f32 localX, f32 localZ) const noexcept;
+		[[nodiscard]] f32 SampleHeightAtLocalPosition(f32 localX, f32 localZ) const noexcept;
 		[[nodiscard]] Vector3D<f32> SampleNormalAtLocalPosition(f32 localX, f32 localZ) const noexcept;
 
-		[[nodiscard]] bool          ContainsWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
-		[[nodiscard]] f32           SampleHeightAtWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
+		[[nodiscard]] bool ContainsWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
+		[[nodiscard]] f32 SampleHeightAtWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
 		[[nodiscard]] Vector3D<f32> SampleNormalAtWorldPosition(const Vector3D<f32>& worldPosition) const noexcept;
 
 	private:

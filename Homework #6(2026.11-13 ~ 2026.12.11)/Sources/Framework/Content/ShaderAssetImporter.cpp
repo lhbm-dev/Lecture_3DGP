@@ -262,10 +262,11 @@ namespace TUK
 
 				if (!matchedElement)
 				{
-					return std::unexpected(std::format(
-						"지원하지 않는 정점 입력 시맨틱입니다: {}{}",
-						parameterDescription.SemanticName ? parameterDescription.SemanticName : "",
-						parameterDescription.SemanticIndex));
+					return std::unexpected(
+						std::format(
+							"지원하지 않는 정점 입력 시맨틱입니다: {}{}",
+							parameterDescription.SemanticName ? parameterDescription.SemanticName : "",
+							parameterDescription.SemanticIndex));
 				}
 
 				inputElements.push_back(*matchedElement);

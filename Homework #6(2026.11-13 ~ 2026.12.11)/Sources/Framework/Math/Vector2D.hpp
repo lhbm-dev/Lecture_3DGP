@@ -40,32 +40,32 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT2() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT2() const noexcept requires std::same_as<TScalar, i32>;
 
-		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Vector2D operator+() const noexcept;
 		[[nodiscard]] Vector2D operator+(const Vector2D& other) const noexcept;
-		Vector2D&              operator+=(const Vector2D& other) noexcept;
+		Vector2D& operator+=(const Vector2D& other) noexcept;
 
 		[[nodiscard]] Vector2D operator-() const noexcept;
 		[[nodiscard]] Vector2D operator-(const Vector2D& other) const noexcept;
-		Vector2D&              operator-=(const Vector2D& other) noexcept;
+		Vector2D& operator-=(const Vector2D& other) noexcept;
 
 		[[nodiscard]] Vector2D operator*(TScalar scalar) const noexcept;
-		Vector2D&              operator*=(TScalar scalar) noexcept;
+		Vector2D& operator*=(TScalar scalar) noexcept;
 
 		[[nodiscard]] Vector2D operator/(TScalar scalar) const noexcept;
-		Vector2D&              operator/=(TScalar scalar) noexcept;
+		Vector2D& operator/=(TScalar scalar) noexcept;
 
-		[[nodiscard]] bool                  operator==(const Vector2D& other) const noexcept;
-		[[nodiscard]] bool                  operator!=(const Vector2D& other) const noexcept;
+		[[nodiscard]] bool operator==(const Vector2D& other) const noexcept;
+		[[nodiscard]] bool operator!=(const Vector2D& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Vector2D& other) const noexcept;
 
 		[[nodiscard]] TScalar GetX() const noexcept;
-		void                  SetX(TScalar x) noexcept;
+		void SetX(TScalar x) noexcept;
 
 		[[nodiscard]] TScalar GetY() const noexcept;
-		void                  SetY(TScalar y) noexcept;
+		void SetY(TScalar y) noexcept;
 
 		void Set(TScalar x, TScalar y) noexcept;
 

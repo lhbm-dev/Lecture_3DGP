@@ -21,13 +21,13 @@ namespace TUK
 		void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const CubemapAsset* GetCubemap() const noexcept;
-		void                              SetCubemap(const CubemapAsset* value) noexcept;
+		void SetCubemap(const CubemapAsset* value) noexcept;
 
 		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void                               SetMaterial(const MaterialAsset* value) noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
-		void                                SetColor(const ColorRGBA<f32>& value) noexcept;
+		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 	private:
 		ColorRGBA<f32>       color = ColorRGBA<f32>::GetWhite();

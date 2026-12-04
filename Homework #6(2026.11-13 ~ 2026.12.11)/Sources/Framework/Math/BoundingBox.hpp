@@ -35,22 +35,22 @@ namespace TUK
 
 		[[nodiscard]] operator DirectX::BoundingBox() const noexcept;
 
-		[[nodiscard]] bool                  operator==(const BoundingBox& other) const noexcept;
-		[[nodiscard]] bool                  operator!=(const BoundingBox& other) const noexcept;
+		[[nodiscard]] bool operator==(const BoundingBox& other) const noexcept;
+		[[nodiscard]] bool operator!=(const BoundingBox& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const BoundingBox& other) const noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;
-		void                        SetCenter(const Vector3D<f32>& center) noexcept;
+		void SetCenter(const Vector3D<f32>& center) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetExtents() const noexcept;
-		void                        SetExtents(const Vector3D<f32>& extents) noexcept;
+		void SetExtents(const Vector3D<f32>& extents) noexcept;
 
 		void Set(const Vector3D<f32>& center, const Vector3D<f32>& extents) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetMin() const noexcept;
 		[[nodiscard]] Vector3D<f32> GetMax() const noexcept;
 		[[nodiscard]] Vector3D<f32> GetSize() const noexcept;
-		void                        SetMinMax(const Vector3D<f32>& min, const Vector3D<f32>& max) noexcept;
+		void SetMinMax(const Vector3D<f32>& min, const Vector3D<f32>& max) noexcept;
 
 		[[nodiscard]] bool IsFinite() const noexcept;
 		[[nodiscard]] bool IsValid() const noexcept;

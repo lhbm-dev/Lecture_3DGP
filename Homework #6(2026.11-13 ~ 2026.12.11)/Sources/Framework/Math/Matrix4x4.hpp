@@ -51,30 +51,30 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMMATRIX() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMFLOAT4X4() const noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Matrix4x4 operator*(const Matrix4x4& other) const noexcept;
-		Matrix4x4&              operator*=(const Matrix4x4& other) noexcept;
+		Matrix4x4& operator*=(const Matrix4x4& other) noexcept;
 
-		[[nodiscard]] bool                  operator==(const Matrix4x4& other) const noexcept;
-		[[nodiscard]] bool                  operator!=(const Matrix4x4& other) const noexcept;
+		[[nodiscard]] bool operator==(const Matrix4x4& other) const noexcept;
+		[[nodiscard]] bool operator!=(const Matrix4x4& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Matrix4x4& other) const noexcept;
 
 		[[nodiscard]] Vector4D<TScalar> GetRow(usize index) const noexcept;
-		void                            SetRow(usize index, const Vector4D<TScalar>& row) noexcept;
+		void SetRow(usize index, const Vector4D<TScalar>& row) noexcept;
 
 		[[nodiscard]] Vector4D<TScalar> GetColumn(usize index) const noexcept;
-		void                            SetColumn(usize index, const Vector4D<TScalar>& column) noexcept;
+		void SetColumn(usize index, const Vector4D<TScalar>& column) noexcept;
 
-		[[nodiscard]] f32       GetDeterminant() const noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] f32 GetDeterminant() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] Matrix4x4 GetTranspose() const noexcept;
 		[[nodiscard]] Matrix4x4 GetInverse() const noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] Vector3D<TScalar>   GetWorldPosition() const noexcept;
+		[[nodiscard]] Vector3D<TScalar> GetWorldPosition() const noexcept;
 		[[nodiscard]] Quaternion<TScalar> GetRotation() const noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] Vector3D<f32>       GetScale() const noexcept requires std::same_as<TScalar, f32>;
-		[[nodiscard]] Vector3D<f32>       GetLossyScale() const noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] Vector3D<f32> GetScale() const noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] Vector3D<f32> GetLossyScale() const noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] Vector3D<f32> GetForward() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] Vector3D<f32> GetUp() const noexcept requires std::same_as<TScalar, f32>;
@@ -86,14 +86,14 @@ namespace TUK
 			const Vector3D<f32>&       scale) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] Vector3D<TScalar> MultiplyPoint3x4(const Vector3D<TScalar>& point) const noexcept;
-		[[nodiscard]] Vector3D<f32>     MultiplyPoint(const Vector3D<f32>& point) const noexcept
+		[[nodiscard]] Vector3D<f32> MultiplyPoint(const Vector3D<f32>& point) const noexcept
 			requires std::same_as<TScalar, f32>;
 		[[nodiscard]] Vector3D<TScalar> MultiplyVector(const Vector3D<TScalar>& vector) const noexcept;
 
 		[[nodiscard]] bool TryDecompose(Vector3D<f32>& position, Quaternion<TScalar>& rotation, Vector3D<f32>& scale)
 			const noexcept requires std::same_as<TScalar, f32>;
 
-		bool               TryGetInverse(Matrix4x4& result) const noexcept requires std::same_as<TScalar, f32>;
+		bool TryGetInverse(Matrix4x4& result) const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] bool CanInverse() const noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] bool IsValidTRS() const noexcept requires std::same_as<TScalar, f32>;

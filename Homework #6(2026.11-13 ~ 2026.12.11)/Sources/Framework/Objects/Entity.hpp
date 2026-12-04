@@ -37,24 +37,24 @@ namespace TUK
 #endif
 
 		[[nodiscard]] const std::string& GetName() const noexcept;
-		void                             SetName(std::string_view value) noexcept;
+		void SetName(std::string_view value) noexcept;
 
 		[[nodiscard]] const std::string& GetTag() const noexcept;
-		void                             SetTag(std::string_view value) noexcept;
+		void SetTag(std::string_view value) noexcept;
 
 		[[nodiscard]] bool CompareTag(std::string_view value) const noexcept;
 
 		[[nodiscard]] const World* GetWorld() const noexcept;
-		[[nodiscard]] World*       GetWorld() noexcept;
+		[[nodiscard]] World* GetWorld() noexcept;
 
 		[[nodiscard]] bool IsEnabled() const noexcept;
-		void               SetEnabled(bool value) noexcept;
+		void SetEnabled(bool value) noexcept;
 
 		[[nodiscard]] bool ShouldDontDestoryOnLoad() const noexcept;
-		void               SetDontDestroyOnLoad(bool value) noexcept;
+		void SetDontDestroyOnLoad(bool value) noexcept;
 
 		[[nodiscard]] bool IsDestroyed() const noexcept;
-		void               Destroy() noexcept;
+		void Destroy() noexcept;
 
 		/**
 		 * @brief 컴포넌트를 엔티티에 부착한 뒤 초기화 콜백을 즉시 실행합니다.

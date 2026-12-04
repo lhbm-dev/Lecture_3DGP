@@ -28,7 +28,7 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		/**
 		 * @brief 렌더링 명령을 기록하는 프레임 콜백을 등록할 수 있게 합니다.
@@ -39,7 +39,7 @@ namespace TUK
 		void OnDisplayCreate(const DisplayCreateEvent& event);
 		void OnDisplayClose(const DisplayCloseEvent& event);
 
-		[[nodiscard]] GPUDevice&       GetDevice() noexcept;
+		[[nodiscard]] GPUDevice& GetDevice() noexcept;
 		[[nodiscard]] const GPUDevice& GetDevice() const noexcept;
 
 	private:

@@ -23,7 +23,7 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		[[nodiscard]] std::expected<Display*, std::string> CreateDisplay(
 			SystemContext&        systemContext,
@@ -35,10 +35,10 @@ namespace TUK
 
 		[[nodiscard]] usize GetDisplayCount() const noexcept;
 
-		[[nodiscard]] Display*       GetDisplay(usize index) noexcept;
+		[[nodiscard]] Display* GetDisplay(usize index) noexcept;
 		[[nodiscard]] const Display* GetDisplay(usize index) const noexcept;
 
-		[[nodiscard]] Display*       FindDisplayByHWND(HWND hWnd) noexcept;
+		[[nodiscard]] Display* FindDisplayByHWND(HWND hWnd) noexcept;
 		[[nodiscard]] const Display* FindDisplayByHWND(HWND hWnd) const noexcept;
 
 		/**
@@ -47,7 +47,7 @@ namespace TUK
 		 * @return 관리 중인 디스플레이의 비소유 포인터
 		 * @retval nullptr 일치하는 디스플레이가 없는 경우
 		 */
-		[[nodiscard]] Display*       FindDisplayByID(Display::ID id) noexcept;
+		[[nodiscard]] Display* FindDisplayByID(Display::ID id) noexcept;
 		[[nodiscard]] const Display* FindDisplayByID(Display::ID id) const noexcept;
 
 		[[nodiscard]] bool IsDisplayValid(const Display* display) const noexcept;

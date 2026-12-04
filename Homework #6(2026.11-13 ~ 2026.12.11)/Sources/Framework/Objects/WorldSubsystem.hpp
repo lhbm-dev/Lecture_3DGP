@@ -19,7 +19,7 @@ namespace TUK
 		~WorldSubsystem() noexcept override;
 
 		World* AddWorld(std::unique_ptr<World> world);
-		void   ExitWorld();
+		void ExitWorld();
 
 		/**
 		 * @brief 등록된 대상 월드로의 교체를 다음 갱신 단계에 예약합니다.
@@ -31,7 +31,7 @@ namespace TUK
 		[[nodiscard]] Delegate<World*>& OnEnterWorld() noexcept;
 		[[nodiscard]] Delegate<World*>& OnExitWorld() noexcept;
 
-		[[nodiscard]] World*       GetCurrentWorld() noexcept;
+		[[nodiscard]] World* GetCurrentWorld() noexcept;
 		[[nodiscard]] const World* GetCurrentWorld() const noexcept;
 
 		void PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
@@ -43,7 +43,7 @@ namespace TUK
 		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		void ExitCurrentWorld();

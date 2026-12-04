@@ -27,9 +27,9 @@ namespace TUK
 			{
 				for (u32 end = 0; end < 2; ++end)
 				{
-					const f32 angle = 2.0f * std::numbers::pi_v<f32> *
-									  static_cast<f32>((segment + end) % SEGMENT_COUNT) /
-									  static_cast<f32>(SEGMENT_COUNT);
+					const f32     angle = 2.0f * std::numbers::pi_v<f32> *
+										  static_cast<f32>((segment + end) % SEGMENT_COUNT) /
+										  static_cast<f32>(SEGMENT_COUNT);
 					const f32     x = radius * std::cos(angle);
 					const f32     y = radius * std::sin(angle);
 					Vector3D<f32> offset{};

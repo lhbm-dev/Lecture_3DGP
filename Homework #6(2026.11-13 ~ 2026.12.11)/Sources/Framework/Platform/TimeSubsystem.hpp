@@ -24,10 +24,10 @@ namespace TUK
 		[[nodiscard]] f32 GetTotalTime() const noexcept;
 
 		[[nodiscard]] f32 GetTimeScale() const noexcept;
-		void              SetTimeScale(f32 value) noexcept;
+		void SetTimeScale(f32 value) noexcept;
 
 		[[nodiscard]] u32 GetFixedStep() const noexcept;
-		void              SetFixedStep(u32 value) noexcept;
+		void SetFixedStep(u32 value) noexcept;
 
 		[[nodiscard]] f32 GetDeltaTime() const noexcept;
 		[[nodiscard]] f32 GetUnscaledDeltaTime() const noexcept;
@@ -41,7 +41,7 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) noexcept override;
-		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) noexcept override;
+		void OnShutdown([[maybe_unused]] SystemContext& systemContext) noexcept override;
 
 	private:
 		/**

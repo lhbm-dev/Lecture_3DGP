@@ -31,35 +31,35 @@ namespace TUK
 		void Stop() noexcept;
 
 		[[nodiscard]] const TextureAsset* GetTexture() const noexcept;
-		void                              SetTexture(const TextureAsset* value) noexcept;
+		void SetTexture(const TextureAsset* value) noexcept;
 
 		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void                               SetMaterial(const MaterialAsset* value) noexcept;
+		void SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
-		void                                SetColor(const ColorRGBA<f32>& value) noexcept;
+		void SetColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const Vector2D<f32>& GetSize() const noexcept;
-		void                               SetSize(const Vector2D<f32>& value) noexcept;
+		void SetSize(const Vector2D<f32>& value) noexcept;
 
 		[[nodiscard]] u32 GetFrameIndex() const noexcept;
-		void              SetFrameIndex(u32 value) noexcept;
+		void SetFrameIndex(u32 value) noexcept;
 
 		[[nodiscard]] u32 GetColumns() const noexcept;
-		void              SetColumns(u32 value) noexcept;
+		void SetColumns(u32 value) noexcept;
 
 		[[nodiscard]] u32 GetRows() const noexcept;
-		void              SetRows(u32 value) noexcept;
+		void SetRows(u32 value) noexcept;
 
 		[[nodiscard]] f32 GetDuration() const noexcept;
-		void              SetDuration(f32 value) noexcept;
+		void SetDuration(f32 value) noexcept;
 
 		[[nodiscard]] bool IsPlaying() const noexcept;
 		[[nodiscard]] bool IsLooping() const noexcept;
-		void               SetLooping(bool value) noexcept;
+		void SetLooping(bool value) noexcept;
 
 		[[nodiscard]] bool IsAutoDestroyOnFinish() const noexcept;
-		void               SetAutoDestroyOnFinish(bool value) noexcept;
+		void SetAutoDestroyOnFinish(bool value) noexcept;
 
 	private:
 		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();

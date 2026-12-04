@@ -50,37 +50,37 @@ namespace TUK
 		explicit BitmapFontAsset(std::filesystem::path path) noexcept;
 
 		[[nodiscard]] const std::string& GetName() const noexcept;
-		void                             SetName(std::string&& value) noexcept;
+		void SetName(std::string&& value) noexcept;
 
 		[[nodiscard]] const std::string& GetRenderMode() const noexcept;
-		void                             SetRenderMode(std::string&& value) noexcept;
+		void SetRenderMode(std::string&& value) noexcept;
 
 		[[nodiscard]] bool IsDistanceField() const noexcept;
-		void               SetDistanceField(bool value) noexcept;
+		void SetDistanceField(bool value) noexcept;
 
 		[[nodiscard]] f32 GetPointSize() const noexcept;
-		void              SetPointSize(f32 value) noexcept;
+		void SetPointSize(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetFaceScale() const noexcept;
-		void              SetFaceScale(f32 value) noexcept;
+		void SetFaceScale(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetLineHeight() const noexcept;
-		void              SetLineHeight(f32 value) noexcept;
+		void SetLineHeight(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetAscentLine() const noexcept;
-		void              SetAscentLine(f32 value) noexcept;
+		void SetAscentLine(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetDescentLine() const noexcept;
-		void              SetDescentLine(f32 value) noexcept;
+		void SetDescentLine(f32 value) noexcept;
 
 		[[nodiscard]] i32 GetAtlasPadding() const noexcept;
-		void              SetAtlasPadding(i32 value) noexcept;
+		void SetAtlasPadding(i32 value) noexcept;
 
 		[[nodiscard]] std::span<const FontAtlasData> GetAtlasData() const noexcept;
-		void                                         SetAtlasData(std::vector<FontAtlasData>&& value) noexcept;
+		void SetAtlasData(std::vector<FontAtlasData>&& value) noexcept;
 
 		[[nodiscard]] std::span<const FontCharacterData> GetCharacters() const noexcept;
-		void                                             SetCharacters(std::vector<FontCharacterData>&& value) noexcept;
+		void SetCharacters(std::vector<FontCharacterData>&& value) noexcept;
 
 	private:
 		std::string                    name;

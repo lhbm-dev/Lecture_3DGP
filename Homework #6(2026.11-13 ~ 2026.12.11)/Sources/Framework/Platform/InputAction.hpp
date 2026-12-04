@@ -57,8 +57,8 @@ namespace TUK
 		void Evaluate(const InputProvider& provider);
 		void Reset() noexcept;
 
-		[[nodiscard]] const std::string&   GetName() const noexcept;
-		[[nodiscard]] bool                 IsActive() const noexcept;
+		[[nodiscard]] const std::string& GetName() const noexcept;
+		[[nodiscard]] bool IsActive() const noexcept;
 		[[nodiscard]] const Vector2D<f32>& GetValue() const noexcept;
 
 		[[nodiscard]] ActionCallback& OnStarted() noexcept;
@@ -124,11 +124,12 @@ namespace TUK
 
 	inline void InputAction::AddVector2DBinding(KeyCode up, KeyCode down, KeyCode left, KeyCode right)
 	{
-		bindings.push_back(Binding{ .kind = BindingKind::VECTOR_2D,
-									.primaryKey = up,
-									.secondaryKey = down,
-									.leftKey = left,
-									.rightKey = right });
+		bindings.push_back(
+			Binding{ .kind = BindingKind::VECTOR_2D,
+					 .primaryKey = up,
+					 .secondaryKey = down,
+					 .leftKey = left,
+					 .rightKey = right });
 	}
 
 	inline void InputAction::ClearBindings() noexcept

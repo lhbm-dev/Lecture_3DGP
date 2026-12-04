@@ -51,7 +51,7 @@ namespace TUK
 		[[nodiscard]] bool IsAtEnd() const noexcept;
 
 	private:
-		[[nodiscard]] bool        ReadBytes(char* destination, usize size);
+		[[nodiscard]] bool ReadBytes(char* destination, usize size);
 		[[nodiscard]] static bool IsValidText(std::string_view text) noexcept;
 
 		std::ifstream& file;

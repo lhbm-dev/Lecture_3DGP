@@ -37,28 +37,28 @@ namespace TUK
 		Display& operator=(Display&&) noexcept = default;
 
 		[[nodiscard]] HWND GetHWND() const noexcept;
-		[[nodiscard]] ID   GetID() const noexcept;
+		[[nodiscard]] ID GetID() const noexcept;
 
 		[[nodiscard]] LPCTSTR GetCaption() const noexcept;
-		void                  SetCaption(LPCTSTR value) noexcept;
+		void SetCaption(LPCTSTR value) noexcept;
 
 		[[nodiscard]] Vector2D<i32> GetPosition() const noexcept;
-		void                        SetPosition(const Vector2D<i32>& position) noexcept;
+		void SetPosition(const Vector2D<i32>& position) noexcept;
 
 		[[nodiscard]] Vector2D<i32> GetSize() const noexcept;
-		void                        SetSize(const Vector2D<i32>& size) noexcept;
+		void SetSize(const Vector2D<i32>& size) noexcept;
 
 		[[nodiscard]] Vector2D<i32> GetClientSize() const noexcept;
-		void                        SetClientSize(const Vector2D<i32>& size) noexcept;
+		void SetClientSize(const Vector2D<i32>& size) noexcept;
 
 		[[nodiscard]] bool ShouldClose() const noexcept;
-		void               SetShouldClose(bool value) noexcept;
+		void SetShouldClose(bool value) noexcept;
 
 		[[nodiscard]] DWORD GetStyle() const noexcept;
-		void                SetStyle(DWORD value) noexcept;
+		void SetStyle(DWORD value) noexcept;
 
 		[[nodiscard]] DWORD GetStyleEx() const noexcept;
-		void                SetStyleEx(DWORD value) noexcept;
+		void SetStyleEx(DWORD value) noexcept;
 
 	private:
 		inline static ID nextId = static_cast<ID>(0);

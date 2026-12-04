@@ -36,10 +36,10 @@ namespace TUK
 		GPUTarget(GPUTarget&&) = delete;
 		GPUTarget& operator=(GPUTarget&&) = delete;
 
-		[[nodiscard]] const GPUTexture2D&         GetTexture() const noexcept;
+		[[nodiscard]] const GPUTexture2D& GetTexture() const noexcept;
 		[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetD3DRTVHandle() const noexcept;
 		[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetD3DDSVHandle() const noexcept;
-		[[nodiscard]] DXGI_FORMAT                 GetDXGIFormat() const noexcept;
+		[[nodiscard]] DXGI_FORMAT GetDXGIFormat() const noexcept;
 
 	private:
 		const GPUTexture2D*         texture;

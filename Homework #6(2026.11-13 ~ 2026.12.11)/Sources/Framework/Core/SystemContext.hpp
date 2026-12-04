@@ -18,7 +18,7 @@ namespace TUK
 		SystemContext& operator=(const SystemContext&) = delete;
 
 		[[nodiscard]] Engine& GetEngine() const noexcept;
-		[[nodiscard]] App&    GetApp() const noexcept;
+		[[nodiscard]] App& GetApp() const noexcept;
 
 		template <std::derived_from<EngineSubsystem> TSubsystem>
 		[[nodiscard]] TSubsystem* GetEngineSubsystem() const noexcept;
