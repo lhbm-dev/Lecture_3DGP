@@ -1,0 +1,44 @@
+---
+# AGENTS.md에 명시된 C++ 규칙 중 정적으로 확인할 수 있는 항목만 활성화한다.
+# cppcoreguidelines-use-enum-class
+# 비트 플래그의 일반 enum 예외는 clang-tidy가 구분하지 못하므로 문서에서 확인한다.
+Checks: >
+  -*,
+  clang-diagnostic-pessimizing-move,
+  cppcoreguidelines-pro-type-const-cast,
+  google-explicit-constructor,
+  misc-static-assert,
+  performance-inefficient-vector-operation,
+  readability-const-return-type,
+  modernize-use-equals-default,
+  modernize-use-nodiscard,
+  modernize-use-override,
+  readability-braces-around-statements,
+  readability-identifier-naming
+WarningsAsErrors: ''
+# clang-tidy는 컴파일러의 이동 경고를 별도로 켜야 받을 수 있다.
+ExtraArgs:
+  - '-Wpessimizing-move'
+HeaderFilterRegex: '(^|[\\/])Homework #[0-9]+\('
+ExcludeHeaderFilterRegex: '(^|[\\/])(External|external|ThirdParty|third_party|Vendor|vendor)([\\/]|$)'
+FormatStyle: file
+
+CheckOptions:
+  # const_cast로 한정자를 제거할 때만 경고한다.
+  cppcoreguidelines-pro-type-const-cast.StrictMode: 'false'
+  readability-braces-around-statements.ShortStatementLines: '0'
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.EnumCase: CamelCase
+  # 열거자 표기는 기존 예제와 호환되도록 별도로 검사하지 않는다.
+  readability-identifier-naming.EnumConstantCase: aNy_CasE
+  readability-identifier-naming.MemberCase: camelBack
+  readability-identifier-naming.VariableCase: camelBack
+  readability-identifier-naming.ParameterCase: camelBack
+  readability-identifier-naming.ConstantParameterCase: camelBack
+  readability-identifier-naming.ConstantCase: UPPER_CASE
+  readability-identifier-naming.ConstantMemberCase: UPPER_CASE
+  readability-identifier-naming.ConstexprVariableCase: UPPER_CASE
+  readability-identifier-naming.StaticConstantCase: UPPER_CASE
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+...
