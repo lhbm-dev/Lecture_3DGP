@@ -43,7 +43,7 @@ namespace TUK::Game
 		renderSubsystem->AddListener(worldSubsystem, &WorldSubsystem::Render);
 		renderSubsystem->AddListener(worldSubsystem, &WorldSubsystem::PostRender);
 
-		for (const Stage stage : { Stage::Title, Stage::Menu })
+		for (const Stage stage : { Stage::Title, Stage::Menu, Stage::Tutorial })
 		{
 			worldSubsystem->AddWorld(std::make_unique<World_Stage>(stage));
 		}

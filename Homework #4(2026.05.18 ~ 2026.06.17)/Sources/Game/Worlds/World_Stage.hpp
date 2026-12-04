@@ -75,14 +75,21 @@ namespace TUK::Game
 
 		void EnterTitle();
 		void EnterMenu();
+		void EnterLevel();
 		void UpdateTitle(const Framework::InputProvider* input, float seconds);
 		void UpdateMenu(const Framework::InputProvider& input);
+		void UpdateLevel(const Framework::InputProvider& input, float seconds);
+		void UpdateProjectiles(float seconds);
 		void UpdateEffects(float seconds);
+		void UpdateCamera();
 		void SpawnBurst(const Point& position, bool title);
+		void Fire(const Point& origin, const Point& direction, bool targetsPlayer);
 		void RequestStage(Stage destination);
 		void RequestExit();
 		[[nodiscard]] Framework::Entity* SpawnModel(std::string_view asset, const Point& position, const Point& scale);
 		void AddLabel(std::string_view asset, float x, float y, float width, float height);
+		[[nodiscard]] std::size_t PickEnemy(const Framework::InputProvider& input) const;
+		[[nodiscard]] float GroundAt(float x, float z) const noexcept;
 
 		const Stage                     stage;
 		Framework::AssetSubsystem*      assets = nullptr;
@@ -91,17 +98,13 @@ namespace TUK::Game
 		Framework::Entity*              name = nullptr;
 		Framework::Entity*              title = nullptr;
 		Framework::Entity*              player = nullptr;
-		Framework::MeshRenderer*        playerRenderer = nullptr;
-		const Framework::MaterialAsset* shieldMaterial = nullptr;
 
 		std::vector<MenuChoice>   choices;
 		std::vector<Enemy>        enemies;
-		std::vector<Point>        obstacles;
 		std::vector<MovingObject> projectiles;
 		std::vector<MovingObject> effects;
 
 		std::chrono::steady_clock::time_point lastUpdate{};
-		std::size_t                           selectedEnemy = static_cast<std::size_t>(-1);
 		float       viewWidth = 1280.0f;
 		float       viewHeight = 960.0f;
 		float                                 time = 0.0f;
@@ -110,9 +113,5 @@ namespace TUK::Game
 		float                                 altitude = 7.0f;
 		float                                 fireCooldown = 0.0f;
 		int                                   playerHealth = 5;
-		bool                                  autoFire = true;
-		bool                                  shield = false;
-		bool                                  firstPerson = false;
-		bool                                  won = false;
 	};
 }

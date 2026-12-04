@@ -6,6 +6,7 @@
 #include <cmath>
 #include <format>
 #include <iostream>
+#include <numbers>
 
 #include "Framework/Core/App.hpp"
 
@@ -33,7 +34,13 @@ namespace TUK::Game
 		constexpr float       VIEW_WIDTH = 1280.0f;
 		constexpr float       VIEW_HEIGHT = 960.0f;
 		constexpr float       TITLE_VIEW_HEIGHT = 10.0f;
+		constexpr float       HALF_FOV_TANGENT = 0.577350269f;
 		constexpr std::size_t NO_ENEMY = static_cast<std::size_t>(-1);
+
+		[[nodiscard]] float KeyAxis(const InputProvider& input, KeyCode positive, KeyCode negative)
+		{
+			return static_cast<float>(input.IsKeyHeld(positive)) - static_cast<float>(input.IsKeyHeld(negative));
+		}
 
 		[[nodiscard]] Vector2D<float> GetOrthographicPointer(const InputProvider& input, float width, float height)
 		{
@@ -76,7 +83,8 @@ namespace TUK::Game
 		switch (stage)
 		{
 			case Stage::Title: EnterTitle(); break;
-			default: EnterMenu(); break;
+			case Stage::Menu: EnterMenu(); break;
+			default: EnterLevel(); break;
 		}
 		lastUpdate = std::chrono::steady_clock::now();
 	}
@@ -96,7 +104,34 @@ namespace TUK::Game
 			AddLabel(asset, x, y, WIDTH, HEIGHT);
 			choices.push_back({ x - WIDTH * 0.5f, x + WIDTH * 0.5f, y - 0.5f, y + 0.5f, destination, exits });
 		};
+		choice("TutorialText", -2.4f, 2.0f, Stage::Tutorial);
 		choice("EndText", 2.4f, -1.6f, Stage::Menu, true);
+	}
+
+	void World_Stage::EnterLevel()
+	{
+		(void)SpawnModel("Terrain1", Point(), Point(1.0f, 1.0f, 1.0f));
+		player = SpawnModel(
+			"SuperCobra",
+			Point(0.0f, GroundAt(0.0f, -55.0f) + altitude, -55.0f),
+			Point(0.23f, 0.23f, 0.23f));
+		if (!player)
+		{
+			return;
+		}
+		constexpr int enemyCount = 3;
+		enemies.reserve(enemyCount);
+		for (int i = 0; i < enemyCount; ++i)
+		{
+			const float x = (static_cast<float>(i % 4) - 1.5f) * 23.0f;
+			const float z = 26.0f + static_cast<float>(i / 4) * 16.0f;
+			const Point position(x, GroundAt(x, z) + 0.7f, z);
+			if (Entity* enemy = SpawnModel("M26", position, Point(0.23f, 0.23f, 0.23f)))
+			{
+				enemies.push_back({ enemy, position, 2.0f + 0.25f * i });
+			}
+		}
+		UpdateCamera();
 	}
 
 	void World_Stage::OnUpdate()
@@ -114,6 +149,10 @@ namespace TUK::Game
 		else if (provider && stage == Stage::Menu)
 		{
 			UpdateMenu(*provider);
+		}
+		else if (provider)
+		{
+			UpdateLevel(*provider, seconds);
 		}
 	}
 
@@ -181,6 +220,130 @@ namespace TUK::Game
 		}
 	}
 
+	void World_Stage::UpdateLevel(const InputProvider& provider, float seconds)
+	{
+		if (provider.IsKeyPressed(KeyCode::ESCAPE))
+		{
+			RequestStage(Stage::Menu);
+			return;
+		}
+		if (!player)
+		{
+			return;
+		}
+
+
+		if (provider.IsMouseButtonHeld(ButtonCode::LEFT))
+		{
+			yaw += static_cast<float>(provider.GetMousePositionDelta().GetX()) * 0.18f;
+		}
+		const auto  rotation = Quaternion<float>::Euler(0.0f, yaw, 0.0f);
+		const Point forward = rotation * Point::GetForward();
+		const Point right = rotation * Point::GetRight();
+		float       advances = KeyAxis(provider, KeyCode::UP, KeyCode::DOWN);
+		float       strafes = KeyAxis(provider, KeyCode::RIGHT, KeyCode::LEFT);
+		advances += KeyAxis(provider, KeyCode::W, KeyCode::S);
+		strafes += KeyAxis(provider, KeyCode::D, KeyCode::A);
+		altitude = std::clamp(
+			altitude + KeyAxis(provider, KeyCode::SPACE, KeyCode::CONTROL) * 9.0f * seconds,
+			3.0f,
+			20.0f);
+
+		Transform*  car = player->GetComponent<Transform>();
+		const Point before = car->GetWorldPosition();
+		const Point move =
+			Point::ClampMagnitude(forward * advances + right * strafes, 1.0f) * (seconds * 19.0f);
+		const float x = std::clamp(before.GetX() + move.GetX(), -84.0f, 84.0f);
+		const float z = std::clamp(before.GetZ() + move.GetZ(), -84.0f, 84.0f);
+		const Point next(x, GroundAt(x, z) + altitude, z);
+		car->SetWorldPosition(next);
+		car->SetWorldRotation(rotation);
+		UpdateCamera();
+
+		const Point origin = car->GetWorldPosition();
+
+		fireCooldown -= seconds;
+		if (provider.IsMouseButtonPressed(ButtonCode::LEFT) && fireCooldown <= 0.0f)
+		{
+			const std::size_t picked = PickEnemy(provider);
+			const Point       direction = picked < enemies.size()
+											  ? enemies[picked].position + Point(0.0f, 1.0f, 0.0f) - origin
+											  : forward + Point(0.0f, -0.12f, 0.0f);
+			Fire(origin + forward * 2.0f, direction, false);
+			fireCooldown = 0.2f;
+		}
+		for (Enemy& enemy : enemies)
+		{
+			if (enemy.entity && (origin - enemy.position).GetLengthSquared() < 55.0f * 55.0f)
+			{
+				enemy.cooldown -= seconds;
+				if (enemy.cooldown <= 0.0f)
+				{
+					const Point muzzle = enemy.position + Point(0.0f, 1.2f, 0.0f);
+					Fire(muzzle, origin - muzzle, true);
+					enemy.cooldown = 3.5f;
+				}
+			}
+		}
+		UpdateProjectiles(seconds);
+		UpdateEffects(seconds);
+
+		if (playerHealth <= 0)
+		{
+			RequestStage(Stage::Menu);
+		}
+	}
+
+	void World_Stage::UpdateProjectiles(float seconds)
+	{
+		for (auto& bullet : projectiles)
+		{
+			if (!bullet.entity)
+			{
+				continue;
+			}
+			Transform*  transform = bullet.entity->GetComponent<Transform>();
+			const Point next = transform->GetWorldPosition() + bullet.velocity * seconds;
+			transform->SetWorldPosition(next);
+			bullet.timeLeft -= seconds;
+			if (bullet.targetsPlayer)
+			{
+				const Point location = player->GetComponent<Transform>()->GetWorldPosition();
+				if ((next - location).GetLengthSquared() < 4.0f)
+				{
+					--playerHealth;
+					bullet.timeLeft = 0.0f;
+				}
+			}
+			else
+			{
+				for (std::size_t i = 0; i < enemies.size(); ++i)
+				{
+					Enemy& enemy = enemies[i];
+					if (enemy.entity && (next - enemy.position - Point(0.0f, 1.0f, 0.0f)).GetLengthSquared() < 7.0f)
+					{
+						SpawnBurst(enemy.position + Point(0.0f, 1.0f, 0.0f), false);
+						enemy.entity->Destroy();
+						enemy.entity = nullptr;
+						bullet.timeLeft = 0.0f;
+						break;
+					}
+				}
+			}
+			if (bullet.timeLeft <= 0.0f || next.GetY() < GroundAt(next.GetX(), next.GetZ()))
+			{
+				bullet.entity->Destroy();
+				bullet.entity = nullptr;
+			}
+		}
+		std::erase_if(
+			projectiles,
+			[](const MovingObject& item)
+		{
+			return !item.entity;
+		});
+	}
+
 	void World_Stage::UpdateEffects(float seconds)
 	{
 		for (auto& bit : effects)
@@ -209,6 +372,18 @@ namespace TUK::Game
 		});
 	}
 
+	void World_Stage::UpdateCamera()
+	{
+		const Transform* actor = player->GetComponent<Transform>();
+		const Point      position = actor->GetWorldPosition();
+		const Point      forward = actor->GetWorldRotation() * Point::GetForward();
+
+		const Point eye = position - forward * 17.0f + Point(0.0f, 7.0f, 0.0f);
+		camera->SetWorldPosition(eye);
+		camera->SetWorldRotation(
+			Quaternion<float>::LookRotation((position + forward * 6.0f - eye).GetNormalized(), Point::GetUp()));
+	}
+
 	void World_Stage::SpawnBurst(const Point& position, bool isTitle)
 	{
 		if (isTitle)
@@ -228,6 +403,28 @@ namespace TUK::Game
 				}
 			}
 			return;
+		}
+		for (int i = 0; i < 20; ++i)
+		{
+			const float angle = static_cast<float>(i) / 20.0f * 2.0f * std::numbers::pi_v<float>;
+			const Point velocity(std::cos(angle) * 5.0f, 2.8f + static_cast<float>(i % 5), std::sin(angle) * 3.0f);
+			if (Entity* entity = SpawnModel("ArenaBurst", position, Point(0.45f, 0.45f, 0.45f)))
+			{
+				effects.push_back({ entity, velocity, 0.6f + static_cast<float>(i % 4) * 0.1f, false });
+			}
+		}
+	}
+
+	void World_Stage::Fire(const Point& origin, const Point& direction, bool targetsPlayer)
+	{
+		if (direction.GetLengthSquared() < 0.001f)
+		{
+			return;
+		}
+		if (Entity* entity = SpawnModel("ArenaBurst", origin, Point(0.33f, 0.33f, 0.52f)))
+		{
+			projectiles.push_back(
+				{ entity, direction.GetNormalized() * (targetsPlayer ? 25.0f : 46.0f), 3.0f, targetsPlayer });
 		}
 	}
 
@@ -268,11 +465,43 @@ namespace TUK::Game
 		(void)SpawnModel(asset, Point(x, y, 0.0f), Point(width, height, 1.0f));
 	}
 
+	std::size_t World_Stage::PickEnemy(const InputProvider& provider) const
+	{
+		const auto  mouse = provider.GetMousePosition();
+		const float x =
+			(2.0f * static_cast<float>(mouse.GetX()) / viewWidth - 1.0f) * (viewWidth / viewHeight) * HALF_FOV_TANGENT;
+		const float y = (1.0f - 2.0f * static_cast<float>(mouse.GetY()) / viewHeight) * HALF_FOV_TANGENT;
+		const Point eye = camera->GetWorldPosition();
+		const Point ray = (camera->GetWorldRotation() * Point(x, y, 1.0f)).GetNormalized();
+		float       best = 130.0f;
+		std::size_t selected = NO_ENEMY;
+		for (std::size_t i = 0; i < enemies.size(); ++i)
+		{
+			if (!enemies[i].entity)
+			{
+				continue;
+			}
+			const Point offset = enemies[i].position + Point(0.0f, 1.0f, 0.0f) - eye;
+			const float along = offset.Dot(ray);
+			if (along > 0.0f && along < best && (offset - ray * along).GetLengthSquared() < 12.25f)
+			{
+				best = along;
+				selected = i;
+			}
+		}
+		return selected;
+	}
+
+	float World_Stage::GroundAt(float x, float z) const noexcept
+	{
+		constexpr float level = 1.0f;
+		return (1.5f + level * 0.4f) * std::sin(x * 0.075f + level) * std::sin(z * 0.068f);
+	}
+
 	void World_Stage::OnExit()
 	{
 		choices.clear();
 		enemies.clear();
-		obstacles.clear();
 		projectiles.clear();
 		effects.clear();
 
@@ -282,19 +511,12 @@ namespace TUK::Game
 		name = nullptr;
 		title = nullptr;
 		player = nullptr;
-		playerRenderer = nullptr;
-		shieldMaterial = nullptr;
 
-		selectedEnemy = NO_ENEMY;
 		time = 0.0f;
 		explosionTime = -1.0f;
 		yaw = 0.0f;
 		altitude = 7.0f;
 		fireCooldown = 0.0f;
 		playerHealth = 5;
-		autoFire = true;
-		shield = false;
-		firstPerson = false;
-		won = false;
 	}
 }
