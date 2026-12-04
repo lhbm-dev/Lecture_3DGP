@@ -89,7 +89,6 @@ namespace TUK::Game
 		void RequestStage(Stage destination);
 		void RequestExit();
 		[[nodiscard]] Framework::Entity* SpawnModel(std::string_view asset, const Point& position, const Point& scale);
-		void AddLabel(std::string_view asset, float x, float y, float width, float height);
 		[[nodiscard]] std::size_t PickEnemy(const Framework::InputProvider& input) const;
 		[[nodiscard]] float GroundAt(float x, float z) const noexcept;
 		[[nodiscard]] bool IsGroundBlocked(const Point& point) const noexcept;

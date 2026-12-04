@@ -1,4 +1,4 @@
-"""Bake texture-free title/menu meshes and terrain into Homework 4 binary assets."""
+"""Bake the victory caption and terrain. Use import_legacy_text.cjs for title and menu meshes."""
 import argparse
 import math
 from pathlib import Path
@@ -6,18 +6,6 @@ import struct
 
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
-
-LABELS = {
-    "TitleText": "3D GAME PROGRAMMING 1",
-    "NameText": "LEE HYEOUN BEOM",
-    "TutorialText": "Tutorial",
-    "Level1Text": "Level-1",
-    "Level2Text": "Level-2",
-    "Level3Text": "Level-3",
-    "StartText": "Start",
-    "EndText": "End",
-    "WinText": "You Win!",
-}
 
 def token(s):
     data = s.encode()
@@ -178,7 +166,7 @@ def cube():
             idx.extend(start+i for i in ((0,1,2,0,2,3) if sign>0 else (0,2,1,0,3,2)))
     return verts,norms,idx
 
-def export(root,name,data,albedo,emissive):
+def export(root,name,data,albedo,emissive,shader="Standard"):
     positions,normals,indices=data
     assert positions and len(positions)==len(normals) and indices and max(indices)<len(positions)
     remap={}
@@ -206,7 +194,7 @@ def export(root,name,data,albedo,emissive):
            + token("<LocalPosition>:")+packed("3f",0,0,0)+token("<LocalRotation>:")+packed("4f",0,0,0,1)
            + token("<LocalScale>:")+packed("3f",1,1,1)+token("<Renderers>:")+packed("I",1)+token("<Renderer>:")+token(name)+token(name))
     material=(token("<Material>:")+token("<AlbedoColor>:")+packed("4f",*albedo,1)
-              +token("<EmissiveColor>:")+packed("4f",*emissive,1)+token("<Shader>:")+b"!Resources/Shaders/Standard.hlsl")
+              +token("<EmissiveColor>:")+packed("4f",*emissive,1)+token("<Shader>:")+f"!Resources/Shaders/{shader}.hlsl".encode())
     for sub,blob in (("Meshes",mesh),("Models",model),("Materials",material)):
         (root/sub/f"{name}.bin").write_bytes(blob)
 
@@ -217,19 +205,9 @@ def main():
     args=parser.parse_args()
     root=Path(__file__).resolve().parent.parent/"Resources"
     with TTFont(args.font,fontNumber=args.font_index) as font:
-        for name,label in LABELS.items():
-            mesh=make_text(font,label)
-            export(root,name,mesh,(0,0,0),(.94,.97,1))
-            if name == "NameText":
-                positions,normals,indices=mesh
-                for shard in range(8):
-                    ps,ns=[],[]
-                    for i,j,k in zip(indices[::3],indices[1::3],indices[2::3]):
-                        center=(positions[i][0]+positions[j][0]+positions[k][0])/3
-                        if min(7,max(0,int((center+.5)*8)))==shard:
-                            ps.extend(positions[q] for q in (i,j,k))
-                            ns.extend(normals[q] for q in (i,j,k))
-                    export(root,f"NameShard{shard}",(ps,ns,list(range(len(ps)))),(0,0,0),(.94,.97,1))
+        color = (1.0, 0.78, 0.38)
+        export(root, "WinText", make_text(font, "You Win!"), color,
+               tuple(value * .055 for value in color), "Text")
     for level in range(1,4):
         export(root,f"Terrain{level}",terrain(level),(.22,.48,.24),(.02,.035,.01))
     export(root,"ArenaObstacle",cube(),(.35,.35,.42),(.04,.04,.05))

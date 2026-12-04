@@ -34,6 +34,11 @@ namespace TUK::Game
 		constexpr float       VIEW_WIDTH = 1280.0f;
 		constexpr float       VIEW_HEIGHT = 960.0f;
 		constexpr float       TITLE_VIEW_HEIGHT = 10.0f;
+		constexpr float       TITLE_SCALE = 0.52f;
+		constexpr float       NAME_SCALE = 0.47f;
+		constexpr float       NAME_Y = -0.75f;
+		constexpr float       NAME_HIT_HALF_WIDTH = 3.5f;
+		constexpr float       MENU_SCALE = 0.51f;
 		constexpr float       HALF_FOV_TANGENT = 0.577350269f;
 		constexpr std::size_t NO_ENEMY = static_cast<std::size_t>(-1);
 
@@ -91,25 +96,31 @@ namespace TUK::Game
 
 	void World_Stage::EnterTitle()
 	{
-		title = SpawnModel("TitleText", Point(0.0f, 1.25f, 0.0f), Point(9.0f, 1.0f, 1.0f));
-		name = SpawnModel("NameText", Point(0.0f, -1.1f, 0.0f), Point(6.5f, 0.7f, 1.0f));
+		title = SpawnModel("TitleText", Point(0.0f, 1.05f, 0.0f), Point(TITLE_SCALE, TITLE_SCALE, TITLE_SCALE));
+		name = SpawnModel("NameText", Point(0.0f, NAME_Y, 0.0f), Point(NAME_SCALE, NAME_SCALE, NAME_SCALE));
 	}
 
 	void World_Stage::EnterMenu()
 	{
-		const auto choice = [this](std::string_view asset, float x, float y, Stage destination, bool exits = false)
+		const auto choice =
+			[this](std::string_view asset, float x, float y, float meshHalfWidth, Stage destination, bool exits = false)
 		{
-			constexpr float WIDTH = 3.1f;
-			constexpr float HEIGHT = 0.65f;
-			AddLabel(asset, x, y, WIDTH, HEIGHT);
-			choices.push_back({ x - WIDTH * 0.5f, x + WIDTH * 0.5f, y - 0.5f, y + 0.5f, destination, exits });
+			if (!SpawnModel(asset, Point(x, y, 0.0f), Point(MENU_SCALE, MENU_SCALE, MENU_SCALE)))
+			{
+				return;
+			}
+			const float halfWidth = meshHalfWidth * MENU_SCALE + 0.23f;
+			constexpr float HALF_HEIGHT = MENU_SCALE * 0.5f + 0.18f;
+			choices.push_back({ x - halfWidth, x + halfWidth, y - HALF_HEIGHT, y + HALF_HEIGHT, destination, exits });
 		};
-		choice("TutorialText", -2.4f, 2.0f, Stage::Tutorial);
-		choice("Level1Text", 2.4f, 2.0f, Stage::Level1);
-		choice("Level2Text", -2.4f, 0.2f, Stage::Level2);
-		choice("Level3Text", 2.4f, 0.2f, Stage::Level3);
-		choice("StartText", -2.4f, -1.6f, Stage::Level1);
-		choice("EndText", 2.4f, -1.6f, Stage::Menu, true);
+
+		// Half widths come from the original HW3 meshes; the importer preserves their scale.
+		choice("TutorialText", -2.4f, 2.0f, 3.67f, Stage::Tutorial);
+		choice("Level1Text", 2.4f, 2.0f, 2.85f, Stage::Level1);
+		choice("Level2Text", -2.4f, 0.2f, 2.84f, Stage::Level2);
+		choice("Level3Text", 2.4f, 0.2f, 2.84f, Stage::Level3);
+		choice("StartText", -2.4f, -1.6f, 2.27f, Stage::Level1);
+		choice("EndText", 2.4f, -1.6f, 1.46f, Stage::Menu, true);
 	}
 
 	void World_Stage::EnterLevel()
@@ -212,13 +223,11 @@ namespace TUK::Game
 			return;
 		}
 		const auto pointer = GetOrthographicPointer(*provider, viewWidth, viewHeight);
-		if (std::abs(pointer.GetX()) < 3.35f && std::abs(pointer.GetY() + 1.1f) < 0.55f)
+		if (name && std::abs(pointer.GetX()) < NAME_HIT_HALF_WIDTH &&
+			std::abs(pointer.GetY() - NAME_Y) < 0.44f)
 		{
-			if (name)
-			{
-				name->SetEnabled(false);
-			}
-			SpawnBurst(Point(0.0f, -1.1f, 0.0f), true);
+			name->SetEnabled(false);
+			SpawnBurst(Point(0.0f, NAME_Y, 0.0f), true);
 			explosionTime = 0.0f;
 		}
 	}
@@ -512,7 +521,7 @@ namespace TUK::Game
 				name ? name->GetComponent<Transform>()->GetWorldRotation() : Quaternion<float>::Euler(0.0f, 0.0f, 0.0f);
 			for (int i = 0; i < 8; ++i)
 			{
-				if (Entity* shard = SpawnModel(std::format("NameShard{}", i), position, Point(6.5f, 0.7f, 1.0f)))
+				if (Entity* shard = SpawnModel(std::format("NameShard{}", i), position, Point(NAME_SCALE, NAME_SCALE, NAME_SCALE)))
 				{
 					shard->GetComponent<Transform>()->SetLocalRotation(rotation);
 					const Point velocity(
@@ -588,11 +597,6 @@ namespace TUK::Game
 		transform->SetLocalScale(scale);
 		entity.AddComponent<MeshRenderer>()->SetModel(*model);
 		return &entity;
-	}
-
-	void World_Stage::AddLabel(std::string_view asset, float x, float y, float width, float height)
-	{
-		(void)SpawnModel(asset, Point(x, y, 0.0f), Point(width, height, 1.0f));
 	}
 
 	std::size_t World_Stage::PickEnemy(const InputProvider& provider) const

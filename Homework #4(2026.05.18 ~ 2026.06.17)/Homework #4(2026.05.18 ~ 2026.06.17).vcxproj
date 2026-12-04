@@ -74,7 +74,7 @@
     <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <StageAsset Include="Resources/Meshes/*.bin;Resources/Models/*.bin;Resources/Materials/*.bin" />
+    <StageAsset Include="Resources/Meshes/*.bin;Resources/Models/*.bin;Resources/Materials/*.bin;Resources/Shaders/Text.*.hlsl" />
   </ItemGroup>
   <Target Name="CopyStageAssets" AfterTargets="Build">
     <Copy SourceFiles="@(StageAsset)" DestinationFiles="@(StageAsset->'$(OutDir)%(Identity)')" SkipUnchangedFiles="true" />
