@@ -3,19 +3,14 @@
 
 #include <utility>
 
-#include "../Graphics/GPUDevice.hpp"
 #include "../Graphics/GPUShader.hpp"
 
 #include "ShaderAsset.hpp"
 
 namespace TUK::Framework
 {
-	ShaderAssetLoader::ShaderAssetLoader(const GPUDevice& device) noexcept
-		: device(device)
-	{
-	}
-
-	std::expected<std::unique_ptr<Asset>, std::string> ShaderAssetLoader::Load(const std::filesystem::path& path) const
+	std::expected<std::unique_ptr<Asset>, std::string> ShaderAssetLoader::Load(
+		const std::filesystem::path& path) const
 	{
 		if (path.extension() != ".hlsl")
 		{
@@ -54,12 +49,12 @@ namespace TUK::Framework
 			return std::unexpected("Unsupported shader stage extension: " + stageExtension);
 		}
 
-		auto shader = device.CreateGPUShader(path, target, TEXT("main"));
+		auto shader = GPUShader::Create(path, target, TEXT("main"));
 		if (!shader)
 		{
 			return std::unexpected(shader.error());
 		}
 
-		return std::make_unique<ShaderAsset>(std::move(*shader));
+		return std::make_unique<ShaderAsset>(std::move(*shader), path);
 	}
 }

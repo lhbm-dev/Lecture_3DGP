@@ -2,6 +2,8 @@
 
 #include <concepts>
 #include <limits>
+#include <string>
+#include <string_view>
 #include <type_traits>
 
 #include <directxmath/DirectXMath.h>
@@ -13,31 +15,23 @@
 
 namespace TUK::Framework
 {
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	class ColorRGB;
 
-	template <ScalarType TScalar>
+	template <Scalarable TScalar>
 	class ColorRGBA
 	{
 	public:
 		ColorRGBA() noexcept;
 		explicit ColorRGBA(TScalar value) noexcept;
-		ColorRGBA(
-			TScalar r,
-			TScalar g,
-			TScalar b,
-			TScalar a = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
+		ColorRGBA(TScalar r, TScalar g, TScalar b, TScalar a = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
 		explicit ColorRGBA(const TScalar* values) noexcept;
 
 		ColorRGBA(const ColorRGBA& other) noexcept;
 		ColorRGBA(ColorRGBA&& other) noexcept;
 
-		ColorRGBA(
-			const ColorRGB<TScalar>& rgb,
-			TScalar                  a = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
-		explicit ColorRGBA(
-			const Vector3D<TScalar>& vector,
-			TScalar                  alpha = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
+		ColorRGBA(const ColorRGB<TScalar>& rgb, TScalar a = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
+		explicit ColorRGBA(const Vector3D<TScalar>& vector, TScalar alpha = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) noexcept;
 		ColorRGBA(const Vector4D<TScalar>& vector) noexcept;
 
 		ColorRGBA& operator=(const ColorRGBA& other) noexcept;
@@ -97,16 +91,14 @@ namespace TUK::Framework
 		[[nodiscard]] static ColorRGBA GetClear() noexcept;
 
 		static DirectX::XMVECTOR Load(const ColorRGBA& color) noexcept requires std::same_as<TScalar, f32>;
-		static void Store(ColorRGBA& destination, DirectX::XMVECTOR source) noexcept requires std::same_as<TScalar, f32>
-		;
+		static void Store(ColorRGBA& destination, DirectX::XMVECTOR source) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static bool IsApproximately(
-			const ColorRGBA& lhs,
-			const ColorRGBA& rhs,
-			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static bool IsApproximately(const ColorRGBA& lhs, const ColorRGBA& rhs, f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] static ColorRGBA Lerp(const ColorRGBA& start, const ColorRGBA& end, f32 t) noexcept
-			requires std::same_as<TScalar, f32>;
+		[[nodiscard]] static ColorRGBA Lerp(const ColorRGBA& start, const ColorRGBA& end, f32 t) noexcept requires std::same_as<TScalar, f32>;
+
+		[[nodiscard]] std::string Serialize() const;
+		[[nodiscard]] bool Deserialize(std::string_view text) noexcept;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT4, DirectX::XMFLOAT4> value;

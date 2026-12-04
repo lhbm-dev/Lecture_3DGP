@@ -6,6 +6,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <typeindex>
 #include <unordered_map>
 #include <utility>
@@ -25,7 +26,7 @@ namespace TUK::Framework
 		friend class System;
 
 	public:
-		~AssetSubsystem() noexcept override = default;
+		AssetSubsystem() noexcept;
 
 		template <std::derived_from<AssetLoader> TAssetLoader, class... TArgs>
 		void AddLoader(TArgs&&... args);
@@ -51,8 +52,6 @@ namespace TUK::Framework
 		using AssetList = std::pmr::vector<std::unique_ptr<Asset>>;
 		using AssetDict = std::pmr::unordered_map<std::filesystem::path, AssetList>;
 
-		AssetSubsystem() noexcept;
-
 		AssetLoaderList assetLoaders;
 		AssetLoaderDict assetLoadersByType;
 
@@ -76,7 +75,7 @@ namespace TUK::Framework
 			return;
 		}
 
-		auto         loader = std::make_unique<TAssetLoader>(std::forward<TArgs>(args)...);
+		auto loader = std::make_unique<TAssetLoader>(std::forward<TArgs>(args)...);
 		AssetLoader* pointer = loader.get();
 		assetLoaders.emplace_back(std::move(loader));
 		assetLoadersByType.emplace(assetType, pointer);
@@ -110,7 +109,7 @@ namespace TUK::Framework
 	template <std::derived_from<Asset> TAsset, class... TArgs>
 	TAsset* AssetSubsystem::CreateAsset(TArgs&&... args)
 	{
-		auto    asset = std::make_unique<TAsset>(std::forward<TArgs>(args)...);
+		auto asset = std::make_unique<TAsset>(std::forward<TArgs>(args)...);
 		TAsset* result = asset.get();
 		assets.emplace_back(std::move(asset));
 		return result;

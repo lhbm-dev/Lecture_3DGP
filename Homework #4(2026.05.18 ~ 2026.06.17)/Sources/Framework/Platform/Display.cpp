@@ -53,7 +53,14 @@ namespace TUK::Framework
 
 	void Display::SetPosition(const Vector2D<i32>& position) noexcept
 	{
-		SetWindowPos(hWnd, nullptr, position.GetX(), position.GetY(), 0, 0, SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOSIZE);
+		SetWindowPos(
+			hWnd,
+			nullptr,
+			position.GetX(),
+			position.GetY(),
+			0,
+			0,
+			SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOSIZE);
 	}
 
 	Vector2D<i32> Display::GetSize() const noexcept
@@ -65,7 +72,14 @@ namespace TUK::Framework
 
 	void Display::SetSize(const Vector2D<i32>& size) noexcept
 	{
-		SetWindowPos(hWnd, nullptr, 0, 0, size.GetX(), size.GetY(), SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOMOVE);
+		SetWindowPos(
+			hWnd,
+			nullptr,
+			0,
+			0,
+			size.GetX(),
+			size.GetY(),
+			SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOMOVE);
 	}
 
 	Vector2D<i32> Display::GetClientSize() const noexcept

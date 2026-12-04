@@ -28,8 +28,11 @@ namespace TUK::Framework
 	class Camera : public Component
 	{
 	public:
-		Camera(Entity& owner) noexcept;
+		explicit Camera(Entity& owner) noexcept;
 		~Camera() noexcept override = default;
+
+		void OnEnable() override;
+		void OnDisable() override;
 
 		[[nodiscard]] CameraClearFlags GetClearFlags() const noexcept;
 		void SetClearFlags(CameraClearFlags value) noexcept;
@@ -46,12 +49,8 @@ namespace TUK::Framework
 		[[nodiscard]] Matrix4x4<float> GetViewMatrix() const noexcept;
 		[[nodiscard]] Matrix4x4<float> GetProjectionMatrix() const noexcept;
 
-	protected:
-		void OnEnable() override;
-		void OnDisable() override;
-
 	private:
-		CameraClearFlags     clearFlags;
+		CameraClearFlags clearFlags;
 		CameraProjectionType projectionType;
 
 		float fieldOfView;
@@ -60,7 +59,7 @@ namespace TUK::Framework
 		float farPlane;
 
 		CD3DX12_VIEWPORT viewport;
-		CD3DX12_RECT     scissorRect;
+		CD3DX12_RECT scissorRect;
 
 		float orthoSize;
 	};

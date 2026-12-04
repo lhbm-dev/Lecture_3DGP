@@ -3,8 +3,8 @@
 #include <concepts>
 #include <functional>
 
-#include "EngineSubsystem.hpp"
 #include "System.hpp"
+#include "EngineSubsystem.hpp"
 
 namespace TUK::Framework
 {
@@ -14,7 +14,6 @@ namespace TUK::Framework
 	{
 	public:
 		explicit Engine(App& app) noexcept;
-		~Engine() noexcept override = default;
 
 		[[nodiscard]] i32 Run();
 
