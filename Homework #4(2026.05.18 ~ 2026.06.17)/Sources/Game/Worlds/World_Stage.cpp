@@ -106,22 +106,27 @@ namespace TUK::Game
 		};
 		choice("TutorialText", -2.4f, 2.0f, Stage::Tutorial);
 		choice("Level1Text", 2.4f, 2.0f, Stage::Level1);
+		choice("Level2Text", -2.4f, 0.2f, Stage::Level2);
 		choice("StartText", -2.4f, -1.6f, Stage::Level1);
 		choice("EndText", 2.4f, -1.6f, Stage::Menu, true);
 	}
 
 	void World_Stage::EnterLevel()
 	{
-		(void)SpawnModel("Terrain1", Point(), Point(1.0f, 1.0f, 1.0f));
+		const bool tankLevel = IsTankLevel();
+		const int  level = tankLevel ? 2 : 1;
+		(void)SpawnModel(std::format("Terrain{}", level), Point(), Point(1.0f, 1.0f, 1.0f));
 		player = SpawnModel(
-			"SuperCobra",
-			Point(0.0f, GroundAt(0.0f, -55.0f) + altitude, -55.0f),
+			tankLevel ? "M26" : "SuperCobra",
+			Point(0.0f, GroundAt(0.0f, -55.0f) + (tankLevel ? 0.7f : altitude), -55.0f),
 			Point(0.23f, 0.23f, 0.23f));
 		if (!player)
 		{
 			return;
 		}
-		const int enemyCount = stage == Stage::Tutorial ? 3 : 8;
+		playerRenderer = player->GetComponent<MeshRenderer>();
+		shieldMaterial = assets->LoadAsset<MaterialAsset>("Resources/Materials/ArenaShield.bin");
+		const int enemyCount = tankLevel ? 12 : (stage == Stage::Tutorial ? 3 : 8);
 		enemies.reserve(enemyCount);
 		for (int i = 0; i < enemyCount; ++i)
 		{
@@ -133,7 +138,24 @@ namespace TUK::Game
 				enemies.push_back({ enemy, position, 2.0f + 0.25f * i });
 			}
 		}
-		if (stage == Stage::Level1)
+		if (tankLevel)
+		{
+			obstacles.reserve(64);
+			for (int row = 0; row < 8; ++row)
+			{
+				for (int col = 0; col < 8; ++col)
+				{
+					const float x = (static_cast<float>(col) - 3.5f) * 13.0f;
+					const float z = -45.0f + static_cast<float>(row) * 8.0f;
+					const Point position(x, GroundAt(x, z) + 1.35f, z);
+					if (SpawnModel("ArenaObstacle", position, Point(2.7f, 2.7f, 2.7f)))
+					{
+						obstacles.push_back(position);
+					}
+				}
+			}
+		}
+		else if (stage == Stage::Level1)
 		{
 			(void)SpawnModel("ArenaGoal", Point(0.0f, GroundAt(0.0f, 72.0f) + 6.0f, 72.0f), Point(7.0f, 1.0f, 7.0f));
 		}
@@ -233,11 +255,31 @@ namespace TUK::Game
 			RequestStage(Stage::Menu);
 			return;
 		}
-		if (!player)
+		if (stage == Stage::Level1 && provider.IsKeyPressed(KeyCode::N))
+		{
+			RequestStage(Stage::Level2);
+			return;
+		}
+		if (!player || won)
 		{
 			return;
 		}
 
+		const bool tankLevel = IsTankLevel();
+		if (tankLevel && provider.IsKeyPressed(KeyCode::W))
+		{
+			ShowWin();
+			return;
+		}
+		if (tankLevel && provider.IsKeyPressed(KeyCode::A))
+		{
+			autoFire = !autoFire;
+		}
+		if (tankLevel && provider.IsKeyPressed(KeyCode::S))
+		{
+			shield = !shield;
+			UpdateShield();
+		}
 
 		if (provider.IsMouseButtonHeld(ButtonCode::LEFT))
 		{
@@ -248,28 +290,50 @@ namespace TUK::Game
 		const Point right = rotation * Point::GetRight();
 		float       advances = KeyAxis(provider, KeyCode::UP, KeyCode::DOWN);
 		float       strafes = KeyAxis(provider, KeyCode::RIGHT, KeyCode::LEFT);
-		advances += KeyAxis(provider, KeyCode::W, KeyCode::S);
-		strafes += KeyAxis(provider, KeyCode::D, KeyCode::A);
-		altitude = std::clamp(
-			altitude + KeyAxis(provider, KeyCode::SPACE, KeyCode::CONTROL) * 9.0f * seconds,
-			3.0f,
-			20.0f);
+		if (!tankLevel)
+		{
+			advances += KeyAxis(provider, KeyCode::W, KeyCode::S);
+			strafes += KeyAxis(provider, KeyCode::D, KeyCode::A);
+			altitude = std::clamp(
+				altitude + KeyAxis(provider, KeyCode::SPACE, KeyCode::CONTROL) * 9.0f * seconds,
+				3.0f,
+				20.0f);
+		}
 
 		Transform*  car = player->GetComponent<Transform>();
 		const Point before = car->GetWorldPosition();
 		const Point move =
-			Point::ClampMagnitude(forward * advances + right * strafes, 1.0f) * (seconds * 19.0f);
+			Point::ClampMagnitude(forward * advances + right * strafes, 1.0f) * (seconds * (tankLevel ? 13.0f : 19.0f));
 		const float x = std::clamp(before.GetX() + move.GetX(), -84.0f, 84.0f);
 		const float z = std::clamp(before.GetZ() + move.GetZ(), -84.0f, 84.0f);
-		const Point next(x, GroundAt(x, z) + altitude, z);
-		car->SetWorldPosition(next);
+		const Point next(x, GroundAt(x, z) + (tankLevel ? 0.7f : altitude), z);
+		if (!tankLevel || !IsGroundBlocked(next))
+		{
+			car->SetWorldPosition(next);
+		}
 		car->SetWorldRotation(rotation);
 		UpdateCamera();
 
 		const Point origin = car->GetWorldPosition();
+		if (stage == Stage::Level1 && std::abs(origin.GetX()) < 5.0f && std::abs(origin.GetZ() - 72.0f) < 5.0f)
+		{
+			RequestStage(Stage::Level2);
+			return;
+		}
 
 		fireCooldown -= seconds;
-		if (provider.IsMouseButtonPressed(ButtonCode::LEFT) && fireCooldown <= 0.0f)
+		if (tankLevel && provider.IsMouseButtonPressed(ButtonCode::RIGHT))
+		{
+			selectedEnemy = PickEnemy(provider);
+		}
+		if (tankLevel && autoFire && selectedEnemy < enemies.size() && enemies[selectedEnemy].entity &&
+			fireCooldown <= 0.0f)
+		{
+			const Point muzzle = origin + Point(0.0f, 1.0f, 0.0f);
+			Fire(muzzle, enemies[selectedEnemy].position + Point(0.0f, 1.0f, 0.0f) - muzzle, false);
+			fireCooldown = 0.5f;
+		}
+		if (!tankLevel && provider.IsMouseButtonPressed(ButtonCode::LEFT) && fireCooldown <= 0.0f)
 		{
 			const std::size_t picked = PickEnemy(provider);
 			const Point       direction = picked < enemies.size()
@@ -298,6 +362,17 @@ namespace TUK::Game
 		{
 			RequestStage(Stage::Menu);
 		}
+		else if (
+			tankLevel && !enemies.empty() &&
+			std::ranges::none_of(
+				enemies,
+				[](const Enemy& e)
+		{
+			return e.entity;
+		}))
+		{
+			ShowWin();
+		}
 	}
 
 	void World_Stage::UpdateProjectiles(float seconds)
@@ -317,7 +392,10 @@ namespace TUK::Game
 				const Point location = player->GetComponent<Transform>()->GetWorldPosition();
 				if ((next - location).GetLengthSquared() < 4.0f)
 				{
-					--playerHealth;
+					if (!shield)
+					{
+						--playerHealth;
+					}
 					bullet.timeLeft = 0.0f;
 				}
 			}
@@ -331,12 +409,16 @@ namespace TUK::Game
 						SpawnBurst(enemy.position + Point(0.0f, 1.0f, 0.0f), false);
 						enemy.entity->Destroy();
 						enemy.entity = nullptr;
+						if (selectedEnemy == i)
+						{
+							selectedEnemy = NO_ENEMY;
+						}
 						bullet.timeLeft = 0.0f;
 						break;
 					}
 				}
 			}
-			if (bullet.timeLeft <= 0.0f || next.GetY() < GroundAt(next.GetX(), next.GetZ()))
+			if (bullet.timeLeft <= 0.0f || next.GetY() < GroundAt(next.GetX(), next.GetZ()) || IsGroundBlocked(next))
 			{
 				bullet.entity->Destroy();
 				bullet.entity = nullptr;
@@ -384,10 +466,26 @@ namespace TUK::Game
 		const Point      position = actor->GetWorldPosition();
 		const Point      forward = actor->GetWorldRotation() * Point::GetForward();
 
-		const Point eye = position - forward * 17.0f + Point(0.0f, 7.0f, 0.0f);
+		const Point eye = position - forward * (IsTankLevel() ? 13.0f : 17.0f) + Point(0.0f, 7.0f, 0.0f);
 		camera->SetWorldPosition(eye);
 		camera->SetWorldRotation(
 			Quaternion<float>::LookRotation((position + forward * 6.0f - eye).GetNormalized(), Point::GetUp()));
+	}
+
+	void World_Stage::UpdateShield()
+	{
+		if (!playerRenderer)
+		{
+			return;
+		}
+		if (shield && shieldMaterial)
+		{
+			playerRenderer->SetMaterial(*shieldMaterial);
+		}
+		else
+		{
+			playerRenderer->ClearMaterial();
+		}
 	}
 
 	void World_Stage::SpawnBurst(const Point& position, bool isTitle)
@@ -418,6 +516,16 @@ namespace TUK::Game
 			{
 				effects.push_back({ entity, velocity, 0.6f + static_cast<float>(i % 4) * 0.1f, false });
 			}
+		}
+	}
+
+	void World_Stage::ShowWin()
+	{
+		won = true;
+		const Point position = camera->GetWorldPosition() + (camera->GetWorldRotation() * Point::GetForward()) * 2.0f;
+		if (Entity* text = SpawnModel("WinText", position, Point(1.45f, 0.32f, 0.2f)))
+		{
+			text->GetComponent<Transform>()->SetWorldRotation(camera->GetWorldRotation());
 		}
 	}
 
@@ -500,14 +608,31 @@ namespace TUK::Game
 
 	float World_Stage::GroundAt(float x, float z) const noexcept
 	{
-		constexpr float level = 1.0f;
+		const float level = IsTankLevel() ? 2.0f : 1.0f;
 		return (1.5f + level * 0.4f) * std::sin(x * 0.075f + level) * std::sin(z * 0.068f);
+	}
+
+	bool World_Stage::IsGroundBlocked(const Point& point) const noexcept
+	{
+		return std::ranges::any_of(
+			obstacles,
+			[&point](const Point& center)
+		{
+			return std::abs(point.GetX() - center.GetX()) < 2.1f && std::abs(point.GetZ() - center.GetZ()) < 2.1f &&
+				   point.GetY() < center.GetY() + 1.7f;
+		});
+	}
+
+	bool World_Stage::IsTankLevel() const noexcept
+	{
+		return stage == Stage::Level2;
 	}
 
 	void World_Stage::OnExit()
 	{
 		choices.clear();
 		enemies.clear();
+		obstacles.clear();
 		projectiles.clear();
 		effects.clear();
 
@@ -517,12 +642,18 @@ namespace TUK::Game
 		name = nullptr;
 		title = nullptr;
 		player = nullptr;
+		playerRenderer = nullptr;
+		shieldMaterial = nullptr;
 
+		selectedEnemy = NO_ENEMY;
 		time = 0.0f;
 		explosionTime = -1.0f;
 		yaw = 0.0f;
 		altitude = 7.0f;
 		fireCooldown = 0.0f;
 		playerHealth = 5;
+		autoFire = true;
+		shield = false;
+		won = false;
 	}
 }
