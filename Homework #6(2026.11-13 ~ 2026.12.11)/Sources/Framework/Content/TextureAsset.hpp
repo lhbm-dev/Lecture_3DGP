@@ -9,7 +9,7 @@ namespace TUK
 	class TextureAsset final : public Asset
 	{
 	public:
-		explicit TextureAsset(std::filesystem::path path, GPUTexture2D&& texture) noexcept;
+		explicit TextureAsset(std::filesystem::path path, GPUTexture2D&& gpuTexture) noexcept;
 
 		[[nodiscard]] const GPUTexture2D& GetTexture() const noexcept;
 
@@ -17,9 +17,9 @@ namespace TUK
 		GPUTexture2D texture;
 	};
 
-	inline TextureAsset::TextureAsset(std::filesystem::path path, GPUTexture2D&& texture) noexcept
+	inline TextureAsset::TextureAsset(std::filesystem::path path, GPUTexture2D&& gpuTexture) noexcept
 		: Asset(std::move(path))
-		, texture(std::move(texture))
+		, texture(std::move(gpuTexture))
 	{
 	}
 

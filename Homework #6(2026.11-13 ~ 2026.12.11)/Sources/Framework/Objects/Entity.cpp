@@ -97,8 +97,8 @@ namespace TUK
 	}
 
 	void Entity::RenderComponents(
-		RenderCallback callback,
-		SystemContext& systemContext,
+		RenderCallback    callback,
+		SystemContext&    systemContext,
 		GPUCommandBuffer& commandBuffer)
 	{
 		ASSERT_FMT(callback, "callback이 비어 있습니다.");

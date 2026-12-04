@@ -40,27 +40,27 @@ namespace TUK
 		[[nodiscard]] bool operator!=(const ColorRGB& other) const noexcept;
 
 		[[nodiscard]] TScalar GetR() const noexcept;
-		void SetR(TScalar component) noexcept;
+		void                  SetR(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetG() const noexcept;
-		void SetG(TScalar component) noexcept;
+		void                  SetG(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetB() const noexcept;
-		void SetB(TScalar component) noexcept;
+		void                  SetB(TScalar component) noexcept;
 
 		void Set(TScalar r, TScalar g, TScalar b) noexcept;
 
 		[[nodiscard]] ColorRGB GetGamma() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] ColorRGB GetLinear() const noexcept requires std::same_as<TScalar, f32>;
 
-		[[nodiscard]] f32 GetGrayscale() const noexcept requires std::same_as<TScalar, f32>;
+		[[nodiscard]] f32     GetGrayscale() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] TScalar GetMaxColorComponent() const noexcept;
 
 		[[nodiscard]] bool IsFinite() const noexcept;
 		[[nodiscard]] bool IsHDR() const noexcept;
 
-		[[nodiscard]] Vector3D<TScalar> ToVector3D() const noexcept;
-		[[nodiscard]] Vector4D<TScalar> ToVector4D(TScalar alpha) const noexcept;
+		[[nodiscard]] Vector3D<TScalar>  ToVector3D() const noexcept;
+		[[nodiscard]] Vector4D<TScalar>  ToVector4D(TScalar alpha) const noexcept;
 		[[nodiscard]] ColorRGBA<TScalar> ToColorRGBA(
 			TScalar alpha = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1)) const noexcept;
 
@@ -84,7 +84,7 @@ namespace TUK
 		[[nodiscard]] static bool IsApproximately(
 			const ColorRGB& lhs,
 			const ColorRGB& rhs,
-			f32 epsilon = Mathf::Epsilon) noexcept requires std::same_as<TScalar, f32>;
+			f32             epsilon = Mathf::Epsilon) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static f32 LinearToGammaSpace(f32 value) noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] static f32 GammaToLinearSpace(f32 value) noexcept requires std::same_as<TScalar, f32>;

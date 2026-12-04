@@ -11,9 +11,9 @@ namespace TUK
 			return;
 		}
 
-		const auto corners = GetWorldBox().GetCorners();
-		static constexpr std::array<u32, 24>
-			EDGE_INDICES{ 0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7 };
+		const auto                           corners = GetWorldBox().GetCorners();
+		static constexpr std::array<u32, 24> EDGE_INDICES{ 0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6,
+														   6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7 };
 
 		std::array<Vector3D<f32>, EDGE_INDICES.size()> vertices{};
 		for (usize index = 0; index < EDGE_INDICES.size(); ++index)
@@ -80,8 +80,8 @@ namespace TUK
 	bool BoxCollider::Raycast(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32& distance,
-		f32 maxDistance) const noexcept
+		f32&                 distance,
+		f32                  maxDistance) const noexcept
 	{
 		Vector3D<f32> normalizedDirection{};
 		if (!IsQueryEnabled() || !TryNormalizeRay(origin, direction, maxDistance, normalizedDirection))

@@ -416,7 +416,7 @@ namespace TUK
 	bool Vector4D<TScalar>::IsApproximately(
 		const Vector4D<TScalar>& lhs,
 		const Vector4D<TScalar>& rhs,
-		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
+		f32                      epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon &&
 			   std::abs(lhs.GetZ() - rhs.GetZ()) <= epsilon && std::abs(lhs.GetW() - rhs.GetW()) <= epsilon;
@@ -511,7 +511,7 @@ namespace TUK
 	{
 		const Vector4D<TScalar> from = Normalize(a);
 		const Vector4D<TScalar> to = Normalize(b);
-		const f32 dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		const f32               dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
 		return std::acos(dot);
 	}
 
@@ -551,7 +551,7 @@ namespace TUK
 	Vector4D<TScalar> Vector4D<TScalar>::LerpUnclamped(
 		const Vector4D<TScalar>& a,
 		const Vector4D<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                      t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector4D<TScalar> result{};
 		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
@@ -569,7 +569,7 @@ namespace TUK
 	Vector4D<TScalar> Vector4D<TScalar>::SlerpUnclamped(
 		const Vector4D<TScalar>& a,
 		const Vector4D<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                      t) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 aMag = a.GetMagnitude();
 		const f32 bMag = b.GetMagnitude();
@@ -582,11 +582,11 @@ namespace TUK
 		const Vector4D<TScalar> from = a / aMag;
 		const Vector4D<TScalar> to = b / bMag;
 
-		f32 dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		f32       dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
 		const f32 theta = std::acos(dot) * t;
 
 		Vector4D<TScalar> relative = to - from * dot;
-		const f32 relativeMag = relative.GetMagnitude();
+		const f32         relativeMag = relative.GetMagnitude();
 		if (relativeMag <= std::numeric_limits<f32>::epsilon())
 		{
 			return LerpUnclamped(a, b, t);
@@ -594,7 +594,7 @@ namespace TUK
 
 		relative /= relativeMag;
 		const Vector4D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
-		const f32 magnitude = Mathf::Lerp(aMag, bMag, t);
+		const f32               magnitude = Mathf::Lerp(aMag, bMag, t);
 
 		return direction * magnitude;
 	}
@@ -603,10 +603,10 @@ namespace TUK
 	Vector4D<TScalar> Vector4D<TScalar>::MoveTowards(
 		const Vector4D<TScalar>& current,
 		const Vector4D<TScalar>& target,
-		f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
+		f32                      maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector4D<TScalar> delta = target - current;
-		const f32 distance = delta.GetMagnitude();
+		const f32               distance = delta.GetMagnitude();
 
 		if (distance <= maxDistanceDelta || distance <= std::numeric_limits<f32>::epsilon())
 		{

@@ -21,8 +21,8 @@ void PlayerJetController::OnStart(SystemContext& systemContext)
 
 	projectileMesh = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MeshAsset>(
 		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
-		"Content/Materials/Bullets_M.tukmat");
+	projectileMaterial =
+		systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>("Content/Materials/Bullets_M.tukmat");
 }
 
 void PlayerJetController::OnUpdate(SystemContext& systemContext)
@@ -43,8 +43,8 @@ void PlayerJetController::OnUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	const f32 pitch = static_cast<f32>(mouseDelta.GetY()) * rotationSpeed;
-	const f32 yaw = static_cast<f32>(mouseDelta.GetX()) * rotationSpeed;
+	const f32             pitch = static_cast<f32>(mouseDelta.GetY()) * rotationSpeed;
+	const f32             yaw = static_cast<f32>(mouseDelta.GetX()) * rotationSpeed;
 	const Quaternion<f32> rotation = Quaternion<f32>::Euler(pitch, yaw, 0.0f) * transform->GetWorldRotation();
 	transform->SetWorldRotation(rotation);
 }
@@ -78,7 +78,7 @@ void PlayerJetController::OnDestroy(SystemContext& systemContext)
 void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 {
 	SystemContext& systemContext = GetSystemContext();
-	Entity* owner = GetOwner();
+	Entity*        owner = GetOwner();
 	ASSERT_FMT(owner, "PlayerJetController 컴포넌트가 부착된 게임 오브젝트를 찾을 수 없습니다.");
 
 	Transform* transform = owner->GetComponent<Transform>();
@@ -89,7 +89,7 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 	}
 
 	const Vector2D<f32>& axis = context.value;
-	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
+	const f32            deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 
 	Vector3D<f32> direction(axis.GetX(), 0.0f, axis.GetY());
 	if (direction.GetSqrMagnitude() > 1.0f)
@@ -100,24 +100,24 @@ void PlayerJetController::OnMovePerformed(const InputActionContext& context)
 	const f32 speedMultiplier =
 		systemContext.GetAppSubsystem<InputSubsystem>()->IsKeyHeld(KeyCode::LEFT_SHIFT) ? boostMultiplier : 1.0f;
 	const Quaternion<f32> rotation = transform->GetWorldRotation();
-	const Vector3D<f32> movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
+	const Vector3D<f32>   movement = rotation * direction * (moveSpeed * speedMultiplier * deltaTime);
 	transform->SetWorldPosition(transform->GetWorldPosition() + movement);
 }
 
 void PlayerJetController::Fire(const Vector3D<f32>& direction)
 {
-	World* world = GetOwner()->GetWorld();
+	World*           world = GetOwner()->GetWorld();
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!world || !transform || !projectileMesh || !projectileMaterial)
 	{
 		return;
 	}
 
-	const Vector3D<f32> position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
-	const Vector3D<f32> up = Vector3D<f32>::GetUp();
-	const Vector3D<f32> shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
+	const Vector3D<f32>   position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+	const Vector3D<f32>   up = Vector3D<f32>::GetUp();
+	const Vector3D<f32>   shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
 	const Quaternion<f32> aimRotation = Quaternion<f32>::LookRotation(direction, shotUp);
-	const Vector3D<f32> shotDirection = aimRotation * Vector3D<f32>::GetForward();
+	const Vector3D<f32>   shotDirection = aimRotation * Vector3D<f32>::GetForward();
 	const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * aimRotation;
 
 	Entity* projectile = world->Instantiate(position, projectileRotation);

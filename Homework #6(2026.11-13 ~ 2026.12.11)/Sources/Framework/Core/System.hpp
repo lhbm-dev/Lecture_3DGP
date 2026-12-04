@@ -21,7 +21,7 @@ namespace TUK
 
 		virtual SystemStatus Startup(SystemContext& systemContext);
 		virtual SystemStatus Routine(SystemContext& systemContext);
-		virtual void Shutdown(SystemContext& systemContext);
+		virtual void         Shutdown(SystemContext& systemContext);
 
 	protected:
 		template <std::derived_from<TSubsystem> TResult>
@@ -52,8 +52,8 @@ namespace TUK
 		Delegate<TSubsystem*>::ListenerId OnSubsystemRemoved(TObject* object, void (TObject::*method)(TResult*));
 
 	private:
-		std::vector<std::unique_ptr<TSubsystem>> subsystems;
-		std::unordered_map<std::type_index, TSubsystem*> subsystemsByType;
+		std::vector<std::unique_ptr<TSubsystem>>                   subsystems;
+		std::unordered_map<std::type_index, TSubsystem*>           subsystemsByType;
 		std::unordered_map<std::type_index, Delegate<TSubsystem*>> onSubsystemAdded;
 		std::unordered_map<std::type_index, Delegate<TSubsystem*>> onSubsystemRemoved;
 	};
@@ -85,7 +85,7 @@ namespace TUK
 	{
 		for (const std::unique_ptr<TSubsystem>& subsystem : subsystems | std::views::reverse)
 		{
-			TSubsystem* pointer = subsystem.get();
+			TSubsystem*           pointer = subsystem.get();
 			const std::type_index type(typeid(*pointer));
 			if (const auto result = onSubsystemRemoved.find(type); result != onSubsystemRemoved.end())
 			{
@@ -113,13 +113,13 @@ namespace TUK
 	TResult* System<TSubsystem>::AddSubsystem()
 	{
 		const std::type_index type(typeid(TResult));
-		const auto result = subsystemsByType.find(type);
+		const auto            result = subsystemsByType.find(type);
 		if (result != subsystemsByType.end())
 		{
 			return static_cast<TResult*>(result->second);
 		}
 
-		auto subsystem = std::make_unique<TResult>();
+		auto  subsystem = std::make_unique<TResult>();
 		auto* pointer = subsystem.get();
 		subsystems.push_back(std::move(subsystem));
 		subsystemsByType.emplace(type, pointer);
@@ -136,7 +136,7 @@ namespace TUK
 	void System<TSubsystem>::RemoveSubsystem(SystemContext& systemContext)
 	{
 		const std::type_index type(typeid(TResult));
-		const auto result = subsystemsByType.find(type);
+		const auto            result = subsystemsByType.find(type);
 		if (result == subsystemsByType.end())
 		{
 			return;

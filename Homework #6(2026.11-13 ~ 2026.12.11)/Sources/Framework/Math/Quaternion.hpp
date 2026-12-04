@@ -28,40 +28,40 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT4() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT4() const noexcept requires std::same_as<TScalar, i32>;
 
-		[[nodiscard]] TScalar operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Quaternion operator+(const Quaternion& other) const noexcept;
-		Quaternion& operator+=(const Quaternion& other) noexcept;
+		Quaternion&              operator+=(const Quaternion& other) noexcept;
 
 		[[nodiscard]] Quaternion operator-(const Quaternion& other) const noexcept;
-		Quaternion& operator-=(const Quaternion& other) noexcept;
+		Quaternion&              operator-=(const Quaternion& other) noexcept;
 
-		[[nodiscard]] Quaternion operator*(TScalar scalar) const noexcept;
-		[[nodiscard]] Quaternion operator*(const Quaternion& other) const noexcept;
+		[[nodiscard]] Quaternion    operator*(TScalar scalar) const noexcept;
+		[[nodiscard]] Quaternion    operator*(const Quaternion& other) const noexcept;
 		[[nodiscard]] Vector3D<f32> operator*(const Vector3D<f32>& vector) const noexcept
 			requires std::same_as<TScalar, f32>;
 		Quaternion& operator*=(TScalar scalar) noexcept;
 		Quaternion& operator*=(const Quaternion& other) noexcept;
 
 		[[nodiscard]] Quaternion operator/(TScalar scalar) const noexcept;
-		Quaternion& operator/=(TScalar scalar) noexcept;
+		Quaternion&              operator/=(TScalar scalar) noexcept;
 
-		[[nodiscard]] bool operator==(const Quaternion& other) const noexcept;
-		[[nodiscard]] bool operator!=(const Quaternion& other) const noexcept;
+		[[nodiscard]] bool                  operator==(const Quaternion& other) const noexcept;
+		[[nodiscard]] bool                  operator!=(const Quaternion& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Quaternion& other) const noexcept;
 
 		[[nodiscard]] TScalar GetX() const noexcept;
-		void SetX(TScalar component) noexcept;
+		void                  SetX(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetY() const noexcept;
-		void SetY(TScalar component) noexcept;
+		void                  SetY(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetZ() const noexcept;
-		void SetZ(TScalar component) noexcept;
+		void                  SetZ(TScalar component) noexcept;
 
 		[[nodiscard]] TScalar GetW() const noexcept;
-		void SetW(TScalar component) noexcept;
+		void                  SetW(TScalar component) noexcept;
 
 		void Set(TScalar x, TScalar y, TScalar z, TScalar w) noexcept;
 
@@ -138,7 +138,7 @@ namespace TUK
 		[[nodiscard]] static Quaternion RotateTowards(
 			const Quaternion& from,
 			const Quaternion& to,
-			f32 maxDegreesDelta) noexcept requires std::same_as<TScalar, f32>;
+			f32               maxDegreesDelta) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT4, DirectX::XMFLOAT4> value;

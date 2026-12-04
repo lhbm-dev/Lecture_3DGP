@@ -7,7 +7,7 @@ namespace TUK
 	struct GPUBufferCreateInfo final
 	{
 		Microsoft::WRL::ComPtr<ID3D12Resource> d3dResource;
-		D3D12_HEAP_TYPE heapType = D3D12_HEAP_TYPE_DEFAULT;
+		D3D12_HEAP_TYPE                        heapType = D3D12_HEAP_TYPE_DEFAULT;
 	};
 
 	class GPUBuffer : public GPUResource
@@ -24,8 +24,8 @@ namespace TUK
 		[[nodiscard]] std::expected<void, std::string> Write(std::span<const u8> data, u64 offset = 0);
 		[[nodiscard]] std::expected<void, std::string> Read(std::span<u8> data, u64 offset = 0) const;
 
-		[[nodiscard]] u64 GetSizeInBytes() const noexcept;
-		[[nodiscard]] D3D12_HEAP_TYPE GetD3DHeapType() const noexcept;
+		[[nodiscard]] u64                       GetSizeInBytes() const noexcept;
+		[[nodiscard]] D3D12_HEAP_TYPE           GetD3DHeapType() const noexcept;
 		[[nodiscard]] D3D12_GPU_VIRTUAL_ADDRESS GetGPUVirtualAddress() const noexcept;
 
 	private:

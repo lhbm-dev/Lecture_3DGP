@@ -10,7 +10,7 @@ namespace TUK
 	class Subsystem
 	{
 	public:
-		explicit Subsystem(u8 priority) noexcept;
+		explicit Subsystem(u8 updatePriority) noexcept;
 		virtual ~Subsystem() noexcept = default;
 
 		Subsystem(const Subsystem&) = delete;
@@ -20,7 +20,7 @@ namespace TUK
 		Subsystem& operator=(Subsystem&&) = delete;
 
 		virtual SystemStatus OnStartup([[maybe_unused]] SystemContext& systemContext) = 0;
-		virtual void OnShutdown([[maybe_unused]] SystemContext& systemContext) = 0;
+		virtual void         OnShutdown([[maybe_unused]] SystemContext& systemContext) = 0;
 
 		[[nodiscard]] u8 GetPriority() const noexcept;
 
@@ -28,8 +28,8 @@ namespace TUK
 		u8 priority;
 	};
 
-	inline Subsystem::Subsystem(u8 priority) noexcept
-		: priority(priority)
+	inline Subsystem::Subsystem(u8 updatePriority) noexcept
+		: priority(updatePriority)
 	{
 	}
 

@@ -29,7 +29,7 @@ void World_LevelClear::OnEnter(SystemContext& systemContext)
 		ASSERT_FMT(display, "게임 클리어 화면을 표시할 디스플레이가 없습니다.");
 
 		const Vector2D<i32> clientSize = display->GetClientSize();
-		Camera* camera = cameraEntity->AddComponent<Camera>();
+		Camera*             camera = cameraEntity->AddComponent<Camera>();
 		camera->SetViewport(
 			CD3DX12_VIEWPORT(0.0f, 0.0f, static_cast<f32>(clientSize.GetX()), static_cast<f32>(clientSize.GetY())));
 		camera->SetScissorRect(CD3DX12_RECT(0, 0, clientSize.GetX(), clientSize.GetY()));

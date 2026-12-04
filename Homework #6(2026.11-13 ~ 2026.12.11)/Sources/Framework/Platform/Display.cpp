@@ -5,8 +5,8 @@
 
 namespace TUK
 {
-	Display::Display(HWND hWnd) noexcept
-		: hWnd(hWnd)
+	Display::Display(HWND windowHandle) noexcept
+		: hWnd(windowHandle)
 		, shouldClose(false)
 		, id(static_cast<ID>(static_cast<u32>(nextId) + 1))
 	{

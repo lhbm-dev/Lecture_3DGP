@@ -23,12 +23,12 @@ namespace TUK
 			return std::unexpected("리소스를 열 수 없습니다: " + path.generic_string());
 		}
 
-		BinaryReader reader(file);
+		BinaryReader               reader(file);
 		std::vector<Vector3D<f32>> parsedPositions;
 		std::vector<Vector3D<f32>> parsedNormals;
 		std::vector<Vector2D<f32>> parsedUVs;
-		std::vector<u32> parsedIndices;
-		i32 count = 0;
+		std::vector<u32>           parsedIndices;
+		i32                        count = 0;
 
 		if (!reader.ReadCount(count, sizeof(decltype(parsedPositions)::value_type)))
 		{
@@ -102,8 +102,8 @@ namespace TUK
 			boundsMin = Vector3D<f32>::Min(boundsMin, position);
 			boundsMax = Vector3D<f32>::Max(boundsMax, position);
 		}
-		const auto parsedBoundsCenter = boundsMin * 0.5f + boundsMax * 0.5f;
-		const auto parsedBoundsExtents = boundsMax * 0.5f - boundsMin * 0.5f;
+		const auto  parsedBoundsCenter = boundsMin * 0.5f + boundsMax * 0.5f;
+		const auto  parsedBoundsExtents = boundsMax * 0.5f - boundsMin * 0.5f;
 		const usize vertexCount = parsedPositions.size();
 
 		std::vector<MeshVertex> builtVertices(vertexCount);

@@ -87,9 +87,9 @@ namespace TUK
 		{
 			std::abort();
 		}
-		Vector3D<f32> position{};
+		Vector3D<f32>   position{};
 		Quaternion<f32> rotation{};
-		Vector3D<f32> scale{};
+		Vector3D<f32>   scale{};
 		if (!matrix.TryDecompose(position, rotation, scale))
 		{
 			std::abort();
@@ -171,11 +171,10 @@ namespace TUK
 			{
 				std::abort();
 			}
-			SetLocalScale(
-				Vector3D<f32>(
-					scale.GetX() / parentScale.GetX(),
-					scale.GetY() / parentScale.GetY(),
-					scale.GetZ() / parentScale.GetZ()));
+			SetLocalScale(Vector3D<f32>(
+				scale.GetX() / parentScale.GetX(),
+				scale.GetY() / parentScale.GetY(),
+				scale.GetZ() / parentScale.GetZ()));
 		}
 		else
 		{

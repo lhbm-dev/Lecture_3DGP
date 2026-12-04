@@ -32,17 +32,17 @@ namespace TUK
 			return std::unexpected("리소스를 열 수 없습니다: " + path.generic_string());
 		}
 
-		BinaryReader reader(file);
-		std::array<f32, 4> base{};
-		std::array<f32, 4> emission{};
-		f32 metallic = 0.0f;
-		f32 roughness = 0.5f;
+		BinaryReader               reader(file);
+		std::array<f32, 4>         base{};
+		std::array<f32, 4>         emission{};
+		f32                        metallic = 0.0f;
+		f32                        roughness = 0.5f;
 		std::array<std::string, 9> textureReferences;
-		std::string vertexShader;
-		std::string hullShader;
-		std::string domainShader;
-		std::string geometryShader;
-		std::string pixelShader;
+		std::string                vertexShader;
+		std::string                hullShader;
+		std::string                domainShader;
+		std::string                geometryShader;
+		std::string                pixelShader;
 		if (!reader.Read(
 				base,
 				emission,
@@ -59,7 +59,7 @@ namespace TUK
 			return std::unexpected("머티리얼 데이터가 유효하지 않습니다: " + path.generic_string());
 		}
 
-		const auto root = FindAssetRoot(path, "Materials");
+		const auto root = FindAssetRootByCategory(path, "Materials");
 		if (!root)
 		{
 			return std::unexpected(root.error());
@@ -75,11 +75,11 @@ namespace TUK
 		const ColorRGBA<f32> parsedBaseColor{ base[0], base[1], base[2], base[3] };
 		const ColorRGBA<f32> parsedEmissiveColor{ emission[0], emission[1], emission[2], emission[3] };
 		const ColorRGBA<f32> parsedSpecularColor{ 1.0f, 1.0f, 1.0f, 1.0f };
-		const f32 parsedMetallic = std::clamp(metallic, 0.0f, 1.0f);
-		const f32 parsedRoughness = std::clamp(roughness, 0.0f, 1.0f);
+		const f32            parsedMetallic = std::clamp(metallic, 0.0f, 1.0f);
+		const f32            parsedRoughness = std::clamp(roughness, 0.0f, 1.0f);
 
 		MaterialTextures textures{};
-		constexpr usize FILE_SLOTS[]{ 0, 1, 2, 3, 4, 5, 7, 8 };
+		constexpr usize  FILE_SLOTS[]{ 0, 1, 2, 3, 4, 5, 7, 8 };
 		for (usize slot = 0; slot < textures.size(); ++slot)
 		{
 			const auto& reference = textureReferences[FILE_SLOTS[slot]];
@@ -115,12 +115,12 @@ namespace TUK
 			return std::unexpected(std::format("픽셀 셰이더를 로드하지 못했습니다: {}", pixelPath->generic_string()));
 		}
 
-		const ShaderAsset* hull = nullptr;
-		const ShaderAsset* domain = nullptr;
-		const ShaderAsset* geometry = nullptr;
+		const ShaderAsset*                                       hull = nullptr;
+		const ShaderAsset*                                       domain = nullptr;
+		const ShaderAsset*                                       geometry = nullptr;
 		const std::pair<const std::string*, const ShaderAsset**> extraShaders[]{ { &hullShader, &hull },
-			{ &domainShader, &domain },
-			{ &geometryShader, &geometry } };
+																				 { &domainShader, &domain },
+																				 { &geometryShader, &geometry } };
 		for (const auto& [name, target] : extraShaders)
 		{
 			if (name->empty())

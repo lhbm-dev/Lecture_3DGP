@@ -15,7 +15,7 @@ namespace TUK
 		[[nodiscard]] ID3D12Resource& GetD3DResource() const noexcept;
 
 	protected:
-		explicit GPUResource(Microsoft::WRL::ComPtr<ID3D12Resource>&& d3dResource) noexcept;
+		explicit GPUResource(Microsoft::WRL::ComPtr<ID3D12Resource>&& resource) noexcept;
 		~GPUResource() noexcept = default;
 
 		GPUResource(const GPUResource&) = delete;
@@ -29,8 +29,8 @@ namespace TUK
 		Microsoft::WRL::ComPtr<ID3D12Resource> d3dResource;
 	};
 
-	inline GPUResource::GPUResource(Microsoft::WRL::ComPtr<ID3D12Resource>&& d3dResource) noexcept
-		: d3dResource(std::move(d3dResource))
+	inline GPUResource::GPUResource(Microsoft::WRL::ComPtr<ID3D12Resource>&& resource) noexcept
+		: d3dResource(std::move(resource))
 	{
 		ASSERT_FMT(this->d3dResource.Get(), "d3dResource가 nullptr입니다.");
 	}

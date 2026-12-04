@@ -22,10 +22,10 @@ namespace TUK
 		}
 
 		const u64 begin = offset;
-		void* mappedData = nullptr;
+		void*     mappedData = nullptr;
 
 		const CD3DX12_RANGE readRange{ 0, 0 };
-		ID3D12Resource& resource = GetD3DResource();
+		ID3D12Resource&     resource = GetD3DResource();
 		if (FAILED(resource.Map(0, &readRange, &mappedData)))
 		{
 			return std::unexpected("쓰기를 위한 GPU 버퍼 매핑에 실패했습니다.");
@@ -58,10 +58,10 @@ namespace TUK
 		}
 
 		const u64 begin = offset;
-		void* mappedData = nullptr;
+		void*     mappedData = nullptr;
 
 		const CD3DX12_RANGE readRange{ begin, begin + data.size() };
-		ID3D12Resource& resource = GetD3DResource();
+		ID3D12Resource&     resource = GetD3DResource();
 		if (FAILED(resource.Map(0, &readRange, &mappedData)))
 		{
 			return std::unexpected("읽기를 위한 GPU 버퍼 매핑에 실패했습니다.");

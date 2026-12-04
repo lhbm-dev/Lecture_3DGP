@@ -317,12 +317,12 @@ namespace TUK
 	template <Scalarable TScalar>
 	Vector3D<f32> Quaternion<TScalar>::GetEulerAngles() const noexcept requires std::same_as<TScalar, f32>
 	{
-		const auto rotation = Normalize(*this);
+		const auto          rotation = Normalize(*this);
 		DirectX::XMFLOAT4X4 matrix;
 		DirectX::XMStoreFloat4x4(&matrix, DirectX::XMMatrixRotationQuaternion(Load(rotation)));
 		const f32 pitch = std::asin(std::clamp(-matrix._32, -1.0f, 1.0f));
-		f32 yaw;
-		f32 roll;
+		f32       yaw;
+		f32       roll;
 		if (std::abs(std::cos(pitch)) > 0.00001f)
 		{
 			yaw = std::atan2(matrix._31, matrix._33);
@@ -389,7 +389,7 @@ namespace TUK
 		}
 
 		Vector3D<f32> axis = Vector3D<f32>::Cross(normalizedFrom, normalizedTo);
-		const f32 angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<f32>);
+		const f32     angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<f32>);
 		*this = AngleAxis(angleDegrees, axis);
 	}
 
@@ -430,7 +430,7 @@ namespace TUK
 		requires std::same_as<TScalar, f32>
 	{
 		DirectX::XMVECTOR axisVector;
-		f32 angleRadians;
+		f32               angleRadians;
 		DirectX::XMQuaternionToAxisAngle(&axisVector, &angleRadians, Load(*this));
 
 		Vector3D<f32>::Store(axis, axisVector);
@@ -470,7 +470,7 @@ namespace TUK
 	bool Quaternion<TScalar>::IsApproximately(
 		const Quaternion<TScalar>& lhs,
 		const Quaternion<TScalar>& rhs,
-		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
+		f32                        epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(Dot(lhs, rhs)) >= (1.0f - epsilon);
 	}
@@ -548,7 +548,7 @@ namespace TUK
 	Quaternion<TScalar> Quaternion<TScalar>::Lerp(
 		const Quaternion<TScalar>& a,
 		const Quaternion<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                        t) noexcept requires std::same_as<TScalar, f32>
 	{
 		return LerpUnclamped(a, b, std::clamp(t, 0.0f, 1.0f));
 	}
@@ -557,7 +557,7 @@ namespace TUK
 	Quaternion<TScalar> Quaternion<TScalar>::LerpUnclamped(
 		const Quaternion<TScalar>& a,
 		const Quaternion<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                        t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Quaternion<TScalar> result{};
 		Store(result, DirectX::XMQuaternionNormalize(DirectX::XMVectorLerp(Load(a), Load(b), t)));
@@ -568,7 +568,7 @@ namespace TUK
 	Quaternion<TScalar> Quaternion<TScalar>::Slerp(
 		const Quaternion<TScalar>& a,
 		const Quaternion<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                        t) noexcept requires std::same_as<TScalar, f32>
 	{
 		return SlerpUnclamped(a, b, std::clamp(t, 0.0f, 1.0f));
 	}
@@ -577,7 +577,7 @@ namespace TUK
 	Quaternion<TScalar> Quaternion<TScalar>::SlerpUnclamped(
 		const Quaternion<TScalar>& a,
 		const Quaternion<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                        t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Quaternion<TScalar> result{};
 		Store(result, DirectX::XMQuaternionSlerp(Load(a), Load(b), t));
@@ -611,7 +611,7 @@ namespace TUK
 		}
 
 		Vector3D<f32> axis = Vector3D<f32>::Cross(from, to);
-		const f32 angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<f32>);
+		const f32     angleDegrees = std::acos(dot) * (180.0f / std::numbers::pi_v<f32>);
 		return AngleAxis(angleDegrees, axis);
 	}
 
@@ -652,7 +652,7 @@ namespace TUK
 	Quaternion<TScalar> Quaternion<TScalar>::RotateTowards(
 		const Quaternion<TScalar>& from,
 		const Quaternion<TScalar>& to,
-		f32 maxDegreesDelta) noexcept requires std::same_as<TScalar, f32>
+		f32                        maxDegreesDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 angleDegrees = Angle(from, to);
 		if (angleDegrees <= std::numeric_limits<f32>::epsilon())

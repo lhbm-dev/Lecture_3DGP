@@ -16,71 +16,71 @@ namespace TUK
 	public:
 		explicit TerrainAsset(
 			std::filesystem::path path,
-			u32 width,
-			u32 height,
-			bool is16Bit,
-			f32 cellSize,
-			f32 heightScale,
-			const Vector2D<f32>& uvTiling,
-			std::vector<f32>&& normalizedHeights,
-			GPUMesh&& gpuMesh) noexcept;
+			u32                   gridWidth,
+			u32                   gridHeight,
+			bool                  uses16BitHeight,
+			f32                   gridCellSize,
+			f32                   elevationScale,
+			const Vector2D<f32>&  textureTiling,
+			std::vector<f32>&&    heightSamples,
+			GPUMesh&&             mesh) noexcept;
 
-		[[nodiscard]] u32 GetWidth() const noexcept;
-		[[nodiscard]] u32 GetHeight() const noexcept;
+		[[nodiscard]] u32  GetWidth() const noexcept;
+		[[nodiscard]] u32  GetHeight() const noexcept;
 		[[nodiscard]] bool Is16Bit() const noexcept;
 
-		[[nodiscard]] f32 GetCellSize() const noexcept;
-		[[nodiscard]] f32 GetHeightScale() const noexcept;
+		[[nodiscard]] f32                  GetCellSize() const noexcept;
+		[[nodiscard]] f32                  GetHeightScale() const noexcept;
 		[[nodiscard]] const Vector2D<f32>& GetUVTiling() const noexcept;
 
 		[[nodiscard]] f32 GetLocalWidth() const noexcept;
 		[[nodiscard]] f32 GetLocalDepth() const noexcept;
 
 		[[nodiscard]] std::span<const f32> GetNormalizedHeights() const noexcept;
-		[[nodiscard]] f32 GetNormalizedHeightAt(u32 x, u32 z) const noexcept;
-		[[nodiscard]] f32 SampleNormalizedHeight(f32 gridX, f32 gridZ) const noexcept;
-		[[nodiscard]] Vector3D<f32> CalculateGridNormal(u32 x, u32 z) const noexcept;
+		[[nodiscard]] f32                  GetNormalizedHeightAt(u32 x, u32 z) const noexcept;
+		[[nodiscard]] f32                  SampleNormalizedHeight(f32 gridX, f32 gridZ) const noexcept;
+		[[nodiscard]] Vector3D<f32>        CalculateGridNormal(u32 x, u32 z) const noexcept;
 		[[nodiscard]] static Vector3D<f32> CalculateGridNormal(
 			std::span<const f32> normalizedHeights,
-			u32 width,
-			u32 height,
-			u32 x,
-			u32 z,
-			f32 cellSize,
-			f32 heightScale) noexcept;
+			u32                  width,
+			u32                  height,
+			u32                  x,
+			u32                  z,
+			f32                  cellSize,
+			f32                  heightScale) noexcept;
 
 		[[nodiscard]] const GPUMesh& GetGPUMesh() const noexcept;
 
 	private:
-		u32 width = 0;
-		u32 height = 0;
-		bool is16Bit = false;
-		f32 cellSize = 4.0f;
-		f32 heightScale = 120.0f;
-		Vector2D<f32> uvTiling{ 1.0f, 1.0f };
+		u32              width = 0;
+		u32              height = 0;
+		bool             is16Bit = false;
+		f32              cellSize = 4.0f;
+		f32              heightScale = 120.0f;
+		Vector2D<f32>    uvTiling{ 1.0f, 1.0f };
 		std::vector<f32> normalizedHeights;
-		GPUMesh gpuMesh;
+		GPUMesh          gpuMesh;
 	};
 
 	inline TerrainAsset::TerrainAsset(
 		std::filesystem::path path,
-		u32 width,
-		u32 height,
-		bool is16Bit,
-		f32 cellSize,
-		f32 heightScale,
-		const Vector2D<f32>& uvTiling,
-		std::vector<f32>&& normalizedHeights,
-		GPUMesh&& gpuMesh) noexcept
+		u32                   gridWidth,
+		u32                   gridHeight,
+		bool                  uses16BitHeight,
+		f32                   gridCellSize,
+		f32                   elevationScale,
+		const Vector2D<f32>&  textureTiling,
+		std::vector<f32>&&    heightSamples,
+		GPUMesh&&             mesh) noexcept
 		: Asset(std::move(path))
-		, width(width)
-		, height(height)
-		, is16Bit(is16Bit)
-		, cellSize(cellSize)
-		, heightScale(heightScale)
-		, uvTiling(uvTiling)
-		, normalizedHeights(std::move(normalizedHeights))
-		, gpuMesh(std::move(gpuMesh))
+		, width(gridWidth)
+		, height(gridHeight)
+		, is16Bit(uses16BitHeight)
+		, cellSize(gridCellSize)
+		, heightScale(elevationScale)
+		, uvTiling(textureTiling)
+		, normalizedHeights(std::move(heightSamples))
+		, gpuMesh(std::move(mesh))
 	{
 	}
 

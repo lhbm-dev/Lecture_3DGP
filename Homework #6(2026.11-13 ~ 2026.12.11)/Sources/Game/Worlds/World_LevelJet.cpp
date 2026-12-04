@@ -109,9 +109,8 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 	}
 
 	{
-		Entity* playerObject =
-			Instantiate(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<ModelAsset>(
-				"Content/Models/StarSparrow1.tukmodel"));
+		Entity* playerObject = Instantiate(systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<ModelAsset>(
+			"Content/Models/StarSparrow1.tukmodel"));
 		ASSERT_FMT(playerObject, "플레이어 제트 모델을 생성하지 못했습니다.");
 
 		playerObject->SetName("Jet");
@@ -156,8 +155,8 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 			const f32 z = -spawnDepth * 0.5f +
 						  (static_cast<f32>(index / COLUMN_COUNT) + Random::RandFloat(0.25f, 0.75f)) * rowDepth;
 			Vector3D<f32> enemyPosition(x, 0.0f, z);
-			const f32 enemyTerrainHeight =
-				(terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
+			const f32     enemyTerrainHeight =
+                (terrain && terrain->IsValid()) ? terrain->SampleHeightAtWorldPosition(enemyPosition) : 0.0f;
 			enemyPosition.SetY(enemyTerrainHeight + 30.0f);
 
 			Transform* enemyTransform = enemyObject->GetComponent<Transform>();
@@ -183,9 +182,9 @@ void World_LevelJet::OnEnter(SystemContext& systemContext)
 		constexpr f32 HUD_MARGIN_Y = 14.0f;
 
 		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
-		const Display* display = displays ? displays->GetDisplay(0) : nullptr;
-		const Vector2D<i32> clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
-		const f32 hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
+		const Display*          display = displays ? displays->GetDisplay(0) : nullptr;
+		const Vector2D<i32>     clientSize = display ? display->GetClientSize() : Vector2D<i32>(1280, 960);
+		const f32               hudX = -static_cast<f32>(clientSize.GetX()) * 0.5f + HUD_WIDTH * 0.5f + HUD_MARGIN_X;
 		const f32 firstRowY = -static_cast<f32>(clientSize.GetY()) * 0.5f + HUD_ROW_HEIGHT * 0.5f + HUD_MARGIN_Y;
 
 		const auto createHudTextView =
@@ -290,7 +289,7 @@ void World_LevelJet::OnLateUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	const Entity* terrainObject = FindEntityByTag("Terrain");
+	const Entity*          terrainObject = FindEntityByTag("Terrain");
 	const TerrainCollider* terrainCollider = terrainObject ? terrainObject->GetComponent<TerrainCollider>() : nullptr;
 	if (!terrainCollider)
 	{

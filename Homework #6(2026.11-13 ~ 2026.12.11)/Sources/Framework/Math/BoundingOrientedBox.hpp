@@ -20,8 +20,8 @@ namespace TUK
 
 		BoundingOrientedBox() noexcept;
 		BoundingOrientedBox(
-			const Vector3D<f32>& center,
-			const Vector3D<f32>& extents,
+			const Vector3D<f32>&   center,
+			const Vector3D<f32>&   extents,
 			const Quaternion<f32>& orientation) noexcept;
 
 		BoundingOrientedBox(const BoundingOrientedBox& other) noexcept = default;
@@ -34,22 +34,22 @@ namespace TUK
 
 		[[nodiscard]] operator DirectX::BoundingOrientedBox() const noexcept;
 
-		[[nodiscard]] bool operator==(const BoundingOrientedBox& other) const noexcept;
-		[[nodiscard]] bool operator!=(const BoundingOrientedBox& other) const noexcept;
+		[[nodiscard]] bool                  operator==(const BoundingOrientedBox& other) const noexcept;
+		[[nodiscard]] bool                  operator!=(const BoundingOrientedBox& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const BoundingOrientedBox& other) const noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetCenter() const noexcept;
-		void SetCenter(const Vector3D<f32>& center) noexcept;
+		void                        SetCenter(const Vector3D<f32>& center) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetExtents() const noexcept;
-		void SetExtents(const Vector3D<f32>& extents) noexcept;
+		void                        SetExtents(const Vector3D<f32>& extents) noexcept;
 
 		[[nodiscard]] Quaternion<f32> GetOrientation() const noexcept;
-		void SetOrientation(const Quaternion<f32>& orientation) noexcept;
+		void                          SetOrientation(const Quaternion<f32>& orientation) noexcept;
 
 		void Set(
-			const Vector3D<f32>& center,
-			const Vector3D<f32>& extents,
+			const Vector3D<f32>&   center,
+			const Vector3D<f32>&   extents,
 			const Quaternion<f32>& orientation) noexcept;
 
 		[[nodiscard]] Vector3D<f32> GetSize() const noexcept;
@@ -63,18 +63,18 @@ namespace TUK
 
 		[[nodiscard]] BoundingOrientedBox GetTransformed(const Matrix4x4<f32>& matrix) const noexcept;
 		[[nodiscard]] BoundingOrientedBox GetTransformed(
-			f32 scale,
+			f32                    scale,
 			const Quaternion<f32>& rotation,
-			const Vector3D<f32>& translation) const noexcept;
+			const Vector3D<f32>&   translation) const noexcept;
 
 		void Transform(const Matrix4x4<f32>& matrix) noexcept;
 		void Transform(f32 scale, const Quaternion<f32>& rotation, const Vector3D<f32>& translation) noexcept;
 		void Transform(BoundingOrientedBox& out, const Matrix4x4<f32>& matrix) const noexcept;
 		void Transform(
-			BoundingOrientedBox& out,
-			f32 scale,
+			BoundingOrientedBox&   out,
+			f32                    scale,
 			const Quaternion<f32>& rotation,
-			const Vector3D<f32>& translation) const noexcept;
+			const Vector3D<f32>&   translation) const noexcept;
 
 		[[nodiscard]] ContainmentType Contains(const Vector3D<f32>& point) const noexcept;
 		[[nodiscard]] ContainmentType Contains(
@@ -90,15 +90,11 @@ namespace TUK
 		[[nodiscard]] bool Intersects(const BoundingBox& box) const noexcept;
 		[[nodiscard]] bool Intersects(const BoundingOrientedBox& box) const noexcept;
 		[[nodiscard]] bool Intersects(const DirectX::BoundingFrustum& frustum) const noexcept;
-		[[nodiscard]] bool Intersects(
-			const Vector3D<f32>& v0,
-			const Vector3D<f32>& v1,
-			const Vector3D<f32>& v2) const noexcept;
+		[[nodiscard]] bool Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2)
+			const noexcept;
 		[[nodiscard]] PlaneIntersectionType Intersects(const Vector4D<f32>& plane) const noexcept;
-		[[nodiscard]] bool Intersects(
-			const Vector3D<f32>& origin,
-			const Vector3D<f32>& direction,
-			f32& distance) const noexcept;
+		[[nodiscard]] bool Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance)
+			const noexcept;
 
 		[[nodiscard]] ContainmentType ContainedBy(
 			const Vector4D<f32>& plane0,
@@ -111,14 +107,14 @@ namespace TUK
 		[[nodiscard]] static bool IsApproximately(
 			const BoundingOrientedBox& lhs,
 			const BoundingOrientedBox& rhs,
-			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept;
+			f32                        epsilon = std::numeric_limits<f32>::epsilon()) noexcept;
 
 		[[nodiscard]] static BoundingOrientedBox CreateFromBoundingBox(const BoundingBox& box) noexcept;
 		[[nodiscard]] static BoundingOrientedBox CreateFromPoints(std::span<const Vector3D<f32>> points) noexcept;
 		[[nodiscard]] static BoundingOrientedBox CreateFromPoints(
-			usize count,
+			usize                    count,
 			const DirectX::XMFLOAT3* points,
-			usize stride = sizeof(DirectX::XMFLOAT3)) noexcept;
+			usize                    stride = sizeof(DirectX::XMFLOAT3)) noexcept;
 
 	private:
 		DirectX::BoundingOrientedBox value;

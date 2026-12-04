@@ -175,8 +175,8 @@ namespace TUK
 	template <Scalarable TScalar>
 	bool ColorRGB<TScalar>::IsHDR() const noexcept
 	{
-		constexpr TScalar maximum = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1);
-		return value.x > maximum || value.y > maximum || value.z > maximum;
+		constexpr TScalar MAXIMUM = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1);
+		return value.x > MAXIMUM || value.y > MAXIMUM || value.z > MAXIMUM;
 	}
 
 	template <Scalarable TScalar>
@@ -338,7 +338,7 @@ namespace TUK
 	bool ColorRGB<TScalar>::IsApproximately(
 		const ColorRGB<TScalar>& lhs,
 		const ColorRGB<TScalar>& rhs,
-		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
+		f32                      epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(lhs.value.x - rhs.value.x) <= epsilon && std::abs(lhs.value.y - rhs.value.y) <= epsilon &&
 			   std::abs(lhs.value.z - rhs.value.z) <= epsilon;
@@ -468,7 +468,7 @@ namespace TUK
 	ColorRGB<TScalar> ColorRGB<TScalar>::LerpUnclamped(
 		const ColorRGB<TScalar>& a,
 		const ColorRGB<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                      t) noexcept requires std::same_as<TScalar, f32>
 	{
 		return ColorRGB<TScalar>(
 			Mathf::Lerp(a.value.x, b.value.x, t),

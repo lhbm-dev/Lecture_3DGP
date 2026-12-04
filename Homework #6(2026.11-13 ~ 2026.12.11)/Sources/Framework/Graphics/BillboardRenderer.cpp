@@ -44,7 +44,7 @@ namespace TUK
 		}
 
 		const TimeSubsystem* timeSubsystem = systemContext.GetEngineSubsystem<TimeSubsystem>();
-		const f32 deltaTime = timeSubsystem ? timeSubsystem->GetDeltaTime() : (1.0f / 60.0f);
+		const f32            deltaTime = timeSubsystem ? timeSubsystem->GetDeltaTime() : (1.0f / 60.0f);
 
 		elapsedTime += deltaTime;
 		const u32 totalFrames = columns * rows;
@@ -88,8 +88,8 @@ namespace TUK
 			return;
 		}
 
-		const Entity* owner = GetOwner();
-		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
+		const Entity*         owner = GetOwner();
+		const Transform*      transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		const Matrix4x4<f32>& worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 
 		const ObjectConstants objectConstants{ .world = worldMatrix };
@@ -101,11 +101,11 @@ namespace TUK
 		}
 
 		const BillboardConstants constants{ .size = size,
-			.frameIndex = frameIndex,
-			.columns = columns,
-			.rows = rows,
-			.padding = Vector3D<f32>{},
-			.color = color };
+											.frameIndex = frameIndex,
+											.columns = columns,
+											.rows = rows,
+											.padding = Vector3D<f32>{},
+											.color = color };
 
 		if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 		{

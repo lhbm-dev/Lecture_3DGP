@@ -9,7 +9,7 @@ namespace TUK
 	class GPUGraphicsPipeline
 	{
 	public:
-		explicit GPUGraphicsPipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept;
+		explicit GPUGraphicsPipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState) noexcept;
 
 		GPUGraphicsPipeline(const GPUGraphicsPipeline&) = delete;
 		GPUGraphicsPipeline& operator=(const GPUGraphicsPipeline&) = delete;
@@ -23,9 +23,8 @@ namespace TUK
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState;
 	};
 
-	inline GPUGraphicsPipeline::GPUGraphicsPipeline(
-		Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept
-		: d3dPipelineState(std::move(d3dPipelineState))
+	inline GPUGraphicsPipeline::GPUGraphicsPipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState) noexcept
+		: d3dPipelineState(std::move(pipelineState))
 	{
 		ASSERT_FMT(this->d3dPipelineState.Get(), "d3dPipelineState가 nullptr입니다.");
 	}

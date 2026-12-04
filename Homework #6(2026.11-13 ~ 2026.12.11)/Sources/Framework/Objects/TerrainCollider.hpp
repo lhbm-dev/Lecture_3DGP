@@ -18,7 +18,7 @@ namespace TUK
 #endif
 
 		[[nodiscard]] const TerrainAsset* GetTerrain() const noexcept;
-		void SetTerrain(const TerrainAsset* value) noexcept;
+		void                              SetTerrain(const TerrainAsset* value) noexcept;
 
 		[[nodiscard]] bool IsValid() const noexcept override;
 
@@ -30,8 +30,8 @@ namespace TUK
 		[[nodiscard]] bool Raycast(
 			const Vector3D<f32>& origin,
 			const Vector3D<f32>& direction,
-			f32& distance,
-			f32 maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
+			f32&                 distance,
+			f32                  maxDistance = std::numeric_limits<f32>::max()) const noexcept override;
 
 	private:
 		const TerrainAsset* asset = nullptr;

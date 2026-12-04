@@ -185,7 +185,7 @@ namespace TUK
 		}
 
 		std::array<GameInputKeyState, 32> keyStates{};
-		const u32 READ_COUNT =
+		const u32                         READ_COUNT =
 			reading->GetKeyState(std::min(KEY_COUNT, static_cast<u32>(keyStates.size())), keyStates.data());
 
 		for (u32 i = 0; i < READ_COUNT; ++i)
@@ -229,7 +229,7 @@ namespace TUK
 		targetProvider.SetMouseButtons(static_cast<u32>(mouseState.buttons));
 
 		const Vector2D<i32> CURRENT_POS{ static_cast<i32>(mouseState.positionX),
-			static_cast<i32>(mouseState.positionY) };
+										 static_cast<i32>(mouseState.positionY) };
 		const Vector2D<i32> CURRENT_WHEEL{ static_cast<i32>(mouseState.wheelX), static_cast<i32>(mouseState.wheelY) };
 
 		if (hasMouseHistory)
@@ -275,7 +275,7 @@ namespace TUK
 	{
 		const DisplaySubsystem* displays = systemContext.GetEngineSubsystem<DisplaySubsystem>();
 		const Display* display = displays && displays->GetDisplayCount() > 0 ? displays->GetDisplay(0) : nullptr;
-		const HWND window = display ? display->GetHWND() : nullptr;
+		const HWND     window = display ? display->GetHWND() : nullptr;
 
 		POINT topLeft{ cursorBoundary.left, cursorBoundary.top };
 		POINT bottomRight{ cursorBoundary.right, cursorBoundary.bottom };

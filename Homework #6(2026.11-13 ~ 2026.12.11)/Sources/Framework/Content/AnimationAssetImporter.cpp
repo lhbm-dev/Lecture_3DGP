@@ -20,9 +20,9 @@ namespace TUK
 		}
 
 		BinaryReader reader(file);
-		std::string name;
-		f32 length = 0.0f;
-		f32 frameRate = 0.0f;
+		std::string  name;
+		f32          length = 0.0f;
+		f32          frameRate = 0.0f;
 		if (!reader.Read(name, length, frameRate))
 		{
 			return std::unexpected("애니메이션 헤더가 유효하지 않습니다.");

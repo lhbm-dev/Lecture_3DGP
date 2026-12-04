@@ -56,7 +56,7 @@ namespace TUK
 	}
 
 	std::expected<void, std::string> GPUCommandBuffer::SetGraphicsConstants(
-		u32 rootSlot,
+		u32                        rootSlot,
 		std::span<const std::byte> bytes)
 	{
 		auto allocation = UploadConstants(bytes);
@@ -86,7 +86,7 @@ namespace TUK
 	}
 
 	void GPUCommandBuffer::Transition(
-		const GPUTexture2D& texture,
+		const GPUTexture2D&   texture,
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
@@ -94,7 +94,7 @@ namespace TUK
 	}
 
 	void GPUCommandBuffer::Transition(
-		const GPUBuffer& buffer,
+		const GPUBuffer&      buffer,
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
@@ -103,7 +103,7 @@ namespace TUK
 	}
 
 	void GPUCommandBuffer::TransitionResource(
-		const GPUResource& resource,
+		const GPUResource&    resource,
 		D3D12_RESOURCE_STATES stateBefore,
 		D3D12_RESOURCE_STATES stateAfter)
 	{
@@ -120,10 +120,10 @@ namespace TUK
 
 	void GPUCommandBuffer::CopyGPUBuffer(
 		const GPUBuffer& destination,
-		u64 destinationOffset,
+		u64              destinationOffset,
 		const GPUBuffer& source,
-		u64 sourceOffset,
-		u64 sizeInBytes)
+		u64              sourceOffset,
+		u64              sizeInBytes)
 	{
 		ASSERT_FMT(
 			&destination.GetD3DResource() != &source.GetD3DResource(),
@@ -254,11 +254,11 @@ namespace TUK
 
 	std::expected<void, std::string> GPUCommandBuffer::BindTextures(
 		std::span<const GPUTexture2D* const, TEXTURE_SLOT_COUNT> textures,
-		const D3D12_SHADER_RESOURCE_VIEW_DESC* firstView)
+		const D3D12_SHADER_RESOURCE_VIEW_DESC*                   firstView)
 	{
 		auto& d3dDevice = device->GetD3DDevice();
 
-		constexpr u32 DESCRIPTORS_PER_PAGE = 256;
+		constexpr u32  DESCRIPTORS_PER_PAGE = 256;
 		constexpr auto HEAP_TYPE = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
 
 		const usize pageIndex = textureDescriptorCount / DESCRIPTORS_PER_PAGE;
@@ -280,8 +280,8 @@ namespace TUK
 		}
 
 		ID3D12DescriptorHeap* heap = textureDescriptorPages[pageIndex].Get();
-		const UINT descriptorStride = d3dDevice.GetDescriptorHandleIncrementSize(HEAP_TYPE);
-		const usize offset = slot * descriptorStride;
+		const UINT            descriptorStride = d3dDevice.GetDescriptorHandleIncrementSize(HEAP_TYPE);
+		const usize           offset = slot * descriptorStride;
 
 		auto cpuHandle = heap->GetCPUDescriptorHandleForHeapStart();
 		cpuHandle.ptr += offset;
@@ -294,7 +294,7 @@ namespace TUK
 
 		for (usize index = 0; index < textures.size(); ++index)
 		{
-			const GPUTexture2D* texture = textures[index];
+			const GPUTexture2D*                    texture = textures[index];
 			const D3D12_SHADER_RESOURCE_VIEW_DESC* view = texture ? nullptr : &nullView;
 			if (index == 0 && firstView)
 			{
@@ -354,7 +354,7 @@ namespace TUK
 			constantBufferPages.emplace_back(std::move(*page));
 		}
 
-		const u64 offset = constantBufferOffset;
+		const u64  offset = constantBufferOffset;
 		GPUBuffer& page = constantBufferPages[constantBufferPageIndex];
 
 		if (auto result =

@@ -58,7 +58,7 @@ namespace TUK
 	{
 		struct alignas(16) DebugLineConstants final
 		{
-			ColorRGBA<f32> color{};
+			ColorRGBA<f32>                     color{};
 			std::array<DirectX::XMFLOAT4, 192> positions{};
 		};
 
@@ -128,14 +128,14 @@ namespace TUK
 
 	Matrix4x4<f32> Collider::GetWorldMatrix() const noexcept
 	{
-		const Entity* owner = GetOwner();
+		const Entity*    owner = GetOwner();
 		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		return transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 	}
 
 	bool Collider::HasValidTransform() const noexcept
 	{
-		const auto world = GetWorldMatrix();
+		const auto     world = GetWorldMatrix();
 		Matrix4x4<f32> inverse{};
 		return world[3] == 0.0f && world[7] == 0.0f && world[11] == 0.0f && world[15] == 1.0f &&
 			   world.TryGetInverse(inverse);
@@ -144,8 +144,8 @@ namespace TUK
 	bool Collider::TryNormalizeRay(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32 maxDistance,
-		Vector3D<f32>& normalizedDirection) noexcept
+		f32                  maxDistance,
+		Vector3D<f32>&       normalizedDirection) noexcept
 	{
 		const f32 lengthSquared = direction.GetSqrMagnitude();
 		if (!origin.IsFinite() || !direction.IsFinite() || !std::isfinite(lengthSquared) || lengthSquared <= 0.0f ||

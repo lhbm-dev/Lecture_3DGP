@@ -1,15 +1,19 @@
 ﻿#pragma once
 
+#include <expected>
+#include <filesystem>
+#include <string>
+
 namespace TUK
 {
-	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> FindAssetRoot(
+	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> FindAssetRootByCategory(
 		const std::filesystem::path& assetPath,
 		const std::filesystem::path& category);
 	[[nodiscard]] inline std::expected<std::filesystem::path, std::string> ResolveAssetPath(
 		const std::filesystem::path& root,
-		const std::string& relativePath);
+		const std::string&           relativePath);
 
-	inline std::expected<std::filesystem::path, std::string> FindAssetRoot(
+	inline std::expected<std::filesystem::path, std::string> FindAssetRootByCategory(
 		const std::filesystem::path& assetPath,
 		const std::filesystem::path& category)
 	{
@@ -29,7 +33,7 @@ namespace TUK
 
 	inline std::expected<std::filesystem::path, std::string> ResolveAssetPath(
 		const std::filesystem::path& root,
-		const std::string& relativePath)
+		const std::string&           relativePath)
 	{
 		if (relativePath.empty() || relativePath.find('\0') != std::string::npos)
 		{

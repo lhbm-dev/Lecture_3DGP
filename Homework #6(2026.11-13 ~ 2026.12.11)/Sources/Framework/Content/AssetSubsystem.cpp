@@ -6,7 +6,7 @@ namespace TUK
 	void AssetSubsystem::UnloadAsset(const std::filesystem::path& path)
 	{
 		const std::filesystem::path normalizedPath = path.lexically_normal();
-		const auto cached = assetByPath.find(normalizedPath);
+		const auto                  cached = assetByPath.find(normalizedPath);
 		if (cached == assetByPath.end())
 		{
 			return;

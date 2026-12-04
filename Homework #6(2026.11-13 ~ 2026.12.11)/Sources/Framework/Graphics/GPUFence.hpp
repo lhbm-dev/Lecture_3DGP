@@ -11,7 +11,7 @@ namespace TUK
 	class GPUFence
 	{
 	public:
-		explicit GPUFence(Microsoft::WRL::ComPtr<ID3D12Fence> d3dFence) noexcept;
+		explicit GPUFence(Microsoft::WRL::ComPtr<ID3D12Fence> fence) noexcept;
 
 		GPUFence(const GPUFence&) = delete;
 		GPUFence& operator=(const GPUFence&) = delete;
@@ -26,11 +26,11 @@ namespace TUK
 
 	private:
 		Microsoft::WRL::ComPtr<ID3D12Fence> d3dFence;
-		u64 fenceValue;
+		u64                                 fenceValue;
 	};
 
-	inline GPUFence::GPUFence(Microsoft::WRL::ComPtr<ID3D12Fence> d3dFence) noexcept
-		: d3dFence(std::move(d3dFence))
+	inline GPUFence::GPUFence(Microsoft::WRL::ComPtr<ID3D12Fence> fence) noexcept
+		: d3dFence(std::move(fence))
 		, fenceValue(0)
 	{
 		ASSERT_FMT(this->d3dFence.Get(), "d3dFence가 nullptr입니다.");

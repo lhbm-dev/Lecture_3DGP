@@ -13,22 +13,22 @@ public:
 	void OnPostRender(TUK::SystemContext&, TUK::GPUCommandBuffer& commandBuffer) override;
 
 	[[nodiscard]] const TUK::Transform* GetTarget() const noexcept;
-	void SetTarget(const TUK::Transform* value) noexcept;
+	void                                SetTarget(const TUK::Transform* value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFollowDistance() const noexcept;
-	void SetFollowDistance(TUK::f32 value) noexcept;
+	void                   SetFollowDistance(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFollowHeight() const noexcept;
-	void SetFollowHeight(TUK::f32 value) noexcept;
+	void                   SetFollowHeight(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetSmoothSpeed() const noexcept;
-	void SetSmoothSpeed(TUK::f32 value) noexcept;
+	void                   SetSmoothSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] bool IsFirstPerson() const noexcept;
-	void SetFirstPerson(bool value) noexcept;
+	void               SetFirstPerson(bool value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetFirstPersonOffset() const noexcept;
-	void SetFirstPersonOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetFirstPersonOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 private:
 	static constexpr TUK::f32 DEFAULT_FOLLOW_DISTANCE = 10.0f;
@@ -40,16 +40,16 @@ private:
 
 	static constexpr TUK::f32 CROSSHAIR_SIZE = 32.0f;
 
-	const TUK::Transform* target = nullptr;
-	TUK::f32 followDistance = DEFAULT_FOLLOW_DISTANCE;
-	TUK::f32 followHeight = DEFAULT_FOLLOW_HEIGHT;
-	TUK::f32 smoothSpeed = DEFAULT_SMOOTH_SPEED;
+	const TUK::Transform*   target = nullptr;
+	TUK::f32                followDistance = DEFAULT_FOLLOW_DISTANCE;
+	TUK::f32                followHeight = DEFAULT_FOLLOW_HEIGHT;
+	TUK::f32                smoothSpeed = DEFAULT_SMOOTH_SPEED;
 	TUK::Vector3D<TUK::f32> firstPersonOffset{ 0.0f, DEFAULT_FIRST_PERSON_HEIGHT, DEFAULT_FIRST_PERSON_FORWARD };
 
 	bool isFirstPerson = false;
 	bool isFirstFrame = true;
 
-	const TUK::TextureAsset* crosshairTexture = nullptr;
+	const TUK::TextureAsset*  crosshairTexture = nullptr;
 	const TUK::MaterialAsset* crosshairMaterial = nullptr;
 };
 

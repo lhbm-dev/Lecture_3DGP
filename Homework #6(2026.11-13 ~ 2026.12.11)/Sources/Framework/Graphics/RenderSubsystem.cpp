@@ -59,7 +59,7 @@ namespace TUK
 
 		for (auto& [display, swapChain] : swapChains)
 		{
-			const GPUTarget target = swapChain.GetCurrentBackBufferTarget();
+			const GPUTarget     target = swapChain.GetCurrentBackBufferTarget();
 			const GPUTexture2D& backBuffer = target.GetTexture();
 
 			commandBuffer->Transition(backBuffer, D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
@@ -191,7 +191,7 @@ namespace TUK
 				return std::unexpected("D3D12 명령 큐 생성에 실패했습니다.");
 			}
 
-			constexpr u32 CONSTANT_BUFFER_SLOT_COUNT = 3;
+			constexpr u32                                                       CONSTANT_BUFFER_SLOT_COUNT = 3;
 			std::array<CD3DX12_ROOT_PARAMETER1, CONSTANT_BUFFER_SLOT_COUNT + 2> parameters{};
 			for (u32 index = 0; index < CONSTANT_BUFFER_SLOT_COUNT; ++index)
 			{
@@ -213,45 +213,47 @@ namespace TUK
 				0,
 				D3D12_SHADER_VISIBILITY_PIXEL);
 
-			const std::array samplers = { D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
-											  .AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-											  .AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-											  .AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-											  .MipLODBias = 0.0f,
-											  .MaxAnisotropy = 1,
-											  .ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
-											  .BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
-											  .MinLOD = 0.0f,
-											  .MaxLOD = D3D12_FLOAT32_MAX,
-											  .ShaderRegister = 0,
-											  .RegisterSpace = 0,
-											  .ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
+			const std::array samplers = {
 				D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
-					.AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.MipLODBias = 0.0f,
-					.MaxAnisotropy = 1,
-					.ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
-					.BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
-					.MinLOD = 0.0f,
-					.MaxLOD = D3D12_FLOAT32_MAX,
-					.ShaderRegister = 1,
-					.RegisterSpace = 0,
-					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
+										   .AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+										   .AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+										   .AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+										   .MipLODBias = 0.0f,
+										   .MaxAnisotropy = 1,
+										   .ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
+										   .BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
+										   .MinLOD = 0.0f,
+										   .MaxLOD = D3D12_FLOAT32_MAX,
+										   .ShaderRegister = 0,
+										   .RegisterSpace = 0,
+										   .ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
+				D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+										   .AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .MipLODBias = 0.0f,
+										   .MaxAnisotropy = 1,
+										   .ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
+										   .BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
+										   .MinLOD = 0.0f,
+										   .MaxLOD = D3D12_FLOAT32_MAX,
+										   .ShaderRegister = 1,
+										   .RegisterSpace = 0,
+										   .ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL },
 				D3D12_STATIC_SAMPLER_DESC{ .Filter = D3D12_FILTER_MIN_MAG_MIP_POINT,
-					.AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-					.MipLODBias = 0.0f,
-					.MaxAnisotropy = 1,
-					.ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
-					.BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
-					.MinLOD = 0.0f,
-					.MaxLOD = D3D12_FLOAT32_MAX,
-					.ShaderRegister = 2,
-					.RegisterSpace = 0,
-					.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL } };
+										   .AddressU = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .AddressV = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .AddressW = D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+										   .MipLODBias = 0.0f,
+										   .MaxAnisotropy = 1,
+										   .ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER,
+										   .BorderColor = D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK,
+										   .MinLOD = 0.0f,
+										   .MaxLOD = D3D12_FLOAT32_MAX,
+										   .ShaderRegister = 2,
+										   .RegisterSpace = 0,
+										   .ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL }
+			};
 
 			CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC rootSignatureDescription{};
 			rootSignatureDescription.Init_1_1(
@@ -263,11 +265,11 @@ namespace TUK
 
 			Microsoft::WRL::ComPtr<ID3DBlob> serializedBlob;
 			Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
-			const HRESULT serializeResult = D3DX12SerializeVersionedRootSignature(
-				&rootSignatureDescription,
-				D3D_ROOT_SIGNATURE_VERSION_1_1,
-				serializedBlob.GetAddressOf(),
-				errorBlob.GetAddressOf());
+			const HRESULT                    serializeResult = D3DX12SerializeVersionedRootSignature(
+                &rootSignatureDescription,
+                D3D_ROOT_SIGNATURE_VERSION_1_1,
+                serializedBlob.GetAddressOf(),
+                errorBlob.GetAddressOf());
 			if (FAILED(serializeResult))
 			{
 				std::string message = std::format(
@@ -276,7 +278,7 @@ namespace TUK
 				if (errorBlob && errorBlob->GetBufferSize() > 0)
 				{
 					const char* text = static_cast<const char*>(errorBlob->GetBufferPointer());
-					usize length = errorBlob->GetBufferSize();
+					usize       length = errorBlob->GetBufferSize();
 					if (text[length - 1] == '\0')
 					{
 						--length;
@@ -290,24 +292,22 @@ namespace TUK
 			}
 
 			Microsoft::WRL::ComPtr<ID3D12RootSignature> d3dRootSignature;
-			const HRESULT createResult = d3dDevice->CreateRootSignature(
-				0,
-				serializedBlob->GetBufferPointer(),
-				serializedBlob->GetBufferSize(),
-				IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
+			const HRESULT                               createResult = d3dDevice->CreateRootSignature(
+                0,
+                serializedBlob->GetBufferPointer(),
+                serializedBlob->GetBufferSize(),
+                IID_PPV_ARGS(d3dRootSignature.GetAddressOf()));
 			if (FAILED(createResult))
 			{
-				return std::unexpected(
-					std::format(
-						"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
-						static_cast<u32>(createResult)));
+				return std::unexpected(std::format(
+					"공유 루트 시그니처 생성에 실패했습니다. HRESULT: 0x{:08X}",
+					static_cast<u32>(createResult)));
 			}
 
-			return GPUDevice(
-				GPUDeviceCreateInfo{ .dxgiFactory = std::move(dxgiFactory),
-					.d3dDevice = std::move(d3dDevice),
-					.d3dCommandQueue = std::move(d3dCommandQueue),
-					.d3dRootSignature = std::move(d3dRootSignature) });
+			return GPUDevice(GPUDeviceCreateInfo{ .dxgiFactory = std::move(dxgiFactory),
+												  .d3dDevice = std::move(d3dDevice),
+												  .d3dCommandQueue = std::move(d3dCommandQueue),
+												  .d3dRootSignature = std::move(d3dRootSignature) });
 		}
 
 		return std::unexpected("GPU 디바이스 생성에 실패했습니다.");

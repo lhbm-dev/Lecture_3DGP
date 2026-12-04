@@ -24,34 +24,34 @@ namespace TUK
 		void OnDisable(SystemContext&) override;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetClearColor() const noexcept;
-		void SetClearColor(const ColorRGBA<f32>& value) noexcept;
+		void                                SetClearColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] CameraProjectionType GetProjectionType() const noexcept;
-		void SetProjectionType(CameraProjectionType value) noexcept;
+		void                               SetProjectionType(CameraProjectionType value) noexcept;
 
 		[[nodiscard]] f32 GetFieldOfView() const noexcept;
-		void SetFieldOfView(f32 value) noexcept;
+		void              SetFieldOfView(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetNearPlane() const noexcept;
-		void SetNearPlane(f32 value) noexcept;
+		void              SetNearPlane(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetFarPlane() const noexcept;
-		void SetFarPlane(f32 value) noexcept;
+		void              SetFarPlane(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetOrthoSize() const noexcept;
-		void SetOrthoSize(f32 value) noexcept;
+		void              SetOrthoSize(f32 value) noexcept;
 
 		[[nodiscard]] const CD3DX12_VIEWPORT& GetViewport() const noexcept;
-		void SetViewport(const CD3DX12_VIEWPORT& value) noexcept;
+		void                                  SetViewport(const CD3DX12_VIEWPORT& value) noexcept;
 
 		[[nodiscard]] const CD3DX12_RECT& GetScissorRect() const noexcept;
-		void SetScissorRect(const CD3DX12_RECT& value) noexcept;
+		void                              SetScissorRect(const CD3DX12_RECT& value) noexcept;
 
 		[[nodiscard]] Matrix4x4<f32> GetViewMatrix() const noexcept;
 		[[nodiscard]] Matrix4x4<f32> GetProjectionMatrix() const noexcept;
 
 	private:
-		ColorRGBA<f32> clearColor = ColorRGBA<f32>::GetBlack();
+		ColorRGBA<f32>       clearColor = ColorRGBA<f32>::GetBlack();
 		CameraProjectionType projectionType = CameraProjectionType::Perspective;
 
 		f32 fieldOfView = 60.0f;
@@ -60,7 +60,7 @@ namespace TUK
 		f32 farPlane = 1000.0f;
 
 		CD3DX12_VIEWPORT viewport{ 0.0f, 0.0f, 800.0f, 600.0f };
-		CD3DX12_RECT scissorRect{ 0, 0, 800, 600 };
+		CD3DX12_RECT     scissorRect{ 0, 0, 800, 600 };
 
 		f32 orthoSize = 10.0f;
 	};

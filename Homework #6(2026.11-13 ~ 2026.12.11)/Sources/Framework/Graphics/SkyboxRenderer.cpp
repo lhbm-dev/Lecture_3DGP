@@ -26,7 +26,7 @@ namespace TUK
 		}
 
 		const GPUTexture2D& texture = cubemap->GetTexture();
-		const auto description = texture.GetD3DResource().GetDesc();
+		const auto          description = texture.GetD3DResource().GetDesc();
 
 		D3D12_SHADER_RESOURCE_VIEW_DESC view{};
 		view.Format = description.Format;

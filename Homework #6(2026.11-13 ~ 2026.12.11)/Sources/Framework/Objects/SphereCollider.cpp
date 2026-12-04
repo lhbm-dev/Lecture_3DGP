@@ -11,10 +11,10 @@ namespace TUK
 			return;
 		}
 
-		const auto worldSphere = GetWorldSphere();
-		const auto center = worldSphere.GetCenter();
-		const f32 radius = worldSphere.GetRadius();
-		constexpr u32 SEGMENT_COUNT = 32;
+		const auto                                       worldSphere = GetWorldSphere();
+		const auto                                       center = worldSphere.GetCenter();
+		const f32                                        radius = worldSphere.GetRadius();
+		constexpr u32                                    SEGMENT_COUNT = 32;
 		std::array<Vector3D<f32>, SEGMENT_COUNT * 3 * 2> vertices{};
 		for (u32 plane = 0; plane < 3; ++plane)
 		{
@@ -25,8 +25,8 @@ namespace TUK
 					const f32 angle = 2.0f * std::numbers::pi_v<f32> *
 									  static_cast<f32>((segment + end) % SEGMENT_COUNT) /
 									  static_cast<f32>(SEGMENT_COUNT);
-					const f32 x = radius * std::cos(angle);
-					const f32 y = radius * std::sin(angle);
+					const f32     x = radius * std::cos(angle);
+					const f32     y = radius * std::sin(angle);
 					Vector3D<f32> offset{};
 					if (plane == 0)
 					{
@@ -74,10 +74,10 @@ namespace TUK
 	BoundingSphere SphereCollider::GetWorldSphere() const noexcept
 	{
 		ASSERT_FMT(IsValid(), "콜라이더 형상 또는 Transform이 유효하지 않습니다.");
-		const auto world = GetWorldMatrix();
+		const auto                         world = GetWorldMatrix();
 		const std::array<Vector3D<f32>, 3> axes{ world.MultiplyVector(Vector3D<f32>{ 1.0f, 0.0f, 0.0f }),
-			world.MultiplyVector(Vector3D<f32>{ 0.0f, 1.0f, 0.0f }),
-			world.MultiplyVector(Vector3D<f32>{ 0.0f, 0.0f, 1.0f }) };
+												 world.MultiplyVector(Vector3D<f32>{ 0.0f, 1.0f, 0.0f }),
+												 world.MultiplyVector(Vector3D<f32>{ 0.0f, 0.0f, 1.0f }) };
 
 		f32 scaleSquared = 0.0f;
 		for (const auto& axis : axes)
@@ -91,7 +91,7 @@ namespace TUK
 		}
 
 		return BoundingSphere{ world.MultiplyPoint3x4(sphere.GetCenter()),
-			sphere.GetRadius() * std::sqrt(scaleSquared) };
+							   sphere.GetRadius() * std::sqrt(scaleSquared) };
 	}
 
 	bool SphereCollider::IsValid() const noexcept
@@ -117,8 +117,8 @@ namespace TUK
 	bool SphereCollider::Raycast(
 		const Vector3D<f32>& origin,
 		const Vector3D<f32>& direction,
-		f32& distance,
-		f32 maxDistance) const noexcept
+		f32&                 distance,
+		f32                  maxDistance) const noexcept
 	{
 		Vector3D<f32> normalizedDirection{};
 		if (!IsQueryEnabled() || !TryNormalizeRay(origin, direction, maxDistance, normalizedDirection))

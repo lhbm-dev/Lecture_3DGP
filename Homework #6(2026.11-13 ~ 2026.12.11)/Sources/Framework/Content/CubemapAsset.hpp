@@ -9,7 +9,7 @@ namespace TUK
 	class CubemapAsset final : public Asset
 	{
 	public:
-		explicit CubemapAsset(std::filesystem::path path, GPUTexture2D&& texture) noexcept;
+		explicit CubemapAsset(std::filesystem::path path, GPUTexture2D&& cubeTexture) noexcept;
 
 		[[nodiscard]] const GPUTexture2D& GetTexture() const noexcept;
 
@@ -17,9 +17,9 @@ namespace TUK
 		GPUTexture2D texture;
 	};
 
-	inline CubemapAsset::CubemapAsset(std::filesystem::path path, GPUTexture2D&& texture) noexcept
+	inline CubemapAsset::CubemapAsset(std::filesystem::path path, GPUTexture2D&& cubeTexture) noexcept
 		: Asset(std::move(path))
-		, texture(std::move(texture))
+		, texture(std::move(cubeTexture))
 	{
 	}
 

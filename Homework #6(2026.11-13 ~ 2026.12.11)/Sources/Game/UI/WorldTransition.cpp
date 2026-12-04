@@ -45,7 +45,7 @@ void WorldTransition::OnPostRender(SystemContext& systemContext, GPUCommandBuffe
 		return;
 	}
 
-	const D3D12_RECT& bounds = commandBuffer.GetActiveTargetBounds();
+	const D3D12_RECT&      bounds = commandBuffer.GetActiveTargetBounds();
 	const CD3DX12_VIEWPORT viewport(
 		static_cast<f32>(bounds.left),
 		static_cast<f32>(bounds.top),

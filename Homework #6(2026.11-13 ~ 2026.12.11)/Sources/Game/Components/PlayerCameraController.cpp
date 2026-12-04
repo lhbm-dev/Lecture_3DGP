@@ -14,8 +14,8 @@ void PlayerCameraController::OnStart(SystemContext& systemContext)
 {
 	crosshairTexture = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<TextureAsset>(
 		"Content/Textures/Crosshairs/Outline/crosshair-010.dds");
-	crosshairMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
-		"Content/Materials/ImageUI.tukmat");
+	crosshairMaterial =
+		systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>("Content/Materials/ImageUI.tukmat");
 }
 
 void PlayerCameraController::OnLateUpdate(SystemContext& systemContext)
@@ -44,9 +44,9 @@ void PlayerCameraController::OnLateUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	const Vector3D<f32> offset = targetRotation * Vector3D<f32>(0.0f, followHeight, -followDistance);
-	const Vector3D<f32> up = targetRotation * Vector3D<f32>::GetUp();
-	const Vector3D<f32> desiredPosition = target->GetWorldPosition() + offset;
+	const Vector3D<f32>   offset = targetRotation * Vector3D<f32>(0.0f, followHeight, -followDistance);
+	const Vector3D<f32>   up = targetRotation * Vector3D<f32>::GetUp();
+	const Vector3D<f32>   desiredPosition = target->GetWorldPosition() + offset;
 	const Quaternion<f32> desiredRotation = Quaternion<f32>::LookRotation(-offset, up);
 
 	if (isFirstFrame)
@@ -62,8 +62,8 @@ void PlayerCameraController::OnLateUpdate(SystemContext& systemContext)
 
 	const Vector3D<f32> currentPosition = cameraTransform->GetWorldPosition();
 	const Vector3D<f32> newPosition{ Mathf::Lerp(currentPosition.GetX(), desiredPosition.GetX(), t),
-		Mathf::Lerp(currentPosition.GetY(), desiredPosition.GetY(), t),
-		Mathf::Lerp(currentPosition.GetZ(), desiredPosition.GetZ(), t) };
+									 Mathf::Lerp(currentPosition.GetY(), desiredPosition.GetY(), t),
+									 Mathf::Lerp(currentPosition.GetZ(), desiredPosition.GetZ(), t) };
 
 	const Quaternion<f32> currentRotation = cameraTransform->GetWorldRotation();
 	const Quaternion<f32> newRotation = Quaternion<f32>::Slerp(currentRotation, desiredRotation, t);
@@ -74,7 +74,7 @@ void PlayerCameraController::OnLateUpdate(SystemContext& systemContext)
 
 void PlayerCameraController::OnPostRender(
 	[[maybe_unused]] SystemContext& systemContext,
-	GPUCommandBuffer& commandBuffer)
+	GPUCommandBuffer&               commandBuffer)
 {
 	if (!isFirstPerson || !target || !crosshairTexture || !crosshairMaterial)
 	{
@@ -82,8 +82,8 @@ void PlayerCameraController::OnPostRender(
 	}
 
 	const D3D12_RECT& bounds = commandBuffer.GetActiveTargetBounds();
-	const f32 width = static_cast<f32>(bounds.right - bounds.left);
-	const f32 height = static_cast<f32>(bounds.bottom - bounds.top);
+	const f32         width = static_cast<f32>(bounds.right - bounds.left);
+	const f32         height = static_cast<f32>(bounds.bottom - bounds.top);
 	if (width <= 0.0f || height <= 0.0f)
 	{
 		return;
@@ -102,7 +102,7 @@ void PlayerCameraController::OnPostRender(
 	}
 
 	const ImageUIConstants constants{ .viewportSize = Vector2D<f32>{ width, height },
-		.color = ColorRGBA<f32>::GetWhite() };
+									  .color = ColorRGBA<f32>::GetWhite() };
 	if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 	{
 		LOG_ERROR("조준선 UI 상수를 바인딩하지 못했습니다: {}", result.error());

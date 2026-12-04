@@ -15,7 +15,7 @@ namespace TUK
 	class AssetImporter<Asset>
 	{
 	public:
-		explicit AssetImporter(AssetSubsystem* owner) noexcept;
+		explicit AssetImporter(AssetSubsystem* owningSubsystem) noexcept;
 		virtual ~AssetImporter() noexcept = default;
 
 		AssetImporter(const AssetImporter&) noexcept = delete;
@@ -40,10 +40,10 @@ namespace TUK
 			const std::filesystem::path& path) const = 0;
 	};
 
-	inline AssetImporter<Asset>::AssetImporter(AssetSubsystem* owner) noexcept
-		: owner(owner)
+	inline AssetImporter<Asset>::AssetImporter(AssetSubsystem* owningSubsystem) noexcept
+		: owner(owningSubsystem)
 	{
-		ASSERT_FMT(owner, "에셋 임포터 소유자가 nullptr입니다.");
+		ASSERT_FMT(owningSubsystem, "에셋 임포터 소유자가 nullptr입니다.");
 	}
 
 	inline AssetSubsystem* AssetImporter<Asset>::GetOwner() const noexcept

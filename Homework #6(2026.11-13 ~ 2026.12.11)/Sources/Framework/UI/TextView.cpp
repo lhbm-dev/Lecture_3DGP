@@ -103,8 +103,8 @@ namespace TUK
 
 		ObjectConstants objectConstants{ .world = transform->GetWorldMatrix() };
 
-		const f32 scaleX = std::hypot(objectConstants.world[0], objectConstants.world[1]);
-		const f32 scaleY = std::hypot(objectConstants.world[4], objectConstants.world[5]);
+		const f32     scaleX = std::hypot(objectConstants.world[0], objectConstants.world[1]);
+		const f32     scaleY = std::hypot(objectConstants.world[4], objectConstants.world[5]);
 		constexpr f32 MIN_SCALE = 1.0e-6f;
 		if (scaleX > MIN_SCALE)
 		{
@@ -134,9 +134,9 @@ namespace TUK
 		commandBuffer.SetPrimitiveTopology(material->GetPrimitive());
 
 		const D3D12_VIEWPORT& viewport = commandBuffer.GetActiveViewport();
-		const Vector2D<f32> viewportSize = (viewport.Width > 0.0f && viewport.Height > 0.0f)
-											   ? Vector2D<f32>{ viewport.Width, viewport.Height }
-											   : Vector2D<f32>{ 1280.0f, 960.0f };
+		const Vector2D<f32>   viewportSize = (viewport.Width > 0.0f && viewport.Height > 0.0f)
+												 ? Vector2D<f32>{ viewport.Width, viewport.Height }
+												 : Vector2D<f32>{ 1280.0f, 960.0f };
 
 		const f32 pointSize = font->GetPointSize();
 		const f32 scale = (pointSize > 0.0f) ? (fontSize / pointSize) : 1.0f;
@@ -204,12 +204,12 @@ namespace TUK
 				const f32 glyphY = baselineY - character->bearingY * scale;
 
 				const TextUIConstants constants{ .viewportSize = viewportSize,
-					.glyphRect = Vector4D<f32>{ glyphX, glyphY, glyphWidth, glyphHeight },
-					.glyphUV = Vector4D<f32>{ character->uvMin[0],
-						character->uvMin[1],
-						character->uvMax[0],
-						character->uvMax[1] },
-					.textColor = color };
+												 .glyphRect = Vector4D<f32>{ glyphX, glyphY, glyphWidth, glyphHeight },
+												 .glyphUV = Vector4D<f32>{ character->uvMin[0],
+																		   character->uvMin[1],
+																		   character->uvMax[0],
+																		   character->uvMax[1] },
+												 .textColor = color };
 
 				if (auto result = commandBuffer.SetGraphicsConstants(constants); !result)
 				{

@@ -13,7 +13,7 @@ namespace TUK
 	class TerrainAssetImporter final : public AssetImporter<TerrainAsset>
 	{
 	public:
-		explicit TerrainAssetImporter(AssetSubsystem* owner, const GPUDevice& device) noexcept;
+		explicit TerrainAssetImporter(AssetSubsystem* owner, const GPUDevice& gpuDevice) noexcept;
 
 		[[nodiscard]] std::expected<std::unique_ptr<TerrainAsset>, std::string> Import(
 			const std::filesystem::path& path) const override;
@@ -22,9 +22,9 @@ namespace TUK
 		const GPUDevice& device;
 	};
 
-	inline TerrainAssetImporter::TerrainAssetImporter(AssetSubsystem* owner, const GPUDevice& device) noexcept
+	inline TerrainAssetImporter::TerrainAssetImporter(AssetSubsystem* owner, const GPUDevice& gpuDevice) noexcept
 		: AssetImporter<TerrainAsset>(owner)
-		, device(device)
+		, device(gpuDevice)
 	{
 	}
 }

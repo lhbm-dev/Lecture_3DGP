@@ -42,7 +42,7 @@ namespace TUK
 		[[nodiscard]] bool IsMouseButtonHeld(ButtonCode button) const noexcept;
 		[[nodiscard]] bool IsMouseButtonReleased(ButtonCode button) const noexcept;
 
-		[[nodiscard]] bool HasMousePosition() const noexcept;
+		[[nodiscard]] bool          HasMousePosition() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMousePosition() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMousePositionDelta() const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMouseWheelDelta() const noexcept;
@@ -51,11 +51,11 @@ namespace TUK
 		std::bitset<256> currentkeys{};
 		std::bitset<256> previousKeys{};
 
-		u32 currentButtons = 0;
-		u32 previousButtons = 0;
+		u32  currentButtons = 0;
+		u32  previousButtons = 0;
 		bool hasMouseButtonState = false;
 
-		bool hasMousePosition = false;
+		bool          hasMousePosition = false;
 		Vector2D<i32> mousePosition{};
 		Vector2D<i32> mousePositionDelta{};
 		Vector2D<i32> mouseWheelDelta{};

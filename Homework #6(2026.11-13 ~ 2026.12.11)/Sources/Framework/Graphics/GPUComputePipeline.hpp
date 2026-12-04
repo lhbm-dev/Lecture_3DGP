@@ -9,7 +9,7 @@ namespace TUK
 	class GPUComputePipeline
 	{
 	public:
-		explicit GPUComputePipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept;
+		explicit GPUComputePipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState) noexcept;
 
 		GPUComputePipeline(const GPUComputePipeline&) = delete;
 		GPUComputePipeline& operator=(const GPUComputePipeline&) = delete;

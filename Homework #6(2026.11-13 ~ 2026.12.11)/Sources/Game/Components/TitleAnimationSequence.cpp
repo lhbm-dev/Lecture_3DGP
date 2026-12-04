@@ -8,7 +8,7 @@ using namespace TUK;
 
 void TitleAnimationSequence::OnLateUpdate(SystemContext& systemContext)
 {
-	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetUnscaledDeltaTime();
+	const f32     deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetUnscaledDeltaTime();
 	constexpr f32 TWO_PI = 2.0f * std::numbers::pi_v<f32>;
 
 	if (nightSkybox && !nightSkybox->IsDestroyed())
@@ -27,7 +27,7 @@ void TitleAnimationSequence::OnLateUpdate(SystemContext& systemContext)
 		return;
 	}
 
-	Transform* cameraTransform = GetOwner()->GetComponent<Transform>();
+	Transform*       cameraTransform = GetOwner()->GetComponent<Transform>();
 	const Transform* targetTransform = target->GetComponent<Transform>();
 	if (!cameraTransform || !targetTransform)
 	{
@@ -35,7 +35,7 @@ void TitleAnimationSequence::OnLateUpdate(SystemContext& systemContext)
 	}
 
 	orbitTime = std::fmod(orbitTime + deltaTime, ORBIT_DURATION);
-	const f32 angle = TWO_PI * orbitTime / ORBIT_DURATION;
+	const f32           angle = TWO_PI * orbitTime / ORBIT_DURATION;
 	const Vector3D<f32> offset{ std::sin(angle) * ORBIT_RADIUS, 0.0f, -std::cos(angle) * ORBIT_RADIUS };
 
 	cameraTransform->SetWorldPosition(targetTransform->GetWorldPosition() + offset);

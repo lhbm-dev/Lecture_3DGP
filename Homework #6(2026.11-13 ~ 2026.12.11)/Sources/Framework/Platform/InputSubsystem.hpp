@@ -26,14 +26,14 @@ namespace TUK
 		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
-		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		[[nodiscard]] bool IsInputEnabled() const noexcept;
-		void SetInputEnabled(bool value) noexcept;
+		void               SetInputEnabled(bool value) noexcept;
 
-		InputAction* AddAction(std::string_view name);
-		void RemoveAction(std::string_view name) noexcept;
-		[[nodiscard]] InputAction* GetAction(std::string_view name) noexcept;
+		InputAction*                     AddAction(std::string_view name);
+		void                             RemoveAction(std::string_view name) noexcept;
+		[[nodiscard]] InputAction*       GetAction(std::string_view name) noexcept;
 		[[nodiscard]] const InputAction* GetAction(std::string_view name) const noexcept;
 
 		void OnDisplayCreate(const DisplayCreateEvent& event);
@@ -41,12 +41,12 @@ namespace TUK
 		void OnDisplayFocus(const DisplayFocusEvent& event);
 		void OnInputActivation(const InputActivationEvent& event);
 
-		[[nodiscard]] const Display* GetActiveDisplay() const noexcept;
+		[[nodiscard]] const Display*       GetActiveDisplay() const noexcept;
 		[[nodiscard]] const InputProvider* GetProvider() const noexcept;
 
-		[[nodiscard]] bool IsKeyPressed(KeyCode keyCode) const noexcept;
-		[[nodiscard]] bool IsKeyHeld(KeyCode keyCode) const noexcept;
-		[[nodiscard]] bool IsMouseButtonPressed(ButtonCode button) const noexcept;
+		[[nodiscard]] bool          IsKeyPressed(KeyCode keyCode) const noexcept;
+		[[nodiscard]] bool          IsKeyHeld(KeyCode keyCode) const noexcept;
+		[[nodiscard]] bool          IsMouseButtonPressed(ButtonCode button) const noexcept;
 		[[nodiscard]] Vector2D<i32> GetMousePositionDelta() const noexcept;
 
 		void EnableCursorBlock(SystemContext& systemContext, bool enabled) noexcept;
@@ -56,23 +56,23 @@ namespace TUK
 	private:
 		void SetCursorVisible(bool visible) noexcept;
 
-		bool cursorClipped = false;
-		bool cursorBlockEnabled = false;
+		bool       cursorClipped = false;
+		bool       cursorBlockEnabled = false;
 		D3D12_RECT cursorBoundary{};
-		i32 cursorHideCalls = 0;
-		void PollKeyboard(InputProvider& targetProvider) noexcept;
-		void PollMouse(InputProvider& targetProvider) noexcept;
-		void ResetInputState() noexcept;
+		i32        cursorHideCalls = 0;
+		void       PollKeyboard(InputProvider& targetProvider) noexcept;
+		void       PollMouse(InputProvider& targetProvider) noexcept;
+		void       ResetInputState() noexcept;
 
 		Microsoft::WRL::ComPtr<GameInput::v3::IGameInput> gameInput;
 
-		const Display* activeDisplay = nullptr;
-		InputProvider provider{};
+		const Display*                                                activeDisplay = nullptr;
+		InputProvider                                                 provider{};
 		std::unordered_map<std::string, std::unique_ptr<InputAction>> actions;
 
-		bool isInputEnabled = true;
-		bool needsInputSync = false;
-		bool hasMouseHistory = false;
+		bool          isInputEnabled = true;
+		bool          needsInputSync = false;
+		bool          hasMouseHistory = false;
 		Vector2D<i32> lastMousePosition{};
 		Vector2D<i32> lastMouseWheel{};
 	};

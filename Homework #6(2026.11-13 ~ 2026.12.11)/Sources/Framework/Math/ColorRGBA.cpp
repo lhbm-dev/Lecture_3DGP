@@ -329,8 +329,8 @@ namespace TUK
 	template <Scalarable TScalar>
 	bool ColorRGBA<TScalar>::IsOpaque(f32 epsilon) const noexcept
 	{
-		constexpr TScalar maximum = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1);
-		return value.w >= maximum - epsilon;
+		constexpr TScalar MAXIMUM = static_cast<TScalar>(std::same_as<TScalar, i32> ? 255 : 1);
+		return value.w >= MAXIMUM - epsilon;
 	}
 
 	template <Scalarable TScalar>
@@ -480,7 +480,7 @@ namespace TUK
 	bool ColorRGBA<TScalar>::IsApproximately(
 		const ColorRGBA<TScalar>& lhs,
 		const ColorRGBA<TScalar>& rhs,
-		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
+		f32                       epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(lhs.value.x - rhs.value.x) <= epsilon && std::abs(lhs.value.y - rhs.value.y) <= epsilon &&
 			   std::abs(lhs.value.z - rhs.value.z) <= epsilon && std::abs(lhs.value.w - rhs.value.w) <= epsilon;
@@ -490,7 +490,7 @@ namespace TUK
 	ColorRGBA<TScalar> ColorRGBA<TScalar>::Lerp(
 		const ColorRGBA<TScalar>& start,
 		const ColorRGBA<TScalar>& end,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                       t) noexcept requires std::same_as<TScalar, f32>
 	{
 		ColorRGBA<TScalar> result{};
 		Store(result, DirectX::XMVectorLerp(Load(start), Load(end), t));

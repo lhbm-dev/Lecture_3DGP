@@ -12,7 +12,7 @@ namespace TUK
 	class ShaderAsset final : public Asset
 	{
 	public:
-		explicit ShaderAsset(std::filesystem::path path, GPUShader&& shader) noexcept;
+		explicit ShaderAsset(std::filesystem::path path, GPUShader&& compiledShader) noexcept;
 
 		[[nodiscard]] const GPUShader& GetShader() const noexcept;
 
@@ -20,32 +20,32 @@ namespace TUK
 		void SetInputElements(std::vector<D3D12_INPUT_ELEMENT_DESC>&& value) noexcept;
 
 		[[nodiscard]] const D3D12_RASTERIZER_DESC& GetRasterizerState() const noexcept;
-		void SetRasterizerState(const D3D12_RASTERIZER_DESC& value) noexcept;
+		void                                       SetRasterizerState(const D3D12_RASTERIZER_DESC& value) noexcept;
 
 		[[nodiscard]] const D3D12_BLEND_DESC& GetBlendState() const noexcept;
-		void SetBlendState(const D3D12_BLEND_DESC& value) noexcept;
+		void                                  SetBlendState(const D3D12_BLEND_DESC& value) noexcept;
 
 		[[nodiscard]] const D3D12_DEPTH_STENCIL_DESC& GetDepthStencilState() const noexcept;
 		void SetDepthStencilState(const D3D12_DEPTH_STENCIL_DESC& value) noexcept;
 
 		[[nodiscard]] D3D_PRIMITIVE_TOPOLOGY GetPrimitive() const noexcept;
-		void SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
+		void                                 SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
 
 		[[nodiscard]] D3D12_GRAPHICS_PIPELINE_STATE_DESC CreatePipelineDescription(
 			DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM) const noexcept;
 
 	private:
-		GPUShader shader;
+		GPUShader                             shader;
 		std::vector<D3D12_INPUT_ELEMENT_DESC> inputElements;
-		D3D12_RASTERIZER_DESC rasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
-		D3D12_BLEND_DESC blendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
-		D3D12_DEPTH_STENCIL_DESC depthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
-		D3D_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+		D3D12_RASTERIZER_DESC                 rasterizerState = CD3DX12_RASTERIZER_DESC(D3D12_DEFAULT);
+		D3D12_BLEND_DESC                      blendState = CD3DX12_BLEND_DESC(D3D12_DEFAULT);
+		D3D12_DEPTH_STENCIL_DESC              depthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
+		D3D_PRIMITIVE_TOPOLOGY                primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 	};
 
-	inline ShaderAsset::ShaderAsset(std::filesystem::path path, GPUShader&& shader) noexcept
+	inline ShaderAsset::ShaderAsset(std::filesystem::path path, GPUShader&& compiledShader) noexcept
 		: Asset(std::move(path))
-		, shader(std::move(shader))
+		, shader(std::move(compiledShader))
 	{
 	}
 
@@ -109,7 +109,7 @@ namespace TUK
 	{
 		D3D12_GRAPHICS_PIPELINE_STATE_DESC description{};
 		description.InputLayout = { inputElements.empty() ? nullptr : inputElements.data(),
-			static_cast<u32>(inputElements.size()) };
+									static_cast<u32>(inputElements.size()) };
 		description.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
 		if (primitive == D3D_PRIMITIVE_TOPOLOGY_POINTLIST)
 		{

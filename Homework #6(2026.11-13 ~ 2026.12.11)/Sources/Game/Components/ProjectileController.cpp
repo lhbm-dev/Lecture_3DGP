@@ -21,10 +21,10 @@ namespace
 	constexpr f32 EXPLOSION_DURATION = 0.8f;
 
 	void SpawnExplosionBillboard(
-		SystemContext& systemContext,
-		World* world,
+		SystemContext&       systemContext,
+		World*               world,
 		const Vector3D<f32>& position,
-		f32 size) noexcept
+		f32                  size) noexcept
 	{
 		if (!world)
 		{
@@ -54,14 +54,14 @@ void ProjectileController::OnStart([[maybe_unused]] SystemContext& systemContext
 
 void ProjectileController::OnUpdate(SystemContext& systemContext)
 {
-	Entity* owner = GetOwner();
+	Entity*   owner = GetOwner();
 	const f32 previousTime = elapsedTime;
 	elapsedTime = std::min(lifetime, elapsedTime + systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
 	const Vector3D<f32> previousPosition = launchPosition + launchDirection * (moveSpeed * previousTime);
 	const Vector3D<f32> position = launchPosition + launchDirection * (moveSpeed * elapsedTime);
-	f32 nearestDistance = moveSpeed * (elapsedTime - previousTime);
-	Entity* hitObject = nullptr;
+	f32                 nearestDistance = moveSpeed * (elapsedTime - previousTime);
+	Entity*             hitObject = nullptr;
 
 	if (World* world = owner->GetWorld(); world && !targetTag.empty() && nearestDistance > 0.0f)
 	{
@@ -79,7 +79,7 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 			for (Component* component : candidate->GetComponents())
 			{
 				const Collider* collider = dynamic_cast<const Collider*>(component);
-				f32 hitDistance = 0.0f;
+				f32             hitDistance = 0.0f;
 				if (collider && collider->Raycast(previousPosition, launchDirection, hitDistance, nearestDistance))
 				{
 					nearestDistance = hitDistance;
@@ -92,7 +92,7 @@ void ProjectileController::OnUpdate(SystemContext& systemContext)
 	if (hitObject)
 	{
 		const Vector3D<f32> hitPosition = previousPosition + launchDirection * nearestDistance;
-		const bool isTargetHit = hitObject->CompareTag(targetTag);
+		const bool          isTargetHit = hitObject->CompareTag(targetTag);
 		SpawnExplosionBillboard(systemContext, owner->GetWorld(), hitPosition, isTargetHit ? 8.0f : 5.0f);
 
 		if (isTargetHit)

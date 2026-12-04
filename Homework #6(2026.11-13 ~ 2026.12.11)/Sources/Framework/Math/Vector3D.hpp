@@ -37,35 +37,35 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT3() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT3() const noexcept requires std::same_as<TScalar, i32>;
 
-		[[nodiscard]] TScalar operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Vector3D operator+() const noexcept;
 		[[nodiscard]] Vector3D operator+(const Vector3D& other) const noexcept;
-		Vector3D& operator+=(const Vector3D& other) noexcept;
+		Vector3D&              operator+=(const Vector3D& other) noexcept;
 
 		[[nodiscard]] Vector3D operator-() const noexcept;
 		[[nodiscard]] Vector3D operator-(const Vector3D& other) const noexcept;
-		Vector3D& operator-=(const Vector3D& other) noexcept;
+		Vector3D&              operator-=(const Vector3D& other) noexcept;
 
 		[[nodiscard]] Vector3D operator*(TScalar scalar) const noexcept;
-		Vector3D& operator*=(TScalar scalar) noexcept;
+		Vector3D&              operator*=(TScalar scalar) noexcept;
 
 		[[nodiscard]] Vector3D operator/(TScalar scalar) const noexcept;
-		Vector3D& operator/=(TScalar scalar) noexcept;
+		Vector3D&              operator/=(TScalar scalar) noexcept;
 
-		[[nodiscard]] bool operator==(const Vector3D& other) const noexcept;
-		[[nodiscard]] bool operator!=(const Vector3D& other) const noexcept;
+		[[nodiscard]] bool                  operator==(const Vector3D& other) const noexcept;
+		[[nodiscard]] bool                  operator!=(const Vector3D& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Vector3D& other) const noexcept;
 
 		[[nodiscard]] TScalar GetX() const noexcept;
-		void SetX(TScalar x) noexcept;
+		void                  SetX(TScalar x) noexcept;
 
 		[[nodiscard]] TScalar GetY() const noexcept;
-		void SetY(TScalar y) noexcept;
+		void                  SetY(TScalar y) noexcept;
 
 		[[nodiscard]] TScalar GetZ() const noexcept;
-		void SetZ(TScalar z) noexcept;
+		void                  SetZ(TScalar z) noexcept;
 
 		void Set(TScalar x, TScalar y, TScalar z) noexcept;
 
@@ -105,7 +105,7 @@ namespace TUK
 		[[nodiscard]] static bool IsApproximately(
 			const Vector3D& lhs,
 			const Vector3D& rhs,
-			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+			f32             epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector3D Max(const Vector3D& a, const Vector3D& b) noexcept
 			requires std::same_as<TScalar, f32>;
@@ -160,20 +160,20 @@ namespace TUK
 		[[nodiscard]] static Vector3D MoveTowards(
 			const Vector3D& current,
 			const Vector3D& target,
-			f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+			f32             maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] static Vector3D RotateTowards(
 			const Vector3D& current,
 			const Vector3D& target,
-			f32 maxRadiansDelta,
-			f32 maxMagnitudeDelta) noexcept requires std::same_as<TScalar, f32>;
+			f32             maxRadiansDelta,
+			f32             maxMagnitudeDelta) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector3D SmoothDamp(
 			const Vector3D& current,
 			const Vector3D& target,
-			Vector3D& currentVelocity,
-			f32 smoothTime,
-			f32 maxSpeed,
-			f32 deltaTime) noexcept requires std::same_as<TScalar, f32>;
+			Vector3D&       currentVelocity,
+			f32             smoothTime,
+			f32             maxSpeed,
+			f32             deltaTime) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT3, DirectX::XMFLOAT3> value;

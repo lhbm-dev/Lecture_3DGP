@@ -47,18 +47,15 @@ namespace TUK
 		Entity* Instantiate(const Vector3D<f32>& position, const Quaternion<f32>& rotation, Transform* parent);
 
 		Entity* Instantiate(const ModelAsset* model);
-		Entity* Instantiate(
-			const ModelAsset* model,
-			const Vector3D<f32>& position,
-			const Quaternion<f32>& rotation);
+		Entity* Instantiate(const ModelAsset* model, const Vector3D<f32>& position, const Quaternion<f32>& rotation);
 		Entity* Instantiate(const ModelAsset* model, const Vector3D<f32>& position);
 		Entity* Instantiate(const ModelAsset* model, const Quaternion<f32>& rotation);
 		Entity* Instantiate(const ModelAsset* model, Transform* parent);
 		Entity* Instantiate(
-			const ModelAsset* model,
-			const Vector3D<f32>& position,
+			const ModelAsset*      model,
+			const Vector3D<f32>&   position,
 			const Quaternion<f32>& rotation,
-			Transform* parent);
+			Transform*             parent);
 
 		void Destroy(Entity* entity) noexcept;
 
@@ -68,7 +65,7 @@ namespace TUK
 		void AddDirectionalLight(DirectionalLight* light);
 		void RemoveDirectionalLight(const DirectionalLight* light);
 
-		[[nodiscard]] DirectionalLight* GetMainLight() noexcept;
+		[[nodiscard]] DirectionalLight*       GetMainLight() noexcept;
 		[[nodiscard]] const DirectionalLight* GetMainLight() const noexcept;
 
 		[[nodiscard]] std::vector<std::unique_ptr<Entity>> ExtractPersistentEntities();
@@ -76,23 +73,23 @@ namespace TUK
 
 		[[nodiscard]] bool IsEntered() const noexcept;
 
-		[[nodiscard]] Entity* FindEntityByName(std::string_view name) noexcept;
-		[[nodiscard]] const Entity* FindEntityByName(std::string_view name) const noexcept;
-		[[nodiscard]] std::vector<Entity*> FindEntitiesByName(std::string_view name);
+		[[nodiscard]] Entity*                    FindEntityByName(std::string_view name) noexcept;
+		[[nodiscard]] const Entity*              FindEntityByName(std::string_view name) const noexcept;
+		[[nodiscard]] std::vector<Entity*>       FindEntitiesByName(std::string_view name);
 		[[nodiscard]] std::vector<const Entity*> FindEntitiesByName(std::string_view name) const;
 
-		[[nodiscard]] Entity* FindEntityByTag(std::string_view tag) noexcept;
-		[[nodiscard]] const Entity* FindEntityByTag(std::string_view tag) const noexcept;
-		[[nodiscard]] std::vector<Entity*> FindEntitiesByTag(std::string_view tag);
+		[[nodiscard]] Entity*                    FindEntityByTag(std::string_view tag) noexcept;
+		[[nodiscard]] const Entity*              FindEntityByTag(std::string_view tag) const noexcept;
+		[[nodiscard]] std::vector<Entity*>       FindEntitiesByTag(std::string_view tag);
 		[[nodiscard]] std::vector<const Entity*> FindEntitiesByTag(std::string_view tag) const;
 
 		[[nodiscard]] auto GetEntities() noexcept;
 		[[nodiscard]] auto GetEntities() const noexcept;
 
-		[[nodiscard]] std::span<Camera* const> GetCameras() noexcept;
+		[[nodiscard]] std::span<Camera* const>       GetCameras() noexcept;
 		[[nodiscard]] std::span<const Camera* const> GetCameras() const noexcept;
 
-		[[nodiscard]] std::span<DirectionalLight* const> GetDirectionalLights() noexcept;
+		[[nodiscard]] std::span<DirectionalLight* const>       GetDirectionalLights() noexcept;
 		[[nodiscard]] std::span<const DirectionalLight* const> GetDirectionalLights() const noexcept;
 
 	protected:
@@ -124,12 +121,12 @@ namespace TUK
 		void ClearEntities();
 
 		SystemContext* context = nullptr;
-		bool isEntered = false;
-		bool isRunningPhase = false;
+		bool           isEntered = false;
+		bool           isRunningPhase = false;
 
 		std::vector<std::unique_ptr<Entity>> objects{};
-		std::vector<Camera*> activeCameras{};
-		std::vector<DirectionalLight*> activeDirectionalLights{};
+		std::vector<Camera*>                 activeCameras{};
+		std::vector<DirectionalLight*>       activeDirectionalLights{};
 	};
 
 	inline bool World::IsEntered() const noexcept

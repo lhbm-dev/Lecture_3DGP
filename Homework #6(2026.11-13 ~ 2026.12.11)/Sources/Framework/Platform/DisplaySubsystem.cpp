@@ -18,7 +18,7 @@ namespace TUK
 
 		struct WindowCreateParams
 		{
-			Display* display;
+			Display*       display;
 			SystemContext* context;
 		};
 
@@ -67,7 +67,7 @@ namespace TUK
 			return DefWindowProc(hWnd, message, wParam, lParam);
 		}
 
-		const auto* context = reinterpret_cast<const SystemContext*>(GetWindowLongPtr(hWnd, CONTEXT_OFFSET));
+		const auto*     context = reinterpret_cast<const SystemContext*>(GetWindowLongPtr(hWnd, CONTEXT_OFFSET));
 		EventSubsystem* eventSubsystem = context ? context->GetEngineSubsystem<EventSubsystem>() : nullptr;
 
 		switch (message)
@@ -103,7 +103,7 @@ namespace TUK
 				{
 					eventSubsystem->PushEvent(
 						DisplayMoveEvent{ display,
-							Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
+										  Vector2D<std::int32_t>{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) } });
 				}
 				return 0;
 			}
@@ -209,11 +209,11 @@ namespace TUK
 	}
 
 	std::expected<Display*, std::string> DisplaySubsystem::CreateDisplay(
-		SystemContext& systemContext,
+		SystemContext&        systemContext,
 		const DisplayOptions& options) noexcept
 	{
 		std::unique_ptr<Display> newWindow = std::make_unique<Display>(nullptr);
-		WindowCreateParams params{ newWindow.get(), &systemContext };
+		WindowCreateParams       params{ newWindow.get(), &systemContext };
 
 		HWND hWnd = CreateWindowEx(
 			options.styleEx,

@@ -23,7 +23,7 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
-		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		template <EventType TEvent>
 		void PushEvent(const TEvent& event);
@@ -51,8 +51,8 @@ namespace TUK
 		static auto MakeListenerTuple(const std::variant<TEvents...>*) -> std::tuple<Delegate<const TEvents&>...>;
 
 		decltype(MakeListenerTuple(static_cast<const Event*>(nullptr))) listeners;
-		std::vector<Event> writeBuffer;
-		std::vector<Event> readBuffer;
+		std::vector<Event>                                              writeBuffer;
+		std::vector<Event>                                              readBuffer;
 	};
 
 	inline EventSubsystem::EventSubsystem() noexcept

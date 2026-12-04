@@ -19,58 +19,58 @@ namespace TUK
 		void OnRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		void Play(
-			f32 duration,
-			u32 columns = 1,
-			u32 rows = 1,
+			f32  duration,
+			u32  columns = 1,
+			u32  rows = 1,
 			bool isLooping = false,
 			bool isAutoDestroyOnFinish = true) noexcept;
 		void Stop() noexcept;
 
 		[[nodiscard]] const TextureAsset* GetTexture() const noexcept;
-		void SetTexture(const TextureAsset* value) noexcept;
+		void                              SetTexture(const TextureAsset* value) noexcept;
 
 		[[nodiscard]] const MaterialAsset* GetMaterial() const noexcept;
-		void SetMaterial(const MaterialAsset* value) noexcept;
+		void                               SetMaterial(const MaterialAsset* value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetColor() const noexcept;
-		void SetColor(const ColorRGBA<f32>& value) noexcept;
+		void                                SetColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const Vector2D<f32>& GetSize() const noexcept;
-		void SetSize(const Vector2D<f32>& value) noexcept;
+		void                               SetSize(const Vector2D<f32>& value) noexcept;
 
 		[[nodiscard]] u32 GetFrameIndex() const noexcept;
-		void SetFrameIndex(u32 value) noexcept;
+		void              SetFrameIndex(u32 value) noexcept;
 
 		[[nodiscard]] u32 GetColumns() const noexcept;
-		void SetColumns(u32 value) noexcept;
+		void              SetColumns(u32 value) noexcept;
 
 		[[nodiscard]] u32 GetRows() const noexcept;
-		void SetRows(u32 value) noexcept;
+		void              SetRows(u32 value) noexcept;
 
 		[[nodiscard]] f32 GetDuration() const noexcept;
-		void SetDuration(f32 value) noexcept;
+		void              SetDuration(f32 value) noexcept;
 
 		[[nodiscard]] bool IsPlaying() const noexcept;
 		[[nodiscard]] bool IsLooping() const noexcept;
-		void SetLooping(bool value) noexcept;
+		void               SetLooping(bool value) noexcept;
 
 		[[nodiscard]] bool IsAutoDestroyOnFinish() const noexcept;
-		void SetAutoDestroyOnFinish(bool value) noexcept;
+		void               SetAutoDestroyOnFinish(bool value) noexcept;
 
 	private:
 		ColorRGBA<f32> color = ColorRGBA<f32>::GetWhite();
-		Vector2D<f32> size{ 1.0f, 1.0f };
-		u32 frameIndex = 0;
-		u32 columns = 1;
-		u32 rows = 1;
+		Vector2D<f32>  size{ 1.0f, 1.0f };
+		u32            frameIndex = 0;
+		u32            columns = 1;
+		u32            rows = 1;
 
-		f32 duration = 0.0f;
-		f32 elapsedTime = 0.0f;
+		f32  duration = 0.0f;
+		f32  elapsedTime = 0.0f;
 		bool isPlaying = false;
 		bool isLooping = false;
 		bool isAutoDestroyOnFinish = false;
 
-		const TextureAsset* texture = nullptr;
+		const TextureAsset*  texture = nullptr;
 		const MaterialAsset* material = nullptr;
 	};
 

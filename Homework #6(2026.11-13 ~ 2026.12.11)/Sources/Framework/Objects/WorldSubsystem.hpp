@@ -15,14 +15,14 @@ namespace TUK
 		~WorldSubsystem() noexcept override;
 
 		World* AddWorld(std::unique_ptr<World> world);
-		void ExitWorld();
+		void   ExitWorld();
 
 		[[nodiscard]] bool RequestWorldChange(World* targetWorld) noexcept;
 
 		[[nodiscard]] Delegate<World*>& OnEnterWorld() noexcept;
 		[[nodiscard]] Delegate<World*>& OnExitWorld() noexcept;
 
-		[[nodiscard]] World* GetCurrentWorld() noexcept;
+		[[nodiscard]] World*       GetCurrentWorld() noexcept;
 		[[nodiscard]] const World* GetCurrentWorld() const noexcept;
 
 		void PreRender(SystemContext& systemContext, GPUCommandBuffer& commandBuffer);
@@ -34,15 +34,15 @@ namespace TUK
 		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
-		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		void ExitCurrentWorld();
 		void NotifyIfWorldExited(World* world);
 
 		std::vector<std::unique_ptr<World>> worlds;
-		World* currentWorld = nullptr;
-		World* nextWorld = nullptr;
+		World*                              currentWorld = nullptr;
+		World*                              nextWorld = nullptr;
 
 		Delegate<World*> onEnterWorld;
 		Delegate<World*> onExitWorld;

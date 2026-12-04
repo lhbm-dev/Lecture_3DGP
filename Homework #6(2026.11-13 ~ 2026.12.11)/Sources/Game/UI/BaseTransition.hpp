@@ -17,8 +17,8 @@ class BaseTransition : public TUK::Component
 public:
 	using Component::Component;
 
-	void OnAwake(TUK::SystemContext&) override;
-	void OnUpdate(TUK::SystemContext&) override;
+	void         OnAwake(TUK::SystemContext&) override;
+	void         OnUpdate(TUK::SystemContext&) override;
 	virtual void OnPlayingUpdate(TUK::SystemContext& systemContext);
 
 	virtual void Reset() noexcept;
@@ -33,22 +33,22 @@ public:
 	virtual void Stop();
 
 	[[nodiscard]] bool IsCloseAfterOpen() const noexcept;
-	void SetCloseAfterOpen(bool value) noexcept;
+	void               SetCloseAfterOpen(bool value) noexcept;
 
-	[[nodiscard]] bool IsPlaying() const noexcept;
+	[[nodiscard]] bool            IsPlaying() const noexcept;
 	[[nodiscard]] TransitionState GetState() const noexcept;
 
 	[[nodiscard]] TUK::f32 GetProgress() const noexcept;
-	virtual void SetProgress(TUK::f32 value) noexcept;
+	virtual void           SetProgress(TUK::f32 value) noexcept;
 
 protected:
 	void SetState(TransitionState value) noexcept;
 
 private:
-	bool closeAfterOpen = false;
-	bool isPlaying = false;
+	bool            closeAfterOpen = false;
+	bool            isPlaying = false;
 	TransitionState state = TransitionState::IDLE;
-	TUK::f32 progress = 0.0f;
+	TUK::f32        progress = 0.0f;
 };
 
 inline bool BaseTransition::IsCloseAfterOpen() const noexcept

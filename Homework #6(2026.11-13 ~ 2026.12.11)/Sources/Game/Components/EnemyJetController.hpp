@@ -13,48 +13,48 @@ public:
 	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void SetMoveSpeed(TUK::f32 value) noexcept;
+	void                   SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetRotationSpeed() const noexcept;
-	void SetRotationSpeed(TUK::f32 value) noexcept;
+	void                   SetRotationSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetDirectionChangeInterval() const noexcept;
-	void SetDirectionChangeInterval(TUK::f32 value) noexcept;
+	void                   SetDirectionChangeInterval(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetDetectionRange() const noexcept;
-	void SetDetectionRange(TUK::f32 value) noexcept;
+	void                   SetDetectionRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetReleaseRange() const noexcept;
-	void SetReleaseRange(TUK::f32 value) noexcept;
+	void                   SetReleaseRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetAttackRange() const noexcept;
-	void SetAttackRange(TUK::f32 value) noexcept;
+	void                   SetAttackRange(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetFireInterval() const noexcept;
-	void SetFireInterval(TUK::f32 value) noexcept;
+	void                   SetFireInterval(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileSpeed() const noexcept;
-	void SetProjectileSpeed(TUK::f32 value) noexcept;
+	void                   SetProjectileSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileLifetime() const noexcept;
-	void SetProjectileLifetime(TUK::f32 value) noexcept;
+	void                   SetProjectileLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetBarrageAngle() const noexcept;
-	void SetBarrageAngle(TUK::f32 value) noexcept;
+	void                   SetBarrageAngle(TUK::f32 value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
-	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::Entity* GetTarget() const noexcept;
-	void SetTarget(TUK::Entity* value) noexcept;
+	void                       SetTarget(TUK::Entity* value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetMinAltitude() const noexcept;
-	void SetMinAltitude(TUK::f32 value) noexcept;
+	void                   SetMinAltitude(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
-	void SetHealth(TUK::i32 value) noexcept;
-	[[nodiscard]] bool IsAlive() const noexcept;
-	bool TakeDamage(TUK::i32 amount = 1) noexcept;
+	void                   SetHealth(TUK::i32 value) noexcept;
+	[[nodiscard]] bool     IsAlive() const noexcept;
+	bool                   TakeDamage(TUK::i32 amount = 1) noexcept;
 
 private:
 	void SelectRandomDirection();
@@ -74,8 +74,8 @@ private:
 	static constexpr TUK::f32 DEFAULT_FIRE_INTERVAL = 1.0f;
 	static constexpr TUK::f32 DEFAULT_BARRAGE_ANGLE = 8.0f;
 
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_SPEED = 160.0f;
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_SPEED = 160.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 	static inline const TUK::Vector3D<TUK::f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 0.0f, 5.2f };
 
 	TUK::i32 health = DEFAULT_HEALTH;
@@ -91,16 +91,16 @@ private:
 	TUK::f32 fireInterval = DEFAULT_FIRE_INTERVAL;
 	TUK::f32 barrageAngle = DEFAULT_BARRAGE_ANGLE;
 
-	TUK::f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-	TUK::f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+	TUK::f32                projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+	TUK::f32                projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 	TUK::Vector3D<TUK::f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
-	TUK::f32 directionChangeTimeRemaining = 0.0f;
-	TUK::f32 fireTimeRemaining = 0.0f;
+	TUK::f32                  directionChangeTimeRemaining = 0.0f;
+	TUK::f32                  fireTimeRemaining = 0.0f;
 	TUK::Quaternion<TUK::f32> targetRotation{};
-	TUK::Entity* target = nullptr;
+	TUK::Entity*              target = nullptr;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
+	const TUK::MeshAsset*     projectileMesh = nullptr;
 	const TUK::MaterialAsset* projectileMaterial = nullptr;
 };
 

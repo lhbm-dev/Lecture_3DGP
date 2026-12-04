@@ -11,9 +11,9 @@ namespace TUK
 	class Entity
 	{
 	public:
-		explicit Entity(World* world) noexcept;
-		explicit Entity(World* world, std::string_view name) noexcept;
-		explicit Entity(World* world, std::string_view name, std::string_view tag) noexcept;
+		explicit Entity(World* owningWorld) noexcept;
+		explicit Entity(World* owningWorld, std::string_view entityName) noexcept;
+		explicit Entity(World* owningWorld, std::string_view entityName, std::string_view entityTag) noexcept;
 		virtual ~Entity() noexcept;
 
 		Entity(const Entity&) = delete;
@@ -33,24 +33,24 @@ namespace TUK
 #endif
 
 		[[nodiscard]] const std::string& GetName() const noexcept;
-		void SetName(std::string_view value) noexcept;
+		void                             SetName(std::string_view value) noexcept;
 
 		[[nodiscard]] const std::string& GetTag() const noexcept;
-		void SetTag(std::string_view value) noexcept;
+		void                             SetTag(std::string_view value) noexcept;
 
 		[[nodiscard]] bool CompareTag(std::string_view value) const noexcept;
 
 		[[nodiscard]] const World* GetWorld() const noexcept;
-		[[nodiscard]] World* GetWorld() noexcept;
+		[[nodiscard]] World*       GetWorld() noexcept;
 
 		[[nodiscard]] bool IsEnabled() const noexcept;
-		void SetEnabled(bool value) noexcept;
+		void               SetEnabled(bool value) noexcept;
 
 		[[nodiscard]] bool ShouldDontDestoryOnLoad() const noexcept;
-		void SetDontDestroyOnLoad(bool value) noexcept;
+		void               SetDontDestroyOnLoad(bool value) noexcept;
 
 		[[nodiscard]] bool IsDestroyed() const noexcept;
-		void Destroy() noexcept;
+		void               Destroy() noexcept;
 
 		template <std::derived_from<Component> TComponent>
 		TComponent* AddComponent();
@@ -87,7 +87,7 @@ namespace TUK
 		std::string name{ "New GameObject" };
 		std::string tag{ "Untagged" };
 
-		std::vector<std::unique_ptr<Component>> components;
+		std::vector<std::unique_ptr<Component>>         components;
 		std::unordered_map<std::type_index, Component*> componentsByType;
 
 		World* world = nullptr;
@@ -97,25 +97,25 @@ namespace TUK
 		bool isDestroyed = false;
 	};
 
-	inline Entity::Entity(World* world) noexcept
-		: world(world)
+	inline Entity::Entity(World* owningWorld) noexcept
+		: world(owningWorld)
 	{
-		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(owningWorld, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline Entity::Entity(World* world, std::string_view name) noexcept
-		: name(name)
-		, world(world)
+	inline Entity::Entity(World* owningWorld, std::string_view entityName) noexcept
+		: name(entityName)
+		, world(owningWorld)
 	{
-		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(owningWorld, "엔티티의 월드가 nullptr입니다.");
 	}
 
-	inline Entity::Entity(World* world, std::string_view name, std::string_view tag) noexcept
-		: name(name)
-		, tag(tag)
-		, world(world)
+	inline Entity::Entity(World* owningWorld, std::string_view entityName, std::string_view entityTag) noexcept
+		: name(entityName)
+		, tag(entityTag)
+		, world(owningWorld)
 	{
-		ASSERT_FMT(world, "엔티티의 월드가 nullptr입니다.");
+		ASSERT_FMT(owningWorld, "엔티티의 월드가 nullptr입니다.");
 	}
 
 	inline const std::string& Entity::GetName() const noexcept
@@ -186,7 +186,7 @@ namespace TUK
 	template <std::derived_from<Component> TComponent>
 	TComponent* Entity::AddComponent()
 	{
-		auto component = std::make_unique<TComponent>(this);
+		auto        component = std::make_unique<TComponent>(this);
 		TComponent* componentPtr = component.get();
 
 		components.push_back(std::move(component));

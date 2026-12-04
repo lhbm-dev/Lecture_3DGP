@@ -33,39 +33,39 @@ namespace TUK
 	public:
 		explicit MaterialAsset(
 			std::filesystem::path path,
-			const ShaderAsset* vertexShader,
-			const ShaderAsset* pixelShader,
-			GPUGraphicsPipeline&& pipeline) noexcept;
+			const ShaderAsset*    materialVertexShader,
+			const ShaderAsset*    materialPixelShader,
+			GPUGraphicsPipeline&& graphicsPipeline) noexcept;
 
 		[[nodiscard]] D3D12_CULL_MODE GetCullMode() const noexcept;
-		void SetCullMode(D3D12_CULL_MODE value) noexcept;
+		void                          SetCullMode(D3D12_CULL_MODE value) noexcept;
 
 		[[nodiscard]] D3D12_FILL_MODE GetFillMode() const noexcept;
-		void SetFillMode(D3D12_FILL_MODE value) noexcept;
+		void                          SetFillMode(D3D12_FILL_MODE value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetBaseColor() const noexcept;
-		void SetBaseColor(const ColorRGBA<f32>& value) noexcept;
+		void                                SetBaseColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetEmissiveColor() const noexcept;
-		void SetEmissiveColor(const ColorRGBA<f32>& value) noexcept;
+		void                                SetEmissiveColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] const ColorRGBA<f32>& GetSpecularColor() const noexcept;
-		void SetSpecularColor(const ColorRGBA<f32>& value) noexcept;
+		void                                SetSpecularColor(const ColorRGBA<f32>& value) noexcept;
 
 		[[nodiscard]] f32 GetMetallic() const noexcept;
-		void SetMetallic(f32 value) noexcept;
+		void              SetMetallic(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetRoughness() const noexcept;
-		void SetRoughness(f32 value) noexcept;
+		void              SetRoughness(f32 value) noexcept;
 
 		[[nodiscard]] f32 GetSmoothness() const noexcept;
-		void SetSmoothness(f32 value) noexcept;
+		void              SetSmoothness(f32 value) noexcept;
 
 		[[nodiscard]] const MaterialTextures& GetTextures() const noexcept;
-		void SetTextures(const MaterialTextures& value) noexcept;
+		void                                  SetTextures(const MaterialTextures& value) noexcept;
 
 		[[nodiscard]] D3D_PRIMITIVE_TOPOLOGY GetPrimitive() const noexcept;
-		void SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
+		void                                 SetPrimitive(D3D_PRIMITIVE_TOPOLOGY value) noexcept;
 
 		[[nodiscard]] const ShaderAsset* GetVertexShader() const noexcept;
 		[[nodiscard]] const ShaderAsset* GetPixelShader() const noexcept;
@@ -73,7 +73,7 @@ namespace TUK
 		[[nodiscard]] const GPUGraphicsPipeline& GetGraphicsPipeline() const noexcept;
 
 		[[nodiscard]] DXGI_FORMAT GetTargetFormat() const noexcept;
-		void SetTargetFormat(DXGI_FORMAT value) noexcept;
+		void                      SetTargetFormat(DXGI_FORMAT value) noexcept;
 
 	private:
 		D3D12_CULL_MODE cullMode = D3D12_CULL_MODE_BACK;
@@ -86,24 +86,24 @@ namespace TUK
 		f32 metallic = 0.0f;
 		f32 roughness = 0.5f;
 
-		MaterialTextures textures{};
+		MaterialTextures   textures{};
 		const ShaderAsset* vertexShader = nullptr;
 		const ShaderAsset* pixelShader = nullptr;
 
-		GPUGraphicsPipeline pipeline;
-		DXGI_FORMAT targetFormat = DXGI_FORMAT_UNKNOWN;
+		GPUGraphicsPipeline    pipeline;
+		DXGI_FORMAT            targetFormat = DXGI_FORMAT_UNKNOWN;
 		D3D_PRIMITIVE_TOPOLOGY primitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 	};
 
 	inline MaterialAsset::MaterialAsset(
 		std::filesystem::path path,
-		const ShaderAsset* vertexShader,
-		const ShaderAsset* pixelShader,
-		GPUGraphicsPipeline&& pipeline) noexcept
+		const ShaderAsset*    materialVertexShader,
+		const ShaderAsset*    materialPixelShader,
+		GPUGraphicsPipeline&& graphicsPipeline) noexcept
 		: Asset(std::move(path))
-		, vertexShader(vertexShader)
-		, pixelShader(pixelShader)
-		, pipeline(std::move(pipeline))
+		, vertexShader(materialVertexShader)
+		, pixelShader(materialPixelShader)
+		, pipeline(std::move(graphicsPipeline))
 	{
 		ASSERT_FMT(this->vertexShader, "머티리얼의 정점 셰이더 에셋이 nullptr입니다.");
 		ASSERT_FMT(this->pixelShader, "머티리얼의 픽셀 셰이더 에셋이 nullptr입니다.");

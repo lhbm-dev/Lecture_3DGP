@@ -20,15 +20,15 @@ namespace TUK
 		}
 
 		BinaryReader reader(file);
-		std::string name;
-		std::string renderMode;
-		bool isDistanceField = false;
-		f32 pointSize = 0.0f;
-		f32 faceScale = 0.0f;
-		f32 lineHeight = 0.0f;
-		f32 ascentLine = 0.0f;
-		f32 descentLine = 0.0f;
-		i32 atlasPadding = 0;
+		std::string  name;
+		std::string  renderMode;
+		bool         isDistanceField = false;
+		f32          pointSize = 0.0f;
+		f32          faceScale = 0.0f;
+		f32          lineHeight = 0.0f;
+		f32          ascentLine = 0.0f;
+		f32          descentLine = 0.0f;
+		i32          atlasPadding = 0;
 		if (!reader.Read(
 				name,
 				renderMode,

@@ -16,49 +16,49 @@ namespace TUK
 	class MeshAsset final : public Asset
 	{
 	public:
-		explicit MeshAsset(std::filesystem::path path, GPUMesh&& gpuMesh) noexcept;
+		explicit MeshAsset(std::filesystem::path path, GPUMesh&& mesh) noexcept;
 
 		[[nodiscard]] const Vector3D<f32>& GetBoundsCenter() const noexcept;
-		void SetBoundsCenter(const Vector3D<f32>& value) noexcept;
+		void                               SetBoundsCenter(const Vector3D<f32>& value) noexcept;
 
 		[[nodiscard]] const Vector3D<f32>& GetBoundsExtents() const noexcept;
-		void SetBoundsExtents(const Vector3D<f32>& value) noexcept;
+		void                               SetBoundsExtents(const Vector3D<f32>& value) noexcept;
 
 		[[nodiscard]] std::span<const Vector3D<f32>> GetPositions() const noexcept;
-		void SetPositions(std::vector<Vector3D<f32>>&& value) noexcept;
+		void                                         SetPositions(std::vector<Vector3D<f32>>&& value) noexcept;
 
 		[[nodiscard]] std::span<const ColorRGBA<f32>> GetColors() const noexcept;
-		void SetColors(std::vector<ColorRGBA<f32>>&& value) noexcept;
+		void                                          SetColors(std::vector<ColorRGBA<f32>>&& value) noexcept;
 
 		[[nodiscard]] std::span<const Vector3D<f32>> GetNormals() const noexcept;
-		void SetNormals(std::vector<Vector3D<f32>>&& value) noexcept;
+		void                                         SetNormals(std::vector<Vector3D<f32>>&& value) noexcept;
 
 		[[nodiscard]] std::span<const Vector2D<f32>> GetTextureCoords() const noexcept;
-		void SetTextureCoords(std::vector<Vector2D<f32>>&& value) noexcept;
+		void                                         SetTextureCoords(std::vector<Vector2D<f32>>&& value) noexcept;
 
 		[[nodiscard]] std::span<const MeshVertex> GetVertices() const noexcept;
-		void SetVertices(std::vector<MeshVertex>&& value) noexcept;
+		void                                      SetVertices(std::vector<MeshVertex>&& value) noexcept;
 
 		[[nodiscard]] std::span<const u32> GetIndices() const noexcept;
-		void SetIndices(std::vector<u32>&& value) noexcept;
+		void                               SetIndices(std::vector<u32>&& value) noexcept;
 
 		[[nodiscard]] const GPUMesh& GetGPUMesh() const noexcept;
 
 	private:
-		Vector3D<f32> boundsCenter{};
-		Vector3D<f32> boundsExtents{};
-		std::vector<Vector3D<f32>> positions;
+		Vector3D<f32>               boundsCenter{};
+		Vector3D<f32>               boundsExtents{};
+		std::vector<Vector3D<f32>>  positions;
 		std::vector<ColorRGBA<f32>> colors;
-		std::vector<Vector3D<f32>> normals;
-		std::vector<Vector2D<f32>> textureCoords;
-		std::vector<MeshVertex> vertices;
-		std::vector<u32> indices;
-		GPUMesh gpuMesh;
+		std::vector<Vector3D<f32>>  normals;
+		std::vector<Vector2D<f32>>  textureCoords;
+		std::vector<MeshVertex>     vertices;
+		std::vector<u32>            indices;
+		GPUMesh                     gpuMesh;
 	};
 
-	inline MeshAsset::MeshAsset(std::filesystem::path path, GPUMesh&& gpuMesh) noexcept
+	inline MeshAsset::MeshAsset(std::filesystem::path path, GPUMesh&& mesh) noexcept
 		: Asset(std::move(path))
-		, gpuMesh(std::move(gpuMesh))
+		, gpuMesh(std::move(mesh))
 	{
 	}
 

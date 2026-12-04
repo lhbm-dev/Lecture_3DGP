@@ -15,33 +15,33 @@ public:
 	void OnLateUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void SetMoveSpeed(TUK::f32 value) noexcept;
+	void                   SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetBoostMultiplier() const noexcept;
-	void SetBoostMultiplier(TUK::f32 value) noexcept;
+	void                   SetBoostMultiplier(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetRotationSpeed() const noexcept;
-	void SetRotationSpeed(TUK::f32 value) noexcept;
+	void                   SetRotationSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetMouseSensitivity() const noexcept;
-	void SetMouseSensitivity(TUK::f32 value) noexcept;
+	void                   SetMouseSensitivity(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetTiltAlignSpeed() const noexcept;
-	void SetTiltAlignSpeed(TUK::f32 value) noexcept;
+	void                   SetTiltAlignSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileSpeed() const noexcept;
-	void SetProjectileSpeed(TUK::f32 value) noexcept;
+	void                   SetProjectileSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileLifetime() const noexcept;
-	void SetProjectileLifetime(TUK::f32 value) noexcept;
+	void                   SetProjectileLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
-	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
-	void SetHealth(TUK::i32 value) noexcept;
-	[[nodiscard]] bool IsAlive() const noexcept;
-	bool TakeDamage(TUK::i32 amount = 1) noexcept;
+	void                   SetHealth(TUK::i32 value) noexcept;
+	[[nodiscard]] bool     IsAlive() const noexcept;
+	bool                   TakeDamage(TUK::i32 amount = 1) noexcept;
 
 private:
 	void Fire(const TUK::Vector3D<TUK::f32>& direction);
@@ -54,8 +54,8 @@ private:
 	static constexpr TUK::f32 DEFAULT_MOUSE_SENSITIVITY = 0.1f;
 	static constexpr TUK::f32 DEFAULT_TILT_ALIGN_SPEED = 10.0f;
 
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_SPEED = 120.0f;
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_SPEED = 120.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 	static inline const TUK::Vector3D<TUK::f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 2.33f, 6.43f };
 
 	TUK::i32 health = DEFAULT_HEALTH;
@@ -67,13 +67,13 @@ private:
 	TUK::f32 tiltAlignSpeed = DEFAULT_TILT_ALIGN_SPEED;
 
 	TUK::Quaternion<TUK::f32> yawRotation = TUK::Quaternion<TUK::f32>::GetIdentity();
-	TUK::Vector3D<TUK::f32> smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
+	TUK::Vector3D<TUK::f32>   smoothedUp = TUK::Vector3D<TUK::f32>::GetUp();
 
-	TUK::f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-	TUK::f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+	TUK::f32                projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+	TUK::f32                projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 	TUK::Vector3D<TUK::f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
+	const TUK::MeshAsset*     projectileMesh = nullptr;
 	const TUK::MaterialAsset* projectileMaterial = nullptr;
 };
 

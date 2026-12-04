@@ -15,6 +15,6 @@ private:
 	void OnRenderSubsystemAdded(TUK::RenderSubsystem* subsystem);
 
 	TUK::DisplaySubsystem* displaySubsystem = nullptr;
-	TUK::RenderSubsystem* renderSubsystem = nullptr;
-	TUK::EventSubsystem* eventSubsystem = nullptr;
+	TUK::RenderSubsystem*  renderSubsystem = nullptr;
+	TUK::EventSubsystem*   eventSubsystem = nullptr;
 };

@@ -3,8 +3,8 @@
 
 namespace TUK
 {
-	GPUComputePipeline::GPUComputePipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> d3dPipelineState) noexcept
-		: d3dPipelineState(std::move(d3dPipelineState))
+	GPUComputePipeline::GPUComputePipeline(Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState) noexcept
+		: d3dPipelineState(std::move(pipelineState))
 	{
 		ASSERT_FMT(this->d3dPipelineState.Get(), "d3dPipelineState가 nullptr입니다.");
 	}

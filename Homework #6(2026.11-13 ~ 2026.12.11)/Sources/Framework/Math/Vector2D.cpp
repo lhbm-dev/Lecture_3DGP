@@ -392,7 +392,7 @@ namespace TUK
 	bool Vector2D<TScalar>::IsApproximately(
 		const Vector2D<TScalar>& lhs,
 		const Vector2D<TScalar>& rhs,
-		f32 epsilon) noexcept requires std::same_as<TScalar, f32>
+		f32                      epsilon) noexcept requires std::same_as<TScalar, f32>
 	{
 		return std::abs(lhs.GetX() - rhs.GetX()) <= epsilon && std::abs(lhs.GetY() - rhs.GetY()) <= epsilon;
 	}
@@ -487,7 +487,7 @@ namespace TUK
 	{
 		const Vector2D<TScalar> from = Normalize(a);
 		const Vector2D<TScalar> to = Normalize(b);
-		const f32 dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		const f32               dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
 		return std::acos(dot);
 	}
 
@@ -523,7 +523,7 @@ namespace TUK
 	Vector2D<TScalar> Vector2D<TScalar>::LerpUnclamped(
 		const Vector2D<TScalar>& a,
 		const Vector2D<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                      t) noexcept requires std::same_as<TScalar, f32>
 	{
 		Vector2D<TScalar> result{};
 		Store(result, DirectX::XMVectorLerp(Load(a), Load(b), t));
@@ -541,7 +541,7 @@ namespace TUK
 	Vector2D<TScalar> Vector2D<TScalar>::SlerpUnclamped(
 		const Vector2D<TScalar>& a,
 		const Vector2D<TScalar>& b,
-		f32 t) noexcept requires std::same_as<TScalar, f32>
+		f32                      t) noexcept requires std::same_as<TScalar, f32>
 	{
 		const f32 aMag = a.GetMagnitude();
 		const f32 bMag = b.GetMagnitude();
@@ -554,11 +554,11 @@ namespace TUK
 		const Vector2D<TScalar> from = a / aMag;
 		const Vector2D<TScalar> to = b / bMag;
 
-		f32 dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
+		f32       dot = std::clamp(Dot(from, to), -1.0f, 1.0f);
 		const f32 theta = std::acos(dot) * t;
 
 		Vector2D<TScalar> relative = to - from * dot;
-		const f32 relativeMag = relative.GetMagnitude();
+		const f32         relativeMag = relative.GetMagnitude();
 		if (relativeMag <= std::numeric_limits<f32>::epsilon())
 		{
 			return LerpUnclamped(a, b, t);
@@ -566,7 +566,7 @@ namespace TUK
 
 		relative /= relativeMag;
 		const Vector2D<TScalar> direction = from * std::cos(theta) + relative * std::sin(theta);
-		const f32 magnitude = Mathf::Lerp(aMag, bMag, t);
+		const f32               magnitude = Mathf::Lerp(aMag, bMag, t);
 
 		return direction * magnitude;
 	}
@@ -575,10 +575,10 @@ namespace TUK
 	Vector2D<TScalar> Vector2D<TScalar>::MoveTowards(
 		const Vector2D<TScalar>& current,
 		const Vector2D<TScalar>& target,
-		f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
+		f32                      maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>
 	{
 		const Vector2D<TScalar> delta = target - current;
-		const f32 distance = delta.GetMagnitude();
+		const f32               distance = delta.GetMagnitude();
 
 		if (distance <= maxDistanceDelta || distance <= std::numeric_limits<f32>::epsilon())
 		{
@@ -592,17 +592,17 @@ namespace TUK
 	Vector2D<TScalar> Vector2D<TScalar>::SmoothDamp(
 		const Vector2D<TScalar>& current,
 		const Vector2D<TScalar>& target,
-		Vector2D<TScalar>& currentVelocity,
-		f32 smoothTime,
-		f32 maxSpeed,
-		f32 deltaTime) noexcept requires std::same_as<TScalar, f32>
+		Vector2D<TScalar>&       currentVelocity,
+		f32                      smoothTime,
+		f32                      maxSpeed,
+		f32                      deltaTime) noexcept requires std::same_as<TScalar, f32>
 	{
 		smoothTime = std::max(0.0001f, smoothTime);
 		const f32 omega = 2.0f / smoothTime;
 		const f32 x = omega * deltaTime;
 		const f32 exp = 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x);
 
-		Vector2D<TScalar> change = current - target;
+		Vector2D<TScalar>       change = current - target;
 		const Vector2D<TScalar> originalTarget = target;
 
 		const f32 maxChange = maxSpeed * smoothTime;

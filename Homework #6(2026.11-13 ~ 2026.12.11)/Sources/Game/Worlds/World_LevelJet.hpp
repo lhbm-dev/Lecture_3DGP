@@ -19,12 +19,12 @@ protected:
 private:
 	TUK::usize enemyCount = 0;
 	TUK::usize totalEnemyCount = 10;
-	TUK::i32 maxPlayerHealth = 10;
+	TUK::i32   maxPlayerHealth = 10;
 
 	bool isGameOver = false;
 
-	TUK::TextView* hpTextView = nullptr;
-	TUK::TextView* leftTextView = nullptr;
+	TUK::TextView*                               hpTextView = nullptr;
+	TUK::TextView*                               leftTextView = nullptr;
 	TUK::InputAction::ActionCallback::ListenerId returnListenerId = -1;
 };
 

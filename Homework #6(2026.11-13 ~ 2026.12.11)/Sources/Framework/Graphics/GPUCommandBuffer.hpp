@@ -15,9 +15,9 @@ namespace TUK
 
 	struct GPUCommandBufferCreateInfo final
 	{
-		const GPUDevice* device = nullptr;
+		const GPUDevice*                                    device = nullptr;
 		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList10> d3dCommandList;
-		Microsoft::WRL::ComPtr<ID3D12CommandAllocator> d3dCommandAllocator;
+		Microsoft::WRL::ComPtr<ID3D12CommandAllocator>      d3dCommandAllocator;
 	};
 
 	class GPUCommandBuffer
@@ -45,7 +45,7 @@ namespace TUK
 		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(const T& constants);
 
 		[[nodiscard]] std::expected<void, std::string> SetGraphicsConstants(
-			u32 rootSlot,
+			u32                        rootSlot,
 			std::span<const std::byte> bytes);
 
 		void SetGraphicsRootConstants(u32 rootSlot, std::span<const std::byte> bytes, u32 offset = 0) noexcept;
@@ -53,10 +53,10 @@ namespace TUK
 
 		[[nodiscard]] std::expected<void, std::string> BindTextures(
 			std::span<const GPUTexture2D* const, TEXTURE_SLOT_COUNT> textures,
-			const D3D12_SHADER_RESOURCE_VIEW_DESC* firstView = nullptr);
+			const D3D12_SHADER_RESOURCE_VIEW_DESC*                   firstView = nullptr);
 
 		void Transition(
-			const GPUTexture2D& texture,
+			const GPUTexture2D&   texture,
 			D3D12_RESOURCE_STATES stateBefore,
 			D3D12_RESOURCE_STATES stateAfter);
 
@@ -64,10 +64,10 @@ namespace TUK
 
 		void CopyGPUBuffer(
 			const GPUBuffer& destination,
-			u64 destinationOffset,
+			u64              destinationOffset,
 			const GPUBuffer& source,
-			u64 sourceOffset,
-			u64 sizeInBytes);
+			u64              sourceOffset,
+			u64              sizeInBytes);
 
 		void SetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY primitive) noexcept;
 
@@ -91,15 +91,15 @@ namespace TUK
 		void ClearDepthStencil(f32 depth, const D3D12_RECT& rect) noexcept;
 		void SetGPUTarget(const GPUTarget& target) noexcept;
 
-		[[nodiscard]] DXGI_FORMAT GetActiveTargetFormat() const noexcept;
-		[[nodiscard]] const D3D12_RECT& GetActiveTargetBounds() const noexcept;
-		[[nodiscard]] const D3D12_VIEWPORT& GetActiveViewport() const noexcept;
+		[[nodiscard]] DXGI_FORMAT                  GetActiveTargetFormat() const noexcept;
+		[[nodiscard]] const D3D12_RECT&            GetActiveTargetBounds() const noexcept;
+		[[nodiscard]] const D3D12_VIEWPORT&        GetActiveViewport() const noexcept;
 		[[nodiscard]] ID3D12GraphicsCommandList10& GetD3DCommandList() const noexcept;
-		[[nodiscard]] ID3D12CommandAllocator& GetD3DCommandAllocator() const noexcept;
+		[[nodiscard]] ID3D12CommandAllocator&      GetD3DCommandAllocator() const noexcept;
 
 	private:
 		void TransitionResource(
-			const GPUResource& resource,
+			const GPUResource&    resource,
 			D3D12_RESOURCE_STATES stateBefore,
 			D3D12_RESOURCE_STATES stateAfter);
 
@@ -109,20 +109,20 @@ namespace TUK
 		const GPUDevice* device;
 
 		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList10> d3dCommandList;
-		Microsoft::WRL::ComPtr<ID3D12CommandAllocator> d3dCommandAllocator;
+		Microsoft::WRL::ComPtr<ID3D12CommandAllocator>      d3dCommandAllocator;
 
 		std::vector<GPUBuffer> constantBufferPages;
-		usize constantBufferPageIndex = 0;
-		u64 constantBufferOffset = 0;
+		usize                  constantBufferPageIndex = 0;
+		u64                    constantBufferOffset = 0;
 
 		std::vector<Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>> textureDescriptorPages;
-		usize textureDescriptorCount = 0;
+		usize                                                     textureDescriptorCount = 0;
 
-		DXGI_FORMAT activeTargetFormat = DXGI_FORMAT_UNKNOWN;
+		DXGI_FORMAT                 activeTargetFormat = DXGI_FORMAT_UNKNOWN;
 		D3D12_CPU_DESCRIPTOR_HANDLE activeRTV{};
 		D3D12_CPU_DESCRIPTOR_HANDLE activeDSV{};
 
-		D3D12_RECT activeTargetBounds{};
+		D3D12_RECT     activeTargetBounds{};
 		D3D12_VIEWPORT activeViewport{};
 	};
 

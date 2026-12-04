@@ -3,7 +3,7 @@
 
 using namespace TUK;
 
-WorldTransition* WorldManager::GetTransition(World* world)
+WorldTransition* WorldManager::GetOrCreateTransition(World* world)
 {
 	if (!world)
 	{
@@ -32,13 +32,13 @@ void WorldManager::Initialize(WorldSubsystem* subsystem) noexcept
 	worldSubsystem = subsystem;
 	if (World* currentWorld = worldSubsystem->GetCurrentWorld(); currentWorld && currentWorld->IsEntered())
 	{
-		[[maybe_unused]] WorldTransition* created = GetTransition(currentWorld);
+		[[maybe_unused]] WorldTransition* created = GetOrCreateTransition(currentWorld);
 	}
 	else
 	{
 		enterWorldListenerId = worldSubsystem->OnEnterWorld().AddListener([this](World* enteredWorld)
 		{
-			[[maybe_unused]] WorldTransition* created = GetTransition(enteredWorld);
+			[[maybe_unused]] WorldTransition* created = GetOrCreateTransition(enteredWorld);
 		});
 	}
 }
@@ -89,7 +89,7 @@ bool WorldManager::LoadWorld(World* targetWorld, f32 duration)
 		return worldSubsystem->RequestWorldChange(targetWorld);
 	}
 
-	WorldTransition* transition = GetTransition(worldSubsystem->GetCurrentWorld());
+	WorldTransition* transition = GetOrCreateTransition(worldSubsystem->GetCurrentWorld());
 	return transition && transition->Go(targetWorld, duration);
 }
 

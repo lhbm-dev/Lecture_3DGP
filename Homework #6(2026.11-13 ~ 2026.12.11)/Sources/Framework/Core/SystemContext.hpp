@@ -8,13 +8,13 @@ namespace TUK
 	class SystemContext final
 	{
 	public:
-		SystemContext(Engine& engine, App& app) noexcept;
+		SystemContext(Engine& owningEngine, App& runningApp) noexcept;
 
 		SystemContext(const SystemContext&) = delete;
 		SystemContext& operator=(const SystemContext&) = delete;
 
 		[[nodiscard]] Engine& GetEngine() const noexcept;
-		[[nodiscard]] App& GetApp() const noexcept;
+		[[nodiscard]] App&    GetApp() const noexcept;
 
 		template <std::derived_from<EngineSubsystem> TSubsystem>
 		[[nodiscard]] TSubsystem* GetEngineSubsystem() const noexcept;
@@ -24,12 +24,12 @@ namespace TUK
 
 	private:
 		Engine& engine;
-		App& app;
+		App&    app;
 	};
 
-	inline SystemContext::SystemContext(Engine& engine, App& app) noexcept
-		: engine(engine)
-		, app(app)
+	inline SystemContext::SystemContext(Engine& owningEngine, App& runningApp) noexcept
+		: engine(owningEngine)
+		, app(runningApp)
 	{
 	}
 

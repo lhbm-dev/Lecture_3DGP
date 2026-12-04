@@ -95,9 +95,9 @@ namespace TUK
 	}
 
 	BoundingSphere BoundingSphere::GetTransformed(
-		f32 scale,
+		f32                    scale,
 		const Quaternion<f32>& rotation,
-		const Vector3D<f32>& translation) const noexcept
+		const Vector3D<f32>&   translation) const noexcept
 	{
 		BoundingSphere result{};
 		Transform(result, scale, rotation, translation);
@@ -110,9 +110,9 @@ namespace TUK
 	}
 
 	void BoundingSphere::Transform(
-		f32 scale,
+		f32                    scale,
 		const Quaternion<f32>& rotation,
-		const Vector3D<f32>& translation) noexcept
+		const Vector3D<f32>&   translation) noexcept
 	{
 		*this = GetTransformed(scale, rotation, translation);
 	}
@@ -123,10 +123,10 @@ namespace TUK
 	}
 
 	void BoundingSphere::Transform(
-		BoundingSphere& out,
-		f32 scale,
+		BoundingSphere&        out,
+		f32                    scale,
 		const Quaternion<f32>& rotation,
-		const Vector3D<f32>& translation) const noexcept
+		const Vector3D<f32>&   translation) const noexcept
 	{
 		const Quaternion<f32> normalizedRotation = Detail::NormalizeRotation(rotation);
 		value.Transform(out.value, scale, Quaternion<f32>::Load(normalizedRotation), Vector3D<f32>::Load(translation));
@@ -137,10 +137,8 @@ namespace TUK
 		return static_cast<ContainmentType>(value.Contains(Vector3D<f32>::Load(point)));
 	}
 
-	ContainmentType BoundingSphere::Contains(
-		const Vector3D<f32>& v0,
-		const Vector3D<f32>& v1,
-		const Vector3D<f32>& v2) const noexcept
+	ContainmentType BoundingSphere::Contains(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2)
+		const noexcept
 	{
 		return static_cast<ContainmentType>(
 			value.Contains(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2)));
@@ -186,10 +184,8 @@ namespace TUK
 		return value.Intersects(frustum);
 	}
 
-	bool BoundingSphere::Intersects(
-		const Vector3D<f32>& v0,
-		const Vector3D<f32>& v1,
-		const Vector3D<f32>& v2) const noexcept
+	bool BoundingSphere::Intersects(const Vector3D<f32>& v0, const Vector3D<f32>& v1, const Vector3D<f32>& v2)
+		const noexcept
 	{
 		Detail::AssertNonDegenerateTriangle(v0, v1, v2);
 		return value.Intersects(Vector3D<f32>::Load(v0), Vector3D<f32>::Load(v1), Vector3D<f32>::Load(v2));
@@ -200,10 +196,8 @@ namespace TUK
 		return static_cast<PlaneIntersectionType>(value.Intersects(Detail::NormalizePlane(plane)));
 	}
 
-	bool BoundingSphere::Intersects(
-		const Vector3D<f32>& origin,
-		const Vector3D<f32>& direction,
-		f32& distance) const noexcept
+	bool BoundingSphere::Intersects(const Vector3D<f32>& origin, const Vector3D<f32>& direction, f32& distance)
+		const noexcept
 	{
 		return value.Intersects(Vector3D<f32>::Load(origin), Detail::NormalizeDirection(direction), distance);
 	}

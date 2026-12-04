@@ -31,7 +31,7 @@ namespace TUK
 		}
 
 		BinaryReader reader(file);
-		const auto root = FindAssetRoot(path, "Models");
+		const auto   root = FindAssetRootByCategory(path, "Models");
 		if (!root)
 		{
 			return std::unexpected(root.error());
@@ -44,7 +44,7 @@ namespace TUK
 		};
 
 		std::vector<PendingChildren> pending{ { -1, 1 } };
-		std::vector<Submodel> nodes;
+		std::vector<Submodel>        nodes;
 		while (!pending.empty())
 		{
 			if (pending.back().count == 0)
@@ -65,9 +65,9 @@ namespace TUK
 			std::array<f32, 3> position{};
 			std::array<f32, 4> rotation{};
 			std::array<f32, 3> scale{};
-			std::string meshReference;
-			std::string materialReference;
-			i32 childCount = 0;
+			std::string        meshReference;
+			std::string        materialReference;
+			i32                childCount = 0;
 			if (!reader.Read(node.name, position, rotation, scale, meshReference, materialReference) ||
 				!reader.ReadCount(childCount, sizeof(Submodel)))
 			{
@@ -96,11 +96,10 @@ namespace TUK
 				node.material = assetSubsystem->LoadAsset<MaterialAsset>(*materialPath);
 				if (!node.mesh || !node.material)
 				{
-					return std::unexpected(
-						std::format(
-							"모델 리소스를 로드하지 못했습니다: {}, {}",
-							meshPath->generic_string(),
-							materialPath->generic_string()));
+					return std::unexpected(std::format(
+						"모델 리소스를 로드하지 못했습니다: {}, {}",
+						meshPath->generic_string(),
+						materialPath->generic_string()));
 				}
 			}
 

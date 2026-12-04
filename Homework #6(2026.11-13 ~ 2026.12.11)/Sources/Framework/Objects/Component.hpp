@@ -12,7 +12,7 @@ namespace TUK
 	class Component
 	{
 	public:
-		explicit Component(Entity* owner) noexcept;
+		explicit Component(Entity* owningEntity) noexcept;
 		virtual ~Component() noexcept = default;
 
 		Component(const Component&) = delete;
@@ -41,16 +41,16 @@ namespace TUK
 		virtual void OnDestroy(SystemContext&);
 
 		[[nodiscard]] const Entity* GetOwner() const noexcept;
-		[[nodiscard]] Entity* GetOwner() noexcept;
+		[[nodiscard]] Entity*       GetOwner() noexcept;
 
 		[[nodiscard]] bool IsStarted() const noexcept;
-		void SetStarted(bool value) noexcept;
+		void               SetStarted(bool value) noexcept;
 
 		[[nodiscard]] bool IsEnabled() const noexcept;
-		void SetEnabled(bool value) noexcept;
+		void               SetEnabled(bool value) noexcept;
 
 		[[nodiscard]] bool IsDestroyed() const noexcept;
-		void Destroy() noexcept;
+		void               Destroy() noexcept;
 
 	protected:
 		[[nodiscard]] SystemContext& GetSystemContext() const noexcept;
@@ -63,10 +63,10 @@ namespace TUK
 		bool isDestroyed = false;
 	};
 
-	inline Component::Component(Entity* owner) noexcept
-		: owner(owner)
+	inline Component::Component(Entity* owningEntity) noexcept
+		: owner(owningEntity)
 	{
-		ASSERT_FMT(owner, "컴포넌트 소유자가 nullptr입니다.");
+		ASSERT_FMT(owningEntity, "컴포넌트 소유자가 nullptr입니다.");
 	}
 
 	inline void Component::OnAwake(SystemContext&)

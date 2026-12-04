@@ -7,7 +7,7 @@ namespace TUK
 	class Asset
 	{
 	public:
-		explicit Asset(std::filesystem::path path) noexcept;
+		explicit Asset(std::filesystem::path sourcePath) noexcept;
 		virtual ~Asset() noexcept = default;
 
 		Asset(const Asset&) = delete;
@@ -16,17 +16,17 @@ namespace TUK
 		Asset(Asset&&) = delete;
 		Asset& operator=(Asset&&) = delete;
 
-		[[nodiscard]] std::string_view GetName() const noexcept;
+		[[nodiscard]] std::string_view             GetName() const noexcept;
 		[[nodiscard]] const std::filesystem::path& GetPath() const noexcept;
 
 	private:
-		std::string name;
+		std::string           name;
 		std::filesystem::path path;
 	};
 
-	inline Asset::Asset(std::filesystem::path path) noexcept
-		: name(path.stem().string())
-		, path(std::move(path))
+	inline Asset::Asset(std::filesystem::path sourcePath) noexcept
+		: name(sourcePath.stem().string())
+		, path(std::move(sourcePath))
 	{
 	}
 

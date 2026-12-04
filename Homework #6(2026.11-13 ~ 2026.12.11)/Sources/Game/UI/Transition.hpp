@@ -22,20 +22,20 @@ public:
 	void SetProgress(TUK::f32 value) noexcept override;
 
 	[[nodiscard]] TUK::f32 GetOpenDuration() const noexcept;
-	void SetOpenDuration(TUK::f32 duration) noexcept;
+	void                   SetOpenDuration(TUK::f32 duration) noexcept;
 
 	[[nodiscard]] TUK::f32 GetCloseDuration() const noexcept;
-	void SetCloseDuration(TUK::f32 duration) noexcept;
+	void                   SetCloseDuration(TUK::f32 duration) noexcept;
 
 	void SetDuration(TUK::f32 duration) noexcept;
 
-	[[nodiscard]] TUK::Delegate<>& OnOpenBegin() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnOpenComplete() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnCloseBegin() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnCloseComplete() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnPlay() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnPause() noexcept;
-	[[nodiscard]] TUK::Delegate<>& OnStop() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnOpenBegin() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnOpenComplete() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnCloseBegin() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnCloseComplete() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnPlay() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnPause() noexcept;
+	[[nodiscard]] TUK::Delegate<>&         OnStop() noexcept;
 	[[nodiscard]] TUK::Delegate<TUK::f32>& OnProgressChanged() noexcept;
 
 private:
@@ -44,13 +44,13 @@ private:
 	TUK::f32 openDuration = 0.35f;
 	TUK::f32 closeDuration = 0.35f;
 
-	TUK::Delegate<> onOpenBegin;
-	TUK::Delegate<> onOpenComplete;
-	TUK::Delegate<> onCloseBegin;
-	TUK::Delegate<> onCloseComplete;
-	TUK::Delegate<> onPlay;
-	TUK::Delegate<> onPause;
-	TUK::Delegate<> onStop;
+	TUK::Delegate<>         onOpenBegin;
+	TUK::Delegate<>         onOpenComplete;
+	TUK::Delegate<>         onCloseBegin;
+	TUK::Delegate<>         onCloseComplete;
+	TUK::Delegate<>         onPlay;
+	TUK::Delegate<>         onPause;
+	TUK::Delegate<>         onStop;
 	TUK::Delegate<TUK::f32> onProgressChanged;
 };
 

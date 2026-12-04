@@ -11,7 +11,7 @@ namespace TUK
 	class TextureAssetImporter final : public AssetImporter<TextureAsset>
 	{
 	public:
-		explicit TextureAssetImporter(AssetSubsystem* owner, const GPUDevice& device) noexcept;
+		explicit TextureAssetImporter(AssetSubsystem* owner, const GPUDevice& gpuDevice) noexcept;
 
 		[[nodiscard]] std::expected<std::unique_ptr<TextureAsset>, std::string> Import(
 			const std::filesystem::path& path) const override;
@@ -20,9 +20,9 @@ namespace TUK
 		const GPUDevice& device;
 	};
 
-	inline TextureAssetImporter::TextureAssetImporter(AssetSubsystem* owner, const GPUDevice& device) noexcept
+	inline TextureAssetImporter::TextureAssetImporter(AssetSubsystem* owner, const GPUDevice& gpuDevice) noexcept
 		: AssetImporter<TextureAsset>(owner)
-		, device(device)
+		, device(gpuDevice)
 	{
 	}
 }

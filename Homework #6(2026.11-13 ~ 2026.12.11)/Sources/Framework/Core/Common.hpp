@@ -53,7 +53,7 @@ namespace TUK
 		Delegate& operator+=(Listener callback) noexcept;
 
 		ListenerId AddListener(Listener callback);
-		void RemoveListener(ListenerId id) noexcept;
+		void       RemoveListener(ListenerId id) noexcept;
 
 		void Broadcast(TArgs... args) const;
 
@@ -63,12 +63,12 @@ namespace TUK
 		struct Subscription final
 		{
 			ListenerId id;
-			Listener callback;
-			bool isConnected = true;
+			Listener   callback;
+			bool       isConnected = true;
 		};
 
 		std::vector<std::shared_ptr<Subscription>> subscriptions;
-		ListenerId nextListenerId = 1;
+		ListenerId                                 nextListenerId = 1;
 	};
 
 	template <class... TArgs>
@@ -141,16 +141,16 @@ namespace TUK
 		struct Format final
 		{
 			template <std::convertible_to<std::basic_string_view<TChar>> T>
-			consteval Format(const T& text, std::source_location loc = std::source_location::current()) noexcept;
+			consteval Format(const T& formatText, std::source_location loc = std::source_location::current()) noexcept;
 
 			std::basic_format_string<TChar, TArgs...> text;
-			std::source_location location;
+			std::source_location                      location;
 		};
 
 		template <class TChar, class... TArgs>
 		template <std::convertible_to<std::basic_string_view<TChar>> T>
-		consteval Format<TChar, TArgs...>::Format(const T& text, std::source_location loc) noexcept
-			: text(text)
+		consteval Format<TChar, TArgs...>::Format(const T& formatText, std::source_location loc) noexcept
+			: text(formatText)
 			, location(loc)
 		{
 		}
@@ -162,12 +162,12 @@ namespace TUK
 		using FormatWide = Format<wchar_t, std::type_identity_t<TArgs>...>;
 
 		void Log(
-			Category level,
-			std::string_view message,
+			Category                    level,
+			std::string_view            message,
 			const std::source_location& location = std::source_location::current());
 		void Log(
-			Category level,
-			std::wstring_view message,
+			Category                    level,
+			std::wstring_view           message,
 			const std::source_location& location = std::source_location::current());
 
 		template <class... TArgs>

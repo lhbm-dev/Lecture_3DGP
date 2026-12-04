@@ -8,7 +8,7 @@ namespace TUK
 {
 	struct AnimationFrame final
 	{
-		f32 time = 0.0f;
+		f32                time = 0.0f;
 		std::array<f32, 3> position{};
 		std::array<f32, 4> rotation{};
 		std::array<f32, 3> scale{};
@@ -16,7 +16,7 @@ namespace TUK
 
 	struct AnimationTransform final
 	{
-		std::string path;
+		std::string                 path;
 		std::vector<AnimationFrame> frames;
 	};
 
@@ -24,35 +24,35 @@ namespace TUK
 	{
 	public:
 		explicit AnimationAsset(
-			std::filesystem::path path,
-			std::string name,
-			f32 length,
-			f32 frameRate,
-			std::vector<AnimationTransform>&& transforms) noexcept;
+			std::filesystem::path             path,
+			std::string                       animationName,
+			f32                               duration,
+			f32                               sampleRate,
+			std::vector<AnimationTransform>&& animationTransforms) noexcept;
 
-		[[nodiscard]] const std::string& GetName() const noexcept;
-		[[nodiscard]] f32 GetLength() const noexcept;
-		[[nodiscard]] f32 GetFrameRate() const noexcept;
+		[[nodiscard]] const std::string&                  GetName() const noexcept;
+		[[nodiscard]] f32                                 GetLength() const noexcept;
+		[[nodiscard]] f32                                 GetFrameRate() const noexcept;
 		[[nodiscard]] std::span<const AnimationTransform> GetTransforms() const noexcept;
 
 	private:
-		std::string name;
-		f32 length = 0.0f;
-		f32 frameRate = 0.0f;
+		std::string                     name;
+		f32                             length = 0.0f;
+		f32                             frameRate = 0.0f;
 		std::vector<AnimationTransform> transforms;
 	};
 
 	inline AnimationAsset::AnimationAsset(
-		std::filesystem::path path,
-		std::string name,
-		f32 length,
-		f32 frameRate,
-		std::vector<AnimationTransform>&& transforms) noexcept
+		std::filesystem::path             path,
+		std::string                       animationName,
+		f32                               duration,
+		f32                               sampleRate,
+		std::vector<AnimationTransform>&& animationTransforms) noexcept
 		: Asset(std::move(path))
-		, name(std::move(name))
-		, length(length)
-		, frameRate(frameRate)
-		, transforms(std::move(transforms))
+		, name(std::move(animationName))
+		, length(duration)
+		, frameRate(sampleRate)
+		, transforms(std::move(animationTransforms))
 	{
 	}
 

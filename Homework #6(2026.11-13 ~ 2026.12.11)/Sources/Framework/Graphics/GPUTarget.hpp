@@ -8,17 +8,17 @@ namespace TUK
 
 	struct GPUTargetCreateInfo final
 	{
-		const GPUTexture2D* texture = nullptr;
+		const GPUTexture2D*         texture = nullptr;
 		D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle{};
 		D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle{};
-		DXGI_FORMAT format = DXGI_FORMAT_UNKNOWN;
+		DXGI_FORMAT                 format = DXGI_FORMAT_UNKNOWN;
 	};
 
 	class GPUTarget
 	{
 	public:
 		static constexpr DXGI_FORMAT DEPTH_FORMAT = DXGI_FORMAT_D32_FLOAT;
-		static constexpr f32 DEPTH_CLEAR_VALUE = 1.0f;
+		static constexpr f32         DEPTH_CLEAR_VALUE = 1.0f;
 
 		explicit GPUTarget(const GPUTargetCreateInfo& createInfo) noexcept;
 
@@ -28,16 +28,16 @@ namespace TUK
 		GPUTarget(GPUTarget&&) = delete;
 		GPUTarget& operator=(GPUTarget&&) = delete;
 
-		[[nodiscard]] const GPUTexture2D& GetTexture() const noexcept;
+		[[nodiscard]] const GPUTexture2D&         GetTexture() const noexcept;
 		[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetD3DRTVHandle() const noexcept;
 		[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetD3DDSVHandle() const noexcept;
-		[[nodiscard]] DXGI_FORMAT GetDXGIFormat() const noexcept;
+		[[nodiscard]] DXGI_FORMAT                 GetDXGIFormat() const noexcept;
 
 	private:
-		const GPUTexture2D* texture;
+		const GPUTexture2D*         texture;
 		D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle;
 		D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle;
-		DXGI_FORMAT format;
+		DXGI_FORMAT                 format;
 	};
 
 	inline GPUTarget::GPUTarget(const GPUTargetCreateInfo& createInfo) noexcept

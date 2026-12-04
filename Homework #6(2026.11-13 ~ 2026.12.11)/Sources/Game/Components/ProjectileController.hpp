@@ -14,31 +14,31 @@ public:
 	void OnUpdate(TUK::SystemContext&) override;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetLaunchPosition() const noexcept;
-	void SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetLaunchPosition(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetLaunchDirection() const noexcept;
-	void SetLaunchDirection(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetLaunchDirection(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void SetMoveSpeed(TUK::f32 value) noexcept;
+	void                   SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetLifetime() const noexcept;
-	void SetLifetime(TUK::f32 value) noexcept;
+	void                   SetLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] std::string_view GetTargetTag() const noexcept;
-	void SetTargetTag(std::string_view value) noexcept;
+	void                           SetTargetTag(std::string_view value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetElapsedTime() const noexcept;
-	void SetElapsedTime(TUK::f32 value) noexcept;
+	void                   SetElapsedTime(TUK::f32 value) noexcept;
 
 private:
 	static void DestroyHierarchy(TUK::Entity* entity) noexcept;
 
 	TUK::Vector3D<TUK::f32> launchPosition = TUK::Vector3D<TUK::f32>::GetZero();
 	TUK::Vector3D<TUK::f32> launchDirection = TUK::Vector3D<TUK::f32>::GetForward();
-	TUK::f32 moveSpeed = 0.0f;
-	TUK::f32 lifetime = 0.0f;
-	std::string targetTag;
+	TUK::f32                moveSpeed = 0.0f;
+	TUK::f32                lifetime = 0.0f;
+	std::string             targetTag;
 
 	TUK::f32 elapsedTime = 0.0f;
 };

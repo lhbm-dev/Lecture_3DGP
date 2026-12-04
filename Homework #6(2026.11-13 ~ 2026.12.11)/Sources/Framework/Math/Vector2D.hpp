@@ -36,32 +36,32 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT2() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT2() const noexcept requires std::same_as<TScalar, i32>;
 
-		[[nodiscard]] TScalar operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Vector2D operator+() const noexcept;
 		[[nodiscard]] Vector2D operator+(const Vector2D& other) const noexcept;
-		Vector2D& operator+=(const Vector2D& other) noexcept;
+		Vector2D&              operator+=(const Vector2D& other) noexcept;
 
 		[[nodiscard]] Vector2D operator-() const noexcept;
 		[[nodiscard]] Vector2D operator-(const Vector2D& other) const noexcept;
-		Vector2D& operator-=(const Vector2D& other) noexcept;
+		Vector2D&              operator-=(const Vector2D& other) noexcept;
 
 		[[nodiscard]] Vector2D operator*(TScalar scalar) const noexcept;
-		Vector2D& operator*=(TScalar scalar) noexcept;
+		Vector2D&              operator*=(TScalar scalar) noexcept;
 
 		[[nodiscard]] Vector2D operator/(TScalar scalar) const noexcept;
-		Vector2D& operator/=(TScalar scalar) noexcept;
+		Vector2D&              operator/=(TScalar scalar) noexcept;
 
-		[[nodiscard]] bool operator==(const Vector2D& other) const noexcept;
-		[[nodiscard]] bool operator!=(const Vector2D& other) const noexcept;
+		[[nodiscard]] bool                  operator==(const Vector2D& other) const noexcept;
+		[[nodiscard]] bool                  operator!=(const Vector2D& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Vector2D& other) const noexcept;
 
 		[[nodiscard]] TScalar GetX() const noexcept;
-		void SetX(TScalar x) noexcept;
+		void                  SetX(TScalar x) noexcept;
 
 		[[nodiscard]] TScalar GetY() const noexcept;
-		void SetY(TScalar y) noexcept;
+		void                  SetY(TScalar y) noexcept;
 
 		void Set(TScalar x, TScalar y) noexcept;
 
@@ -98,7 +98,7 @@ namespace TUK
 		[[nodiscard]] static bool IsApproximately(
 			const Vector2D& lhs,
 			const Vector2D& rhs,
-			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+			f32             epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector2D Max(const Vector2D& a, const Vector2D& b) noexcept
 			requires std::same_as<TScalar, f32>;
@@ -146,15 +146,15 @@ namespace TUK
 		[[nodiscard]] static Vector2D MoveTowards(
 			const Vector2D& current,
 			const Vector2D& target,
-			f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+			f32             maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector2D SmoothDamp(
 			const Vector2D& current,
 			const Vector2D& target,
-			Vector2D& currentVelocity,
-			f32 smoothTime,
-			f32 maxSpeed,
-			f32 deltaTime) noexcept requires std::same_as<TScalar, f32>;
+			Vector2D&       currentVelocity,
+			f32             smoothTime,
+			f32             maxSpeed,
+			f32             deltaTime) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT2, DirectX::XMFLOAT2> value;

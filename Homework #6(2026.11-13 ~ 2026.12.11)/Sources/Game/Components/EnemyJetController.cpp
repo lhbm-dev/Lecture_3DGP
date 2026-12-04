@@ -16,8 +16,8 @@ void EnemyJetController::OnStart(SystemContext& systemContext)
 	SelectRandomDirection();
 	projectileMesh = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MeshAsset>(
 		"Content/Meshes/SM_Bullet_01/SM_Bullet_01.tukmesh");
-	projectileMaterial = systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>(
-		"Content/Materials/Bullets_M.tukmat");
+	projectileMaterial =
+		systemContext.GetAppSubsystem<AssetSubsystem>()->LoadAsset<MaterialAsset>("Content/Materials/Bullets_M.tukmat");
 }
 
 void EnemyJetController::OnUpdate(SystemContext& systemContext)
@@ -34,11 +34,11 @@ void EnemyJetController::OnUpdate(SystemContext& systemContext)
 
 	UpdateTarget();
 
-	const f32 deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
+	const f32           deltaTime = systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime();
 	const Vector3D<f32> position = transform->GetWorldPosition();
-	bool isChasing = false;
+	bool                isChasing = false;
 
-	const Entity* player = GetTarget();
+	const Entity*    player = GetTarget();
 	const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 	if (playerTransform)
 	{
@@ -69,7 +69,7 @@ void EnemyJetController::OnUpdate(SystemContext& systemContext)
 	const Quaternion<f32> rotation =
 		Quaternion<f32>::RotateTowards(transform->GetWorldRotation(), targetRotation, rotationSpeed * deltaTime);
 	const Vector3D<f32> forward = rotation * Vector3D<f32>::GetForward();
-	Vector3D<f32> nextPosition = position + forward * (moveSpeed * deltaTime);
+	Vector3D<f32>       nextPosition = position + forward * (moveSpeed * deltaTime);
 
 	if (World* world = owner->GetWorld())
 	{
@@ -107,7 +107,7 @@ void EnemyJetController::OnLateUpdate(SystemContext& systemContext)
 	fireTimeRemaining =
 		std::max(0.0f, fireTimeRemaining - systemContext.GetEngineSubsystem<TimeSubsystem>()->GetDeltaTime());
 
-	const Entity* attackTarget = GetTarget();
+	const Entity*    attackTarget = GetTarget();
 	const Transform* targetTransform = attackTarget ? attackTarget->GetComponent<Transform>() : nullptr;
 	if (!targetTransform)
 	{
@@ -138,9 +138,7 @@ Entity* EnemyJetController::GetTarget() const noexcept
 		{
 			if (entity == target)
 			{
-				return !entity->IsDestroyed() && entity->IsEnabled() && entity->CompareTag("Player")
-						   ? target
-						   : nullptr;
+				return !entity->IsDestroyed() && entity->IsEnabled() && entity->CompareTag("Player") ? target : nullptr;
 			}
 		}
 	}
@@ -151,7 +149,7 @@ Entity* EnemyJetController::GetTarget() const noexcept
 void EnemyJetController::SelectRandomDirection()
 {
 	const f32 yaw = Random::RandFloat(-std::numbers::pi_v<f32>, std::numbers::pi_v<f32>);
-	f32 minHeightRatio = -0.5f;
+	f32       minHeightRatio = -0.5f;
 
 	if (const Entity* owner = GetOwner())
 	{
@@ -175,8 +173,8 @@ void EnemyJetController::SelectRandomDirection()
 		}
 	}
 
-	const f32 height = Random::RandFloat(minHeightRatio, 1.0f);
-	const f32 horizontal = std::sqrt(std::max(0.0f, 1.0f - height * height));
+	const f32           height = Random::RandFloat(minHeightRatio, 1.0f);
+	const f32           horizontal = std::sqrt(std::max(0.0f, 1.0f - height * height));
 	const Vector3D<f32> direction(horizontal * std::sin(yaw), height, horizontal * std::cos(yaw));
 
 	targetRotation = Quaternion<f32>::LookRotation(direction, Vector3D<f32>::GetUp());
@@ -186,7 +184,7 @@ void EnemyJetController::SelectRandomDirection()
 void EnemyJetController::UpdateTarget()
 {
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
-	World* world = GetOwner()->GetWorld();
+	World*           world = GetOwner()->GetWorld();
 	if (!transform || !world)
 	{
 		target = nullptr;
@@ -207,7 +205,7 @@ void EnemyJetController::UpdateTarget()
 
 	if (!target)
 	{
-		Entity* player = world->FindEntityByTag("Player");
+		Entity*          player = world->FindEntityByTag("Player");
 		const Transform* playerTransform = player ? player->GetComponent<Transform>() : nullptr;
 		if (playerTransform && player->IsEnabled() &&
 			(playerTransform->GetWorldPosition() - transform->GetWorldPosition()).GetSqrMagnitude() <=
@@ -220,25 +218,25 @@ void EnemyJetController::UpdateTarget()
 
 void EnemyJetController::Fire(const Vector3D<f32>& direction)
 {
-	World* world = GetOwner()->GetWorld();
+	World*           world = GetOwner()->GetWorld();
 	const Transform* transform = GetOwner()->GetComponent<Transform>();
 	if (!world || !transform || !projectileMesh || !projectileMaterial)
 	{
 		return;
 	}
 
-	const Vector3D<f32> position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
-	const Vector3D<f32> up = Vector3D<f32>::GetUp();
-	const Vector3D<f32> shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
+	const Vector3D<f32>   position = transform->GetWorldPosition() + transform->GetWorldRotation() * muzzleOffset;
+	const Vector3D<f32>   up = Vector3D<f32>::GetUp();
+	const Vector3D<f32>   shotUp = std::abs(direction.Dot(up)) > 0.99f ? Vector3D<f32>::GetForward() : up;
 	const Quaternion<f32> aimRotation = Quaternion<f32>::LookRotation(direction, shotUp);
 
 	for (i32 index = -1; index <= 1; ++index)
 	{
 		const Quaternion<f32> rotation =
 			aimRotation * Quaternion<f32>::Euler(0.0f, static_cast<f32>(index) * barrageAngle, 0.0f);
-		const Vector3D<f32> shotDirection = rotation * Vector3D<f32>::GetForward();
+		const Vector3D<f32>   shotDirection = rotation * Vector3D<f32>::GetForward();
 		const Quaternion<f32> projectileRotation = Quaternion<f32>::Euler(90.0f, 0.0f, 0.0f) * rotation;
-		Entity* projectile = world->Instantiate(position, projectileRotation);
+		Entity*               projectile = world->Instantiate(position, projectileRotation);
 		projectile->SetName("Enemy Projectile");
 		projectile->SetTag("EnemyProjectile");
 		projectile->GetComponent<Transform>()->SetLocalScale(Vector3D<f32>(5.0f, 5.0f, 5.0f));

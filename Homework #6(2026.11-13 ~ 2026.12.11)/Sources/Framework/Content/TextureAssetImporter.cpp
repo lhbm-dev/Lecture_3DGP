@@ -25,11 +25,11 @@ namespace TUK
 			return std::unexpected("지원하지 않는 이미지 파일 확장자입니다: " + extension);
 		}
 
-		auto& d3dDevice = device.GetD3DDevice();
+		auto&                                  d3dDevice = device.GetD3DDevice();
 		Microsoft::WRL::ComPtr<ID3D12Resource> d3dResource;
-		std::unique_ptr<uint8_t[]> pixels;
-		std::vector<D3D12_SUBRESOURCE_DATA> subresources;
-		bool isCubeMap = false;
+		std::unique_ptr<uint8_t[]>             pixels;
+		std::vector<D3D12_SUBRESOURCE_DATA>    subresources;
+		bool                                   isCubeMap = false;
 		if (FAILED(DirectX::LoadDDSTextureFromFile(
 				&d3dDevice,
 				path.c_str(),
@@ -54,7 +54,7 @@ namespace TUK
 			return std::unexpected("이미지에 텍스처 서브리소스가 없습니다.");
 		}
 
-		const UINT subresourceCount = static_cast<UINT>(subresources.size());
+		const UINT   subresourceCount = static_cast<UINT>(subresources.size());
 		const UINT64 uploadSize = GetRequiredIntermediateSize(d3dResource.Get(), 0, subresourceCount);
 		auto upload = device.CreateBuffer(D3D12_HEAP_TYPE_UPLOAD, uploadSize, D3D12_RESOURCE_STATE_GENERIC_READ);
 		if (!upload)
@@ -106,7 +106,7 @@ namespace TUK
 			return std::unexpected("이미지 업로드 명령 리스트 닫기에 실패했습니다.");
 		}
 
-		auto& queue = device.GetD3DCommandQueue();
+		auto&              queue = device.GetD3DCommandQueue();
 		ID3D12CommandList* lists[] = { commands.Get() };
 		queue.ExecuteCommandLists(1, lists);
 		constexpr UINT64 COMPLETION_VALUE = 1;

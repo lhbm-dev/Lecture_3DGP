@@ -10,10 +10,10 @@ namespace TUK
 	{
 	public:
 		static constexpr usize MAX_BYTES = 512 * 1024 * 1024;
-		static constexpr u32 MAX_ELEMENTS = 16 * 1024 * 1024;
-		static constexpr u32 MAX_DEPTH = 128;
+		static constexpr u32   MAX_ELEMENTS = 16 * 1024 * 1024;
+		static constexpr u32   MAX_DEPTH = 128;
 
-		explicit BinaryReader(std::ifstream& file) noexcept;
+		explicit BinaryReader(std::ifstream& inputStream) noexcept;
 		~BinaryReader() noexcept = default;
 
 		BinaryReader(const BinaryReader&) = delete;
@@ -41,32 +41,32 @@ namespace TUK
 		[[nodiscard]] bool IsAtEnd() const noexcept;
 
 	private:
-		[[nodiscard]] bool ReadBytes(char* destination, usize size);
+		[[nodiscard]] bool        ReadBytes(char* destination, usize size);
 		[[nodiscard]] static bool IsValidText(std::string_view text) noexcept;
 
 		std::ifstream& file;
-		usize remainingBytes = 0;
-		usize allocationBudget = MAX_BYTES;
+		usize          remainingBytes = 0;
+		usize          allocationBudget = MAX_BYTES;
 	};
 
-	inline BinaryReader::BinaryReader(std::ifstream& file) noexcept
-		: file(file)
+	inline BinaryReader::BinaryReader(std::ifstream& inputStream) noexcept
+		: file(inputStream)
 	{
-		if (!file)
+		if (!inputStream)
 		{
 			return;
 		}
 
-		file.seekg(0, std::ios::end);
-		const auto size = file.tellg();
+		inputStream.seekg(0, std::ios::end);
+		const auto size = inputStream.tellg();
 		if (size <= 0 || size > static_cast<std::streamoff>(MAX_BYTES))
 		{
-			file.setstate(std::ios::failbit);
+			inputStream.setstate(std::ios::failbit);
 			return;
 		}
 
 		remainingBytes = static_cast<usize>(size);
-		file.seekg(0);
+		inputStream.seekg(0);
 	}
 
 	template <class T>
@@ -106,7 +106,7 @@ namespace TUK
 
 	inline bool BinaryReader::Read(std::string& value)
 	{
-		u32 length = 0;
+		u32  length = 0;
 		bool complete = false;
 		for (u32 i = 0; i < 5; ++i)
 		{
@@ -199,8 +199,8 @@ namespace TUK
 				continue;
 			}
 
-			u32 codepoint = 0;
-			u32 minimum = 0;
+			u32   codepoint = 0;
+			u32   minimum = 0;
 			usize continuationCount = 0;
 			if (first >= 0xC2 && first <= 0xDF)
 			{

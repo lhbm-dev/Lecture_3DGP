@@ -21,7 +21,7 @@ namespace TUK
 		void OnPostRender(SystemContext&, GPUCommandBuffer& commandBuffer) override;
 
 		[[nodiscard]] const MaterialAsset* GetDebugMaterial() const noexcept;
-		void SetDebugMaterial(const MaterialAsset* value) noexcept;
+		void                               SetDebugMaterial(const MaterialAsset* value) noexcept;
 #endif
 
 		[[nodiscard]] bool IsHovered() const noexcept;

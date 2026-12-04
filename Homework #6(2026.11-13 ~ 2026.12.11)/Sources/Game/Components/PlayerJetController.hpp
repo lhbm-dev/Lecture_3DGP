@@ -15,27 +15,27 @@ public:
 	void OnDestroy(TUK::SystemContext&) override;
 
 	[[nodiscard]] TUK::f32 GetMoveSpeed() const noexcept;
-	void SetMoveSpeed(TUK::f32 value) noexcept;
+	void                   SetMoveSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetBoostMultiplier() const noexcept;
-	void SetBoostMultiplier(TUK::f32 value) noexcept;
+	void                   SetBoostMultiplier(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetRotationSpeed() const noexcept;
-	void SetRotationSpeed(TUK::f32 value) noexcept;
+	void                   SetRotationSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileSpeed() const noexcept;
-	void SetProjectileSpeed(TUK::f32 value) noexcept;
+	void                   SetProjectileSpeed(TUK::f32 value) noexcept;
 
 	[[nodiscard]] TUK::f32 GetProjectileLifetime() const noexcept;
-	void SetProjectileLifetime(TUK::f32 value) noexcept;
+	void                   SetProjectileLifetime(TUK::f32 value) noexcept;
 
 	[[nodiscard]] const TUK::Vector3D<TUK::f32>& GetMuzzleOffset() const noexcept;
-	void SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
+	void                                         SetMuzzleOffset(const TUK::Vector3D<TUK::f32>& value) noexcept;
 
 	[[nodiscard]] TUK::i32 GetHealth() const noexcept;
-	void SetHealth(TUK::i32 value) noexcept;
-	[[nodiscard]] bool IsAlive() const noexcept;
-	bool TakeDamage(TUK::i32 amount = 1) noexcept;
+	void                   SetHealth(TUK::i32 value) noexcept;
+	[[nodiscard]] bool     IsAlive() const noexcept;
+	bool                   TakeDamage(TUK::i32 amount = 1) noexcept;
 
 private:
 	void OnMovePerformed(const TUK::InputActionContext& context);
@@ -47,8 +47,8 @@ private:
 	static constexpr TUK::f32 DEFAULT_BOOST_MULTIPLIER = 2.0f;
 	static constexpr TUK::f32 DEFAULT_ROTATION_SPEED = 0.1f;
 
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_SPEED = 160.0f;
-	static constexpr TUK::f32 DEFAULT_PROJECTILE_LIFETIME = 5.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_SPEED = 160.0f;
+	static constexpr TUK::f32                   DEFAULT_PROJECTILE_LIFETIME = 5.0f;
 	static inline const TUK::Vector3D<TUK::f32> DEFAULT_MUZZLE_OFFSET{ 0.0f, 0.0f, 5.5f };
 
 	TUK::i32 health = DEFAULT_HEALTH;
@@ -57,13 +57,13 @@ private:
 	TUK::f32 boostMultiplier = DEFAULT_BOOST_MULTIPLIER;
 	TUK::f32 rotationSpeed = DEFAULT_ROTATION_SPEED;
 
-	TUK::f32 projectileSpeed = DEFAULT_PROJECTILE_SPEED;
-	TUK::f32 projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
+	TUK::f32                projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+	TUK::f32                projectileLifetime = DEFAULT_PROJECTILE_LIFETIME;
 	TUK::Vector3D<TUK::f32> muzzleOffset = DEFAULT_MUZZLE_OFFSET;
 
 	TUK::InputAction::ActionCallback::ListenerId moveListenerId = -1;
 
-	const TUK::MeshAsset* projectileMesh = nullptr;
+	const TUK::MeshAsset*     projectileMesh = nullptr;
 	const TUK::MaterialAsset* projectileMaterial = nullptr;
 };
 

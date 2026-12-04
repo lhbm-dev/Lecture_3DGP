@@ -36,38 +36,38 @@ namespace TUK
 		[[nodiscard]] operator DirectX::XMFLOAT4() const noexcept requires std::same_as<TScalar, f32>;
 		[[nodiscard]] operator DirectX::XMINT4() const noexcept requires std::same_as<TScalar, i32>;
 
-		[[nodiscard]] TScalar operator[](usize index) const noexcept;
+		[[nodiscard]] TScalar  operator[](usize index) const noexcept;
 		[[nodiscard]] TScalar& operator[](usize index) noexcept;
 
 		[[nodiscard]] Vector4D operator+() const noexcept;
 		[[nodiscard]] Vector4D operator+(const Vector4D& other) const noexcept;
-		Vector4D& operator+=(const Vector4D& other) noexcept;
+		Vector4D&              operator+=(const Vector4D& other) noexcept;
 
 		[[nodiscard]] Vector4D operator-() const noexcept;
 		[[nodiscard]] Vector4D operator-(const Vector4D& other) const noexcept;
-		Vector4D& operator-=(const Vector4D& other) noexcept;
+		Vector4D&              operator-=(const Vector4D& other) noexcept;
 
 		[[nodiscard]] Vector4D operator*(TScalar scalar) const noexcept;
-		Vector4D& operator*=(TScalar scalar) noexcept;
+		Vector4D&              operator*=(TScalar scalar) noexcept;
 
 		[[nodiscard]] Vector4D operator/(TScalar scalar) const noexcept;
-		Vector4D& operator/=(TScalar scalar) noexcept;
+		Vector4D&              operator/=(TScalar scalar) noexcept;
 
-		[[nodiscard]] bool operator==(const Vector4D& other) const noexcept;
-		[[nodiscard]] bool operator!=(const Vector4D& other) const noexcept;
+		[[nodiscard]] bool                  operator==(const Vector4D& other) const noexcept;
+		[[nodiscard]] bool                  operator!=(const Vector4D& other) const noexcept;
 		[[nodiscard]] std::partial_ordering operator<=>(const Vector4D& other) const noexcept;
 
 		[[nodiscard]] TScalar GetX() const noexcept;
-		void SetX(TScalar x) noexcept;
+		void                  SetX(TScalar x) noexcept;
 
 		[[nodiscard]] TScalar GetY() const noexcept;
-		void SetY(TScalar y) noexcept;
+		void                  SetY(TScalar y) noexcept;
 
 		[[nodiscard]] TScalar GetZ() const noexcept;
-		void SetZ(TScalar z) noexcept;
+		void                  SetZ(TScalar z) noexcept;
 
 		[[nodiscard]] TScalar GetW() const noexcept;
-		void SetW(TScalar w) noexcept;
+		void                  SetW(TScalar w) noexcept;
 
 		void Set(TScalar x, TScalar y, TScalar z, TScalar w) noexcept;
 
@@ -98,7 +98,7 @@ namespace TUK
 		[[nodiscard]] static bool IsApproximately(
 			const Vector4D& lhs,
 			const Vector4D& rhs,
-			f32 epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
+			f32             epsilon = std::numeric_limits<f32>::epsilon()) noexcept requires std::same_as<TScalar, f32>;
 
 		[[nodiscard]] static Vector4D Max(const Vector4D& a, const Vector4D& b) noexcept
 			requires std::same_as<TScalar, f32>;
@@ -142,7 +142,7 @@ namespace TUK
 		[[nodiscard]] static Vector4D MoveTowards(
 			const Vector4D& current,
 			const Vector4D& target,
-			f32 maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
+			f32             maxDistanceDelta) noexcept requires std::same_as<TScalar, f32>;
 
 	private:
 		std::conditional_t<std::same_as<TScalar, i32>, DirectX::XMINT4, DirectX::XMFLOAT4> value;

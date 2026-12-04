@@ -15,16 +15,16 @@ public:
 
 	TUK::SystemStatus Startup(TUK::SystemContext& systemContext) override;
 	TUK::SystemStatus Routine(TUK::SystemContext& systemContext) override;
-	void Shutdown(TUK::SystemContext& systemContext) override;
+	void              Shutdown(TUK::SystemContext& systemContext) override;
 
 	[[nodiscard]] WorldManager& GetWorldManager() noexcept;
 
 private:
-	WorldManager worldManager;
-	TUK::EventSubsystem::ListenerId inputActivationListenerId = 0;
-	TUK::EventSubsystem::ListenerId inputDisplayCreateListenerId = 0;
-	TUK::EventSubsystem::ListenerId inputDisplayCloseListenerId = 0;
-	TUK::EventSubsystem::ListenerId inputDisplayFocusListenerId = 0;
+	WorldManager                                                           worldManager;
+	TUK::EventSubsystem::ListenerId                                        inputActivationListenerId = 0;
+	TUK::EventSubsystem::ListenerId                                        inputDisplayCreateListenerId = 0;
+	TUK::EventSubsystem::ListenerId                                        inputDisplayCloseListenerId = 0;
+	TUK::EventSubsystem::ListenerId                                        inputDisplayFocusListenerId = 0;
 	TUK::Delegate<TUK::SystemContext&, TUK::GPUCommandBuffer&>::ListenerId renderWorldListenerId = 0;
 
 	void OnInputSubsystemAdded(TUK::InputSubsystem* subsystem);
@@ -33,12 +33,12 @@ private:
 	void OnWorldSubsystemRemoved(TUK::WorldSubsystem* subsystem);
 	void OnAssetSubsystemAdded(TUK::AssetSubsystem* subsystem);
 
-	TUK::EventSubsystem* eventSubsystem = nullptr;
+	TUK::EventSubsystem*   eventSubsystem = nullptr;
 	TUK::DisplaySubsystem* displaySubsystem = nullptr;
-	TUK::RenderSubsystem* renderSubsystem = nullptr;
-	TUK::WorldSubsystem* worldSubsystem = nullptr;
-	TUK::InputSubsystem* inputSubsystem = nullptr;
-	TUK::AssetSubsystem* assetSubsystem = nullptr;
+	TUK::RenderSubsystem*  renderSubsystem = nullptr;
+	TUK::WorldSubsystem*   worldSubsystem = nullptr;
+	TUK::InputSubsystem*   inputSubsystem = nullptr;
+	TUK::AssetSubsystem*   assetSubsystem = nullptr;
 };
 
 inline WorldManager& MyGame::GetWorldManager() noexcept

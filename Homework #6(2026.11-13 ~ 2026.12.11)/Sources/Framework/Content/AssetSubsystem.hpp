@@ -33,11 +33,11 @@ namespace TUK
 		SystemStatus OnFixedUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnUpdate([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnLateUpdate([[maybe_unused]] SystemContext& systemContext) override;
-		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 	private:
 		template <std::derived_from<Asset> TAsset>
-		[[nodiscard]] const TAsset* GetLoadedAsset(const std::filesystem::path& path) const noexcept;
+		[[nodiscard]] const TAsset* FindLoadedAssetByPath(const std::filesystem::path& path) const noexcept;
 
 		using AssetImporterList = std::vector<std::unique_ptr<AssetImporter<>>>;
 		using AssetImporterDict = std::unordered_map<std::type_index, AssetImporter<>*>;
@@ -60,9 +60,9 @@ namespace TUK
 	template <std::derived_from<AssetImporter<>> TAssetImporter, class... TArgs>
 	void AssetSubsystem::AddImporter(TArgs&&... args)
 	{
-		const auto getAssetType = []<class TImporter, std::derived_from<Asset> TAsset>(
-										std::expected<std::unique_ptr<TAsset>, std::string> (TImporter::*)(
-											const std::filesystem::path&) const) noexcept
+		const auto getAssetType =
+			[]<class TImporter, std::derived_from<Asset> TAsset>(std::expected<std::unique_ptr<TAsset>, std::string> (
+				TImporter::*)(const std::filesystem::path&) const) noexcept
 		{
 			return std::type_index(typeid(TAsset));
 		};
@@ -73,14 +73,14 @@ namespace TUK
 			return;
 		}
 
-		auto importer = std::make_unique<TAssetImporter>(this, std::forward<TArgs>(args)...);
+		auto             importer = std::make_unique<TAssetImporter>(this, std::forward<TArgs>(args)...);
 		AssetImporter<>* pointer = importer.get();
 		assetImporters.emplace_back(std::move(importer));
 		assetImportersByType.emplace(assetType, pointer);
 	}
 
 	template <std::derived_from<Asset> TAsset>
-	const TAsset* AssetSubsystem::GetLoadedAsset(const std::filesystem::path& path) const noexcept
+	const TAsset* AssetSubsystem::FindLoadedAssetByPath(const std::filesystem::path& path) const noexcept
 	{
 		const auto cached = assetByPath.find(path.lexically_normal());
 		if (cached == assetByPath.end())
@@ -106,7 +106,7 @@ namespace TUK
 		}
 
 		const auto* importer = static_cast<const AssetImporter<TAsset>*>(assetImporter->second);
-		auto importResult = importer->Import(normalizedPath);
+		auto        importResult = importer->Import(normalizedPath);
 		if (!importResult)
 		{
 			LOG_ERROR("에셋 로드에 실패했습니다: {}: {}", normalizedPath.generic_string(), importResult.error());

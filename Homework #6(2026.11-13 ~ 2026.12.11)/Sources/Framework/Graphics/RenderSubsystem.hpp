@@ -24,23 +24,23 @@ namespace TUK
 		SystemStatus OnPreTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnTick([[maybe_unused]] SystemContext& systemContext) override;
 		SystemStatus OnPostTick([[maybe_unused]] SystemContext& systemContext) override;
-		void OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
+		void         OnShutdown([[maybe_unused]] SystemContext& systemContext) override;
 
 		[[nodiscard]] Delegate<SystemContext&, GPUCommandBuffer&>& OnRender() noexcept;
 
 		void OnDisplayCreate(const DisplayCreateEvent& event);
 		void OnDisplayClose(const DisplayCloseEvent& event);
 
-		[[nodiscard]] GPUDevice& GetDevice() noexcept;
+		[[nodiscard]] GPUDevice&       GetDevice() noexcept;
 		[[nodiscard]] const GPUDevice& GetDevice() const noexcept;
 
 	private:
 		[[nodiscard]] std::expected<GPUDevice, std::string> CreateDevice() const;
 
-		std::optional<GPUDevice> device;
-		std::optional<GPUCommandBuffer> commandBuffer;
+		std::optional<GPUDevice>                      device;
+		std::optional<GPUCommandBuffer>               commandBuffer;
 		std::unordered_map<Display::ID, GPUSwapChain> swapChains;
-		std::optional<GPUFence> fence;
+		std::optional<GPUFence>                       fence;
 
 		Delegate<SystemContext&, GPUCommandBuffer&> onRender;
 	};

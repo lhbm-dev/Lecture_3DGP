@@ -34,7 +34,7 @@ namespace TUK
 			return Matrix4x4<f32>::GetIdentity();
 		}
 
-		const Vector3D<f32> position = transform->GetWorldPosition();
+		const Vector3D<f32>   position = transform->GetWorldPosition();
 		const Quaternion<f32> rotation = transform->GetWorldRotation();
 
 		const Matrix4x4<f32> translationMatrix = Matrix4x4<f32>::Translate(-position);

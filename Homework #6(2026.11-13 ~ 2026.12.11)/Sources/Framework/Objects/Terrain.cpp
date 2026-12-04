@@ -28,8 +28,7 @@ namespace TUK
 
 	bool Terrain::IsValid() const noexcept
 	{
-		return asset != nullptr && asset->GetWidth() >= 2 && asset->GetHeight() >= 2 &&
-			   asset->GetCellSize() > 0.0f;
+		return asset != nullptr && asset->GetWidth() >= 2 && asset->GetHeight() >= 2 && asset->GetCellSize() > 0.0f;
 	}
 
 	f32 Terrain::GetLocalWidth() const noexcept
@@ -102,7 +101,7 @@ namespace TUK
 
 		const Vector3D<f32> n0 = Vector3D<f32>::Lerp(n00, n10, tx);
 		const Vector3D<f32> n1 = Vector3D<f32>::Lerp(n01, n11, tx);
-		Vector3D<f32> normal = Vector3D<f32>::Lerp(n0, n1, tz);
+		Vector3D<f32>       normal = Vector3D<f32>::Lerp(n0, n1, tz);
 		normal.Normalize();
 		return normal;
 	}
@@ -140,7 +139,7 @@ namespace TUK
 		}
 
 		const Vector3D<f32> localPosition = inverseWorld.MultiplyPoint3x4(worldPosition);
-		const f32 localHeight = SampleHeightAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
+		const f32           localHeight = SampleHeightAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
 		const Vector3D<f32> worldSurface =
 			worldMatrix.MultiplyPoint3x4(Vector3D<f32>(localPosition.GetX(), localHeight, localPosition.GetZ()));
 		return worldSurface.GetY();
@@ -162,14 +161,14 @@ namespace TUK
 
 		const Vector3D<f32> localPosition = inverseWorld.MultiplyPoint3x4(worldPosition);
 		const Vector3D<f32> localNormal = SampleNormalAtLocalPosition(localPosition.GetX(), localPosition.GetZ());
-		Vector3D<f32> worldNormal = inverseWorld.GetTranspose().MultiplyVector(localNormal);
+		Vector3D<f32>       worldNormal = inverseWorld.GetTranspose().MultiplyVector(localNormal);
 		worldNormal.Normalize();
 		return worldNormal;
 	}
 
 	bool Terrain::TryGetWorldMatrices(Matrix4x4<f32>& outWorld, Matrix4x4<f32>& outInverseWorld) const noexcept
 	{
-		const Entity* owner = GetOwner();
+		const Entity*    owner = GetOwner();
 		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		if (!transform)
 		{

@@ -21,9 +21,9 @@ namespace TUK
 	namespace
 	{
 		void DrawMesh(
-			GPUCommandBuffer& commandBuffer,
-			const GPUMesh& gpuMesh,
-			const MaterialAsset& material,
+			GPUCommandBuffer&     commandBuffer,
+			const GPUMesh&        gpuMesh,
+			const MaterialAsset&  material,
 			const ColorRGBA<f32>& color,
 			const Matrix4x4<f32>& worldMatrix)
 		{
@@ -34,10 +34,10 @@ namespace TUK
 			}
 
 			MaterialConstants constants{ .baseColor = material.GetBaseColor() * color,
-				.emissiveColor = material.GetEmissiveColor(),
-				.metallic = material.GetMetallic(),
-				.roughness = material.GetRoughness(),
-				.specularColor = material.GetSpecularColor() };
+										 .emissiveColor = material.GetEmissiveColor(),
+										 .metallic = material.GetMetallic(),
+										 .roughness = material.GetRoughness(),
+										 .specularColor = material.GetSpecularColor() };
 
 			static_assert(GPUCommandBuffer::TEXTURE_SLOT_COUNT == static_cast<u32>(MaterialTextureSlot::COUNT));
 			std::array<const GPUTexture2D*, GPUCommandBuffer::TEXTURE_SLOT_COUNT> textures{};
@@ -86,14 +86,14 @@ namespace TUK
 			return;
 		}
 
-		const Entity* owner = GetOwner();
+		const Entity*  owner = GetOwner();
 		const GPUMesh* gpuMesh = nullptr;
 		if (mesh)
 		{
 			gpuMesh = &mesh->GetGPUMesh();
 		}
 		else if (const Terrain* terrain = owner ? owner->GetComponent<Terrain>() : nullptr;
-			terrain && terrain->IsValid())
+				 terrain && terrain->IsValid())
 		{
 			gpuMesh = &terrain->GetTerrain()->GetGPUMesh();
 		}
@@ -103,7 +103,7 @@ namespace TUK
 			return;
 		}
 
-		const Transform* transform = owner ? owner->GetComponent<Transform>() : nullptr;
+		const Transform*      transform = owner ? owner->GetComponent<Transform>() : nullptr;
 		const Matrix4x4<f32>& worldMatrix = transform ? transform->GetWorldMatrix() : Matrix4x4<f32>::GetIdentity();
 		DrawMesh(commandBuffer, *gpuMesh, *material, color, worldMatrix);
 	}

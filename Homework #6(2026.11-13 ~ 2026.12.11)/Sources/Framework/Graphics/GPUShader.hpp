@@ -9,7 +9,7 @@ namespace TUK
 	class GPUShader
 	{
 	public:
-		explicit GPUShader(Microsoft::WRL::ComPtr<IDxcBlob> dxcBlob) noexcept;
+		explicit GPUShader(Microsoft::WRL::ComPtr<IDxcBlob> shaderBlob) noexcept;
 
 		GPUShader(const GPUShader&) = delete;
 		GPUShader& operator=(const GPUShader&) = delete;
@@ -17,15 +17,15 @@ namespace TUK
 		GPUShader(GPUShader&&) noexcept = default;
 		GPUShader& operator=(GPUShader&&) noexcept = default;
 
-		[[nodiscard]] IDxcBlob& GetDXCBlob() const noexcept;
+		[[nodiscard]] IDxcBlob&             GetDXCBlob() const noexcept;
 		[[nodiscard]] D3D12_SHADER_BYTECODE GetD3DBytecode() const noexcept;
 
 	private:
 		Microsoft::WRL::ComPtr<IDxcBlob> dxcBlob;
 	};
 
-	inline GPUShader::GPUShader(Microsoft::WRL::ComPtr<IDxcBlob> dxcBlob) noexcept
-		: dxcBlob(std::move(dxcBlob))
+	inline GPUShader::GPUShader(Microsoft::WRL::ComPtr<IDxcBlob> shaderBlob) noexcept
+		: dxcBlob(std::move(shaderBlob))
 	{
 		ASSERT_FMT(this->dxcBlob.Get(), "dxcBlob이 nullptr입니다.");
 	}

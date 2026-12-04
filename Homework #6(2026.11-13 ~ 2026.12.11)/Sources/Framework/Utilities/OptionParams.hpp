@@ -60,10 +60,13 @@ namespace TUK
 			static constexpr bool IS_WIDE_TEXT = std::is_same_v<T, wchar_t*> || std::is_same_v<T, const wchar_t*> ||
 												 std::is_same_v<T, std::wstring_view>;
 
+			template <class T>
+			static constexpr bool CAN_STORE =
+				IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>;
+
 		public:
 			template <class T>
-			Value& operator=(T&& input) requires(
-				IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>);
+			Value& operator=(T&& input) requires CAN_STORE<T>;
 
 			template <class T>
 			[[nodiscard]] const T* GetIf() const noexcept requires IS_STORED_TYPE<T>;
@@ -72,19 +75,18 @@ namespace TUK
 			Storage data;
 		};
 
-		[[nodiscard]] Value& operator[](std::string_view key);
+		[[nodiscard]] Value&       operator[](std::string_view key);
 		[[nodiscard]] const Value& operator[](std::string_view key) const noexcept;
 
 		[[nodiscard]] const Value* FindValueByKey(std::string_view key) const noexcept;
 
 	private:
-		inline static const Value EMPTY_VALUE{};
+		inline static const Value                 EMPTY_VALUE{};
 		std::map<std::string, Value, std::less<>> values;
 	};
 
 	template <class T>
-	OptionParams::Value& OptionParams::Value::operator=(T&& input)
-		requires(IS_STORED_TYPE<std::decay_t<T>> || IS_NARROW_TEXT<std::decay_t<T>> || IS_WIDE_TEXT<std::decay_t<T>>)
+	OptionParams::Value& OptionParams::Value::operator=(T&& input) requires CAN_STORE<T>
 	{
 		using InputType = std::decay_t<T>;
 		using SourceType = std::remove_reference_t<T>;
